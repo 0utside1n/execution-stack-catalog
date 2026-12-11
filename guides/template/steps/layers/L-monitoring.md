@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 3}
-template: {id: "L-monitoring", version: "0.2.5"}
+template: {id: "L-monitoring", version: "0.3.0"}
 basis: "the source-pattern review keep: pattern monitoring (one tested channel first, few alerts that say what to do, an independent no-AI check, read-only access for monitors)."
 ---
 

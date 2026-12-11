@@ -1,4 +1,4 @@
-# Principles (template 0.2.5, DRAFT)
+# Principles (template 0.3.0, DRAFT)
 
 Every guide made from this template follows these principles. If a step and a principle disagree, the principle wins, and the mismatch is written as a row in `tracking/GAPS.md`.
 

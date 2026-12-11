@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-sandbox", version: "0.2.5"}
+template: {id: "L-sandbox", version: "0.3.0"}
 basis: "Model and runtime design review; the source-pattern review patterns keys-and-passwords, networking, images-and-pinning and agent-server-limits as used by L-serverless and L-container-runtime; principles P1, P4-P10 and P13."
 ---
 

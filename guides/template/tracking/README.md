@@ -1,4 +1,4 @@
-# Tracking kit (template 0.2.5, DRAFT)
+# Tracking kit (template 0.3.0, DRAFT)
 
 Plain text files that let any agent session pick up where the last one stopped. Step F2 copies them into the build repo. No file here may ever hold a key, a password, a token, an account number or a private address.
 

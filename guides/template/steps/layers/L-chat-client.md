@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-chat-client", version: "0.2.5"}
+template: {id: "L-chat-client", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns networking, keys-and-passwords, safety (one copy per outside account); principle 6. The guide's chat-channel milestones were OpenClaw-specific (not carried)."
 ---
 

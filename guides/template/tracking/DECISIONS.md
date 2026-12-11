@@ -7,4 +7,4 @@ Status: **Pending** (the step is waiting on this), **Decided**, **Revisit** (the
 | Date | Layer | ESC entry | Status | Choice | Why | Step | Revisit when |
 |---|---|---|---|---|---|---|---|
 
-<!-- ESC guide template 0.2.5. Basis: the source-pattern review keep: guide tracking DECISIONS template (same job and fields, plus an ESC entry column). -->
+<!-- ESC guide template 0.3.0. Basis: the source-pattern review keep: guide tracking DECISIONS template (same job and fields, plus an ESC entry column). -->

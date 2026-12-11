@@ -8,4 +8,4 @@ Status: **Open**, **Fix proposed** (a file in `guide-proposals/`), **Fixed** (ap
 | Found | Kind | Step | Issue | Evidence | Status |
 |---|---|---|---|---|---|
 
-<!-- ESC guide template 0.2.5. Basis: the source-pattern review rework: guide tracking GAPS template (rule id made generic; Unenforced rule kind added). -->
+<!-- ESC guide template 0.3.0. Basis: the source-pattern review rework: guide tracking GAPS template (rule id made generic; Unenforced rule kind added). -->

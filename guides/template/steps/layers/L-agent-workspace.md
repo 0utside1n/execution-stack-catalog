@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-agent-workspace", version: "0.2.5"}
+template: {id: "L-agent-workspace", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns safety (read apart from act), keys-and-passwords, data-and-privacy, rollback; principles 1, 6, 7. OpenClaw-specific configuration (openclaw-config.md) is not carried; it belongs to the demo guide."
 ---
 

@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-hosting-provider", version: "0.2.5"}
+template: {id: "L-hosting-provider", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns agent-server-limits, tailnet-only-access, networking; milestone 2.1 (rework: region hints removed). Built inside M1 when the build has move steps (selection rule 3)."
 ---
 

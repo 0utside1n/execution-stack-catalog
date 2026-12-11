@@ -1,4 +1,4 @@
-# ESC guide template 0.2.5 (DRAFT, never run end to end)
+# ESC guide template 0.3.0 (DRAFT, never run end to end)
 
 This folder turns an ESC stack spec into a staged build guide for one user's stack. That guide lives in the user's own private build repo, together with build tracking and agent safeguards. An assistant applies the template by hand. No generator script exists yet.
 
@@ -8,12 +8,12 @@ This folder turns an ESC stack spec into a staged build guide for one user's sta
 
 | Path | What |
 |---|---|
-| `TEMPLATE_VERSION` | `0.2.5`. A build records it in `.esc/build.json` |
+| `TEMPLATE_VERSION` | `0.3.0`. A build records it in `.esc/build.json` |
 | `principles.md` | P1 to P13. A principle beats a step |
 | `step-format.md` | Step file format, `plan.yaml`, checkpoints, variables, library ids |
 | `selection-rules.md` | Rules 1 to 10: how a spec picks, orders and fills steps |
 | `decision-points.md` | How a step presents a choice |
-| `safeguards/` | `AGENTS.md.jinja` (rules R-ESC-01 to R-ESC-15), `levels-and-tiers.md`, `safety.md`, `stop-and-ask.md` |
+| `safeguards/` | `AGENTS.md.jinja` (seed rules R-SEED-01 to R-SEED-10 and build rules R-ESC-01 to R-ESC-15, R-ESC-11 retired), `rule-map.md`, `levels-and-tiers.md`, `safety.md`, `stop-and-ask.md` |
 | `tracking/` | The tracking kit and the session routine |
 | `build-repo/` | What a new build repo starts with, and `VARIABLES.md` |
 | `steps/foundation/` | F1 prepare and decide, F2 workshop, F3 skeleton |
@@ -46,7 +46,7 @@ This folder turns an ESC stack spec into a staged build guide for one user's sta
 | `tracking/README.md`, `DECISIONS.md`, `GAPS.md`, `TEST-LOG.md`, `SESSION-LOG.md`, `DATA-MAP.md` | `tracking/` (same names) |
 | `tracking/guide-proposals/README.md` | `tracking/guide-proposals/README.md` |
 | `principles.md`, `decision-points.md` | `guide/principles.md`, `guide/decision-points.md` |
-| `safeguards/levels-and-tiers.md`, `safety.md`, `stop-and-ask.md` | `guide/safeguards/` (same names) |
+| `safeguards/levels-and-tiers.md`, `safety.md`, `stop-and-ask.md`, `rule-map.md` | `guide/safeguards/` (same names) |
 | `tracking/session-routine.md` | `guide/session-routine.md` |
 | the drafted plan | `guide/plan.yaml` |
 | the filled library steps | `guide/<n>-<id>.md` |
@@ -59,7 +59,7 @@ An unpublished demonstration guide kept inside ESC is not a build repo. It leave
 
 Files ending in `.jinja` hold build variables (`build-repo/VARIABLES.md`). Drop the suffix when copying. The suffix also stops coding agents from reading `safeguards/AGENTS.md.jinja` as instructions for work inside ESC itself.
 
-The unchanged safeguard files retain their 0.2.4 stamps; their contents were not revised in 0.2.5. A historical plan should be checked against its matching template and checker revision, not treated as a current validation result. The version wording does not demonstrate that a guide or host has been built.
+Unchanged safeguard files keep their 0.2.4 stamps; their contents were not revised in 0.2.5 or 0.3.0. `safeguards/AGENTS.md.jinja` and the new `safeguards/rule-map.md` carry 0.3.0. A historical plan should be checked against its matching template and checker revision, not treated as a current validation result. The version wording does not demonstrate that a guide or host has been built.
 
 ## Variables
 
@@ -67,7 +67,7 @@ Jinja syntax, `{{ name }}`, as Copier uses by default. Build variables are flat 
 
 ## Updates to a build (route A)
 
-A build records the template version and commit. When this template changes, `TEMPLATE_VERSION` goes up and `CHANGELOG.md` gets a line. An assistant can then open one pull request in the build that changes only files that came from the template, quoting those changelog lines. The user reviews it and merges it. The layout and variable syntax stay Copier-compatible, so a later move to Copier would not need renaming.
+A build records the template version and commit. When this template changes, `TEMPLATE_VERSION` goes up and `CHANGELOG.md` (repository root) gets a line. An assistant can then open one pull request in the build that changes only files that came from the template, quoting those changelog lines. The user reviews it and merges it. The layout and variable syntax stay Copier-compatible, so a later move to Copier would not need renaming.
 
 ## Design details
 
@@ -77,7 +77,7 @@ A build records the template version and commit. When this template changes, `TE
 - Rule 3 has a table of layers built inside other steps (coding agent in F2, hosting and container runtime in F3, backup in the drill, hosting provider in M1 with move steps), and merging rules for one entry across several layers.
 - The default layer order (rule 4) lists every layer: approvals, skills, and the hosting children are added, and domains comes before voice. Rule 1's account checklist also covers `free-service`.
 - `kind` adds `later`; checkpoints may be `skipped` only for optional or later steps.
-- Rule ids in tracking files are fixed (R-ESC-01 to R-ESC-15) instead of variables, because the template's own `AGENTS.md` defines them.
+- Rule ids in tracking files are fixed (R-SEED-01 to R-SEED-10, R-ESC-01 to R-ESC-15) instead of variables, because the template's own `AGENTS.md` defines them. The seed block is shared with other repos and copied word for word; `safeguards/rule-map.md` maps each build rule to it.
 - The secret scan is shown in F2 and enabled in its own gated row right after F3 (the design said "enabled in F2"), so its gate is recorded and F1 to F3 stay the plan's first three rows.
 - Plan changes after F2, including those from decision steps, are guide proposals the user applies, so the agent never writes `guide/`.
 - Writes to `AGENTS.md`, the coding agent's own instruction file and its settings are Tier C: the agent drafts, the user places.

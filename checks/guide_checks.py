@@ -492,7 +492,56 @@ def check_template(root, layer_ids):
                 add(jf, "a {{ }} in a .jinja file is not a flat build variable name")
     for name in sorted(listed - used):
         add(vm, f"lists build variable '{name}' that no .jinja file uses")
+    check_rule_map(t, add)
     return sorted(problems), lib, len(seen_files)
+
+
+SEED_IDS = tuple(f"R-SEED-{i:02d}" for i in range(1, 11))
+RULE_ID = re.compile(r"\bR-(?:SEED|ESC)-\d{2}\b")
+RULE_LINE = re.compile(r"^(?:\d+\.|-) \[(R-(?:SEED|ESC)-\d{2})\]", re.M)
+MAP_ROW = re.compile(r"^\|\s*(R-ESC-\d{2})\s*\|\s*(extends|build only|retired)\s*\|\s*([^|]*)\|", re.M)
+
+
+def check_rule_map(t, add):
+    """AGENTS.md.jinja seed block and safeguards/rule-map.md agree (G2). Runs only when the rules file exists."""
+    af, mf = t / "safeguards" / "AGENTS.md.jinja", t / "safeguards" / "rule-map.md"
+    if not af.is_file():
+        return
+    try:
+        atext = af.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        add(af, "cannot read the file")
+        return
+    try:
+        mtext = mf.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        add(mf, "rule-map.md is missing or cannot be read")
+        return
+    rules = RULE_LINE.findall(atext)
+    for sid in SEED_IDS:
+        n = rules.count(sid)
+        if n != 1:
+            add(af, "a seed rule is missing or appears more than once")
+            break
+    if len(rules) != len(set(rules)):
+        add(af, "a rule id is used for more than one rule")
+    rows = {}
+    for rid, rel, seeds in MAP_ROW.findall(mtext):
+        if rid in rows:
+            add(mf, "a build rule id has more than one row")
+        rows[rid] = (rel, set(RULE_ID.findall(seeds)))
+    for rid in sorted({r for r in rules if r.startswith("R-ESC-")}):
+        if rid not in rows:
+            add(mf, "a build rule in AGENTS.md.jinja has no rule-map row")
+        elif rows[rid][0] == "retired":
+            add(af, "a retired build rule id is still used as a rule")
+    for rid, (rel, seeds) in sorted(rows.items()):
+        if rel in ("extends", "retired") and (not seeds or not seeds <= set(SEED_IDS)):
+            add(mf, "an extends or retired row must name seed rule ids")
+        if rel == "build only" and seeds:
+            add(mf, "a build-only row names a seed rule")
+        if rel != "retired" and rid not in rules:
+            add(mf, "a rule-map row names a build rule that AGENTS.md.jinja does not have")
 
 
 # ----------------------------------------------------------------------------- plan checks

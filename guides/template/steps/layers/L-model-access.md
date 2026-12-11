@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-model-access", version: "0.2.5"}
+template: {id: "L-model-access", version: "0.3.0"}
 basis: "the source-pattern review keep: pattern keys-and-passwords (capped, narrow keys); model-routing and memory-budget (rework: cheapest capable tool first; measure, then size; one user's preferences and figures removed); rule: no model names from memory."
 ---
 

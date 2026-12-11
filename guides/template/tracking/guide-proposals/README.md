@@ -17,4 +17,4 @@ When a guide step is wrong or missing something, the agent does not edit `guide/
 
 Never put a secret in a proposal, not even one that was already rotated.
 
-<!-- ESC guide template 0.2.5. Basis: the source-pattern review keep: guide-proposals README and the guide-fix method; two targets per design v0.1 section 4.4. -->
+<!-- ESC guide template 0.3.0. Basis: the source-pattern review keep: guide-proposals README and the guide-fix method; two targets per design v0.1 section 4.4. -->

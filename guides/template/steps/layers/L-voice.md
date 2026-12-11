@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-voice", version: "0.2.5"}
+template: {id: "L-voice", version: "0.3.0"}
 basis: "No retained source pattern covers voice (the guide's voice milestones were optional and stack-specific). Rests on the kept patterns data-and-privacy (where recordings land, retention), keys-and-passwords and networking."
 ---
 

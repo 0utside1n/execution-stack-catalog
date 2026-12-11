@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-workflow-automation", version: "0.2.5"}
+template: {id: "L-workflow-automation", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns glue (reuse first; workflow exports without credentials), keys-and-passwords, backups-and-restore; principle 4."
 ---
 

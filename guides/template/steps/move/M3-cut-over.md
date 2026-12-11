@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "M3", version: "0.2.5"}
+template: {id: "M3", version: "0.3.0"}
 basis: "the source-pattern review keep: pattern rollback (fallback and one-copy rule); rework: milestone 2.3 (sound structure; product-specific commands left out)"
 ---
 

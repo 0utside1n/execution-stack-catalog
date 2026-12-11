@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-context-delivery", version: "0.2.5"}
+template: {id: "L-context-delivery", version: "0.3.0"}
 basis: "the source-pattern review keep: tracking kit (asset build-tracking-kit), AGENTS.md (rework: read-X-when-Y table), session routine generalised from the start/verify/close skills."
 ---
 

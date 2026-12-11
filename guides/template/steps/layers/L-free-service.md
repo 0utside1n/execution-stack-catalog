@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-free-service", version: "0.2.5"}
+template: {id: "L-free-service", version: "0.3.0"}
 basis: "No retained source pattern covers free everyday services directly. Rests on the kept patterns data-and-privacy (export route, keep less), keys-and-passwords (narrow tokens) and backups-and-restore."
 ---
 
