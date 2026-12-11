@@ -59,13 +59,15 @@ An unpublished demonstration guide kept inside ESC is not a build repo. It leave
 
 Files ending in `.jinja` hold build variables (`build-repo/VARIABLES.md`). Drop the suffix when copying. The suffix also stops coding agents from reading `safeguards/AGENTS.md.jinja` as instructions for work inside ESC itself.
 
+Unchanged safeguard files keep their 0.2.4 stamps; their contents were not revised in 0.2.5 or 0.3.0. `safeguards/AGENTS.md.jinja` and the new `safeguards/rule-map.md` carry 0.3.0. A historical plan should be checked against its matching template and checker revision, not treated as a current validation result. The version wording does not demonstrate that a guide or host has been built.
+
 ## Variables
 
 Jinja syntax, `{{ name }}`, as Copier uses by default. Build variables are flat names. Per-step fill-ins are dotted names (`{{ choice.entry }}`). See `step-format.md` section 1.
 
 ## Updates to a build (route A)
 
-A build records the template version and commit. When this template changes, `TEMPLATE_VERSION` goes up and `CHANGELOG.md` (in this folder) gets a line. An assistant can then open one pull request in the build that changes only files that came from the template, quoting those changelog lines. The user reviews it and merges it. The layout and variable syntax stay Copier-compatible, so a later move to Copier would not need renaming.
+A build records the template version and commit. When this template changes, `TEMPLATE_VERSION` goes up and `CHANGELOG.md` (repository root) gets a line. An assistant can then open one pull request in the build that changes only files that came from the template, quoting those changelog lines. The user reviews it and merges it. The layout and variable syntax stay Copier-compatible, so a later move to Copier would not need renaming.
 
 ## Design details
 

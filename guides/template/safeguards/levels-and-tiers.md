@@ -1,4 +1,4 @@
-# Control levels and action tiers (template 0.3.0, DRAFT)
+# Control levels and action tiers (template 0.2.4, DRAFT)
 
 Two separate dials. **Levels** say how much the agent may do without asking. **Tiers** say how much ceremony one action needs and who does it.
 

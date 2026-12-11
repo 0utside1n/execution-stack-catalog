@@ -13,6 +13,10 @@ Template files use Jinja variables, the default syntax of Copier (a template too
 - A list fill-in such as `entries: ["{{ choice.entry }}"]` becomes one quoted string per member when a layer has several chosen rows: `entries: ["a", "b"]`.
 - Library step files are filled by hand, not rendered by Jinja. They hold only fill-ins (dotted names), never build variables.
 
+### Host release and version wording
+
+When a step selects a host operating-system release, specify a supported LTS of the chosen distribution where that distribution offers LTS releases. Check official support status and the chosen tools' compatibility before selection; for other operating systems or managed platforms, verify current vendor support rather than invent an LTS release. Record dated tested-on releases in the template's own versions file if one exists. If it does not, keep the tested list unasserted and record the actual checked host in build tracking. Neither a dated observation nor a floor is a pin. This rule does not authorize an install, upgrade or change to an existing host.
+
 ## 2. Step file
 
 Front matter (YAML), then sections in a fixed order.

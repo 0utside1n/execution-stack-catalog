@@ -1,4 +1,4 @@
-# Stop and ask: the fixed list (template 0.3.0, DRAFT)
+# Stop and ask: the fixed list (template 0.2.4, DRAFT)
 
 Every step's **Stop and ask** section starts with this list, then adds its own items. "Stop and ask" means: do nothing more, say plainly what was about to happen and why it needs the user, and wait.
 

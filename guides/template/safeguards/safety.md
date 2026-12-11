@@ -1,4 +1,4 @@
-# Safety: limit the damage, know what to do (template 0.3.0, DRAFT)
+# Safety: limit the damage, know what to do (template 0.2.4, DRAFT)
 
 ## Keep each failure small
 

@@ -35,7 +35,7 @@ A live host exists, reachable only over the private network (or the platform's o
 
 ## Steps
 
-1. (C) The user creates the host and its first admin access, and turns on any account-level protections the provider offers.
+1. (C) The user creates the host and its first admin access, and turns on any account-level protections the provider offers. For a host distribution with LTS releases, choose a supported LTS of the chosen distro; check official support and tool compatibility as specified in the step format.
 2. (C) The user (with lines the agent prepared) turns on the firewall, allowing inbound only from the private network, and turns on automatic security updates. Keep a second session or the provider's console open. **Check** each command against the operating system's docs.
 3. (C) The host joins the private network; the access rules allow only the user's devices to reach it.
 4. (B) The agent drafts its own limits on the host: its own account, key-only sign-in, writing only in the stack folder, and a short exact list of admin commands it may run without a password. (C) The user reads the draft, removes anything unclear, checks the syntax with the system's own checker, and installs it.

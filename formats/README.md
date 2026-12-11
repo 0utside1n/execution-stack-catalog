@@ -32,12 +32,16 @@ Machine files are the record. This page explains them.
     - `retired` is the confirmed effective whole-entry retirement date (YYYY-MM-DD), not exclusion from a lens or retirement of one login route. Keep the record for history; the stack checker stops on a chosen or explicit undecided selection or instance of a retired entry. Skipped references, lens grades and relations may retain history. The checker does not itself control a viewer, gateway or service.
     - `stale_after` is a positive whole-day (`PnD`) or whole-hour (`PTnH`) ISO 8601 duration for fact recheck, not an automatic edit or a live freshness check. Suggested recheck intervals are 30 days for price/quota and seven days for model availability/retirement; use the shortest applicable window. Missing facets mean unknown, not false or free.
 
+**Version observations.** The entry field `version.latest` is a dated catalog fact as of `checked`, not a minimum requirement, installation default or reproducibility pin. A generated guide must not copy it as a pin. Choose and verify the artifact version actually used against its official source and record the exact pin and digest or checksum where applicable.
+
 ## Rules for assets
 
 1. Every asset has a verification block. `untested` = no listed test has been run in a user's own setup (source-repo CI results may be listed but do not change the status); `partly-tested` = at least one user-side test passed and none failed; `tested` = at least one test was run in a user's setup and every test run in a user's setup passed, with who (a role) and when (listed source-repo CI rows are ignored for this); `failed` = any test failed.
 2. The quality verdict (keep, rework, drop) names the official practice sources it rests on, with access times.
 3. Guards, scanners and hardening assets never have an enable gate of `none`.
 4. The asset names its source repo, path, commit and licence (`license.spdx` holds an SPDX id, where entries use `license.name`). Code is not copied into ESC until it is scrubbed and its licence allows it.
+
+5. In an asset's `runs.requires` list, a stated minimum version is a floor, never a pin. Keep each item a runtime/tool string in the existing format. A floor needs a specific reason (such as a required feature, dependency or security fix) and an official source with access time and marker, explicitly tied to that minimum in the existing `notes` field or a linked distributable evidence receipt. If either is missing, omit the numeric minimum and mark it for recheck; do not invent schema fields or infer a floor from a tested release. This is distinct from entry `requires`, which lists prerequisite IDs.
 
 ## Lenses
 

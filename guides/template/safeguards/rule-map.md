@@ -4,6 +4,8 @@
 
 Rule IDs are stable. A retired ID is never reused. Tracking files and steps cite rules by ID.
 
+Relation words, with the matching OSCAL mapping term in brackets: **extends** (superset-of: the build rule covers the seed rule and adds to it), **build only** (no-relationship), **retired** (equal-to: the seed rule says the same, so the build rule was removed).
+
 ## Build rules
 
 | Build rule | Relation | Seed rule | What the build rule adds |
