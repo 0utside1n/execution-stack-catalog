@@ -614,7 +614,7 @@ def main(argv=None):
                           "guide_steps": guide_steps, "guide_plans": len(args.plan),
                           "stack_specs": len(spec_files)},
               "errors": sorted(errors, key=lambda x: (x["file"], x["problem"])),
-              "not_checked": sorted(set(["lens piece_mode ids", "checks other than prerequisites are stated, not recomputed; legacy missing prerequisites rows remain allowed",
+              "not_checked": sorted(set(["lens piece_mode ids", "checks other than prerequisites and asset-classes-covered are stated, not recomputed; legacy missing prerequisites rows remain allowed",
                                          "asset facts against their sources (licence, commit and tests are stated, not rerun)",
                                          "guide template prose, links and secret patterns in tracking files",
                                          "stack specs not named stack-spec.json under guides/ and not named by a --plan"]

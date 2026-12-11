@@ -275,6 +275,51 @@ class StepSubLineChecks(unittest.TestCase):
                 self.assertTrue(any(expect in m for m in probs), f"{name}: {probs}")
 
 
+class AcceptanceSpecs(unittest.TestCase):
+    """Two example stack specs drawn from real stacks are acceptance cases for the formats (checks/acceptance/README.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import esc_check
+        cls.ec = esc_check
+        cls.schema = json.loads((REPO / "formats/stack-spec.schema.json").read_text(encoding="utf-8"))
+        cls.entries = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (REPO / "catalog/entries").glob("*.json")}
+        cls.layers = json.loads((REPO / "formats/layers.json").read_text(encoding="utf-8"))["layers"]
+        cls.modes = {m["id"] for m in json.loads((REPO / "formats/hosting-modes.json").read_text(encoding="utf-8"))["modes"]}
+        cls.assets = {p.stem for p in (REPO / "assets").glob("*.json")}
+
+    def problems(self, spec):
+        self.ec.errors.clear()
+        self.ec.validate(spec, self.schema, "stack-spec", "acceptance.json")
+        self.ec.check_dates(spec, "acceptance.json")
+        self.ec.check_stack(spec, "acceptance.json", self.entries, {x["id"] for x in self.layers}, self.modes, self.assets, self.layers)
+        out = [x["problem"] for x in self.ec.errors]
+        self.ec.errors.clear()
+        return out
+
+    def load(self, name):
+        return json.loads((HERE / "acceptance" / name).read_text(encoding="utf-8"))
+
+    def test_both_specs_pass(self):
+        for name in ("trading-options-research.stack-spec.json", "research-evidence-store.stack-spec.json"):
+            with self.subTest(name):
+                self.assertEqual(self.problems(self.load(name)), [])
+
+    def test_trading_spec_needs_tier_c_for_the_engine_that_can_place_orders(self):
+        spec = self.load("trading-options-research.stack-spec.json")
+        engine = next(c for c in spec["choices"] if c.get("entry") == "nautilus")
+        engine["approval_tier"] = "B"
+        self.assertIn("a choice whose entry can act on accounts needs approval_tier C", self.problems(spec))
+
+    def test_trading_spec_asset_class_coverage_is_recomputed(self):
+        spec = self.load("trading-options-research.stack-spec.json")
+        spec["asset_classes"] = ["equities", "options", "prediction-markets"]
+        self.assertIn("asset-classes-covered result does not match the chosen trading entries", self.problems(spec))
+        row = next(x for x in spec["checks"] if x["check"] == "asset-classes-covered")
+        row["result"] = "unknown"
+        self.assertEqual(self.problems(spec), [])
+
+
 # ------------------------------------------------------------------------ made-up plans
 
 def plan_text(rows, version="0.1.0", sha="0" * 64, version_n=1):
