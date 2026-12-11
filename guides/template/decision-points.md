@@ -1,4 +1,4 @@
-# Decision points (template 0.2.4, DRAFT)
+# Decision points (template 0.3.0, DRAFT)
 
 How a guide step presents a choice. Used by every step that lists a layer under **Decisions**, and by every decision step (`D-decide-layer`).
 

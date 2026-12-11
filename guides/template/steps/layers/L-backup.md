@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-backup", version: "0.2.4"}
+template: {id: "L-backup", version: "0.3.0"}
 basis: "the source-pattern review keep: pattern backups-and-restore (add-only keys, restore drills), principle 8. Built inside S-backup-restore-drill (selection rules 3 and 5)."
 ---
 

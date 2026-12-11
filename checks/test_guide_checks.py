@@ -208,6 +208,40 @@ class TemplateChecks(unittest.TestCase):
             self.assertTrue(any("not the highest tier tag" in m for _, m in problems))
 
 
+class RuleMapChecks(unittest.TestCase):
+    """The seed rule block in AGENTS.md.jinja and safeguards/rule-map.md agree."""
+    CASES = [
+        ("seed rule missing", "AGENTS.md.jinja", "- [R-SEED-03]", "- [R-XSEED-03]", "seed rule is missing"),
+        ("seed rule twice", "AGENTS.md.jinja", "- [R-SEED-04]", "- [R-SEED-05]", "seed rule is missing or appears more than once"),
+        ("retired id used again", "AGENTS.md.jinja", "[R-ESC-12]", "[R-ESC-11]", "retired build rule id is still used"),
+        ("rule with no map row", "rule-map.md", "| R-ESC-09 | build only |", "| R-ESC-99 | build only |", "has no rule-map row"),
+        ("extends without seed id", "rule-map.md", "| R-ESC-01 | extends | R-SEED-05 |", "| R-ESC-01 | extends | |", "must name seed rule ids"),
+        ("build only with seed id", "rule-map.md", "| R-ESC-02 | build only | |", "| R-ESC-02 | build only | R-SEED-01 |", "build-only row names a seed rule"),
+    ]
+
+    def layers(self):
+        return [x["id"] for x in json.loads((REPO / "formats" / "layers.json").read_text(encoding="utf-8"))["layers"]]
+
+    def test_real_rules_pass_and_each_break_stops(self):
+        layers = self.layers()
+        for name, fname, old, new, expect in self.CASES:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                shutil.copytree(REPO / "guides" / "template", Path(tmp) / "guides" / "template")
+                f = Path(tmp) / "guides/template/safeguards" / fname
+                text = f.read_text(encoding="utf-8")
+                self.assertIn(old, text, name)
+                f.write_text(text.replace(old, new, 1), encoding="utf-8", newline="\n")
+                problems, _, _ = g.check_template(tmp, layers)
+                self.assertTrue(any(expect in m for _, m in problems), f"{name}: got {problems}")
+
+    def test_missing_rule_map_stops(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copytree(REPO / "guides" / "template", Path(tmp) / "guides" / "template")
+            (Path(tmp) / "guides/template/safeguards/rule-map.md").unlink()
+            problems, _, _ = g.check_template(tmp, self.layers())
+            self.assertTrue(any("rule-map.md is missing" in m for _, m in problems))
+
+
 # ------------------------------------------------------------------------ made-up plans
 
 def plan_text(rows, version="0.1.0", sha="0" * 64, version_n=1):

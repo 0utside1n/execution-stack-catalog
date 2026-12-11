@@ -1,4 +1,4 @@
-# Step and plan formats (template 0.2.4, DRAFT)
+# Step and plan formats (template 0.3.0, DRAFT)
 
 A **step** is one milestone of a build: one job, ending at a checkpoint the user verifies. A **library step** lives in `steps/` and is written once for every build. A **guide step** is a library step filled in for one stack spec and saved in the build repo's `guide/`.
 
@@ -31,7 +31,7 @@ adds_data: true                    # true if the step puts user data somewhere n
 assets: []                         # [{asset: <asset id>, gate: <enable_gate.needs>}]
 tier_max: B                        # highest action tier of any line in Steps
 level: {recommended: 2, highest: 3}
-template: {id: "L-storage-db", version: "0.2.4"}
+template: {id: "L-storage-db", version: "0.3.0"}
 basis: "short text naming the source-pattern review kept part this step rests on"
 ---
 ```
@@ -61,7 +61,7 @@ One file per generated guide holds the order, the phases and the dependency grap
 ```yaml
 plan_version: 1
 spec: {path: "stack-spec.json", sha256: "<sha256 of the spec file>"}
-template_version: "0.2.4"
+template_version: "0.3.0"
 catalog_ref: "<ESC commit the spec was made against>"
 steps:
   - {n: "0.1", from: F1, phase: foundation, kind: core, requires: [], why: "rule 1"}

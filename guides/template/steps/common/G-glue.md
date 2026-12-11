@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "G-glue", version: "0.2.4"}
+template: {id: "G-glue", version: "0.3.0"}
 basis: "the source-pattern review keep: pattern glue (reuse before build, simplest glue first); principle 4; selection rule 7"
 ---
 

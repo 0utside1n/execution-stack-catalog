@@ -14,4 +14,4 @@ One approved table that says where each kind of information goes. Agents follow 
 
 Test before relying on it: five sample items land in the right place and format with no extra instruction, and one item that must be refused (a password) is refused. Re-run after any change to the map or the filing method. Record the result in `TEST-LOG.md`.
 
-<!-- ESC guide template 0.2.4. Basis: the source-pattern review keep: guide tracking DATA-MAP template; pattern data-map (rework: owner preferences removed). -->
+<!-- ESC guide template 0.3.0. Basis: the source-pattern review keep: guide tracking DATA-MAP template; pattern data-map (rework: owner preferences removed). -->

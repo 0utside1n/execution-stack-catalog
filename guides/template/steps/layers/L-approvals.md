@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-approvals", version: "0.2.4"}
+template: {id: "L-approvals", version: "0.3.0"}
 basis: "the source-pattern review keep: pattern levels-and-tiers; safety (rework); the guard hook and settings are catalogued as assets with gates, never enabled by this step."
 ---
 

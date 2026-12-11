@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-coding-agent", version: "0.2.4"}
+template: {id: "L-coding-agent", version: "0.3.0"}
 basis: "the source-pattern review keep: AGENTS.md (rework: generic R-ESC rules), levels-and-tiers, safety; layered agent safety (permissions, sandbox, guard) catalogued as assets with gates (claude-code-bash-guard, git-secret-scan-hooks); built inside F2 (selection rule 3)."
 ---
 

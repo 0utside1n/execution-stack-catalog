@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-knowledge-rag", version: "0.2.4"}
+template: {id: "L-knowledge-rag", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns backups-and-restore, networking (no published ports for stores), data-and-privacy; model-routing (rework: embeddings by a small model, sensitive text stays local)."
 ---
 

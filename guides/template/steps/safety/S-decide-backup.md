@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "S-decide-backup", version: "0.2.4"}
+template: {id: "S-decide-backup", version: "0.3.0"}
 basis: "the source-pattern review keep: principle 8 and pattern backups-and-restore; selection rule 5 (spec check backup-present)"
 ---
 

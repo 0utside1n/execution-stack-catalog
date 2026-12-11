@@ -1,4 +1,4 @@
-# Session routine (template 0.2.4, DRAFT)
+# Session routine (template 0.3.0, DRAFT)
 
 Three moments in every session. Any agent can follow them by hand; a coding agent's skills or commands may automate them later, as catalogued assets with their own gates.
 

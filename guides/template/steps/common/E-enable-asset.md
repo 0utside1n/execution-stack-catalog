@@ -11,7 +11,7 @@ adds_data: false
 assets: [{asset: "{{ asset.id }}", gate: "{{ asset.enable_gate.needs }}"}]
 tier_max: C
 level: {recommended: 1, highest: 2}
-template: {id: "E-enable-asset", version: "0.2.4"}
+template: {id: "E-enable-asset", version: "0.3.0"}
 basis: "the source-pattern review asset format 0.1 (verification block and enable gate); safeguards catalogued, never copied or switched on by the template; selection rule 8"
 ---
 

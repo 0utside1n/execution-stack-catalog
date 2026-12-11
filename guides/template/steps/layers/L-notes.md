@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-notes", version: "0.2.4"}
+template: {id: "L-notes", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns data-map, data-and-privacy, backups-and-restore; principle 13 (secrets never in notes)."
 ---
 

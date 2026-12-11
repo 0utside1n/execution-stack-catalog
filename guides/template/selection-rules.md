@@ -1,4 +1,4 @@
-# Selection rules: from a stack spec to a build plan (template 0.2.4, DRAFT)
+# Selection rules: from a stack spec to a build plan (template 0.3.0, DRAFT)
 
 These rules turn one `stack-spec.json` into `guide/plan.yaml` and one guide step per plan row. An assistant follows them by hand. A generator script may come later; it must give the same result.
 

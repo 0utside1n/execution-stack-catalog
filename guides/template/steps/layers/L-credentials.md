@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-credentials", version: "0.2.4"}
+template: {id: "L-credentials", version: "0.3.0"}
 basis: "the source-pattern review keep: pattern keys-and-passwords (three groups of secrets; one file per secret; values never seen by the agent; rotation); principle 13."
 ---
 

@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 3}
-template: {id: "U1", version: "0.2.4"}
+template: {id: "U1", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns upkeep, monitoring, images-and-pinning, data-and-privacy; milestone 3.1 structure"
 ---
 

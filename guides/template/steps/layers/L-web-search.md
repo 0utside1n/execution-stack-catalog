@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-web-search", version: "0.2.4"}
+template: {id: "L-web-search", version: "0.3.0"}
 basis: "Search-layer evidence; the source-pattern review keep: patterns glue (tool connections read-only first, one token per agent) and safety (untrusted text gets no write tools); principles P1, P6-P7, P10-P13."
 ---
 

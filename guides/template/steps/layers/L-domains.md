@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-domains", version: "0.2.4"}
+template: {id: "L-domains", version: "0.3.0"}
 basis: "No retained source pattern builds public access. Rests on the kept patterns networking and tailnet-only-access (public access off by default; a separate hardened one-service step) and principle 6."
 ---
 

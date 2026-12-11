@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "M2", version: "0.2.4"}
+template: {id: "M2", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns backups-and-restore, keys-and-passwords; milestone 2.2 structure"
 ---
 

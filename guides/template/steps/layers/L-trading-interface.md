@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-trading-interface", version: "0.2.4"}
+template: {id: "L-trading-interface", version: "0.3.0"}
 basis: "Added 2026-12-05 with the trading layers (pilot). Principles: user decides; no orders by agents; data out of git."
 ---
 

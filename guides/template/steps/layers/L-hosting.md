@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-hosting", version: "0.2.4"}
+template: {id: "L-hosting", version: "0.3.0"}
 basis: "the source-pattern review keep: patterns compose-layout, networking, memory-budget (rework: measure, then record); principle 9. Built inside F3 (selection rule 3)."
 ---
 
