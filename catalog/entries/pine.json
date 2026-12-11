@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "pine",
   "name": "Pine Script library (reference)",
   "kind": "product",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active. Not re-verified in ESC."
   },
+  "acts_on_accounts": false,
+  "deterministic": false,
+  "llm_role": "none",
   "links": {
     "official": "https://www.tradingview.com/pine-script-docs/"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Readable rules in a place many traders already write ideas. Trade-off: Proprietary language; each script has its own terms. Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Readable rules in a place many traders already write ideas. Trade-off: Proprietary language; each script has its own terms. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

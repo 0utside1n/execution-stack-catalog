@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "ibind",
   "name": "ibind (IBKR Web API)",
   "kind": "product",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 448 stars, last push 2026-10-06 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": true,
+  "deterministic": false,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/Voyz/ibind"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: 0.2.2 (Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: 0.2.2 (Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

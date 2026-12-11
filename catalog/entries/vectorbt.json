@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "vectorbt",
   "name": "VectorBT",
   "kind": "library",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 9549 stars, last push 2026-10-23 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": false,
+  "deterministic": true,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/polakowo/vectorbt"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Very fast idea screening. Trade-off: Less realistic for complex order logic. Version: 1.2.0 (Oct 2026) Broker: none Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Very fast idea screening. Trade-off: Less realistic for complex order logic. Version: 1.2.0 (Oct 2026) Broker: none Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

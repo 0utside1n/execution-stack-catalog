@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "ccxt",
   "name": "ccxt",
   "kind": "library",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 44587 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": true,
+  "deterministic": false,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/ccxt/ccxt"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Any crypto venue through one interface. Trade-off: Exchanges still behave differently. Version: 4.5.90 (Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Any crypto venue through one interface. Trade-off: Exchanges still behave differently. Version: 4.5.90 (Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

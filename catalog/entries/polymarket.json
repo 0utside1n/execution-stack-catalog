@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "polymarket",
   "name": "Polymarket client",
   "kind": "product",
@@ -31,6 +31,9 @@
     "project_status": "dormant",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Unmaintained; 1223 stars, last push 2026-05-25 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": true,
+  "deterministic": false,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/Polymarket/py-clob-client"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Prediction-market data and trading. Trade-off: Needs a crypto wallet; access depends on country. Version: 0.34.6 (Feb 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Prediction-market data and trading. Trade-off: Needs a crypto wallet; access depends on country. Version: 0.34.6 (Feb 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

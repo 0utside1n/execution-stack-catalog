@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "jdmeditor",
   "name": "GoRules rule editor",
   "kind": "product",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 343 stars, last push 2026-05-13 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": false,
+  "deterministic": false,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/gorules/jdm-editor"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Gives you a rule-management screen without building one. Trade-off: React component; needs a small host page. Version: 1.52.0 (May 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Gives you a rule-management screen without building one. Trade-off: React component; needs a small host page. Version: 1.52.0 (May 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

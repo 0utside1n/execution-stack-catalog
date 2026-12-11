@@ -141,7 +141,7 @@ def strs(x):
 
 
 ENTRY_V02 = ("plan_required", "quota", "data_use", "retired", "stale_after")
-ENTRY_V03 = ("floors",)
+ENTRY_V03 = ("floors", "acts_on_accounts", "deterministic", "llm_role")
 
 
 def check_entry_facets(e, path):
@@ -331,6 +331,8 @@ def check_stack(s, path, entries, layer_ids, mode_ids, asset_ids, layers=None):
                 err(path, "a piece is in more than one of piece_modes, excluded_pieces and pending_pieces")
             if v02 and c.get("status") == "chosen" and set(pcs) - used - excluded - pending:
                 err(path, "format 0.2: a piece of the chosen entry is not stated (use, exclude or mark pending)")
+        if e is not None and e.get("acts_on_accounts") is True and "approval_tier" in c and c.get("approval_tier") != "C":
+            err(path, "a choice whose entry can act on accounts needs approval_tier C")
         for a in map(as_dict, as_list(c.get("assets"))):
             if sid(a.get("asset")) not in asset_ids:
                 err(path, "choice names an asset that does not exist")

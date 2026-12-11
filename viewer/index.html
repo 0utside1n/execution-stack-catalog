@@ -808,8 +808,14 @@ function renderFacets(parent, e) {
   parent.append(el('p','Last catalog check: '+(str(e.checked)||'unknown')+'. The recheck window is not a live freshness check or automatic refresh.','small mut'));
 }
 
-// Optional entry-format 0.3 facts: version floors.
+// Optional entry-format 0.3 facts: trading safety facts and version floors.
 function renderFloors(parent, e) {
+  if (typeof e.acts_on_accounts === 'boolean' || typeof e.deterministic === 'boolean' || e.llm_role) {
+    parent.append(el('h4', 'Trading safety facts'));
+    fact(parent, 'Can act on accounts (orders, paper included)', typeof e.acts_on_accounts === 'boolean' ? (e.acts_on_accounts ? 'yes: setting it up and switching it on is Tier C, the user\'s own action' : 'no') : 'unknown (not recorded)');
+    fact(parent, 'Deterministic', typeof e.deterministic === 'boolean' ? (e.deterministic ? 'yes' : 'no') : 'unknown (not recorded)');
+    fact(parent, 'Language model role', str(e.llm_role) || 'unknown (not recorded)');
+  }
   const floors = arr(e.floors);
   if (!floors.length) return;
   parent.append(el('h4', `Version floors (${floors.length})`));

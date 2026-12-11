@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "hummingbot",
   "name": "Hummingbot",
   "kind": "library",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 19500 stars, last push 2026-10-20 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": true,
+  "deterministic": true,
+  "llm_role": "optional",
   "links": {
     "official": "https://github.com/hummingbot/hummingbot"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Market making and cross-venue strategies. Trade-off: Built around market making; backtesting is limited compared with research engines. Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Market making and cross-venue strategies. Trade-off: Built around market making; backtesting is limited compared with research engines. Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }
