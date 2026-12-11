@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "C-custom-work", version: "0.2.4"}
+template: {id: "C-custom-work", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns glue and model-routing (rework, preferences removed); principles 3, 4 and 10; selection rule 7"
 ---
 

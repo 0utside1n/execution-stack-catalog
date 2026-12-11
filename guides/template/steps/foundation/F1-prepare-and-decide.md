@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 1, highest: 2}
-template: {id: "F1", version: "0.2.4"}
+template: {id: "F1", version: "0.2.5"}
 basis: "the source-pattern review rework: milestone 0.1 (sound structure; one machine's figures removed); keep: principles P1, P7, P13"
 ---
 

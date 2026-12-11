@@ -1,4 +1,4 @@
-# Step and plan formats (template 0.2.4, DRAFT)
+# Step and plan formats (template 0.2.5, DRAFT)
 
 A **step** is one milestone of a build: one job, ending at a checkpoint the user verifies. A **library step** lives in `steps/` and is written once for every build. A **guide step** is a library step filled in for one stack spec and saved in the build repo's `guide/`.
 
@@ -12,6 +12,10 @@ Template files use Jinja variables, the default syntax of Copier (a template too
 - A build variable whose value is not known yet is filled as `set at step <n>`. A fill-in for an undecided layer is filled as `undecided (decided at step <n>)`. Any other unfilled variable in a build file is a fault: fill it or ask the user.
 - A list fill-in such as `entries: ["{{ choice.entry }}"]` becomes one quoted string per member when a layer has several chosen rows: `entries: ["a", "b"]`.
 - Library step files are filled by hand, not rendered by Jinja. They hold only fill-ins (dotted names), never build variables.
+
+### Host release and version wording
+
+When a step selects a host operating-system release, specify a supported LTS of the chosen distribution where that distribution offers LTS releases. Check official support status and the chosen tools' compatibility before selection; for other operating systems or managed platforms, verify current vendor support rather than invent an LTS release. Record dated tested-on releases in the template's own versions file if one exists. If it does not, keep the tested list unasserted and record the actual checked host in build tracking. Neither a dated observation nor a floor is a pin. This rule does not authorize an install, upgrade or change to an existing host.
 
 ## 2. Step file
 
@@ -31,7 +35,7 @@ adds_data: true                    # true if the step puts user data somewhere n
 assets: []                         # [{asset: <asset id>, gate: <enable_gate.needs>}]
 tier_max: B                        # highest action tier of any line in Steps
 level: {recommended: 2, highest: 3}
-template: {id: "L-storage-db", version: "0.2.4"}
+template: {id: "L-storage-db", version: "0.2.5"}
 basis: "short text naming the source-pattern review kept part this step rests on"
 ---
 ```
@@ -61,7 +65,7 @@ One file per generated guide holds the order, the phases and the dependency grap
 ```yaml
 plan_version: 1
 spec: {path: "stack-spec.json", sha256: "<sha256 of the spec file>"}
-template_version: "0.2.4"
+template_version: "0.2.5"
 catalog_ref: "<ESC commit the spec was made against>"
 steps:
   - {n: "0.1", from: F1, phase: foundation, kind: core, requires: [], why: "rule 1"}

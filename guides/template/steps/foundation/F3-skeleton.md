@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "F3", version: "0.2.4"}
+template: {id: "F3", version: "0.2.5"}
 basis: "the source-pattern review keep: milestone 0.3 structure; patterns compose-layout, images-and-pinning, networking, keys-and-passwords; templates/stack (compose.yaml rework)"
 ---
 

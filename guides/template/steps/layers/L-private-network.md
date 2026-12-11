@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-private-network", version: "0.2.4"}
+template: {id: "L-private-network", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns tailnet-only-access (narrow access rules, protected identity account, a second way in), networking (bind to loopback or the private address); principle 6."
 ---
 

@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "M2", version: "0.2.4"}
+template: {id: "M2", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns backups-and-restore, keys-and-passwords; milestone 2.2 structure"
 ---
 
@@ -37,7 +37,7 @@ None (backup storage for the live host may reuse the build-phase choice, with ne
 4. (B) Restore data from the build-phase backup into the scratch area, check it, then (C) the user moves it into place.
 5. (B) Start the stack; check each service with one real use.
 6. (B) Schedule the live host's own backups and their heartbeat.
-7. (C) The user creates a throwaway host (it may cost a little; the user picks it). (B) The agent follows the recipe on it end to end and times it. (C) The user destroys the throwaway host after.
+7. (C) The user creates a throwaway host (it may cost a little; the user picks it). If selecting a host distribution with LTS releases, choose a supported LTS of the chosen distro. Match the live host's distribution, release and relevant compatibility where needed to rehearse the recipe; record differences and do not claim that a different release proves the live one. (B) The agent follows the recipe on it end to end and times it. (C) The user destroys the throwaway host after.
 
 ## Checkpoint
 

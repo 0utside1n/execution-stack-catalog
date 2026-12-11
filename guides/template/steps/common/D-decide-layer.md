@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "D-decide-layer", version: "0.2.4"}
+template: {id: "D-decide-layer", version: "0.2.5"}
 basis: "the source-pattern review keep: options/README.md decision procedure (rewritten as decision-points.md); selection rule 6"
 ---
 

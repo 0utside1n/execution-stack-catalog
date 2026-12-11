@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "S-backup-restore-drill", version: "0.2.4"}
+template: {id: "S-backup-restore-drill", version: "0.2.5"}
 basis: "the source-pattern review keep: pattern backups-and-restore (add-only keys, restore drills); principle 8; milestone 1.2 structure"
 ---
 

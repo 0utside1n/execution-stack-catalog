@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-skills-mcp", version: "0.2.4"}
+template: {id: "L-skills-mcp", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns glue (tool servers read-only first, one token per agent; read third-party code before use) and safety (installing a skill or tool server is stop-and-ask)."
 ---
 
