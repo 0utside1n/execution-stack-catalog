@@ -58,6 +58,7 @@ Stop the part and remove its folder; restore data from the backup taken first.
 
 The fixed list (`safeguards/stop-and-ask.md`), and:
 - a sync would need trading (not read-only) permission on a broker account.
+- a line would place, change or cancel an order on any account (paper included), switch a strategy from backtest or paper to live without a written, dated decision, or publish or upload strategy files, results or statements (trading Tier C; selection-rules.md rule 3, Acts on accounts).
 
 ## Records
 

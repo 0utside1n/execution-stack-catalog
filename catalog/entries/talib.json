@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "talib",
   "name": "TA-Lib",
   "kind": "library",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 12337 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": false,
+  "deterministic": true,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/ta-lib/ta-lib-python"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Industry reference values. Trade-off: NumPy/pandas only. Version: 0.8.2 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Industry reference values. Trade-off: NumPy/pandas only. Version: 0.8.2 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

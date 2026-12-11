@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "veighna",
   "name": "VeighNa",
   "kind": "product",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 46082 stars, last push 2026-10-06 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": true,
+  "deterministic": true,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/vnpy/vnpy"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Only option with desktop UI, engine and broker gateways in one package. Trade-off: Built mainly for Chinese markets. Version: 4.5.0 (Oct 2026) Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Only option with desktop UI, engine and broker gateways in one package. Trade-off: Built mainly for Chinese markets. Version: 4.5.0 (Oct 2026) Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

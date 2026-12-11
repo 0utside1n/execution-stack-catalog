@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "ivolatility",
   "name": "IVolatility",
   "kind": "service",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Active. Not re-verified in ESC."
   },
+  "acts_on_accounts": false,
+  "deterministic": true,
+  "llm_role": "none",
   "links": {
     "official": "https://www.ivolatility.com/data-cloud-api/"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Long IV history Trade-off: 1 request/s limit Version: ivolatility 1.9.8 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Long IV history Trade-off: 1 request/s limit Version: ivolatility 1.9.8 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

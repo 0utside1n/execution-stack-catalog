@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "gdelt",
   "name": "GDELT",
   "kind": "service",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained. Not re-verified in ESC."
   },
+  "acts_on_accounts": false,
+  "deterministic": true,
+  "llm_role": "none",
   "links": {
     "official": "https://www.gdeltproject.org/data.html"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Macro and geopolitical; little ticker mapping Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Trade-off: Macro and geopolitical; little ticker mapping Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

@@ -67,8 +67,27 @@
     },
     {
       "if": {
-        "required": [
-          "floors"
+        "anyOf": [
+          {
+            "required": [
+              "floors"
+            ]
+          },
+          {
+            "required": [
+              "acts_on_accounts"
+            ]
+          },
+          {
+            "required": [
+              "deterministic"
+            ]
+          },
+          {
+            "required": [
+              "llm_role"
+            ]
+          }
         ]
       },
       "then": {
@@ -662,6 +681,23 @@
           }
         }
       }
+    },
+    "acts_on_accounts": {
+      "type": "boolean",
+      "description": "Format 0.3. True if this entry can place, change or cancel orders or otherwise act on a brokerage or exchange account (paper accounts included), directly or through a built-in or plugin connection. Omit if unknown; false is an explicit sourced fact."
+    },
+    "deterministic": {
+      "type": "boolean",
+      "description": "Format 0.3. True if the same inputs give the same outputs (no model sampling in its results). Omit if unknown."
+    },
+    "llm_role": {
+      "enum": [
+        "none",
+        "optional",
+        "research",
+        "core"
+      ],
+      "description": "Format 0.3. Role a language model plays: none; optional (can be added); research (used to explore or draft, not to produce decisions); core (needed for its main function). Omit if unknown."
     }
   }
 }

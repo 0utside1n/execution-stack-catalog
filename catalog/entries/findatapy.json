@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "findatapy",
   "name": "findatapy",
   "kind": "library",
@@ -31,6 +31,8 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained; 2139 stars, last push 2026-07-02 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "deterministic": false,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/cuemacro/findatapy"
   },
@@ -45,6 +47,6 @@
       }
     ]
   },
-  "notes": "Mixing FX, macro and other sources behind one API. Trade-off: Single maintainer; thin docs. Version: 0.1.42 (Mar 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Mixing FX, macro and other sources behind one API. Trade-off: Single maintainer; thin docs. Version: 0.1.42 (Mar 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

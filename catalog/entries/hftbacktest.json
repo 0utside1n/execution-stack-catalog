@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "hftbacktest",
   "name": "hftbacktest",
   "kind": "library",
@@ -31,6 +31,8 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained; 5009 stars, last push 2025-12-23 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "deterministic": true,
+  "llm_role": "none",
   "links": {
     "official": "https://github.com/nkaz001/hftbacktest"
   },
@@ -45,6 +47,6 @@
       }
     ]
   },
-  "notes": "Market making and HFT research with tick data. Trade-off: Needs tick data; steep learning curve. Version: 2.4.4 (Dec 2025) Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Market making and HFT research with tick data. Trade-off: Needs tick data; steep learning curve. Version: 2.4.4 (Dec 2025) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

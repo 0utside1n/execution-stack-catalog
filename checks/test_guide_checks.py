@@ -1114,6 +1114,34 @@ class EntryFacetTests(unittest.TestCase):
                       {"plan_required": CANARY}):
             self.assertTrue(self.verdict(extra))
 
+    def test_trading_safety_facts(self):
+        good = {"acts_on_accounts": True, "deterministic": False, "llm_role": "research"}
+        self.assertEqual(self.verdict(good, version="0.3"), [])
+        for version in (None, "0.1", "0.2"):
+            self.assertTrue(self.verdict({"llm_role": "none"}, version=version))
+        for extra in ({"acts_on_accounts": "yes"}, {"deterministic": 1}, {"llm_role": "opt"}, {"llm_role": CANARY}):
+            with self.subTest(extra=str(extra)[:30]):
+                errs = self.verdict(extra, version="0.3")
+                self.assertTrue(errs)
+                self.assertNotIn(CANARY, json.dumps(errs))
+
+    def test_acts_on_accounts_needs_approval_tier_c(self):
+        entries = {"example": {**self.entry, "format_version": "0.3", "acts_on_accounts": True}}
+        def check(tier):
+            choice = {"layer": "alpha", "entry": "example", "status": "chosen",
+                      "piece_modes": [{"piece": "app", "mode": "paid-hosted"}]}
+            if tier:
+                choice["approval_tier"] = tier
+            self.ec.errors.clear()
+            self.ec.check_stack({"format_version": "0.2", "choices": [choice]}, "fixture.json", entries, {"alpha"}, {"paid-hosted"}, set())
+            return [x["problem"] for x in self.ec.errors]
+        self.assertEqual(check("C"), [])
+        self.assertEqual(check(None), [])
+        for tier in ("A", "B"):
+            self.assertIn("a choice whose entry can act on accounts needs approval_tier C", check(tier))
+        entries["example"]["acts_on_accounts"] = False
+        self.assertEqual(check("A"), [])
+
     def test_retired_stack_references(self):
         e = {**self.entry, "format_version": "0.2", "retired": "2026-02-28"}
         entries = {"example": e}

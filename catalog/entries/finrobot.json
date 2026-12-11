@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "finrobot",
   "name": "FinRobot",
   "kind": "product",
@@ -31,6 +31,9 @@
     "project_status": "active",
     "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained; 8314 stars, last push 2026-10-24 (GitHub via shields.io). Not re-verified in ESC."
   },
+  "acts_on_accounts": false,
+  "deterministic": false,
+  "llm_role": "research",
   "links": {
     "official": "https://github.com/AI4Finance-Foundation/FinRobot"
   },
@@ -45,6 +48,6 @@
       }
     ]
   },
-  "notes": "Fundamentals and valuation reports. Trade-off: Not a trading system. Version: V2 (version unverified) Source time of day not recorded; date from the Trading Stack registry.",
+  "notes": "Fundamentals and valuation reports. Trade-off: Not a trading system. Version: V2 (version unverified) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }
