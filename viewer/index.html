@@ -808,6 +808,20 @@ function renderFacets(parent, e) {
   parent.append(el('p','Last catalog check: '+(str(e.checked)||'unknown')+'. The recheck window is not a live freshness check or automatic refresh.','small mut'));
 }
 
+// Optional entry-format 0.3 facts: version floors.
+function renderFloors(parent, e) {
+  const floors = arr(e.floors);
+  if (!floors.length) return;
+  parent.append(el('h4', `Version floors (${floors.length})`));
+  parent.append(el('p','A floor is the lowest version that meets its reason. It is not a check that your installed version meets it.','small mut'));
+  for (const f of floors) {
+    const s = f && typeof f.source === 'object' && f.source ? f.source : {};
+    const p = el('p', `${f && f.piece ? str(f.piece)+': ' : ''}at least ${str(f && f.min) || 'unknown'} — ${str(f && f.reason) || 'reason not recorded'} · check: ${str(f && f.check) || 'not recorded'} · ${str(s.type) || 'source'}, accessed ${str(s.accessed) || 'not stated'} · `, 'small');
+    if (!safeLink(p, 'open', s.url)) p.append(str(s.url));
+    parent.append(p);
+  }
+}
+
 function inspectHistoryText(text) {
   const spec=JSON.parse(text);
   if (!spec || typeof spec!=='object' || Array.isArray(spec) ||
@@ -880,6 +894,7 @@ function renderCatalog() {
     const det = el('details'); det.append(el('summary', 'All facts, sources and relations'));
     const c = e.cost || {}, pr = e.provider || {}, pv = e.privacy || {}, mt = e.maturity || {}, cw = e.custom_work_left || {}, v = e.version || {};
     renderFacets(det,e);
+    renderFloors(det,e);
     fact(det, 'Kind', e.kind); fact(det, 'Free tier', c.free_tier); fact(det, 'Paid from', c.paid_from); fact(det, 'Trial', c.trial); fact(det, 'Limits', c.limits); fact(det, 'Self-host cost', c.self_host_cost_note);
     fact(det, 'Regions', pr.regions); fact(det, 'Sign-up needs', pr.sign_up); fact(det, 'Moving off', pr.move_off);
     fact(det, 'Data location', pv.data_location); fact(det, 'Self-hostable', pv.self_hostable); fact(det, 'Privacy notes', pv.notes);

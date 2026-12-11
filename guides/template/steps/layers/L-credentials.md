@@ -36,11 +36,13 @@ Every secret has one home: the password manager as the master copy, and one file
 
 ## Steps
 
-1. (A) List the stack's secrets in three groups: never on a machine (password manager master password, recovery codes, provider sign-ins, the full backup key); needed by running services (provider keys, database passwords, tokens, the add-only backup key); agents' own access (one token per agent, read-only first).
-2. (C) The user creates each value and stores it in the password manager; for the second group, also one file each in the private store, readable only by the service that needs it.
-3. (B) The agent writes the secret **names** in the stack files and a names-only example; services read secrets from mounted files where they can.
-4. (B) Write a rotation schedule for the most exposed keys in the stack README.
-5. (A) Check: no value in any tracked file, commit, log or message (secret scan clean).
+1. **Floor check** (A): for each chosen entry that lists `floors` (for example a secret scanner), run each floor's check and compare the result with its `min` (step-format.md section 2a). Below the minimum: stop and ask. A check that cannot run is a Check, not a pass.
+   Gate: every floor is met or the user has decided what to do, before line 2
+2. (A) List the stack's secrets in three groups: never on a machine (password manager master password, recovery codes, provider sign-ins, the full backup key); needed by running services (provider keys, database passwords, tokens, the add-only backup key); agents' own access (one token per agent, read-only first).
+3. (C) The user creates each value and stores it in the password manager; for the second group, also one file each in the private store, readable only by the service that needs it.
+4. (B) The agent writes the secret **names** in the stack files and a names-only example; services read secrets from mounted files where they can.
+5. (B) Write a rotation schedule for the most exposed keys in the stack README.
+6. (A) Check: no value in any tracked file, commit, log or message (secret scan clean).
 
 ## Checkpoint
 

@@ -38,9 +38,12 @@ Copies of the stack's data are encrypted and stored away from the machine. The m
 2. (C) The user puts working copies of the add-only key and the backup password into the private store, one file each, so scheduled backups can run. These are the only copies outside the password manager.
 3. (B) Add backup and restore jobs that are off by default (switched on only when run on purpose). The backup job reads data read-only and writes only to the storage place. The restore job writes only to the scratch area. **Check** the tool's docs for each command.
 4. (B) Databases are dumped with their own tool while they run; a running database's folder is never copied as files. Apps with their own export use it.
-5. (B) Take the first backup: one tagged snapshot per service.
+5. (B) Take the first backup: one tagged snapshot per service. Note each snapshot's ID for line 7.
+   Expect: the snapshot list shows one new snapshot for each service, each with its own tag
+   Gate: every service that holds data has a snapshot before line 6
 6. (C) The user tries once, by hand, to delete a snapshot with the machine's key. It must be refused. If the store only hides deleted files, check the hidden copy is still there.
-7. (B) Restore drill: restore the newest snapshot of one service into the scratch area. (C) The user compares by name and size. For a database, start a throwaway copy on an internal network with no ports, read row counts, then stop it and empty the scratch area.
+7. (B) Restore drill: restore one service's snapshot **by the ID noted at line 5** into the scratch area, never by "latest": once several services are backed up, "latest" can pick another service's snapshot. (C) The user compares by name and size. For a database, start a throwaway copy on an internal network with no ports, read row counts, then stop it and empty the scratch area.
+   Gate: the restored copy holds every path the snapshot lists, before the backup counts (R-ESC-10)
 8. (A) Confirm that a wrong password cannot read the backup.
 9. (B) Schedule backups: before every risky change, and on a regular timer once the stack runs. A heartbeat after each success lets a missed backup raise an alert.
 10. (B) Until the build has a private remote, the backup includes the build repo itself.

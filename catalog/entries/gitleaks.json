@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "gitleaks",
   "name": "gitleaks",
   "kind": "product",
@@ -33,6 +33,20 @@
     "released": "2026-03-21",
     "source": "https://github.com/gitleaks/gitleaks/releases"
   },
+  "floors": [
+    {
+      "min": "8.19.0",
+      "reason": "From 8.19.0 the scan commands are git and dir; detect and protect are deprecated. A hook written with dir needs at least this version.",
+      "check": "gitleaks version",
+      "source": {
+        "url": "https://github.com/gitleaks/gitleaks",
+        "accessed": "2026-12-11 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "v8.19.0 introduced a change that deprecated detect and protect",
+        "read": "excerpt-only"
+      }
+    }
+  ],
   "links": {
     "official": "https://gitleaks.io",
     "repo": "https://github.com/gitleaks/gitleaks"
@@ -132,6 +146,6 @@
   "falsifiers": [
     "Repo shows no commits in 18 months (dormant)."
   ],
-  "checked": "2026-11-24",
+  "checked": "2026-12-11",
   "notes": "Upstream states feature complete, future releases security patches only; maintainer shifts focus to Betterleaks. This is not a dormant/archived finding. Scanner reports can contain matched sensitive values; not a vault. Maintainer states future releases are security patches only and points to Betterleaks. Betterleaks is a lead, not a qualified candidate in this package.\n\nScanner is not credential custody. Redaction option is documented for logs and stdout; do not infer all output/report sinks are sanitized or retained safely. Report handling and disposal policy remain deployment-specific; omit holds_data on CLI, rather than asserting false."
 }

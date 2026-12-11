@@ -141,12 +141,30 @@ def strs(x):
 
 
 ENTRY_V02 = ("plan_required", "quota", "data_use", "retired", "stale_after")
+ENTRY_V03 = ("floors",)
 
 
 def check_entry_facets(e, path):
     """Semantic checks not covered by the small JSON Schema subset."""
-    if any(k in e for k in ENTRY_V02) and e.get("format_version") != "0.2":
-        err(path, "uses a format 0.2 entry facet but format_version is not 0.2")
+    if any(k in e for k in ENTRY_V02) and e.get("format_version") not in ("0.2", "0.3"):
+        err(path, "uses a format 0.2 entry facet but format_version is not 0.2 or later")
+    if any(k in e for k in ENTRY_V03) and e.get("format_version") != "0.3":
+        err(path, "uses a format 0.3 entry facet but format_version is not 0.3")
+    piece_names = {p.get("piece") for p in as_list(e.get("pieces")) if isinstance(p, dict)}
+    seen_floor = set()
+    for raw in as_list(e.get("floors")):
+        f = as_dict(raw)
+        piece = f.get("piece")
+        if isinstance(piece, str) and piece not in piece_names:
+            err(path, "entry.floors: piece is not one of the entry's pieces")
+        if piece is None and len(piece_names) > 1:
+            err(path, "entry.floors: name the piece when the entry has more than one")
+        key = (piece if isinstance(piece, str) else None, f.get("min") if isinstance(f.get("min"), str) else None)
+        if key in seen_floor:
+            err(path, "entry.floors: the same piece and minimum appear twice")
+        seen_floor.add(key)
+        if as_dict(f.get("source")).get("type") in ("prior-report", "lead"):
+            err(path, "entry.floors: a floor needs an official source, not a prior report or lead")
     evidence = as_dict(e.get("evidence"))
     if evidence.get("sources") == [] and evidence.get("grade") != "unchecked":
         err(path, "entry.evidence: empty sources require unchecked grade")

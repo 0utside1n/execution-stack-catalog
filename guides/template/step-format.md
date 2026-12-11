@@ -47,7 +47,7 @@ Sections, in this order:
 1. **Goal.** One or two sentences: what exists when the step is done.
 2. **Before you start.** Steps that must be done, files to read, what the user needs to hand over.
 3. **Decisions.** A table with the layer, the ESC entry chosen (or "undecided") and the lens shown while choosing, if any. A decision follows `decision-points.md`.
-4. **Steps.** Numbered. Each line is tagged with its action tier (A, B or C; see `safeguards/levels-and-tiers.md`). Each command or setting is marked **Confirmed [source]** (checked against an official page, with the link) or **Check** (not checked yet: read the tool's own help first). Each line names the pattern it follows.
+4. **Steps.** Numbered. Each line is tagged with its action tier (A, B or C; see `safeguards/levels-and-tiers.md`). Each command or setting is marked **Confirmed [source]** (checked against an official page, with the link) or **Check** (not checked yet: read the tool's own help first). Each line names the pattern it follows. A numbered line may carry indented sub-lines (section 2a).
 5. **Checkpoint.** What the user verifies. Each item says where its evidence goes (which tracking file, which column).
 6. **Undo.** How to take the step back out. Name what cannot be undone.
 7. **Common problems.** Symptom, likely cause, what to check first.
@@ -57,6 +57,29 @@ Sections, in this order:
 11. **Status.** What has and has not been run. A library step written without a worked build says so.
 
 A library step says what good looks like for its layer: patterns and checks, not code. The assistant writes the actual files for the chosen entry in the build repo and explains each file before writing it (principle P3).
+
+## 2a. Sub-lines in Steps: example, expect, gate, floor check
+
+A guide step needs the concrete commands and results that a real build guide carries. These optional sub-lines hold them. They sit directly under a numbered line in **Steps**, indented by three spaces, one per line:
+
+```markdown
+4. **Initialise once** (B, asks): set up the backup repository.
+   Example: `docker compose --profile backup run --rm restic init` Confirmed [RESTIC-repo]
+   Expect: a line saying the repository was created
+   Gate: `snapshots` runs without an error before line 5
+```
+
+| Sub-line | Holds | Rule |
+|---|---|---|
+| `Example:` | One exact command or setting for the chosen entry | Marked **Confirmed [source]** or **Check**, like any command. In a library step it may hold fill-ins only, never a product's real command |
+| `Expect:` | What the user sees when the line worked: output text, a status, a file | Written as an observation the user can compare, not a promise |
+| `Gate:` | A condition that must hold before the next numbered line starts | If it does not hold, stop and ask. Use it only where order matters (the next line would be unsafe or meaningless otherwise) |
+
+A sub-line belongs to the numbered line above it. `Expect:` and `Gate:` need no `Example:` (a step done in a web page has none).
+
+**Floor check.** A numbered line whose text starts with `**Floor check**` reads the `floors` of every entry the step builds (entry format 0.3, `formats/README.md`). For each floor it runs the floor's `check`, compares the result with `min` and writes the result in `tracking/TEST-LOG.md`. Below the minimum: stop and ask. A check that cannot run is a **Check**, never a pass. An entry with no `floors` has no known floor; say so, do not invent one. A floor check line is tier A. When the assistant fills a library step for an entry that has `floors` and the step has no floor check line, it adds one as the first line of Steps.
+
+`checks/guide_checks.py` checks that sub-lines sit under a numbered line in Steps, are not empty, and that an `Example:` carries **Confirmed** or **Check**.
 
 ## 3. Build plan (`guide/plan.yaml`)
 
