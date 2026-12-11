@@ -1,0 +1,117 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-r2",
+  "name": "Cloudflare R2",
+  "kind": "service",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Cloudflare S3-compatible storage for objects and backup staging.",
+  "pieces": [
+    {
+      "piece": "Cloudflare R2",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare Self-Serve Subscription Agreement",
+    "class": "service-terms",
+    "notes": "Agreement excerpt read; service-specific terms not fully reviewed."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Standard: 10 GB-month, 1m Class A and 10m Class B operations monthly. IA excluded.",
+    "paid_from": "$0.015/GB-month Standard or $0.01/GB-month IA; currency not explicitly labeled on R2 page",
+    "limits": "Standard A $4.50/million, B $0.36/million; IA A $9/million, B $0.90/million, retrieval $0.01/GB, 30-day minimum; direct egress free; linked services may charge. Storage billed on average daily peaks; IA minimum applies even to early deletion or movement. First 100,000 buckets included, then $0.10/bucket/month shared across classes. Published dollar rates checked 2026-11-24; currency label remains unverified."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/r2/pricing/",
+    "docs": "https://developers.cloudflare.com/r2/get-started/",
+    "pricing": "https://developers.cloudflare.com/r2/pricing/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "10 GB-month"
+      },
+      {
+        "url": "https://developers.cloudflare.com/r2/get-started/",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "checkout"
+      },
+      {
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Minimum storage duration",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/r2/get-started/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Complete the checkout flow",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/r2/reference/data-location/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Jurisdictional Restrictions",
+        "read": "full"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Self-Serve Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/r2/reference/data-location/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Available jurisdictions",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "Storage usage",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "R2 setup requires subscription checkout. Independent backup and account-specific requirements remain separate.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Free allowance changes or extends to IA.",
+    "Direct R2 egress becomes chargeable.",
+    "Jurisdiction guarantee changes."
+  ],
+  "privacy": {
+    "data_location": "Bucket jurisdiction constrains storage; hints best effort.",
+    "notes": "Jurisdiction cannot change after creation. Logpush does not interact with jurisdiction-assigned R2 resources directly; S3-compatible endpoints are documented as a workaround."
+  },
+  "provider": {
+    "regions": "Automatic or WNAM ENAM WEUR EEUR APAC OC hints; EU, US, FedRAMP jurisdiction restrictions.",
+    "sign_up": "Cloudflare account and subscription checkout; card specifics not checked.",
+    "move_off": "S3 SDK and CLI access; independent migration/restore not verified."
+  }
+}

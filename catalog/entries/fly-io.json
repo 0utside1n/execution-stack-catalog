@@ -1,0 +1,121 @@
+{
+  "format_version": "0.1",
+  "id": "fly-io",
+  "name": "Fly.io",
+  "kind": "provider",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Managed application compute, volumes and optional managed data services, with a limited personal Free plan.",
+  "pieces": [
+    {
+      "piece": "Hosted Machines and volumes",
+      "modes": [
+        {
+          "mode": "trial-credit",
+          "notes": "One-time USD 1 credit without a card, expires after seven days."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "USD 5 monthly allowance with card on personal Free organization; automatic paid transition, not a hard spending cap."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Fly.io Terms of Service",
+    "class": "service-terms",
+    "notes": "Effective April 29, 2026; supplemental terms for third-party software."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "USD 5 monthly usage with card for eligible personal organization; USD 1 one-time no-card credit.",
+    "trial": {
+      "amount": "USD 1",
+      "expires": "Seven days or exhaustion",
+      "card_required": false
+    },
+    "limits": "On exhausting USD 5, automatically switches to PAYG; bills entire month from first cent, not just overage. Three Machines, 5 GB per volume, three Sprites, one Developer Postgres cluster; no team members or extensions. No performance Machines, dedicated IPv4, static egress IP or extensions on Free; one card per organization. Developer Postgres USD 4/month; new Free org with card may get one-time USD 30 Sprites credit (expiry unverified).",
+    "paid_from": "USD 2.19/30 days 256 MB shared CPU Machine iad/ewr; billed per second (excerpt)."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release-pinned maturity not checked."
+  },
+  "links": {
+    "official": "https://docs.fly.io/about/free-plan",
+    "docs": "https://docs.fly.io/reference/regions",
+    "pricing": "https://docs.fly.io/about/pricing"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.fly.io/about/free-plan",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-pricing",
+        "marker": "When the $5 runs out",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://fly.io/legal/terms-of-service/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Fly.io Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.fly.io/about/free-plan",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "When the $5 runs out",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.fly.io/reference/regions",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Fly.io Regions",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.fly.io/about/pricing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Everything we bill for",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.fly.io/volumes/overview",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Volume considerations",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.fly.io/flyctl/cmd/fly_ssh_sftp_get",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "The SFTP GET retrieves a file from a remote VM.",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "No no-spend guarantee. Prior inaccessible changelog remains inaccessible; current official plan documentation resolves hold. One Machine/volume risks data loss and downtime; snapshot retention does not establish backup sufficiency. Free plan capacity and replication needs may conflict. Prices checked 2026-11-24; paid rates excerpt-only.",
+  "provider": {
+    "sign_up": "No card needed for one-time USD 1 credit; card required for recurring USD 5; personal organization only; account-specific checks unverified. Broad pricing page says all orgs except Linked Organizations need a card; specific Free plan says no-card $1. Reconcile discrepancy.",
+    "move_off": "Vendor CLI supports SFTP file/directory download. Volumes are local to one host/region and do not replicate automatically. Rootfs is ephemeral; use independent, application-consistent backups, and separately verify restore and workload migration.",
+    "regions": "ams arn cdg dfw ewr fra gru iad jnb lax lhr nrt ord sin sjc syd yyz; Postgres subset."
+  },
+  "falsifiers": [
+    "Free plan changes monthly allowance or automatic PAYG billing.",
+    "Regional pricing/availability changes.",
+    "Fly volume documentation changes default encryption, locality, replication or snapshot behavior."
+  ],
+  "privacy": {
+    "data_location": "Machines and volumes tied to chosen region.",
+    "notes": "Volume encryption at rest enabled by default (can be disabled). Volume one server/region; snapshots default 5 days, configurable 1–60. Snapshot location, contractual privacy and cross-provider restore unverified."
+  }
+}

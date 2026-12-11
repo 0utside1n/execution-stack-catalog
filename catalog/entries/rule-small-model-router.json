@@ -1,0 +1,55 @@
+{
+  "format_version": "0.1",
+  "id": "rule-small-model-router",
+  "name": "Rule-plus-small-model router",
+  "kind": "pattern",
+  "layers": [
+    "model-access",
+    "workflow-automation",
+    "model-routing"
+  ],
+  "does": "Use deterministic rules when adequate and evaluate model routing against task quality, latency and cost. Escalate only when the selected route cannot meet the requirements.",
+  "pieces": [
+    {
+      "piece": "Pattern",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "A practice; model usage costs extra."
+  },
+  "relations": {
+    "connects_to": [
+      "n8n",
+      "ollama",
+      "litellm",
+      "openclaw"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "The router itself (reuse an existing one first), test set and cost measurements."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Planning pattern; no publicly reproducible implementation or evaluation."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-11-23",
+  "notes": "Model size and cost thresholds are workload-dependent and need measurements."
+}

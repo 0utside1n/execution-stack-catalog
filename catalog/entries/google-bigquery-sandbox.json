@@ -1,0 +1,92 @@
+{
+  "format_version": "0.2",
+  "id": "google-bigquery-sandbox",
+  "name": "BigQuery sandbox",
+  "kind": "service",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "BigQuery without a billing account: 10 GiB lifetime storage (deletion does not replenish it), 1 TiB processed query data/month; tables, views and partitions expire after 60 days. SQL only, not a general code runner.",
+  "pieces": [
+    {
+      "piece": "Sandbox",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "free-service"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Google Cloud terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "No streaming data, DML, continuous queries, BigQuery Data Transfer Service or edition-only features; unsupported features without linked billing return billingNotEnabled."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/bigquery/docs/sandbox"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/sandbox",
+        "accessed": "2026-11-26 12:50 Pacific",
+        "type": "official-docs",
+        "marker": "Enable the BigQuery sandbox",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/sandbox",
+        "accessed": "2026-11-26 23:47 Pacific",
+        "type": "official-docs",
+        "marker": "Limitations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Deny access to read-write tools",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Optional: Enable billing",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-10",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Based on official-page excerpts read 2026-11-26. Surveyed BigQuery sandbox only, not a general runner or all BigQuery workloads. Earlier excerpt recheck: sandbox-specific account/project attribution, monthly reset boundary and exact at-limit error for lifetime storage or query allowance not established by the sandbox limitations excerpt; no live account check. Retention is not a replenishing storage quota.\n\n2026-12-09 factual update: Dedicated BigQuery MCP has distinct read-only and read-write SQL tools. The BigQuery MCP guide documents use without billing in the sandbox; actual project authentication, applicable tool behavior, headroom and charges remain unverified. Existing limits remain Sandbox-specific.",
+  "plan_required": "free",
+  "stale_after": "P30D",
+  "quota": [
+    {
+      "unit": "GiB storage",
+      "scope": "BigQuery sandbox lifetime storage allowance",
+      "amount": 10,
+      "reset": "lifetime; deletion does not replenish"
+    },
+    {
+      "unit": "TiB processed query data",
+      "scope": "BigQuery sandbox free compute allowance",
+      "amount": 1,
+      "reset": "monthly"
+    }
+  ],
+  "relations": {
+    "connects_to": [
+      "google-bigquery-mcp"
+    ]
+  }
+}

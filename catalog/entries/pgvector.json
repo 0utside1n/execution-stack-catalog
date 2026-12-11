@@ -1,0 +1,159 @@
+{
+  "format_version": "0.1",
+  "id": "pgvector",
+  "name": "pgvector",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "storage-db"
+  ],
+  "does": "PostgreSQL extension for exact and approximate nearest-neighbor search over vector data stored alongside relational data, supporting multiple vector representations and distance functions.",
+  "pieces": [
+    {
+      "piece": "Extension in Postgres",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Image pgvector/pgvector."
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "PostgreSQL License (per LICENSE text; the file does not name it)",
+    "class": "osi-open-source",
+    "notes": "Tagged v0.8.7 LICENSE text read in full: no-fee use, copy, modification and distribution subject to retained notices. The file does not explicitly name the license; PostgreSQL License identification is interpretation."
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "0.8.7",
+    "released": "2026-10-01 (tagged changelog date; publication timestamp not verified)",
+    "source": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/CHANGELOG.md"
+  },
+  "links": {
+    "official": "https://github.com/pgvector/pgvector",
+    "repo": "https://github.com/pgvector/pgvector"
+  },
+  "relations": {
+    "connects_to": [
+      "postgresql",
+      "n8n",
+      "ollama"
+    ],
+    "overlaps": [
+      "cloudflare-vectorize",
+      "qdrant"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose vector column dimensions for the embedding model, enable the extension in each target database, and configure ingestion for library search."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Tagged v0.8.7 changelog dated 2026-10-01; official Git reference resolves to commit f37c13f68b57d2c3472b2214fbcff699d6d34876. Master changelog starts with 0.9.0 marked unreleased."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/pgvector/pgvector",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "install text references v0.8.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "PostgreSQL Global Development Group",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/CHANGELOG.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "0.8.7 (2026-10-01)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/pgvector/pgvector/git/ref/tags/v0.8.7",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "refs/tags/v0.8.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/LICENSE",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-repo",
+        "marker": "Permission to use, copy, modify, and distribute this software",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/vector.control",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "default\\_version = '0.8.7'",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/README.md",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "Compile and install the extension (supports Postgres 13+)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/CHANGELOG.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "0.9.0 (unreleased)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/pgvector/pgvector/git/ref/tags/v0.8.7",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "refs/tags/v0.8.7",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/CHANGELOG.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "0.8.7 (2026-10-01)",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "In the configured PostgreSQL database. Existing own-computer/VPS modes cover self-managed deployments; README also documents hosted PostgreSQL providers, with separate terms and data location.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Proposed check: upstream README, tag or control manifest names a different version from 0.8.7.",
+    "Proposed check: selected PostgreSQL version cannot enable the extension or perform documented nearest-neighbor queries.",
+    "Proposed check: selected deployment stores vectors outside expected PostgreSQL instance."
+  ],
+  "checked": "2026-11-24",
+  "requires": [
+    "postgresql"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "format_version": "0.2",
+  "id": "google-workspace-mcp",
+  "name": "Official Google Workspace remote MCP servers",
+  "kind": "service",
+  "layers": [
+    "skills-mcp",
+    "context-delivery"
+  ],
+  "does": "Dedicated remote MCP endpoints for Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat, Tasks and People.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Standard Tier: up to 5,000 requests/day/project/product for eight named GA MCP services (Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks), in addition to per-minute limits. Some tools consume multiple request units; People and Preview services are not assigned this allowance by this source.",
+    "limits": "Scaled Gmail, Calendar and Drive MCP billed from first request at April 2027 milestone."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://developers.google.com/workspace/guides/configure-mcp-servers"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Configure the Google Workspace MCP servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "MCP requirement enforcement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+        "accessed": "2026-12-10 00:00 Pacific",
+        "type": "official-docs",
+        "marker": "Standardized tiering and pricing model",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://workspace.google.com/terms/ai-tools/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Additional Terms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "MCP requirement enforcement",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-drive",
+      "google-sheets",
+      "google-workspace-cli"
+    ],
+    "overlaps": [
+      "composio"
+    ]
+  },
+  "notes": "Classroom and Universal Search require Developer Preview Program access. AI-agent OAuth and per-product setup documented. Covered external-agent official-route requirement 2027-02-01; separate billing/quota enforcement 2027-04-01. Internal use differs. Not universal retirement or proof of third-party compliance.\n\n2026-12-10 factual qualification: The published AI Tools Addendum restricts covered access and permitted purposes, sets a 30-day ceiling for Google Technical Information, and separately prohibits retaining covered user data or technical information after disconnection or revocation. It also restricts specified training/evaluation, similar-service development and unnecessary systematic probing. Actual applicability, upstream, internal-use qualification, copies and vendor custody require route-specific review. No claim of compliance.",
+  "checked": "2026-12-10"
+}

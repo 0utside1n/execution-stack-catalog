@@ -1,0 +1,58 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-vitest-pool-workers",
+  "name": "Vitest integration for Workers (@cloudflare/vitest-pool-workers)",
+  "kind": "library",
+  "layers": [
+    "serverless"
+  ],
+  "does": "Runs Vitest test suites inside the Workers runtime (workerd), with access to bindings such as D1 in tests.",
+  "pieces": [
+    {
+      "piece": "Test pool",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "0.23.0",
+    "source": "https://registry.npmjs.org/@cloudflare/vitest-pool-workers"
+  },
+  "links": {
+    "official": "https://github.com/cloudflare/workers-sdk"
+  },
+  "relations": {
+    "connects_to": [
+      "workerd",
+      "wrangler"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "npm 0.23.0; metadata modified 2026-10-07."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/@cloudflare/vitest-pool-workers",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "0.23.0",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Hub DG research: test compatibility settings may differ from deployment and must be pinned.",
+  "checked": "2026-12-06"
+}

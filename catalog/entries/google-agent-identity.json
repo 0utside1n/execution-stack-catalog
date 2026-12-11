@@ -1,0 +1,62 @@
+{
+  "format_version": "0.2",
+  "id": "google-agent-identity",
+  "name": "Google Agent Identity",
+  "kind": "service",
+  "layers": [
+    "credentials",
+    "agent-workspace"
+  ],
+  "does": "SPIFFE-based workload identity tied to agent resource lifecycle and usable as an IAM principal.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Exact pricing and eligibility not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "SPIFFE-based identity",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-agent-access",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Control who can query a deployed agent",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-agent-gateway"
+    ]
+  },
+  "notes": "Identity is not permission for every tool call. Exact runtime coverage, grant and token lifetime remain route-specific.\n\n2026-12-10 factual qualification: Google documents that querying an Agent Runtime agent can cause side effects even when the caller has a Viewer role: tools execute under the agent’s own identity or service account. Caller role is not an effect-level guarantee.",
+  "checked": "2026-12-10"
+}

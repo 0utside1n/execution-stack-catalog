@@ -1,0 +1,135 @@
+{
+  "format_version": "0.1",
+  "id": "dagrejs-graphlib",
+  "name": "@dagrejs/graphlib",
+  "kind": "library",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "TypeScript/JavaScript directed and undirected multigraph library with built-in algorithms: Tarjan strongly connected components, cycle finding, topological sort, DFS orders, components, shortest paths, JSON read/write.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "free-serverless",
+          "notes": "Bundled into a Cloudflare Worker; Workers compatibility not tested (Hub E1 gate UNRUN)."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "4.0.8",
+    "released": "2026-11-24",
+    "source": "https://registry.npmjs.org/@dagrejs/graphlib"
+  },
+  "links": {
+    "official": "https://github.com/dagrejs/graphlib",
+    "repo": "https://github.com/dagrejs/graphlib"
+  },
+  "relations": {
+    "overlaps": [
+      "graphology",
+      "networkx",
+      "dependency-graph-js"
+    ],
+    "connects_to": [
+      "cloudflare-workers"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "A strict adapter: reject duplicate typed nodes and globally duplicate link-row IDs, including IDs repeated across different endpoint pairs; no implicit endpoints; validated, losslessly encoded IDs and link row ID as edge name, excluding reserved object keys and internal edge delimiters. Remaining work includes explicit directed multigraph configuration, deterministic traversal and bounded work with explicit unknown/error on incomplete results; first-use NetworkX comparison of equivalent component types, cycle presence including self-loops, and valid topological precedence on identical projections (exact order only with a shared tie-break). Graphlib edge identity is the endpoint/name tuple, not registry-wide link identity. Exact scoped artifact security qualification and algorithm parity are unverified; upstream issue #230 refers to unscoped graphlib and does not establish scoped 4.0.8 vulnerability. Structural algorithms do not establish transactional readiness, evidence satisfaction or effect authority."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "npm versions 4.0.1 (2026-03-08) through 4.0.8 (2026-11-24)."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/@dagrejs/graphlib",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "4.0.8",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dagrejs/graphlib/v4.0.8/lib/graph.ts",
+        "accessed": "2026-12-10 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "Creates or updates the value for the node",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dagrejs/graphlib/v4.0.8/package.json",
+        "accessed": "2026-12-10 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "4.0.8",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.dag.topological_sort.html",
+        "accessed": "2026-12-10 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "topological_sort",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dagrejs/graphlib/v4.0.8/lib/graph.ts",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "edgeArgsToId",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.components.strongly_connected_components.html",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "strongly_connected_components",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.components.weakly_connected_components.html",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "weakly_connected_components",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.cycles.simple_cycles.html",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "self-loops are considered to be cycles of length 1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/dagrejs/graphlib/issues/230",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "lead",
+        "marker": "Prototype Pollution in graphlib",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "A Workers build or run fails for the pinned version.",
+    "The package adds runtime dependencies."
+  ],
+  "notes": "npm registry 2026-12-06: no declared runtime dependencies; unpacked size 485,597 bytes. Earlier source review of tag v4.0.7: ESM and CJS builds with TypeScript declarations; setNode/setEdge overwrite existing entries and create missing endpoints; edge identity is source, target and optional name; internal tables are plain objects. The unscoped 'graphlib' npm package (2.1.8, 2019) is the old line.",
+  "checked": "2026-12-06"
+}

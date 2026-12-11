@@ -1,0 +1,114 @@
+{
+  "format_version": "0.1",
+  "id": "taiga",
+  "name": "Taiga",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Agile project and issue management with self-hosted backend and web frontend; vendor site also advertises hosted options.",
+  "pieces": [
+    {
+      "piece": "Taiga backend",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Taiga frontend",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Vendor-hosted Taiga",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MPL 2.0 (backend README); AGPL 3.0 (frontend README)",
+    "class": "mixed",
+    "notes": "Exact license files, Docker/dependency terms and hosted terms not fully reviewed."
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Source is available under open-source terms; current hosted plan price and infrastructure cost not verified."
+  },
+  "links": {
+    "official": "https://taiga.io/",
+    "docs": "https://docs.taiga.io/",
+    "repo": "https://github.com/taigaio/taiga-back",
+    "pricing": "https://taiga.io/deployment-pricing-options/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Backend main branch commit 8ab6a4e3b5f6 dated 2026-11-03 (API excerpt); latest release endpoint 404 does not rule out tags or releases elsewhere."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://taiga.io/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "The_ free and open-source project management tool",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/taigaio/taiga-back/main/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "MPL 2.0",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/taigaio/taiga-docker/main/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Getting Started",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/taigaio/taiga-front/main/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "AGPL 3.0",
+        "read": "full"
+      },
+      {
+        "url": "https://taiga.io/deployment-pricing-options/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-pricing",
+        "marker": "Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/taigaio/taiga-back/branches/main",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "8ab6a4e3b5f6fbbfcbf108a6449011f07b7308aa",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted deployment available; hosted service residency and export not verified.",
+    "self_hostable": true
+  },
+  "notes": "Full frontend and backend READMEs plus deployment/site excerpts. Explicit dependency graph, exclusive claims, cost, backup and export fidelity unverified; no runtime test. Backend activity confirmed; full release/tag version and dependency semantics still unverified. Exact candidate ID absent from all 216 preflight entries and pinned live entry path returned 404; live name search returned no hits. Alias coverage not exhaustive;",
+  "checked": "2026-11-24"
+}

@@ -1,0 +1,96 @@
+{
+  "format_version": "0.1",
+  "id": "bookstack",
+  "name": "BookStack",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Self-hosted wiki with books, chapters and pages, search, linking, roles, and optional Markdown editing.",
+  "pieces": [
+    {
+      "piece": "BookStack web application and uploaded files",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "MySQL database",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "GitHub development mirror licence and composer manifest inspected in full; official homepage now links Codeberg, current tagged parity unverified."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Software is free to download and install; hosting and maintenance separate."
+  },
+  "links": {
+    "official": "https://www.bookstackapp.com/",
+    "docs": "https://www.bookstackapp.com/docs/"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current release and activity not checked."
+  },
+  "privacy": {
+    "data_location": "Own web app, database and configured upload storage.",
+    "self_hostable": true,
+    "notes": "Documented recovery requires database records and files; actual restore not tested."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/BookStackApp/BookStack/development/LICENSE",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BookStackApp/BookStack/development/composer.json",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "\"name\": \"bookstackapp/bookstack\"",
+        "read": "full"
+      },
+      {
+        "url": "https://www.bookstackapp.com/",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "Simple & Free Wiki Software",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.bookstackapp.com/docs/admin/backup-restore/",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "Files and database records",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "Proposed check: restoring database and documented files fails to recover pages or attachments."
+  ],
+  "notes": "Exact slug absent in live pinned ESC (404) and preflight roster; alias-level and cross-group dedup still required. Active upstream Codeberg version, release, licence parity and deployment requirements need further verification.",
+  "checked": "2026-11-24"
+}

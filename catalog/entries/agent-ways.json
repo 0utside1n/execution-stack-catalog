@@ -1,0 +1,195 @@
+{
+  "format_version": "0.1",
+  "id": "agent-ways",
+  "name": "Agent Ways",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Agent Ways is a local Claude Code-oriented workflow and context-injection suite with hook-based guidance and optional model-based relevance judging.",
+  "pieces": [
+    {
+      "piece": "Local hook suite",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Optional hosted relevance judge",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "External model service; separate terms, not bundled hosting."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0-or-later (main project)",
+    "class": "mixed",
+    "notes": "REUSE.toml sets AGPL-3.0-or-later default; MIT ADR/doc tooling, fonts and selected third-party components, CC-BY-4.0 tldr data, LicenseRef-Anthropic-fair-use-figure for quoted figures. Individual SPDX headers/third-party terms still require path-level checks. README excerpt says pre-2026-10-01 releases MIT. The tagged ways-v1.55.0 annotation map corroborates the same default and exceptions."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Local software is AGPL-licensed; optional relevance judge has provider metered calls, shadow mode also billed. No fixed price verified. Unknown priced calls are not counted as zero. Host coding-agent/model costs separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease ways-v1.55.0 published 2026-11-24 UTC (release metadata excerpt); installed behavior untested."
+  },
+  "links": {
+    "official": "https://github.com/aaronsb/agent-ways/blob/main/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/aaronsb/agent-ways/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Current status:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/aaronsb/agent-ways/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/aaronsb/agent-ways/commit/f888a0d39103e4e0dd2acfaae5c042164942102a",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "f888a0d39103e4e0dd2acfaae5c042164942102a",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/main/README.md",
+        "accessed": "2026-11-24 09:28 Pacific",
+        "type": "official-repo",
+        "marker": "Current status:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/aaronsb/agent-ways/blob/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "Current status:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/main/docs/explanation/relevance-judge/relevance-judge-the-model.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "The relevance judge — the model",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/main/docs/explanation/relevance-judge/what-the-judge-sends-and-costs.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "What leaves the machine",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/main/REUSE.toml",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "SPDX-License-Identifier = \"AGPL-3.0-or-later\"",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/aaronsb/agent-ways/releases/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "ways-v1.55.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/ways-v1.55.0/REUSE.toml",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "SPDX-License-Identifier = \"AGPL-3.0-or-later\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/ways-v1.55.0/docs/explanation/relevance-judge/what-the-judge-sends-and-costs.md",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "What leaves the machine",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/aaronsb/agent-ways/git/trees/ways-v1.55.0?recursive=1",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "plugins/ways-judge/hooks/register.ts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/ways-v1.55.0/docs/architecture/engine/ADR-712-every-injection-candidate-in-every-lane-and-agent-thread-is-judged-after-the-refire-check-and-before-the-fire.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "Every lane and thread.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/ways-v1.55.0/plugins/ways-judge/hooks/hooks.json",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "./register.ts",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/ways-v1.55.0/plugins/ways-judge/hooks/register.ts",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "on('tool.call'",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaronsb/agent-ways/ways-v1.55.0/tools/ways-cli/src/cmd/scan/gate.rs",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "pub(super) const JUDGED: Judges = Judges::Every;",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openrouter.ai/docs/guides/privacy/data-collection",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "OpenRouter retains prompts only when you opt in",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-data",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "Standard Retention Timeframe",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "README describes Claude Code support; other agent support in development (excerpt). ADR-712 accepted Nov 20 amends prior prompt-only judging: all eligible candidate types/lanes/threads after refire screening, with exceptions and fallback; tagged gate switch is Every and internal Claude Code judge module registers prompt and selected tool calls. Earlier diagram reflects superseded design, not reliable current behavior. Judge controls guidance injection, not host action authorization. Other hooks not audited. Governance mapping is not compliance attestation. Static source inspection only; no runtime proof.",
+  "falsifiers": [
+    "Pinned release licence/REUSE annotations differ from main default or exceptions.",
+    "A no-key or off-mode runtime trace sends judge requests, or a judged request includes more data than the documented fields.",
+    "A hook denies the actual host action rather than only adding or filtering guidance (would change enforcement characterization).",
+    "Latest non-prerelease API tag differs from ways-v1.55.0.",
+    "Tagged gate or hook call sites fail to judge an eligible lane under the configured engine, beyond documented refire/no-context/fallback exceptions."
+  ],
+  "privacy": {
+    "data_location": "Local hooks and per-user daemon; when gate is enabled and verified key present, candidate paths/descriptions and limited conversation/tool context can travel by HTTPS to Anthropic or OpenRouter.",
+    "self_hostable": true,
+    "notes": "Provider key file held locally with restrictive modes; docs say tool results and file contents not sent by judge, but command fragments, edit paths and subagent briefs can be sent. Shadow mode also sends. Provider retention and actual installed egress unverified; host agent separate. Tagged v1.55.0 documentation corroborates tool-lane context transmission and shadow-mode billing. Default prompt-lane sends only prompt; configured extra turn can include last reply. Tool-lane can send command fragments and paths; do not treat omitted file contents as a guarantee that sensitive data cannot leave. ADR-712 and tagged hook source corroborate tool-lane judging. Internal Claude Code model engine also exists; its host-account terms differ. Anthropic commercial API policy states standard input/output deletion within 30 days, with exceptions for agreements, services, policy and law. OpenRouter policy excerpt describes opt-in prompt logging, safety/legal exceptions and provider-specific policies; verify selected endpoint and account before use. No universal zero retention claim."
+  },
+  "version": {
+    "latest": "ways-v1.55.0",
+    "released": "2026-11-24",
+    "source": "https://api.github.com/repos/aaronsb/agent-ways/releases/latest"
+  }
+}

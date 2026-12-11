@@ -1,0 +1,245 @@
+{
+  "format_version": "0.1",
+  "id": "anythingllm",
+  "name": "AnythingLLM",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "knowledge-rag",
+    "skills-mcp",
+    "agent-workspace"
+  ],
+  "does": "AI chat and document retrieval with agents and vector storage. Desktop/self-host support agent flows; scheduled jobs are single-user only. Managed cloud lacks built-in LLM, custom-coded agents and MCP.",
+  "pieces": [
+    {
+      "piece": "Desktop application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Server application",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Official Docker guide: persistent host mount at /app/server/storage; built-in inference optional, port 3001 documented."
+        },
+        {
+          "mode": "vps",
+          "notes": "Official cloud Docker deployment guide; host data mount, HTTPS reverse proxy, SQLite default; alternate PostgreSQL/pgvector configuration described."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Managed cloud instance",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor-managed isolated AWS instance; no MCP, built-in LLM or custom-coded agents. Advertised prices separately sourced; entitlement unverified."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Repository root text; hosted service and component terms separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Vendor lists Basic $50/month, Pro $99/month (currency not stated), Enterprise quote. Desktop and Docker app advertised free; model/provider/hosting costs separate. Eligibility and regional prices unverified."
+  },
+  "links": {
+    "official": "https://github.com/Mintplex-Labs/anything-llm",
+    "repo": "https://github.com/Mintplex-Labs/anything-llm",
+    "docs": "https://docs.anythingllm.com/installation-docker/local-docker",
+    "pricing": "https://anythingllm.com/cloud"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Plan writable persistent storage (database, documents, environment credentials), documented AVX2 default LanceDB requirement on x86 (ARM64 unaffected; alternate vector service possible), 2 GB RAM/2 CPU cores/5 GB disk baseline; add model-specific memory/disk. Cloud Docker guide documents reverse proxy TLS, SQLite scaling limits and SYS_ADMIN for webpage scraping; assess elevated container privilege separately. Desktop/Docker jobs and flows vary; single-user jobs only."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Latest repo release redirect v1.20.0; desktop/mobile parity and runtime maturity unverified."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Mintplex-Labs/anything-llm",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "AnythingLLM for desktop",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Mintplex-Labs/anything-llm/blob/master/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/cloud/limitations",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-docs",
+        "marker": "No MCP support",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/scheduled-jobs/overview",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-docs",
+        "marker": "Scheduled Jobs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/agent-flows/overview",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-docs",
+        "marker": "Agent Flows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/cloud/overview",
+        "accessed": "2026-11-23 16:31 Pacific",
+        "type": "official-docs",
+        "marker": "Private managed AnythingLLM",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/features/privacy-and-data-handling",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Deleting documents and full erasure",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/cloud/privacy-policy",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Instance Access and Management",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/cloud/overview",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Private managed AnythingLLM",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/cloud/limitations",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "No MCP support",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://anythingllm.com/cloud",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "$50/monthly",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Mintplex-Labs/anything-llm/releases/latest",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "AnythingLLM v1.20.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/LICENSE",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/Mintplex-Labs/anything-llm",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "Multi-user instance support and permissioning",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/scheduled-jobs/overview",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "only available in single-user mode",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/agent-flows/overview",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Agent Flows vs Agent skills",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/installation-docker/local-docker",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Get Started with AnythingLLM in Docker",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/installation-docker/system-requirements",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "CPU instruction set requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/installation-docker/cloud-docker",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Scaling",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test. Scheduled jobs v1.13.0+ single-user only; outputs and files persisted. Desktop/Docker no-code agent flows; do not infer parity with managed multi-user edition.",
+  "relations": {
+    "overlaps": [
+      "open-webui"
+    ],
+    "connects_to": [
+      "ollama",
+      "lancedb",
+      "pgvector",
+      "qdrant",
+      "pinecone"
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: Disposable document removal from workspace vs library should exhibit documented distinct parsed-file/cache retention.",
+    "UNRUN: Authorized disposable multi-user deployment should not offer scheduled jobs.",
+    "UNRUN: Inspect already-authorized managed instance for MCP, built-in LLM or custom-coded agents; availability contradicts cloud docs.",
+    "UNRUN: In an approved disposable deployment, restore a backup into an isolated container and check document/library, database, and configuration persistence. Compare required CPU features and model-specific memory against documented boundaries."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Desktop/self-host document library and workspace vectors; managed instance hosted on AWS.",
+    "notes": "Anonymous telemetry opt-out. Workspace removal leaves parsed file/cache in My Documents; library deletion removes parsed file/cache across workspaces. Cloud policy describes staff access for maintenance/debugging, registration name/email/organization, Stripe/PostHog, instance deletion at termination distinct from legal retention of personal data. External providers, backups, encryption and actual isolation unverified. Docker storage includes SQLite database, documents and environment configuration with possible provider keys; storage must be writable and kept private. Optional built-in inference runs in the container and model files consume persistent disk."
+  },
+  "version": {
+    "latest": "v1.20.0",
+    "source": "https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.20.0"
+  }
+}

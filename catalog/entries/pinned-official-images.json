@@ -1,0 +1,112 @@
+{
+  "format_version": "0.1",
+  "id": "pinned-official-images",
+  "name": "Pinned official container images, no auto-updates",
+  "kind": "pattern",
+  "layers": [
+    "container-runtime",
+    "approvals"
+  ],
+  "does": "Use official or verified images first, vendor registries next; pin a version tag and record the digest; update one service at a time after a backup, from update notices, never by an auto-updater.",
+  "pieces": [
+    {
+      "piece": "Pattern",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Practice has no separate fee; image license, registry access, compute, storage and backups vary."
+  },
+  "relations": {
+    "connects_to": [
+      "docker-engine",
+      "diun"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "A digest record per service and a manual update routine."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Planning pattern; no deployment or restore test performed."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://docs.docker.com/build/building/best-practices/",
+        "marker": "Choose the right base image",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.docker.com/build/building/best-practices/",
+        "marker": "specific digest",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://docs.docker.com/build/building/best-practices/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Choose the right base image",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/dhi/core-concepts/digests/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Multi-platform images and manifests",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/storage/volumes/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "A volume's lifecycle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/storage/bind-mounts/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Considerations and constraints",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/backup-and-restore/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "How to back up and restore your Docker Desktop data",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Guide changes tag/digest policy or publisher ordering.",
+    "Registry no longer serves recorded digest or matching platform.",
+    "A restore needs data/configuration absent from image."
+  ],
+  "notes": "Prefer verified publisher sources, record the version and digest, and review updates. A digest identifies content, not publisher trust, safety or recovery. Index and platform manifest can differ. Back up configuration, secret references and application data separately. No restore test.",
+  "privacy": {
+    "data_location": "Digest/publisher records live with stack documentation; actual workload data and registry access depend on chosen images and host. Pattern itself is not a data hosting service.",
+    "self_hostable": true
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "format_version": "0.2",
+  "id": "vercel-connect",
+  "name": "Vercel Connect",
+  "kind": "service",
+  "layers": [
+    "credentials",
+    "skills-mcp"
+  ],
+  "does": "Managed broker for provider credentials and event delivery. Code requests provider tokens through connector grants, with SDK, CLI and MCP integration surfaces.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Hobby includes 500 token requests and 1,000 triggers per month at no extra charge.",
+    "paid_from": "Pro $3 per 1,000 token requests; $0.95 per 1,000 triggers (vendor dollar notation).",
+    "limits": "Webhook counts per destination, or per incoming event when none configured; forwarded MCP events count as triggers. Stopping destination alone is insufficient to stop incoming webhook metering. Upstream provider charges and actual headroom separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official general-availability announcement dated 2026-08-25 (within six months)."
+  },
+  "links": {
+    "official": "https://vercel.com/docs/connect",
+    "pricing": "https://vercel.com/docs/connect/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://vercel.com/docs/connect",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "How authentication works",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/concepts/tokens",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Subject types",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/concepts/tokens",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Caching and refresh",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/concepts/tokens",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Revocation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/pricing",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-pricing",
+        "marker": "Token requests",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/pricing",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-pricing",
+        "marker": "Triggers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/changelog/vercel-connect-ga",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-release",
+        "marker": "Vercel Connect is now generally available",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/security",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "What data Vercel Connect stores",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/security",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Where Vercel Connect stores data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/connect/security",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "How to remove Vercel Connect data",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Incoming Vercel OIDC or access-token authorization is separate from upstream provider permissions. Subject types include application, user, federated JWT and existing-token exchange. API-key connectors can return stored keys; do not assume every credential is short-lived. SDK cache reuses matching tokens until its validity buffer (default 30 seconds); provider-dependent revocation may leave a credential valid until expiry. Token/trigger meters are distinct; provider charges remain separate. Actual Composio integration, link, effective scopes, account headroom and at-limit behavior UNRUN; no paid fallback. Audit metadata is not independent effect authority.",
+  "checked": "2026-12-10",
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Connector configuration, credentials, installations, tokens and subscriptions stored in US with global replicas; usage events stored in US. Processing may occur in any Vercel region; selectable Connect data residency not supported. Provider and application custody separate.",
+    "notes": "Vendor documents tenant-encrypted credentials; trigger bodies not retained by Connect, but event metadata is. Deleting a connector removes links, installations and tokens from Connect immediately; encrypted configuration retained 40 days, and provider app remains separate. Provider revocation may fail or be unsupported. Export/reconnect/restore and actual settings UNRUN."
+  },
+  "quota": [
+    {
+      "unit": "token requests",
+      "scope": "Vercel Connect Hobby",
+      "amount": 500,
+      "reset": "monthly"
+    },
+    {
+      "unit": "triggers",
+      "scope": "Vercel Connect Hobby",
+      "amount": 1000,
+      "reset": "monthly"
+    }
+  ]
+}

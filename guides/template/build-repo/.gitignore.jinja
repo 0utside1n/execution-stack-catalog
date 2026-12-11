@@ -1,0 +1,23 @@
+# {{ build_name }}: files that must never be committed.
+# The private store ({{ private_store }}) sits outside this repository; these lines are a second line of defence.
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets/
+
+# Data, dumps and backups
+data/
+*.dump
+*.sql.gz
+backups/
+restore-scratch/
+
+# Local tool state
+*.local.*
+.DS_Store
+# ESC guide template 0.2.4. Basis: the source-pattern review keep: guide templates/stack .gitignore (env, secrets, data and dumps kept out of git).

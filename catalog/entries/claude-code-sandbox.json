@@ -1,0 +1,120 @@
+{
+  "format_version": "0.1",
+  "id": "claude-code-sandbox",
+  "name": "Claude Code built-in sandbox",
+  "kind": "product",
+  "layers": [
+    "coding-agent",
+    "sandbox"
+  ],
+  "does": "Optional local Claude Code shell sandbox constrains supported Bash, PowerShell and Monitor commands and children; file/web tools, hooks and MCP servers run outside it. Native Windows shell execution is unsandboxed; WSL2 is supported.",
+  "pieces": [
+    {
+      "piece": "Claude Code Bash sandbox",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "macOS Seatbelt; Linux/WSL2 requires bubblewrap and socat. Off by default; native Windows is not supported. If the sandbox cannot start, Claude Code runs commands unsandboxed unless sandbox.failIfUnavailable is true; with it true, Claude Code refuses to start instead, including on native Windows. Permission policy must still be checked separately."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Anthropic all rights reserved; repository use subject to Commercial Terms of Service; separate runtime has its own licence",
+    "class": "mixed",
+    "notes": "Direct raw parent LICENSE read in full; this is not the separate sandbox-runtime licence or a complete review of service terms."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Parent Claude Code API usage is token-billed; Pro, Max and Ultra subscription usage is included within plan limits. Separate feature fee and exact plan limits not verified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recent v2.1.331 release observed November 2026, within six months of check per ESC maturity definition; parent Claude Code release stream; feature-specific release cadence not independently checked. Not a runtime reliability or adoption claim."
+  },
+  "links": {
+    "official": "https://code.claude.com/docs/en/sandboxing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/sandboxing",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Configure the sandboxed Bash tool",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sandboxing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "The sandbox covers shell commands only.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/data-usage",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Data training policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Claude Code charges by API token consumption.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v2.1.331",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/blob/main/LICENSE.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Use is subject to Anthropic's",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "All rights reserved.",
+        "read": "full"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sandboxing.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "What the sandbox restricts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/settings-reference",
+        "accessed": "2026-12-08 15:29 Pacific",
+        "type": "official-docs",
+        "marker": "sandbox.failIfUnavailable",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-12-08",
+  "notes": "OS shell confinement is not full-session containment or human approval. Fail closed: wherever a deny rule or write boundary is relied on, set sandbox.enabled and sandbox.failIfUnavailable to true. Without failIfUnavailable, a missing or failing sandbox dependency leaves commands running unsandboxed. With it, Claude Code exits at startup if the platform is unsupported or the dependency check fails; if the sandbox passes that check but then fails to initialise, the session runs and refuses each sandboxed command. Vendor docs say a session in an Anthropic-hosted environment can start anyway with a warning and does not enforce sandbox filesystem or network rules. Maintainer tests on WSL2 with Claude Code 2.1.312 and synthetic files, not vendor claims: a permission Edit() deny stopped python3 -c and bash -c writes to a project file only while the sandbox was running; with the sandbox off the same writes succeeded. In one tested write, an Edit() deny alone and sandbox.filesystem.denyWrite alone each blocked it inside the sandbox; this does not show they are independent defences. In one tested configuration a read-denied folder appeared inside the sandbox as a writable tmpfs: the script reported a successful write while the host file stayed unchanged. Check results on the host, not from the command's own report. Ordinary file/web tools, hooks and MCP servers are outside this shell boundary. Do not infer a safe write gate from sandbox enablement.",
+  "falsifiers": [
+    "TESTED (maintainer, WSL2, Claude Code 2.1.312, synthetic files): sandboxed python3 -c and bash -c writes to a denied project file were refused; the same writes succeeded with the sandbox off. A sandboxed write outside configured writable roots succeeding would falsify the documented write boundary.",
+    "TESTED (maintainer, WSL2, Claude Code 2.1.312): with failIfUnavailable true and bubblewrap hidden, Claude Code exited at startup ('sandbox required but unavailable') with no tool call; on native Windows (2.1.302) it refused to start. A session that starts and runs shell commands unsandboxed in that case would falsify the fail-closed claim.",
+    "UNRUN: A shell process accessing a denied synthetic network destination without permitted escalation would falsify the claimed configured boundary. Check tool path and effective policy first."
+  ],
+  "privacy": {
+    "notes": "Shell sandbox is not a full-session security boundary. By default most files are readable and environment variables may be inherited; network goes through domain-policy proxy. Consumer model improvement depends on account setting; commercial terms generally exclude training unless opted in. Retention and exact provider routes remain unverified."
+  },
+  "version": {
+    "latest": "Claude Code v2.1.331 (parent release; no separate sandbox version established)",
+    "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format_version": "0.2",
+  "id": "google-agent-gateway",
+  "name": "Google Agent Gateway (managed runtime routes)",
+  "kind": "service",
+  "layers": [
+    "skills-mcp",
+    "approvals"
+  ],
+  "does": "Managed agent mediation: Agent Runtime supports ingress and egress; Gemini Enterprise supports egress only.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Exact pricing and eligibility not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-managed-overview"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-managed-overview",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Agent-to-Anywhere enforcement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-managed-overview",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Client-to-Agent enforcement",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-agent-identity",
+      "google-agent-registry",
+      "google-model-armor"
+    ]
+  },
+  "notes": "Outbound policy checks identity and destination; unregistered destinations require explicit URL policy, no matching policy denies traffic through the gateway. Content and semantic checks are separately configured. No proof of direct-path coverage.\n\n2026-12-10 factual qualification: For managed Runtime ingress, the documented semantic governance policy is an alternative to Model Armor. Egress policy evaluations are separately configured. These statements concern traffic mediated by the gateway, not direct paths or proof of actual blocking.",
+  "checked": "2026-12-10"
+}

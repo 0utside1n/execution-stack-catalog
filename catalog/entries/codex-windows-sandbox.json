@@ -1,0 +1,133 @@
+{
+  "format_version": "0.1",
+  "id": "codex-windows-sandbox",
+  "name": "Codex Windows sandbox (MXC)",
+  "kind": "product",
+  "layers": [
+    "coding-agent",
+    "sandbox"
+  ],
+  "does": "Native Windows Codex sandbox enforces active filesystem/network permissions for commands and children. MXC requires compatible Windows 11 capabilities; elevated and unelevated are legacy fallbacks. Approval policy is separate.",
+  "pieces": [
+    {
+      "piece": "Codex Windows sandbox",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "MXC requires compatible Windows 11 capabilities: documented introduction at 24H2 build 26100.9278 or 25H2 build 26200.9278. Elevated legacy setup needs administrator approval; unelevated legacy mode has weaker network isolation and no denied read paths. CLI 0.162.0+ documents a compatibility probe; installed behavior untested."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 (Codex CLI repository/package); desktop and hosted service terms not verified",
+    "class": "mixed",
+    "notes": "Raw CLI repository LICENSE and npm package manifest read in full; does not establish licence of every Windows or desktop component."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Parent Codex has ChatGPT plan usage and separate API-key billing. Free/Go desktop availability is subject to rollout; paid plans and credits differ. Sandbox-specific fee and exact quotas not established."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recent 0.172.0 release observed November 2026, within six months of check per ESC maturity definition; parent Codex CLI release stream; separate MXC/desktop cadence not checked. Not a runtime reliability or adoption claim."
+  },
+  "links": {
+    "official": "https://learn.chatgpt.com/docs/windows/windows-sandbox"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/windows/windows-sandbox",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "MXC compatibility",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/windows/windows-sandbox",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Codex supports three Windows sandbox implementations:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openai/codex/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "0.172.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openai/codex/blob/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/codex/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "API-key billing:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openai.com/policies/privacy-policy/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "US privacy policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openai/codex",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "Codex CLI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/codex/customization/memories.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "separate local memory store and controls.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/codex/agent-approvals-security",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Sandbox and approvals",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/main/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "END OF TERMS AND CONDITIONS",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/main/codex-cli/package.json",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "\"license\": \"Apache-2.0\"",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Native sandbox selection is not the approval policy. Compatibility and enterprise policy can affect selection; MXC and elevated deny-read glob handling is based on matches at process start, and MXC child process lifetime has documented limits. Do not assume a sandbox alone covers external tools or data retention.",
+  "falsifiers": [
+    "UNRUN: On a compatible disposable Windows host with MXC enabled and an effective workspace profile, a command writes outside permitted synthetic paths without approval. This contradicts the documented filesystem boundary.",
+    "UNRUN: MXC is explicitly selected and policy permits it on a verified compatible Windows/CLI build but command startup still fails; investigate dependencies and effective policy before rejecting support."
+  ],
+  "privacy": {
+    "notes": "Native sandbox confines commands/children according to effective filesystem and network permissions; MXC uses native process isolation; legacy modes differ. Local Codex clients use a separate optional local memory store. Sandbox confinement does not establish remote data retention, training or credential access policies; generic US policy does not cover all enterprise/API content."
+  },
+  "version": {
+    "latest": "Codex CLI 0.172.0 (repository latest; MXC component/desktop version not separately established)",
+    "source": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format_version": "0.1",
+  "id": "pineforge-engine",
+  "name": "PineForge engine",
+  "kind": "library",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "C++ backtest engine with a C ABI that runs Pine Script v6 strategies (via a separate transpiler) and aims to match TradingView's strategy tester trade for trade; the user supplies price bars; includes an MCP server.",
+  "pieces": [
+    {
+      "piece": "Engine library",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Built locally; bindings for C, Python and Rust shown in the README."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Stated in the README; licence file not read in full."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "A hosted MCP option exists; its terms not checked."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Version 0.x; parity figures are self-reported by the project."
+  },
+  "links": {
+    "official": "https://github.com/pineforge-4pass/pineforge-engine",
+    "repo": "https://github.com/pineforge-4pass/pineforge-engine"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/pineforge-4pass/pineforge-engine",
+        "accessed": "2026-12-05 14:45 Pacific",
+        "type": "official-repo",
+        "marker": "Open-source C++17 engine for backtesting and forward execution",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-05"
+}

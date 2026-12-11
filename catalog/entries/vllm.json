@@ -1,0 +1,98 @@
+{
+  "format_version": "0.1",
+  "id": "vllm",
+  "name": "vLLM",
+  "kind": "library",
+  "layers": [
+    "model-access"
+  ],
+  "does": "LLM inference and serving library with continuous batching and memory-management optimizations, an OpenAI-compatible server, and support for multiple accelerator and CPU backends.",
+  "pieces": [
+    {
+      "piece": "Inference engine and API server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root code license; weights, plugins and dependencies separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Code license without royalties; hardware, storage, power and provider rental costs separate."
+  },
+  "links": {
+    "official": "https://github.com/vllm-project/vllm",
+    "docs": "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
+    "repo": "https://github.com/vllm-project/vllm"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest non-prerelease returned v0.34.0, published 2026-11-16; within six months. Activity is not support or quality."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/main/README.md",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "OpenAI-compatible API server",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/main/LICENSE",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.vllm.ai/en/latest/getting_started/installation/",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Hardware Plugins",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/vllm-project/vllm/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "v0.34.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Engine/server runs on selected compute host.",
+    "notes": "Model/kernel downloads, logging, telemetry, and authentication need separate configuration and verification. No claim of fully offline operation."
+  },
+  "falsifiers": [
+    "Deferred: chosen model/backend or OS fails documented compatibility.",
+    "Deferred: serving endpoint fails intended API features or measured memory/throughput constraints.",
+    "Deferred: local model serving emits unexpected network traffic."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Quickstart prerequisites excerpt-only: Linux, Python 3.11–3.14; separate Apple Silicon plugin. Exact backend compatibility, installed version, model licenses and hardware requirements not verified; not a claim that a small desktop GPU is sufficient.",
+  "version": {
+    "latest": "v0.34.0",
+    "released": "2026-11-16",
+    "source": "https://api.github.com/repos/vllm-project/vllm/releases/latest"
+  }
+}

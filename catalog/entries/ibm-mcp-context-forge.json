@@ -1,0 +1,89 @@
+{
+  "format_version": "0.1",
+  "id": "ibm-mcp-context-forge",
+  "name": "IBM ContextForge",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Self-hostable registry and proxy that federates MCP and A2A servers and adapts REST/gRPC APIs, with documented discovery, authentication and observability.",
+  "pieces": [
+    {
+      "piece": "ContextForge gateway",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python/PyPI or Docker/Compose on a suitable host."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed suitable server/container host; Kubernetes deployment also documented. Exact host compatibility and cost unverified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root license at v1.1.2; dependency and container image rights not separately audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Self-hosted software; compute, storage and supporting services may incur costs."
+  },
+  "version": {
+    "latest": "v1.1.2",
+    "released": "2026-11-25",
+    "source": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.2"
+  },
+  "links": {
+    "official": "https://github.com/IBM/mcp-context-forge",
+    "repo": "https://github.com/IBM/mcp-context-forge"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official latest release v1.1.2 dated 2026-11-25, checked 2026-12-04."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/IBM/mcp-context-forge/blob/v1.1.2/README.md",
+        "accessed": "2026-12-04 23:49 Pacific",
+        "type": "official-repo",
+        "marker": "Quick Start - PyPI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/IBM/mcp-context-forge/blob/v1.1.2/README.md",
+        "accessed": "2026-12-04 23:49 Pacific",
+        "type": "official-repo",
+        "marker": "ghcr.io/ibm/mcp-context-forge:latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/IBM/mcp-context-forge/blob/v1.1.2/LICENSE",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/IBM/mcp-context-forge/blob/v1.1.2/SECURITY.md",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "not a standalone product",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/IBM/mcp-context-forge/releases/latest",
+        "accessed": "2026-12-04 23:49 Pacific",
+        "type": "official-release",
+        "marker": "v1.1.2",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-04",
+  "notes": "PyPI package mcp-contextforge-gateway; documented container ghcr.io/ibm/mcp-context-forge. Source tag is not an image digest. Security documentation says this is not a standalone product; secure configuration and independent effect authorization require separate verification. No runtime, image, entitlement, or deployment tested."
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "pysystemtrade",
+  "name": "pysystemtrade",
+  "kind": "product",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Backtest and live trading for diversified futures systems.",
+  "pieces": [
+    {
+      "piece": "pysystemtrade",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained; 3567 stars, last push 2026-10-16 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/robcarver17/pysystemtrade"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/robcarver17/pysystemtrade",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "The only serious open futures framework with roll handling built in. Trade-off: Opinionated; IB-only for live; needs MongoDB + Parquet; steep learning curve; GPL. Version: 1.8.3 Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

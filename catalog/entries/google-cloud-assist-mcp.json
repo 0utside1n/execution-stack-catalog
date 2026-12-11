@@ -1,0 +1,75 @@
+{
+  "format_version": "0.2",
+  "id": "google-cloud-assist-mcp",
+  "name": "Gemini Cloud Assist remote MCP",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Remote MCP access to Google Cloud assistance and diagnostic tools, including ask_cloud_assist.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Exact pricing and eligibility not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/cloud-assist/reference/mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/cloud-assist/reference/mcp",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "ask_cloud_assist",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/mcp/supported-products",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Supported products",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/mcp/supported-products",
+        "accessed": "2026-12-10 00:00 Pacific",
+        "type": "official-docs",
+        "marker": "Gemini Cloud Assist (Preview)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/cloud-assist/reference/mcp",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "private preview",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-cloud-remote-mcp"
+    ]
+  },
+  "notes": "Distinct from Gemini model inference and legacy investigation REST. Private Preview; access requested through a Google Cloud account manager. The ask_cloud_assist tool documents a consent workflow for resource-changing commands and a contextId for continuation; omit it for a new task. Actual consent enforcement, context isolation, eligibility, scope and price are unverified.",
+  "checked": "2026-12-10"
+}

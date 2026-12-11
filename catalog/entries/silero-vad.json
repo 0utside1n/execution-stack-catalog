@@ -1,0 +1,75 @@
+{
+  "format_version": "0.1",
+  "id": "silero-vad",
+  "name": "Silero VAD",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Detects the parts of an audio stream that contain speech, with local PyTorch or ONNX inference. It does not transcribe or identify speakers.",
+  "pieces": [
+    {
+      "piece": "Speech activity detector and runtime",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python 3.8+, torch 1.12 or newer, 1 GB+ RAM; ONNX runtime optional. Sample rates 8000 and 16000 Hz."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "LICENSE file read in full. A README badge's alt text names a different licence, but its link and the LICENSE file say MIT."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No licence fee; compute and dependencies separate."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "No dated release read; the branch version is not release evidence."
+  },
+  "links": {
+    "official": "https://github.com/snakers4/silero-vad",
+    "repo": "https://github.com/snakers4/silero-vad"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local audio processing on the host that runs it.",
+    "notes": "The publisher states no telemetry, keys or registration; not verified by a network test. The surrounding pipeline and its logs are separate."
+  },
+  "falsifiers": [
+    "UNRUN: with non-sensitive speech, silence and noise samples, false activations or missed speech challenge suitability.",
+    "UNRUN: check outbound traffic with the model present."
+  ],
+  "notes": "Only 8 kHz and 16 kHz are documented. Pipecat docs list Silero VAD as a built-in analyzer. No rented-server (vps) mode is listed because no official page states one.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/README.md",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "zero strings attached - no telemetry, no keys, no registration"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE",
+        "accessed": "2026-12-02 13:31 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "MIT License"
+      },
+      {
+        "url": "https://docs.pipecat.ai/api-reference/server/utilities/audio/silero-vad-analyzer",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Silero VAD ONNX model to detect speech in audio streams"
+      }
+    ]
+  },
+  "checked": "2026-12-02"
+}

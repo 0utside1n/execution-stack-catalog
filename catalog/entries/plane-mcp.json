@@ -1,0 +1,171 @@
+{
+  "format_version": "0.1",
+  "id": "plane-mcp",
+  "name": "Plane MCP",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "task-graph"
+  ],
+  "does": "MCP server for Plane work-management actions, available as a hosted endpoint, local stdio process or self-hosted HTTP service.",
+  "pieces": [
+    {
+      "piece": "Hosted MCP endpoint",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Plane Cloud; OAuth or PAT endpoint."
+        }
+      ]
+    },
+    {
+      "piece": "Self-hosted stdio MCP process",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Release v0.3.7 requires Python >=3.11 (older guide described 3.10+); uv, Plane personal access token and workspace slug per setup docs; optional API base URL defaults to Plane Cloud."
+        }
+      ]
+    },
+    {
+      "piece": "Self-hosted HTTP MCP server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Standalone Docker Compose or integrated Commercial Edition deployment; public HTTPS URL for OAuth callbacks."
+        },
+        {
+          "mode": "vps",
+          "notes": "Standalone Compose or Helm, or Commercial Edition integrated deployment; self-managed server host inferred from documented single-host deployment."
+        }
+      ]
+    },
+    {
+      "piece": "OAuth token store",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local Redis/Valkey or in-memory fallback; persistent store optional depending on deployment."
+        },
+        {
+          "mode": "vps",
+          "notes": "Bundled or external Redis/Valkey for self-managed HTTP deployment; location follows operator configuration."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root repository MIT license text read in full; redistribution requires retaining copyright and permission notices in copies or substantial portions. Separate dependencies, edition and hosted terms not verified."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "MCP server itself free per docs G05; Plane role/plan controls actions. Cloud pricing page shows Free (12 users), Pro calculator $6/seat/month equivalent annual cost, Business plan, Enterprise quote; currency code and toggled monthly/self-hosted rates unverified. New Cloud workspace gets 14-day Business trial without payment details; Pro/Business include 5 guests per paid seat per billing docs. Underlying paid subscription and hosting separate.",
+    "self_host_cost_note": "Plane Community Edition local stdio with PAT; Commercial Edition OAuth self-hosting separate; exact plan and infrastructure amounts not fully verified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease GitHub release v0.3.7 published 2026-11-24; repository activity beyond release not fully audited."
+  },
+  "links": {
+    "official": "https://developers.plane.so/dev-tools/mcp-server",
+    "repo": "https://github.com/makeplane/plane-mcp-server",
+    "docs": "https://developers.plane.so/dev-tools/mcp-server",
+    "pricing": "https://plane.so/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.plane.so/dev-tools/mcp-server",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Hosted or self-hosted",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.plane.so/dev-tools/mcp-server",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-docs",
+        "marker": "Version 0.3.3 exposes 30 tools",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.plane.so/dev-tools/mcp-server",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Permissions and sessions",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.plane.so/dev-tools/mcp-server-self-host",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/makeplane/plane-mcp-server/main/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/makeplane/plane-mcp-server/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "full"
+      },
+      {
+        "url": "https://plane.so/pricing",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Start free,    upgrade comfortably",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/makeplane/plane-mcp-server/v0.3.7/pyproject.toml",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "requires-python = \">=3.11\"",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.plane.so/workspaces-and-users/billing-and-plans",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Free trial for new workspaces",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Documented v0.3.3 exposes 30 tools and 207 actions. Acts as signed-in user; tool annotations do not enforce permissions.",
+  "relations": {
+    "connects_to": [
+      "plane"
+    ]
+  },
+  "falsifiers": [
+    "Local stdio default does not target Plane Cloud API in the matching version.",
+    "Guest can perform an operation denied by Plane project/workspace role.",
+    "Hosted OAuth tokens are not stored as documented.",
+    "A distinct vendor read-only endpoint exists or readOnlyHint is server-side enforcement.",
+    "Matching Community Edition supports the documented OAuth registration and HTTP transport without a separate supported edition.",
+    "A granular-only OAuth scope is accepted for the documented workspace-wide MCP flow.",
+    "Integrated Commercial Compose logs payloads by default despite the documented LOG_PAYLOADS setting."
+  ],
+  "privacy": {
+    "data_location": "Hosted MCP proxies to Plane Cloud API. Local stdio defaults to the cloud API unless configured for a self-hosted Plane instance.",
+    "self_hostable": true,
+    "notes": "OAuth requests read/write and is workspace-bound. Hosted OAuth tokens stored server-side in Redis/Valkey; self-hosted without Redis falls back to memory. Logs include tool/action/status/timing, opaque user ID and workspace slug; display names opt-in. Plane roles enforced per docs; no separate read-only endpoint; client allowlist and tool hints are not equivalent to server authorization. Retention and hosted terms not verified. Self-hosted HTTP requires a Plane OAuth application with workspace-wide read and write; granular-only scopes are rejected. Community Edition lacks OAuth app registration; docs direct it to local stdio with a personal token. Integrated Commercial Compose defaults payload logging off; enabling it includes work-item contents. Persistent Redis/Valkey token storage can be bundled or external; in-memory fallback loses tokens on restart. No hosted retention or runtime verification."
+  },
+  "version": {
+    "latest": "v0.3.7",
+    "released": "2026-11-24",
+    "source": "https://github.com/makeplane/plane-mcp-server/releases/tag/v0.3.7"
+  }
+}

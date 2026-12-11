@@ -1,0 +1,116 @@
+{
+  "format_version": "0.1",
+  "id": "obsidian",
+  "name": "Obsidian",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Note-taking app that keeps plain Markdown files on your own device, with links, graph view and Bases; optional paid Sync and Publish.",
+  "pieces": [
+    {
+      "piece": "Obsidian app",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Desktop and mobile apps; files stay local."
+        }
+      ]
+    },
+    {
+      "piece": "Obsidian Sync",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "End-to-end encrypted sync and version history."
+        }
+      ]
+    },
+    {
+      "piece": "Obsidian Publish",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Obsidian Terms of Service (proprietary access licence)",
+    "class": "proprietary-free",
+    "notes": "Commercial licence optional per pricing; terms grant non-transferable, non-exclusive access. Complete terms not read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "App free without limits; no sign-up. Commercial licence optional.",
+    "paid_from": "Sync USD 4/user/month annually; Publish USD 8/site/month annually; optional commercial licence USD 50/user/year.",
+    "limits": "Catalyst USD 25 one-time. Monthly rates not returned in this read; inherited $5/$10 rates not reconfirmed."
+  },
+  "version": {
+    "latest": "v1.13.8",
+    "released": "2026-08-20",
+    "source": "https://github.com/obsidianmd/obsidian-releases/releases"
+  },
+  "links": {
+    "official": "https://obsidian.md/",
+    "pricing": "https://obsidian.md/pricing"
+  },
+  "relations": {
+    "connects_to": [
+      "github-free",
+      "google-drive"
+    ],
+    "overlaps": []
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Vault layout; plugins need their own trust review; an MCP or CLI route is needed for assistants to reach notes."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release 2026-08."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://obsidian.md/pricing",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-pricing",
+        "marker": "Free without limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/obsidianmd/obsidian-releases/releases",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-release",
+        "marker": "v1.13.8",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://obsidian.md/pricing",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-pricing",
+        "marker": "Free without limits.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://obsidian.md/terms",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "non-transferable, non-exclusive, worldwide right",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Local device for notes; optional vendor Sync stores encrypted data.",
+    "self_hostable": true,
+    "notes": "Self-hostable here denotes local app/data, not a first-party self-hosted Sync or Publish server. Pricing claims no app telemetry and AES-256 end-to-end encryption for Sync."
+  },
+  "falsifiers": [
+    "Proposed check: using app locally requires an account.",
+    "Proposed check: vault data or Sync plaintext is transmitted contrary to stated privacy scope."
+  ],
+  "checked": "2026-11-24"
+}

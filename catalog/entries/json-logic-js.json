@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "json-logic-js",
+  "name": "json-logic-js",
+  "kind": "library",
+  "layers": [
+    "approvals",
+    "task-graph"
+  ],
+  "does": "Small JavaScript interpreter for JsonLogic: conditions written as JSON (and, or, not, comparisons) evaluated against data.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "free-serverless",
+          "notes": "Bundled into a Cloudflare Worker; Workers compatibility not tested (Hub E1 gate UNRUN)."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "2.0.5",
+    "source": "https://registry.npmjs.org/json-logic-js"
+  },
+  "links": {
+    "official": "https://jsonlogic.com/",
+    "repo": "https://github.com/jwadhams/json-logic-js"
+  },
+  "relations": {
+    "overlaps": [
+      "jsonrules"
+    ]
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "2.0.5; npm metadata last modified 2024-07-09."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/json-logic-js",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "2.0.5",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Boolean logic only; the Hub research notes it is not enough on its own for four-valued evidence rules.",
+  "checked": "2026-12-06"
+}

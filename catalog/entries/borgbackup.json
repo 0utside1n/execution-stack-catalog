@@ -1,0 +1,147 @@
+{
+  "format_version": "0.1",
+  "id": "borgbackup",
+  "name": "BorgBackup",
+  "kind": "product",
+  "layers": [
+    "backup"
+  ],
+  "does": "Deduplicating file archives with optional compression and authenticated encryption; local or SSH-accessible repositories.",
+  "pieces": [
+    {
+      "piece": "Borg backup client",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Backup repository (archive chunks and metadata)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "BSD 3-Clause",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Remote storage/support separate."
+  },
+  "links": {
+    "official": "https://www.borgbackup.org/",
+    "docs": "https://borgbackup.readthedocs.io/en/stable/index.html"
+  },
+  "privacy": {
+    "data_location": "Chosen repository; client-side encryption when configured.",
+    "self_hostable": true
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Select encryption, keep recovery material separately, verify append-only retention and restore."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official homepage stable release 2026-07-19."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://www.borgbackup.org/",
+        "marker": "Get Borg. Choose your series.",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://borgbackup.readthedocs.io/en/stable/index.html",
+        "marker": "What is BorgBackup?",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://borgbackup.readthedocs.io/en/stable/usage/serve.html",
+        "marker": "only allow appending to repository segment files",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://borgbackup.readthedocs.io/en/stable/usage/serve.html",
+        "marker": "only allow appending to repository segment files",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:40 Pacific"
+      },
+      {
+        "url": "https://www.borgbackup.org/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Backups with deduplication, compression and authenticated encryption.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://borgbackup.readthedocs.io/en/stable/usage/serve.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "only allow appending to repository segment files.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/borgbackup/borg/master/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "Redistribution and use in source and binary forms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/borgbackup/borg/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "Release 1.4.5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://borgbackup.readthedocs.io/en/stable/index.html",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "What is BorgBackup?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://borgbackup.readthedocs.io/en/stable/usage/serve.html",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "only allow appending to repository segment files",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "1.4.5 (stable series)",
+    "released": "2026-07-19",
+    "source": "https://www.borgbackup.org/"
+  },
+  "falsifiers": [
+    "Stable series or documented encryption/repository modes change."
+  ],
+  "notes": "Borg 1.4.5 docs explicitly say append-only affects low-level segment files; delete/prune and reads can still be allowed. Do not equate append-only with denying logical deletion or guaranteeing recovery. Test retention and restoration independently.\n\nPreserve version 1.4.5 documentation distinction: append-only protects repository segment files, not logical delete/prune or restore availability. GitHub UTC publication differs from changelog date; do not infer a contradiction."
+}

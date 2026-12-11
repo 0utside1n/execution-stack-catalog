@@ -1,0 +1,105 @@
+{
+  "format_version": "0.1",
+  "id": "openfga",
+  "name": "OpenFGA",
+  "kind": "product",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Relationship-based authorization server that answers whether a principal has access to an object. The application that calls it must enforce the decision.",
+  "pieces": [
+    {
+      "piece": "OpenFGA authorization server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker, Docker Compose, Homebrew, precompiled binary or build from source; HTTP and gRPC APIs; can also be embedded as a Go library."
+        }
+      ]
+    },
+    {
+      "piece": "Policy and relationship data store",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "PostgreSQL 14+, MySQL 8 or SQLite (beta); the in-memory default is for development only and loses data when the service stops."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "NOTICE file not checked."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; compute, database and any managed offering costs are separate and unknown."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v1.23.0 published 2026-11-20 (release page read as excerpt only). README says Auth0 FGA has used it in production since December 2021."
+  },
+  "version": {
+    "latest": "v1.23.0",
+    "released": "2026-11-20",
+    "source": "https://github.com/openfga/openfga/releases/tag/v1.23.0"
+  },
+  "links": {
+    "official": "https://openfga.dev/",
+    "docs": "https://openfga.dev/docs/fga",
+    "repo": "https://github.com/openfga/openfga"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Relationship tuples and authorization models sit in the selected data store; check requests and decisions pass through the server.",
+    "notes": "The in-memory store is ephemeral. Logging, network traffic, authentication setup, retention and any hosted terms were not verified. Docs recommend authentication, TLS and disabling the Playground in production."
+  },
+  "falsifiers": [
+    "A catalog entry under another id already covers this product.",
+    "A caller ignores a denial, or an ephemeral store is used where durable data is claimed."
+  ],
+  "notes": "Docs also list Helm charts for Kubernetes and SDKs for Java, .NET, JavaScript, Go and Python. No rented-server (vps) mode is listed because no page read states one. Catalog alias search (openfga, zanzibar, rebac) found no existing entry.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/openfga/openfga/main/README.md",
+        "accessed": "2026-12-02 13:28 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "Supported storage: PostgreSQL 14+, MySQL 8, SQLite (beta)"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openfga/openfga/main/LICENSE",
+        "accessed": "2026-12-02 13:28 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "Version 2.0, January 2004"
+      },
+      {
+        "url": "https://openfga.dev/docs/fga",
+        "accessed": "2026-12-02 13:28 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Support for being run as a library"
+      },
+      {
+        "url": "https://openfga.dev/docs/best-practices/running-in-production",
+        "accessed": "2026-12-02 13:28 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Disable the Playground"
+      },
+      {
+        "url": "https://github.com/openfga/openfga/releases/tag/v1.23.0",
+        "accessed": "2026-12-02 13:28 Pacific",
+        "type": "official-release",
+        "read": "excerpt-only",
+        "marker": "Release v1.23.0"
+      }
+    ]
+  },
+  "checked": "2026-12-02"
+}

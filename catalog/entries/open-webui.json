@@ -1,0 +1,197 @@
+{
+  "format_version": "0.1",
+  "id": "open-webui",
+  "name": "Open WebUI",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "skills-mcp"
+  ],
+  "does": "Self-hosted web chat interface for many models, with native MCP tool support.",
+  "pieces": [
+    {
+      "piece": "Open WebUI server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker or Python."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Persistent app data (default SQLite and local files; optional PostgreSQL/object storage)",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Persist application data across updates; default local DB/files."
+        },
+        {
+          "mode": "vps",
+          "notes": "Persist application data; supported external PostgreSQL and object storage configurations depend on deployment/image."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Open WebUI License",
+    "class": "source-available",
+    "notes": "BSD-3-Clause through v0.6.5; main license from v0.6.6 restricts branding changes except <=50 direct end users over rolling 30 days, specific prior written permission, or explicit enterprise license permission. Vendor docs say not OSI-approved. Separate Tether/Terminals enterprise entitlements apply for specified production uses; v0.13.4 raw LICENSE confirms the core clause. Separate feature-specific terms remain to be checked."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Core free to self-host as-is within license terms; hosting/model charges separate.",
+    "paid_from": "Enterprise license exists; price not checked.",
+    "limits": "Terminals production use and Tether commercial/organizational production use require appropriate enterprise entitlement per vendor enterprise page; do not infer all core features require enterprise."
+  },
+  "version": {
+    "latest": "v0.13.4",
+    "source": "https://github.com/open-webui/open-webui/releases/tag/v0.13.4",
+    "released": "2026-11-17"
+  },
+  "links": {
+    "official": "https://openwebui.com/",
+    "docs": "https://docs.openwebui.com/",
+    "repo": "https://github.com/open-webui/open-webui"
+  },
+  "relations": {
+    "overlaps": [
+      "typingmind",
+      "openclaw"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Hosting, sign-in, database, backups, upgrades and model API keys are yours. Skills: lazy loading (ENABLE_SKILL_LAZY_LOADING) is off by default; without the skill tools, selected, mentioned and model skills go into the system prompt on every message, and model skills even when switched off in the chat. Preserve the data volume/database and uploads; verify a recoverable backup before updates. Default SQLite/local files; optional PostgreSQL and object storage. The community backup tutorial warns that a single live SQLite DB file export may miss WAL writes; do not treat this as a tested recovery method."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v0.13.4 published 2026-11-17 per tagged GitHub release API."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/open-webui/open-webui/blob/main/LICENSE",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-repo",
+        "marker": "Open WebUI License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/license/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "not OSI-approved",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/open-webui/open-webui/releases",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-release",
+        "marker": "v0.13.3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/features/workspace/skills/",
+        "accessed": "2026-11-23 14:09 Pacific",
+        "type": "official-docs",
+        "marker": "Loading selected skills on demand",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/license/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "marker": "50 or fewer users",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/license",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "50 or fewer users in a 30-day period",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/getting-started/advanced-topics/hardening",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Offline mode governs the connections Open WebUI makes on its own behalf.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/open-webui/open-webui/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "Direct connections move to Tether.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/open-webui/open-webui/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Open WebUI License",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.openwebui.com/enterprise",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Open WebUI is free to use, but building",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/features/workspace/skills",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Lazy loading requires function calling",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/open-webui/open-webui/v0.13.4/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Open WebUI License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/open-webui/open-webui/releases/tags/v0.13.4",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "2026-11-17T14:46:26Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/tutorials/maintenance/backups",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Ensuring data persistence",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openwebui.com/getting-started/quick-start/",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "The default SQLite database and local file storage work as usual.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted server controlled by operator. Offline mode governs own outbound connections, not configured external model APIs, OAuth, search, tools or object storage. Tether release notes describe keeping model/server addresses, commands and keys on computer; deployment-specific flows and retention unverified.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Licence changes again.",
+    "MCP support removed or renamed.",
+    "Lazy loading becomes the default.",
+    "UNRUN: A fresh disposable setup loses chats/settings on restart with the documented persistent volume or fails a synthetic restore; verify data configuration and backup behavior.",
+    "UNRUN: Direct-connection migration loses access or uses different routes than documented; validate exact Tether/Terminals entitlement and data paths."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Vendor documentation describes branding restrictions from v0.6.6 and a limited exception for up to 50 users in 30 days. Releases through v0.6.5 used BSD-3-Clause. Verify exact release and use case. v0.13.4 release notes describe moving direct connections to Tether (0.1.14+; MCP 0.1.16+). Confirm actual feature licensing and migration before adoption; no runtime test."
+}

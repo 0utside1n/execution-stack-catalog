@@ -1,0 +1,34 @@
+name: checks-only
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ordinary-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify checked commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Format check
+        run: python3 checks/esc_check.py
+      - name: Guide tests
+        run: python3 checks/test_guide_checks.py
+      - name: Asset tests
+        run: python3 checks/test_asset_checks.py
+      - name: Synthetic scrub tests
+        run: python3 checks/test_scrub_check.py

@@ -1,0 +1,132 @@
+{
+  "format_version": "0.1",
+  "id": "acp-typescript-sdk",
+  "name": "Agent Client Protocol TypeScript SDK",
+  "kind": "library",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "TypeScript SDK for ACP editor/client and coding-agent integrations. Stable ACP v1 is the default; v2 is experimental Preview, and unstable capabilities require negotiation.",
+  "pieces": [
+    {
+      "piece": "Agent Client Protocol TypeScript SDK",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Release-linked source LICENSE confirms Apache-2.0: redistribution requires license copy, modification notices, applicable attribution and NOTICE handling; patent grant has litigation termination. No trademark permission beyond stated exception. Dependency and bundled binary rights separate. Version-specific published LICENSE text served by npm CDN mirror was fully read via Exa; metadata also identifies /LICENSE. No archive hash verification, transitive dependency or binary notice audit."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Covered downloadable open-source software has no license fee; not a free hosted service or model entitlement. Runtime, integration, tool/API and infrastructure charges depend on deployment. No particular cloud free tier or vendor-hosted service price inferred."
+  },
+  "links": {
+    "official": "https://github.com/agentclientprotocol/typescript-sdk"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Exact GitHub tag v2.12.0 non-draft/non-prerelease, published 2026-11-24T15:17:54Z; npm latest publication timestamp(s) 2026-11-24T15:20:41.767Z. Activity within six months; not production maturity."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/agentclientprotocol/typescript-sdk",
+        "accessed": "2026-11-23 13:27 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agentclientprotocol/typescript-sdk/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "Choose a protocol entrypoint",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agentclientprotocol/typescript-sdk/main/package.json",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"2.12.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@agentclientprotocol%2Fsdk/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "@agentclientprotocol/sdk@2.12.0",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agentclientprotocol/typescript-sdk/6b84c6da9430a1e4aba9c87c0b45f8b43a6aea9a/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/agentclientprotocol/typescript-sdk/releases/latest",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-release",
+        "marker": "v2.12.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/agentclientprotocol/typescript-sdk/releases/tags/v2.12.0",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-release",
+        "marker": "v2.12.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@agentclientprotocol%2Fsdk",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "2026-11-24T15:20:41.767Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@agentclientprotocol/sdk@2.12.0/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "lead",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@agentclientprotocol/sdk@2.12.0/?meta",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "lead",
+        "marker": "/LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@agentclientprotocol/sdk@2.12.0/LICENSE",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "lead",
+        "marker": "Apache License",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Published npm @agentclientprotocol/sdk 2.12.0 matches the main manifest, not evidence that ACP v2 is stable. Zod peer dependency; MCP server SDK is optional. Host integrations, host-specific pricing and retention remain unverified. Exact release record: Adds cancellation signaling to the MCP bridge attribution resolver. Npm published UTC: 2026-11-24T15:20:41.767Z.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Default export no longer targets ACP v1, v2 exits preview, or npm latest changes.",
+    "Package peer dependency or licence metadata changes.",
+    "Exact tagged release, registry publication metadata or mirrored package license differs; rerun source verification."
+  ],
+  "privacy": {
+    "notes": "Library runs in integrating client/agent; no standalone hosted-service or retention guarantee. Experimental HTTP/WS and MCP adapters exist; data/credential routes depend on host and transport."
+  },
+  "version": {
+    "latest": "2.12.0",
+    "source": "https://registry.npmjs.org/@agentclientprotocol%2Fsdk",
+    "released": "2026-11-24"
+  }
+}

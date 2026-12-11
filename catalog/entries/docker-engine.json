@@ -1,0 +1,287 @@
+{
+  "format_version": "0.1",
+  "id": "docker-engine",
+  "name": "Docker Engine and Docker Desktop",
+  "kind": "product",
+  "layers": [
+    "container-runtime"
+  ],
+  "does": "Runs containers. Engine is open source (Moby) and runs on Linux servers; Docker Desktop packages it for Windows and Mac.",
+  "pieces": [
+    {
+      "piece": "Docker Engine + Compose plugin",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Ubuntu apt repository option; Docker published traffic can bypass ufw on Linux."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Inside WSL without Desktop."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Docker Desktop",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Windows/macOS Desktop; automatic startup at computer sign-in is configurable and documented disabled by default; actual startup/availability not tested."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Engine: Apache-2.0; Desktop: Docker Subscription Service Agreement",
+    "class": "mixed",
+    "notes": "Desktop is free for personal use, education, non-commercial open source and small businesses (under 250 employees and under USD 10 million revenue). Agreement dated 2026-08-26 states both commercial thresholds and paid Services subscription for government entities. Selected provisions read, not entire agreement or individual eligibility determination."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Standalone Engine open source without Desktop subscription; Personal plan $0 subject to Desktop eligibility terms.",
+    "paid_from": "Pro USD 9 per user/month billed annually; USD 11 monthly (direct Docker billing documentation states USD).",
+    "self_host_cost_note": "Host compute/storage, registry limits or fees, and backups separate."
+  },
+  "version": {
+    "latest": "Engine 29.10.0",
+    "released": "2026-11-16",
+    "source": "https://docs.docker.com/engine/release-notes/"
+  },
+  "links": {
+    "official": "https://docs.docker.com/engine/",
+    "repo": "https://github.com/moby/moby",
+    "docs": "https://docs.docker.com/",
+    "pricing": "https://www.docker.com/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "portainer-ce",
+      "cadvisor",
+      "diun"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Bind published ports to localhost or the tailnet address; log rotation; no socket access for apps."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Engine 29.10.0 on 2026-11-16 (v0.1 receipt); Desktop 4.100.1 dated 2026-11-23 (v0.2 excerpt; phased rollout)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/moby/moby/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/subscription/desktop-license/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-docs",
+        "marker": "Small businesses (fewer than 250 employees",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/release-notes/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "29.10.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.docker.com/pricing/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "always free for personal use",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "marker": "Docker Desktop license agreement",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.docker.com/subscription/desktop-license/",
+        "marker": "Docker Desktop license agreement",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/moby/moby/master/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/subscription/desktop-license/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Desktop license agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Desktop license agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/release-notes/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "29.10.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.docker.com/pricing/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-pricing",
+        "marker": "Personal",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Engine",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/security/rootless/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Rootless mode",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/security/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Docker daemon attack surface",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/storage/volumes/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "A volume's lifecycle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/storage/bind-mounts/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Considerations and constraints",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.docker.com/legal/docker-subscription-service-agreement/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Last updated on August 26, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/release-notes/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-release",
+        "marker": "4.100.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/settings-and-maintenance/settings/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Send usage statistics",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/troubleshoot-and-support/faqs/general/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Can I use Docker Desktop offline?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/backup-and-restore/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "How to back up and restore your Docker Desktop data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/install/ubuntu/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Install Docker Engine on Ubuntu",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Docker and ufw",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Docker subscriptions and billing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.docker.com/legal/privacy/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Privacy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/features/wsl/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Desktop WSL 2 backend on Windows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/manage/payment-method/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "All charges are in United States dollars (USD).",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.docker.com/pricing/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-pricing",
+        "marker": "Price per user per month (annual plan)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Workload state can be on own computer/server or Desktop VM, in volumes, bind mounts and writable layers; remote registries and services are separate custody boundaries. Telemetry and actual mounts not checked.",
+    "self_hostable": true,
+    "notes": "Desktop usage statistics documented enabled by default; vendor privacy policy describes US/other-country processing. Exact telemetry fields, retention and configured state not verified. Standalone Engine and remote services must be assessed separately."
+  },
+  "falsifiers": [
+    "Desktop licence page changes free-use thresholds.",
+    "Engine release or pricing listing changes.",
+    "A chosen configuration exposes host/socket or remote custody contrary to assumed boundary.",
+    "Desktop startup or usage statistics default changes; billing currency/plan changes."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Standalone Engine is Apache-2.0; Desktop has separate subscription terms. Rootless mode constrains daemon and container authority to the launching user namespace, not zero host access. Rootful daemon/socket control must be treated as privileged. Docker Desktop is a host app with Linux VM/host sharing boundaries. Engine release is distinct from Desktop, Compose and embedded component releases. Desktop release notes show 4.100.1 (2026-11-23), separate from Engine. Desktop settings document usage statistics enabled by default, sending diagnostic, crash and usage data; actual telemetry/retention unverified. Desktop startup at sign-in is configurable, not a universal Windows container startup rule."
+}

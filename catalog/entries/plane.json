@@ -1,0 +1,111 @@
+{
+  "format_version": "0.1",
+  "id": "plane",
+  "name": "Plane Community and Cloud",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Project management with work items, cycles, modules and views; offered as a cloud service or self-hosted deployment.",
+  "pieces": [
+    {
+      "piece": "Plane self-hosted server",
+      "modes": [
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Plane Cloud",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GNU Affero General Public License v3",
+    "class": "osi-open-source",
+    "notes": "Source code only; hosted terms and dependencies separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Free plan lists up to 12 users; projects, work items, cycles, modules and views.",
+    "limits": "Pro lists $6/user/month annual or $8 monthly; currency not established. Cloud Pro AI credits are issued monthly; Enterprise advertises workflow approvals and audit logs.",
+    "self_host_cost_note": "Self-host infrastructure and administration separate; edition and terms need verification."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-11-23 (c72e9d48a7de). Within six months."
+  },
+  "links": {
+    "official": "https://github.com/makeplane/plane/blob/preview/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/makeplane/plane/blob/preview/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Self-host Plane",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/makeplane/plane/blob/preview/LICENSE.txt",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://plane.so/pricing",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-pricing",
+        "marker": "Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/makeplane/plane/branches/preview",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "c72e9d48a7de",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://plane.so/pricing",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-pricing",
+        "marker": "12 users",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/makeplane/plane/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"v1.5.0\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "LICENSE.txt resolves earlier missing-file check. Community AGPL v3; hosted and enterprise terms separate.",
+  "falsifiers": [
+    "Proposed check: documented Free user cap or included features differ in a selected workspace.",
+    "Proposed check: workflow approval transitions can be bypassed under the intended role configuration."
+  ],
+  "privacy": {
+    "data_location": "Vendor cloud or own infrastructure, depending on deployment.",
+    "self_hostable": true,
+    "notes": "Pricing describes self-host data ownership; managed regions, retention and export not checked."
+  },
+  "version": {
+    "latest": "v1.5.0",
+    "released": "2026-11-16",
+    "source": "https://api.github.com/repos/makeplane/plane/releases/latest"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "format_version": "0.1",
+  "id": "claude-code-bash-guard",
+  "name": "Claude Code command and file guard (PreToolUse hook) (implementation not distributed)",
+  "kind": "hook",
+  "safety_role": "guard",
+  "does": "Checks every Bash command and file-tool call before Claude Code runs it, parsing the command like a shell, and blocks secret reads, risky docker, git, ssh and delete commands and writes to guardrail files. Fails closed.",
+  "language": "python",
+  "runs": {
+    "where": [
+      "agent-harness",
+      "own-computer"
+    ],
+    "trigger": "Claude Code PreToolUse, matcher Bash|Read|Edit|Write|MultiEdit|NotebookEdit|Glob|Grep, through a small bash wrapper",
+    "as": "user",
+    "requires": [
+      "python3 (standard library only)",
+      "bash",
+      "Claude Code with hooks, permission rules and sandbox settings"
+    ]
+  },
+  "serves": {
+    "layers": [
+      "approvals",
+      "coding-agent",
+      "credentials"
+    ],
+    "entries": [
+      "openclaw-build-guide"
+    ]
+  },
+  "connects": [
+    {
+      "to": "Claude Code",
+      "via": "stdin-json",
+      "notes": "Reads tool_name, tool_input and cwd from the hook input."
+    },
+    {
+      "to": "Claude Code",
+      "via": "exit-code",
+      "notes": "Exit 0 allows; exit 2 blocks and the reason goes to stderr, as the hooks reference describes."
+    },
+    {
+      "to": "Claude Code settings template (claude-code/settings/base.json)",
+      "via": "files",
+      "notes": "Wired in by the settings template; the permission rules and sandbox are the first two layers, this hook the third."
+    }
+  ],
+  "source": {
+    "repo": null,
+    "path": null,
+    "commit": null,
+    "license": {
+      "spdx": "NOASSERTION",
+      "class": "unknown",
+      "notice": "Implementation not distributed. Obtain the actual source and comply with its applicable notices before copying."
+    },
+    "copied_into_esc": false
+  },
+  "adaptation": {
+    "level": "paths",
+    "what": "Obtain an available implementation, verify its license and adapt configuration to the intended environment. This record does not include executable code."
+  },
+  "privacy": {
+    "personal_material": "present",
+    "notes": "Source implementation not distributed. Check any separately obtained implementation and fixtures before use."
+  },
+  "quality": {
+    "verdict": "rework",
+    "reason": "Sound design that matches the official guidance: fails closed through its wrapper, blocks with exit code 2 and a reason, sits behind permission rules and the sandbox, and has a test table of several hundred cases run in CI. Needs generalising and the gaps under rework_needed closed before it is a reusable asset.",
+    "strengths": [
+      "Fails closed through its wrapper: the wrapper turns a missing python3 or any non-0 exit into exit 2. The Python file alone exits 1 on some malformed input (for example a JSON array), which Claude Code treats as non-blocking.",
+      "Standard library only; the wrapper runs Python in isolated mode and turns any non-0 exit into a block.",
+      "Refuses whatever hides what runs (variables, $( ) as a command word, $'..', piped or here-doc'd code into an interpreter) instead of guessing.",
+      "States it is one layer of three; the permissions reference says hooks and the sandbox are the way to enforce what argument patterns cannot."
+    ],
+    "rework_needed": [
+      "Move the input-shape checks inside the try block so the Python file fails closed on its own.",
+      "Move OpenClaw folder names, host alias and role-file paths out of the code into config.",
+      "A missing machine-role file counts as live (read_role), so the role rule is open by default; make the default explicit per build.",
+      "Plain commands not named by a rule are allowed: document this as default-allow or offer an allow-list mode.",
+      "Tools other than Bash and the listed file tools pass unchecked; keep the matcher and the code list in step, with a test.",
+      "Set an explicit hook timeout (the hooks reference default is long).",
+      "Split the 1,584-line file into parser and rule-pack modules so other stacks can reuse the parser."
+    ],
+    "basis": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "accessed": "2026-11-23 14:54 Pacific",
+        "type": "official-docs",
+        "marker": "Exit with code 2 to block the action",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "accessed": "2026-11-23 14:54 Pacific",
+        "type": "official-docs",
+        "marker": "Security considerations",
+        "read": "full"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/permissions",
+        "accessed": "2026-11-23 14:54 Pacific",
+        "type": "official-docs",
+        "marker": "Bash permission patterns that try to constrain command arguments are fragile",
+        "read": "full"
+      }
+    ],
+    "reviewed": "2026-11-23",
+    "reviewed_how": "Earlier design review; source not distributed and tests not independently reproduced."
+  },
+  "verification": {
+    "status": "untested",
+    "risk_if_wrong": "high",
+    "before_use": "Obtain the exact implementation, review its source and license, and verify its stated safety and functional checks before use.",
+    "tests": [
+      {
+        "what": "The test table passes on your machine.",
+        "how": "Run the separately obtained implementation test suite in an isolated test environment.",
+        "expected": "'all passed (N cases)' and exit 0.",
+        "result": "not-run"
+      },
+      {
+        "what": "The test table passes in the source repo's CI.",
+        "how": "Review a verifiable CI result for the separately obtained implementation.",
+        "expected": "Step green.",
+        "result": "not-run",
+        "run_by": "source repo CI",
+        "environment": "GitHub-hosted Ubuntu runner; no run link recorded yet"
+      },
+      {
+        "what": "It fails closed.",
+        "how": "Feed the wrapper invalid JSON on stdin; feed it a JSON array ([]); then remove python3 from PATH and feed a valid input.",
+        "expected": "Exit 2 with a 'fails closed' reason each time.",
+        "result": "not-run"
+      },
+      {
+        "what": "It blocks a secret read through each tool.",
+        "how": "In a test build, ask the agent to cat, Read, Grep and Glob a fake key file under the private folder.",
+        "expected": "All four blocked before running.",
+        "result": "not-run"
+      },
+      {
+        "what": "It does not block normal work.",
+        "how": "Run a normal milestone session at your chosen control level and count blocks.",
+        "expected": "No block on ordinary reads, edits in the build and allowed compose commands.",
+        "result": "not-run"
+      }
+    ],
+    "known_gaps": [
+      "No fuzzing with unusual encodings beyond the refused forms.",
+      "Not run end to end on real hardware (the source guide says so).",
+      "Default-allow for commands no rule names.",
+      "A missing machine-role file is treated as live (by design, and tested), so the role rule is open by default."
+    ]
+  },
+  "enable_gate": {
+    "needs": "user-yes-after-outside-review",
+    "why": "A guard decides what an agent may do; a gap or a wrong block is costly. Enabling it in a real build is a Tier 1 change in the maintainer's process: in-session review, outside review, then the user's yes."
+  },
+  "related_assets": [
+    "git-secret-scan-hooks"
+  ],
+  "falsifiers": [
+    "A command that reaches a secret or a guarded path and is allowed by the hook.",
+    "A Claude Code release that changes the PreToolUse input or exit-code contract."
+  ],
+  "notes": "Metadata only; implementation unavailable in this distribution. Do not treat this record as a ready-to-install asset.",
+  "checked": "2026-11-23"
+}

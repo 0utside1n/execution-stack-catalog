@@ -1,0 +1,121 @@
+{
+  "format_version": "0.1",
+  "id": "least-upkeep",
+  "name": "Least upkeep",
+  "for_whom": "Someone who does not want to patch servers, run backups by hand or debug glue.",
+  "origin": "Seed lens, v0.1.",
+  "assumptions": [
+    {
+      "id": "U1",
+      "text": "A vendor-run service is less upkeep than a self-hosted one."
+    },
+    {
+      "id": "U2",
+      "text": "An always-on server you manage is the most upkeep (updates, security, backups)."
+    },
+    {
+      "id": "U3",
+      "text": "Custom code is upkeep for as long as it runs."
+    }
+  ],
+  "grade_scale": [
+    "fits",
+    "partly",
+    "poor",
+    "unknown"
+  ],
+  "grades": [
+    {
+      "entry": "n8n",
+      "piece_mode": "n8n app / paid-hosted",
+      "grade": "fits",
+      "rests_on": [
+        "U1"
+      ],
+      "why": "Vendor runs it."
+    },
+    {
+      "entry": "n8n",
+      "piece_mode": "n8n app / vps",
+      "grade": "poor",
+      "rests_on": [
+        "U2"
+      ],
+      "why": "You run the server."
+    },
+    {
+      "entry": "typingmind",
+      "grade": "fits",
+      "rests_on": [
+        "U1"
+      ],
+      "why": "Vendor app; add keys and go."
+    },
+    {
+      "entry": "openclaw",
+      "grade": "partly",
+      "rests_on": [
+        "U2"
+      ],
+      "why": "Runs on your machine; a server phase adds upkeep."
+    },
+    {
+      "entry": "hetzner-cloud",
+      "grade": "poor",
+      "rests_on": [
+        "U2"
+      ],
+      "why": "Unmanaged server."
+    },
+    {
+      "entry": "cloudflare-workers",
+      "grade": "partly",
+      "rests_on": [
+        "U1",
+        "U3"
+      ],
+      "why": "No server, but your own code."
+    },
+    {
+      "entry": "custom-typed-registry",
+      "grade": "poor",
+      "rests_on": [
+        "U3"
+      ],
+      "why": "All custom code."
+    },
+    {
+      "entry": "github-free",
+      "grade": "fits",
+      "rests_on": [
+        "U1"
+      ],
+      "why": "Vendor-run."
+    },
+    {
+      "entry": "google-drive",
+      "grade": "fits",
+      "rests_on": [
+        "U1"
+      ],
+      "why": "Vendor-run."
+    }
+  ],
+  "context_labels": [
+    {
+      "entry": "n8n",
+      "context": "You are already self-hosting or running a VPS.",
+      "label": "best-practice-in-context",
+      "reasons": [
+        "One container covers schedules, webhooks and many app integrations you would otherwise code and maintain by hand.",
+        "Built-in human Approve/Deny step for AI tool calls, so no custom approval code to keep up."
+      ],
+      "rests_on": [
+        "U3"
+      ],
+      "evidence": [
+        "n8n sources"
+      ]
+    }
+  ]
+}

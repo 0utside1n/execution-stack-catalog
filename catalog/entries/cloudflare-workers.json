@@ -1,0 +1,221 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-workers",
+  "name": "Cloudflare Workers",
+  "kind": "service",
+  "layers": [
+    "serverless",
+    "skills-mcp",
+    "workflow-automation"
+  ],
+  "does": "Runs your code on demand on Cloudflare's network, with scheduled (Cron) triggers; Cloudflare publishes remote MCP server and OAuth starters for it.",
+  "pieces": [
+    {
+      "piece": "Worker scripts",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Workers Free plan."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid, minimum USD 5/month per account."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare Self-Serve Subscription Agreement",
+    "class": "service-terms",
+    "notes": "Service-specific terms and plan limits also apply. Runtime workerd licence not checked; do not equate hosted terms with runtime licence."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "100,000 requests/day; 10ms CPU per invocation (HTTP and Cron); 50 subrequests; 128MB per isolate; 100 Workers and 5 Cron triggers/account.",
+    "paid_from": "USD 5/month minimum per account.",
+    "limits": "Paid includes 10M requests and 30M CPU-ms/month; excess USD0.30/million requests, USD0.02/million CPU-ms; HTTP max5min, Cron interval >=1h max15min; 1000 Cron triggers/account. 30-day version retention. Spending limit excludes subscription and other products; may interrupt Workers."
+  },
+  "provider": {
+    "regions": "Global edge network (not itemised on pages read).",
+    "sign_up": "First account email/password and verification. Paid needs designated payment method (card or alternatives); additional Free accounts subject to eligibility. Phone/ID and account/product/region-specific requirements unverified.",
+    "move_off": "No export page read. Worker code lives in your own repo (inferred); data moves with whichever store the Worker uses (see cloudflare-d1, cloudflare-vectorize)."
+  },
+  "links": {
+    "official": "https://workers.cloudflare.com/",
+    "docs": "https://developers.cloudflare.com/workers/",
+    "pricing": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-d1",
+      "cloudflare-vectorize",
+      "github-free",
+      "google-drive"
+    ],
+    "replaces": [],
+    "overlaps": []
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "You write or adapt the code; starters cover MCP and OAuth basics."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current service documentation exists; dated release or commit within six months not established under ESC formats/maturity.json."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-pricing",
+        "marker": "minimum charge of $5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/limits/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "100,000 per day",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/fundamentals/account/create-account/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "verification email",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/limits/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "marker": "100,000 requests per day",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "marker": "Head-based sampling",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/hyperdrive/",
+        "accessed": "2026-11-23 12:07 Pacific",
+        "type": "official-docs",
+        "marker": "Connection pooling",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/",
+        "accessed": "2026-11-23 12:07 Pacific",
+        "type": "official-docs",
+        "marker": "Isolate services from the public Internet",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/fundamentals/account/create-account/",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-docs",
+        "marker": "To create your first Cloudflare account:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/billing/get-started/create-billing-profile/",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-docs",
+        "marker": "Add a primary payment method",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Control usage costs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/limits/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Account plan limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/fundamentals/account/create-account/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Create account",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/billing/understand/billing-policy/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Approved payment methods",
+        "read": "full"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Overview; Service Terms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/agents/blob/010234f9d527ce2279eb1fa4c23e74ab7c7be839/examples/mcp-server/README.md",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "A stateless MCP server using the MCP SDK directly",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/agents/blob/010234f9d527ce2279eb1fa4c23e74ab7c7be839/examples/mcp-server/package.json",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "@modelcontextprotocol/server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/mcp-server-cloudflare/blob/a21972e219289337731a066befb5c66886b9ce7b/apps/workers-bindings/README.md",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "This server is deprecated.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare's network.",
+    "self_hostable": false
+  },
+  "falsifiers": [
+    "Free plan request or CPU limits change."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Documented Service bindings can keep a called Worker off the public Internet. Workers Logs can sample away events; plan-specific retention needs checking. Hyperdrive manages connections to existing databases.\n\n2026-12-04 factual update: The official cloudflare/agents examples/mcp-server starter is a stateless MCP server using @modelcontextprotocol/server 2.4.0 directly, not the Agents SDK. createMcpHandler creates a new server per request; its default legacy stateless mode supports 2025 wire compatibility without session storage or Durable Objects. The explicit reject option limits it to the 2026-07-28 protocol. This does not remove application state or authorization requirements. The older cloudflare/mcp-server-cloudflare apps/workers-bindings example is deprecated in its pinned README; its replacement is the Cloudflare API MCP server at https://mcp.cloudflare.com/mcp (https://github.com/cloudflare/mcp). Historical request-scoped binding patterns remain reference material, not a grant of Cloudflare-wide permissions. No deployment tested.",
+  "plan_required": "free",
+  "quota": [
+    {
+      "unit": "requests",
+      "scope": "Workers Free account",
+      "amount": 100000,
+      "reset": "daily"
+    },
+    {
+      "unit": "ms CPU",
+      "scope": "Workers Free; HTTP and Cron",
+      "amount": 10,
+      "reset": "per invocation"
+    },
+    {
+      "unit": "subrequests",
+      "scope": "Workers Free",
+      "amount": 50,
+      "reset": "per invocation"
+    }
+  ],
+  "stale_after": "P30D"
+}

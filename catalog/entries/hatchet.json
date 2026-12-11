@@ -1,0 +1,127 @@
+{
+  "format_version": "0.1",
+  "id": "hatchet",
+  "name": "Hatchet",
+  "kind": "product",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Runs code-defined durable tasks and workflows with retries and checkpointing; a control plane schedules work executed by separate application workers.",
+  "pieces": [
+    {
+      "piece": "Hatchet control plane/API/engine/dashboard",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    },
+    {
+      "piece": "Postgres workflow state and metadata",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    },
+    {
+      "piece": "Application workers",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Optional RabbitMQ",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (vendor docs)",
+    "class": "osi-open-source",
+    "notes": "Root license and pinned version not independently read; vendor docs identify MIT."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "No-card 2,000 task runs/day and 2,000 events/day, 10 workers, 1-day retention. Card-backed 1M runs and 1M events/month included, 100 workers, 7-day retention.",
+    "paid_from": "$30 per million runs after card-backed quota; $5 per million events (ISO currency not explicit).",
+    "limits": "Card-backed durable streams $0.10/GB published and delivered; failed runs count, retries do not; backlog may reject new tasks; 10 GB active storage included then $0.03/GB-hour. No-card limits distinct. Custom plans separate.",
+    "self_host_cost_note": "Own compute, Postgres, optional RabbitMQ and worker costs."
+  },
+  "links": {
+    "official": "https://docs.hatchet.run/v1",
+    "docs": "https://docs.hatchet.run/self-hosting",
+    "pricing": "https://hatchet.run/pricing",
+    "repo": "https://github.com/hatchet-dev/hatchet"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity not checked for candidate."
+  },
+  "privacy": {
+    "data_location": "Self-host selected Postgres; managed regions AWS Oregon, N. Virginia, Ireland, Sydney per pricing FAQ.",
+    "self_hostable": true,
+    "notes": "Task inputs/outputs, logs and traces may persist. Separate worker and model/provider data boundary. No-card retention 1 day."
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Implement workers, deployment, network/authentication, persistent storage, retention, approval identity and external effect idempotency."
+  },
+  "falsifiers": [
+    "No-card quotas differ from detailed comparison.",
+    "Pinned license differs from MIT.",
+    "State and retry behavior differs from docs."
+  ],
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.hatchet.run/self-hosting",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "What You're Self-Hosting",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.hatchet.run/v1",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Concepts",
+        "read": "full"
+      },
+      {
+        "url": "https://hatchet.run/pricing",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Full comparison",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "No-card daily cap differs from advertised card-backed monthly million. Lite for development or low-throughput production; Helm for production per docs. Pricing, edition and region not verified."
+}

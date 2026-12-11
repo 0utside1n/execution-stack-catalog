@@ -1,0 +1,108 @@
+{
+  "format_version": "0.1",
+  "id": "turso",
+  "name": "Turso",
+  "kind": "service",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Managed database service with free and paid plans.",
+  "pieces": [
+    {
+      "piece": "Hosted database service",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Turso Terms of Use",
+    "class": "service-terms",
+    "notes": "Hosted service terms, last updated March 2024 on returned excerpt; not the engine source licence."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "No card required; 100 databases, 5 GB, 500M monthly reads, 10M monthly writes, 3 GB sync, one day point-in-time restore per pricing page; eligibility and future continuity unverified."
+  },
+  "links": {
+    "official": "https://turso.tech/pricing",
+    "docs": "https://docs.turso.tech/features/point-in-time-recovery",
+    "pricing": "https://turso.tech/pricing"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://turso.tech/pricing",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-pricing",
+        "marker": "Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://turso.tech/pricing",
+        "marker": "Free",
+        "read": "excerpt-only",
+        "type": "official-pricing",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://turso.tech/pricing",
+        "marker": "Point-In-Time Restore",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://turso.tech/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Turso: Millions of Databases. One Architecture.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.turso.tech/features/point-in-time-recovery",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Point-in-Time Recovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://turso.tech/pricing",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Generous pricing for every stage.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://turso.tech/terms-of-use",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-docs",
+        "marker": "Terms of Use",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.turso.tech/cli/db/export",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-docs",
+        "marker": "db export",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Free quotas or recovery window change."
+  ],
+  "notes": "Free pricing excerpt shows 100 databases, 5 GB storage, 500M reads/10M writes per month, 3 GB monthly sync and one-day point-in-time restore. Paid price toggle and exact location not verified. Vendor documents a no-card free plan and usage allowances; enabled overages can be billed automatically. Branching/PITR do not add usage cost according to pricing page; plan limits and currency not newly verified.\n\nPITR is in-service recovery with plan-specific windows. CLI export creates a local SQLite snapshot which can lag latest data; vendor directs syncing after export. No tested restore or precise latest hosted release. Do not apply embedded engine licence or release number to the hosted service.",
+  "privacy": {
+    "data_location": "Managed database storage; region and sync/retention details unverified.",
+    "self_hostable": null
+  }
+}

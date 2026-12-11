@@ -1,0 +1,151 @@
+{
+  "format_version": "0.1",
+  "id": "porkbun-dns",
+  "name": "Porkbun DNS",
+  "kind": "service",
+  "layers": [
+    "domains"
+  ],
+  "does": "Hosted DNS record management for domains using Porkbun nameservers; allows adding, editing and removing records with configured TTL.",
+  "pieces": [
+    {
+      "piece": "Hosted authoritative zone and record settings",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact agreement not read)",
+    "class": "service-terms",
+    "notes": "General Product Terms of Service revised 2026-10-13 and privacy policy revised 2026-09-30 identified; DNS-specific agreement scope not established."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Vendor advertises DNS included for Porkbun domains; standalone billing/eligibility not confirmed."
+  },
+  "provider": {
+    "move_off": "External delegation supported; editable records can be retrieved through API (SOA and default NS excluded); incoming zone import documented. Native BIND export and full platform export not established. Vendor documents optional move into customer-owned Cloudflare zone and rollback to Porkbun nameservers; local DNS records are not live authority after delegation away."
+  },
+  "links": {
+    "official": "https://porkbun.com/",
+    "docs": "https://kb.porkbun.com/article/68-how-to-edit-dns-records"
+  },
+  "privacy": {
+    "data_location": "Provider-held DNS records; public authoritative answers may be visible. Inactive Porkbun zone and customer Cloudflare zone can differ. Residency, retention and nonpublic metadata access not established.",
+    "self_hostable": false
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Verify independent DNS eligibility, DNS-specific terms and native export; preserve external record backup; review restore-point limitations and authoritative NS before migrations."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "DNS API documentation identifies v3.112; no dated DNS service release verified."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://kb.porkbun.com/article/22-how-to-change-your-nameservers",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "How to Change Nameservers",
+        "read": "full"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/68-how-to-edit-dns-records",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "How to edit existing DNS records",
+        "read": "full"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/56-how-to-transfer-a-domain-away-from-porkbun",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "How to Transfer a Domain to Porkbun From Any Registrar",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "lead",
+        "marker": "Cloudflare DNS Management",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/216-how-to-enable-porkbuns-cloudflare-dnssec",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "How to enable Porkbun's Cloudflare DNSSEC",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/93-how-to-install-dnssec",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "How to Install DNSSEC",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/legal/agreement/product_terms_of_service",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Product Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/legal/agreement/privacy_policy",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "The Porkbun Privacy Policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/llms/dns",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Retrieve all DNS records",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/llms/guides/recover-a-broken-zone",
+        "accessed": "2026-11-24 12:46 Pacific",
+        "type": "official-docs",
+        "marker": "When a restore point exists",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/llms/cloudflare",
+        "accessed": "2026-11-24 12:46 Pacific",
+        "type": "official-docs",
+        "marker": "Preview exactly which records a move would copy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/68-how-to-edit-dns-records",
+        "accessed": "2026-11-24 13:07 Pacific",
+        "type": "official-docs",
+        "marker": "How to edit existing DNS records",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/22-how-to-change-your-nameservers",
+        "accessed": "2026-11-24 13:07 Pacific",
+        "type": "official-docs",
+        "marker": "How to Change Nameservers",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Porkbun-hosted DNS supports DNSSEC; external DNSSEC uses registry records. Vendor says Cloudflare powers included DNS. API docs state local writes can succeed without changing live authoritative answers when delegated away; verify nameserver authority and warnings. Vendor documents up to 50 returned restore points and additive-by-default recovery, optional pruning and partial failures. A restore of the inactive Porkbun zone does not restore public DNS. Cloudflare migration imports DNS-only, proxy is separate.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Porkbun stops letting customers add, edit or delete DNS records in the dashboard or API, or stops serving DNS for domains on its nameservers.",
+    "The DNS API stops warning that writes do not change live answers when a domain is delegated away from Porkbun nameservers."
+  ]
+}

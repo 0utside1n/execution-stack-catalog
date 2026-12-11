@@ -1,0 +1,189 @@
+{
+  "format_version": "0.1",
+  "id": "grafana",
+  "name": "Grafana",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Dashboards for metrics and logs; also offered as Grafana Cloud.",
+  "pieces": [
+    {
+      "piece": "Grafana OSS",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Grafana Cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free tier, no card."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0 (Grafana OSS source)",
+    "class": "osi-open-source",
+    "notes": "OSS source AGPL; Cloud and Enterprise terms distinct. Vendor MSA includes discretionary termination of free/trial accounts and USD fees; exact signup/marketplace terms remain open."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "OSS self-hosted software free; Cloud Free $0, 10k active series and 14 days metrics retention (vendor pricing).",
+    "paid_from": "Cloud Pro from $19/month plus usage (pricing page); vendor MSA specifies USD fees, actual purchase agreement may differ.",
+    "self_host_cost_note": "Host, database, external telemetry store and operating costs separate."
+  },
+  "version": {
+    "latest": "13.3.1",
+    "released": "2026-11-10",
+    "source": "https://github.com/grafana/grafana/releases"
+  },
+  "links": {
+    "official": "https://grafana.com",
+    "repo": "https://github.com/grafana/grafana",
+    "docs": "https://grafana.com/docs/",
+    "pricing": "https://grafana.com/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "prometheus"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Dashboards kept as files in the build; another login, tailnet-only."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release 13.3.1 on 2026-11-10."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/grafana/grafana/main/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/grafana/grafana/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "13.3.1 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/pricing/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "Actually useful free tier",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/",
+        "marker": "Sizing your deployment",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://grafana.com/docs/grafana/latest/administration/back-up-grafana/",
+        "marker": "Back up the Grafana database",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://grafana.com/pricing/",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-pricing",
+        "marker": "14 days retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-docs",
+        "marker": "Sizing your deployment",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/docs/grafana/latest/administration/back-up-grafana/",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-docs",
+        "marker": "Back up the Grafana database",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/grafana/grafana/main/LICENSE",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/grafana/grafana/releases",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-release",
+        "marker": "v13.3.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Full-stack observability with Grafana Cloud",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/grafana/deployment-options/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Self-managed",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/docs/grafana-cloud/platform/security-and-account-management/account-management/regional-availability/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Canada | AWS `ca-central-1`",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/docs/grafana-cloud/send-data/metrics/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Visualize self-managed metric data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/legal/msa/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-pricing",
+        "marker": "Fees are stated in United States Dollars",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "OSS configuration, plugins and database on selected deployment; external metrics/logs/traces stores and Grafana Cloud distinct.",
+    "self_hostable": true,
+    "notes": "Cloud may ingest/store telemetry, or query self-managed metric stores without storing the source metric data per vendor docs. Canada AWS ca-central-1 listed; existing stack region cannot change in place. Exclusive residency, full export and specific contract not established."
+  },
+  "falsifiers": [
+    "LICENSE changes from AGPL-3.0."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Minimum recommendation 512 MB memory and one CPU core covers Grafana server process, not external metrics, logs or traces stores. Production sizing depends on concurrency and alerts. Self-host backup includes configuration, plugins and database. Default SQLite database should be copied with Grafana stopped; other database backends differ. External telemetry data has separate retention and backup. Grafana OSS is visualization, query proxy and alert evaluation; it is not the Prometheus metrics database. Cloud Free retention and Pro terms must not be applied to OSS. Cloud regional availability documented; no in-place region change. External-source querying differs from telemetry ingestion. Vendor MSA says customer retains ownership but authorizes processing; free/trial account may be terminated at vendor discretion. End-to-end export and legal residency remain unverified."
+}

@@ -1,0 +1,227 @@
+{
+  "format_version": "0.1",
+  "id": "letta",
+  "name": "Letta",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "knowledge-rag"
+  ],
+  "does": "Stateful agent ecosystem with Code harness, CLI, Agent SDK, self-hosted App Server, cloud state/API and hosted MCP. Agent state location, tool execution location and model inference are separate choices.",
+  "pieces": [
+    {
+      "piece": "Letta Code CLI / local backend",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "CLI in-process; local persistent messages, memory and provider connections; no Letta account."
+        }
+      ]
+    },
+    {
+      "piece": "Letta App Server / local backend",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Central always-on host; documented Docker Compose or container deployment; SDK remote backend."
+        }
+      ]
+    },
+    {
+      "piece": "Letta Cloud state/API and hosted MCP",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free plan available; credits for hosted models and sandboxes."
+        }
+      ]
+    },
+    {
+      "piece": "Managed cloud sandbox",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Runtime charged by running hour; cloud-hosted state may also use local execution."
+        }
+      ]
+    },
+    {
+      "piece": "Letta Cloud web app / installable web app",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Cloud-hosted agent state only; local agents not supported in vendor web app."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 (server and Letta Code repositories)",
+    "class": "osi-open-source",
+    "notes": "Server and Code repository license headers independently observed. Hosted service, brand, SDK and other component terms separate; exact distribution scope to verify before reuse."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Free cloud plan: up to 3 agents, 5 MiB per memory repository; bring model access or purchase credits. Local backend needs no Letta account.",
+    "paid_from": "$20/month Pro; $20 monthly credits, 20 agents, 50 MiB per memory repository; Teams Pro $20/seat/month.",
+    "limits": "Cloud sandbox regular $0.24/hour, large $0.47/hour, xlarge $0.70/hour; no free runtime allowance; stopped sandbox storage not charged.",
+    "self_host_cost_note": "Self-managed compute and external inference costs separate; BYOK billed by selected provider."
+  },
+  "version": {
+    "latest": "Letta Code v0.34.70; separate letta-ai/letta server release 0.16.8 (2026-05-14 UTC). App Server/SDK independent package version not established.",
+    "released": "2026-11-23 (UTC, Letta Code)",
+    "source": "https://api.github.com/repos/letta-ai/letta-code/releases/latest"
+  },
+  "links": {
+    "official": "https://www.letta.com/",
+    "repo": "https://github.com/letta-ai/letta",
+    "docs": "https://docs.letta.com/",
+    "pricing": "https://docs.letta.com/pricing"
+  },
+  "relations": {
+    "overlaps": [
+      "hermes-agent",
+      "openclaw"
+    ],
+    "connects_to": [
+      "open-webui"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Tasks, users, retries and approvals belong to the integrating app (vendor docs). Hosted MCP runs tools with no approval prompts and needs a bearer API key (OAuth-only clients unsupported). Vendor FAQ: remote self-hosted App Server does not accept direct CLI connection; use SDK or supported UI. OpenAI-compatible API omits full lifecycle, event stream and approval flow. Browser client needs trusted backend/proxy."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Letta Code v0.34.70 published 2026-11-23 UTC, within six months under ESC maturity rules. Applies to Code harness, not older server release stream."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/letta-ai/letta/blob/main/LICENSE",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/letta-ai/letta",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-repo",
+        "marker": "Build stateful agents with memory",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.letta.com/platform/hosted-mcp",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-docs",
+        "marker": "executes tools without approval prompts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.letta.com/self-hosting",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Model inference is a separate choice.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.letta.com/platform/hosted-mcp",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "the agent executes tools without approval prompts.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.letta.com/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Free plans are limited to 3 stateful agents.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/letta-ai/letta/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v0.16.8",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/letta-ai/letta/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.letta.com/reference/terminology",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "local state does not imply local inference",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/letta-ai/letta-code/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "Release v0.34.70",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/letta-ai/letta-code/main/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://letta.com/privacy-policy",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "We may use this data to improve our services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.letta.com/reference/faq",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "The web app works only with agents hosted in Letta Cloud.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/letta-ai/letta-code/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.34.70\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/letta-ai/letta/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"0.16.8\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Local backend on user-controlled host or cloud-hosted agent state in Letta Cloud. External model inference sends prompts to configured provider.",
+    "self_hostable": true,
+    "notes": "Local state does not imply local inference. App Server has host shell/filesystem access; keep token out of browser clients. Hosted MCP uses bearer key and cloud unrestricted permission mode. Cloud retention/provider policy not established. Vendor privacy policy overview states hosted messages/responses may be used to improve services including future model training, and states telemetry is collected. Exact current tier-specific retention/training terms not established; do not interpret local state as zero telemetry."
+  },
+  "falsifiers": [
+    "Agent export misses memory, tools or credentials needed to restore.",
+    "Hosted MCP gains approval prompts (would change the approvals note).",
+    "UNRUN: with synthetic data, check local state persistence across restart and selected model destinations; state loss or unexpected destinations falsify corresponding claims.",
+    "UNRUN: check documented hosted MCP approval behavior with a harmless tool only under separately approved test conditions."
+  ],
+  "checked": "2026-11-24"
+}

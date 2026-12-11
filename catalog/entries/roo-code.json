@@ -1,0 +1,104 @@
+{
+  "format_version": "0.1",
+  "id": "roo-code",
+  "name": "Roo Code",
+  "kind": "product",
+  "layers": [
+    "coding-agent"
+  ],
+  "does": "Coding assistant extension with Code, Architect, Ask, Debug and custom modes and MCP. Official notice says extension, Cloud and Router were to shut down May 15, 2026; repository archived.",
+  "pieces": [
+    {
+      "piece": "Editor extension",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "dormant",
+    "basis": "Official repository archived flag true."
+  },
+  "links": {
+    "official": "https://github.com/RooCodeInc/Roo-Code"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/RooCodeInc/Roo-Code/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Roo Code",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/RooCodeInc/Roo-Code",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "RooCodeInc/Roo-Code",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/RooCodeInc/Roo-Code/main/README.md",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "The Roo Code Extension was shut down on May 15th.",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/RooCodeInc/Roo-Code-Docs/main/docs/sunset.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "All Roo Code products will be shut down on May 15, 2026.",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/RooCodeInc/Roo-Code/main/PRIVACY.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "PostHog",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/RooCodeInc/Roo-Code/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v3.54.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/RooCodeInc/Roo-Code/main/LICENSE",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: inspect official final artifacts and sunset notice for later officially supported release; evidence of support would qualify lifecycle claim.",
+    "UNRUN: inspect final extension settings and benign network logs in isolated approved environment; qualify historical telemetry/provider routing by release.",
+    "UNRUN: verify final pinned model/provider selection and MCP support without real credentials."
+  ],
+  "notes": "Sunset notice says unused balances would be refunded; README confirms extension shutdown. Source availability does not prove installed extension or hosted endpoints work. No active paid plan asserted. Apache-2.0 license header separately confirmed; historical privacy policy not final-release validation.",
+  "privacy": {
+    "data_location": "Historical extension policy describes locally stored API keys and transmission of selected context to chosen model providers.",
+    "notes": "September 11, 2025 policy describes default PostHog telemetry (machine ID, usage, exception reports), opt-out, local model option. Files, commands and prompts may be transmitted to chosen provider. Not proof of final-release behavior or current hosted-service retention after sunset."
+  },
+  "version": {
+    "latest": "v3.54.0",
+    "released": "2026-05-15",
+    "source": "https://api.github.com/repos/RooCodeInc/Roo-Code/releases/latest"
+  }
+}

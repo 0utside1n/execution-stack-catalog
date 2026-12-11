@@ -1,0 +1,249 @@
+{
+  "format_version": "0.2",
+  "id": "vercel-sandbox",
+  "name": "Vercel Sandbox",
+  "kind": "service",
+  "layers": [
+    "serverless",
+    "sandbox"
+  ],
+  "does": "On-demand isolated sandboxes for running code from an SDK or the integrated Vercel CLI, with snapshots, drives and persistent sessions.",
+  "pieces": [
+    {
+      "piece": "Sandbox",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Hobby: 5 active-CPU h, 420 GB-h, 5,000 creations, 20 GB transfer per month; 10 concurrent; 45 min sessions; creation paused, not charged, past quota."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Pro: usage against USD 20/month credit, then metered; Spend Management can pause."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Vercel terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Hobby monthly allotment at no cost; over quota pauses creation, no charge.",
+    "paid_from": "Pro USD 0.128/active-CPU hour, USD 0.0212/GB-hour (iad1)",
+    "limits": "Hobby max 4 vCPU / 8 GB; 64 GB disk; 45-min session."
+  },
+  "links": {
+    "official": "https://vercel.com/docs/vercel-sandbox",
+    "pricing": "https://vercel.com/docs/vercel-sandbox/pricing"
+  },
+  "relations": {
+    "overlaps": [
+      "e2b",
+      "modal",
+      "daytona",
+      "cloudflare-sandbox-sdk",
+      "google-cloud-run"
+    ]
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://vercel.com/docs/vercel-sandbox/pricing",
+        "accessed": "2026-11-26 13:20 Pacific",
+        "type": "official-pricing",
+        "marker": "You will not be charged for any additional usage",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vercel/sandbox/main/README.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "What is a sandbox?",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vercel/sandbox/main/packages/vercel-sandbox/package.json",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"4.1.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://vercel.com/docs/sandbox/pricing",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Vercel Sandbox pricing and quotas",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/sandbox",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Give agents a Linux workspace",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/changelog/use-vercel-sandbox-directly-within-vercel-cli",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-release",
+        "marker": "v54.15.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/cli/oidc",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "union of those permissions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/sandbox/pricing",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Snapshot Storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/sandbox/pricing",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Starting vCPU rate",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/sandbox/pricing",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-pricing",
+        "marker": "Snapshot expiration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vercel.com/docs/sandbox/pricing",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-pricing",
+        "marker": "Drive Storage",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "Hobby terms restrict this use; isolation weaker than stated elsewhere."
+  ],
+  "checked": "2026-12-10",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Based on official-page excerpts read 2026-11-26. Plan facet refers to Hobby only; Pro credit is separate.",
+  "plan_required": "free",
+  "quota": [
+    {
+      "unit": "active CPU-hours",
+      "scope": "Vercel Hobby",
+      "amount": 5,
+      "reset": "monthly",
+      "at_limit": "Creation pauses, no charge."
+    },
+    {
+      "unit": "GB-hours memory",
+      "scope": "Vercel Hobby",
+      "amount": 420,
+      "reset": "monthly",
+      "at_limit": "Creation pauses, no charge."
+    },
+    {
+      "unit": "creations",
+      "scope": "Vercel Hobby",
+      "amount": 5000,
+      "reset": "monthly",
+      "at_limit": "Creation pauses, no charge."
+    },
+    {
+      "unit": "GB transfer",
+      "scope": "Vercel Hobby",
+      "amount": 20,
+      "reset": "monthly",
+      "at_limit": "Creation pauses, no charge."
+    },
+    {
+      "unit": "concurrent sandboxes",
+      "scope": "Vercel Hobby",
+      "amount": 10,
+      "reset": "concurrent cap"
+    },
+    {
+      "unit": "minutes",
+      "scope": "Vercel Hobby",
+      "amount": 45,
+      "reset": "per session"
+    },
+    {
+      "unit": "USD credit",
+      "scope": "Vercel Pro",
+      "amount": 20,
+      "reset": "monthly",
+      "at_limit": "Metered beyond credit; Spend Management may pause."
+    },
+    {
+      "unit": "GB snapshot storage",
+      "scope": "Vercel Hobby",
+      "amount": 15,
+      "reset": "lifetime"
+    },
+    {
+      "unit": "GB drive storage",
+      "scope": "Vercel Hobby",
+      "amount": 15,
+      "reset": "lifetime"
+    },
+    {
+      "unit": "GB drive reads",
+      "scope": "Vercel Hobby",
+      "amount": 30,
+      "reset": "monthly"
+    },
+    {
+      "unit": "GB drive writes",
+      "scope": "Vercel Hobby",
+      "amount": 30,
+      "reset": "monthly"
+    },
+    {
+      "unit": "vCPUs allocated per minute",
+      "scope": "Vercel Hobby; dynamic starting rate",
+      "amount": 20,
+      "reset": "per minute; returns to start after 10 minutes without creation"
+    },
+    {
+      "unit": "vCPUs per minute ramp",
+      "scope": "Vercel Hobby; dynamic allocation",
+      "amount": 20,
+      "reset": "per minute of sustained usage"
+    },
+    {
+      "unit": "vCPUs allocated per minute",
+      "scope": "Vercel Hobby; dynamic maximum rate",
+      "amount": 40,
+      "reset": "per minute"
+    },
+    {
+      "unit": "control plane requests",
+      "scope": "Vercel Hobby",
+      "amount": 1000,
+      "reset": "per minute"
+    },
+    {
+      "unit": "deletion requests",
+      "scope": "Vercel Hobby; per team; also count toward control plane",
+      "amount": 20,
+      "reset": "per second"
+    }
+  ],
+  "stale_after": "P30D",
+  "privacy": {
+    "data_location": "Managed Vercel Linux microVM; filesystem snapshots persist by default according to repository README. Region selection documented on pricing page.",
+    "notes": "SDK supports OIDC or scoped access token; workspace root access is documented. Integrated Vercel CLI Sandbox commands documented from v54.15.1. CLI OIDC policies grant a union of command-associated scopes; control-plane identity is not guest credentials or task authorization. Sandbox snapshots expire 30 days after last use by default; retention is configurable including indefinite. Lifetime storage allowance is not retention. Isolation is not proof of safe credential handling. Other retention, export, recovery, regional contract and hosted service terms unverified."
+  }
+}

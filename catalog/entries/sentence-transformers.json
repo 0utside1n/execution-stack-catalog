@@ -1,0 +1,141 @@
+{
+  "format_version": "0.1",
+  "id": "sentence-transformers",
+  "name": "Sentence Transformers",
+  "kind": "library",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Python library for using and training embedding, cross-encoder reranking, sparse encoder and multi-vector retrieval models; supported models may handle text and other modalities. Model weights and licences are separate.",
+  "pieces": [
+    {
+      "piece": "Library and locally executed inference",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root library license; model weights, dependencies and hosted inference terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Apache-2.0 root library can be used without a licence fee under its terms; selected models, compute and hosted services are separate costs."
+  },
+  "links": {
+    "official": "https://www.sbert.net/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream repository release v6.3.0 published 2026-11-11; component-specific where noted. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.sbert.net/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "SentenceTransformers Documentation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/huggingface/sentence-transformers/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/huggingface/sentence-transformers/releases/latest",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-release",
+        "marker": "v6.3.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sbert.net/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "SentenceTransformers Documentation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/huggingface/sentence-transformers/releases/latest",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-release",
+        "marker": "v6.3.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/main/LICENSE",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sbert.net/docs/package_reference/sentence_transformer/model.html",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "device",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pypi.org/project/sentence-transformers/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "sentence-transformers 6.3.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/main/LICENSE",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sbert.net/docs/package_reference/sentence_transformer/model.html",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "trust_remote_code",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sbert.net/docs/package_reference/sentence_transformer/model.html",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "local_files_only",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v6.3.0",
+    "released": "2026-11-11",
+    "source": "https://github.com/huggingface/sentence-transformers/releases/tag/v6.3.0"
+  },
+  "relations": {
+    "overlaps": [
+      "fastembed"
+    ]
+  },
+  "falsifiers": [
+    "Proposed check (not executed): inspect the selected model's licence and supported input modalities separately from the library; verify network access for the intended offline configuration.",
+    "Proposed check (not executed): load a pinned local model with local_files_only enabled and trust_remote_code disabled; confirm network isolation and selected backend/model compatibility separately."
+  ],
+  "privacy": {
+    "notes": "Local inference is a deployment option, not a privacy guarantee. Documentation examples load model identifiers and can accept remote media URLs; verify model acquisition, dependencies, input sources and network behavior for a chosen local setup. API reference documents CPU and accelerator device selection; selected model/dependencies and network behavior still need verification. Constructor accepts a local model path; otherwise it tries Hub retrieval. local_files_only defaults false and can prevent model downloads; trust_remote_code defaults false, enabling it permits code from the model repository to execute locally. Pin model revision; these settings are not a whole-stack offline guarantee.",
+    "self_hostable": true,
+    "data_location": "For locally executed inference, selected host processes model inputs; model acquisition, remote inputs, dependencies, logs and network behavior are separate and not verified."
+  }
+}

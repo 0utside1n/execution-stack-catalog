@@ -1,0 +1,129 @@
+{
+  "format_version": "0.1",
+  "id": "claude-code-opentelemetry",
+  "name": "Claude Code OpenTelemetry",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Claude Code telemetry feature for exporting metrics, logs and optional traces.",
+  "pieces": [
+    {
+      "piece": "Claude Code telemetry emitter",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Configured collector/backend",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Claude Code consumer/commercial service terms (exact agreement not fully read)",
+    "class": "service-terms",
+    "notes": "Parent service terms, not independent emitter or collector/OTel SDK license."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Parent Claude subscription or usage billing; no separate telemetry tariff established. Collector/backend storage charges separate."
+  },
+  "links": {
+    "official": "https://code.claude.com/docs/en/monitoring-usage"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Parent Claude Code 2.1.331 Nov 23 includes trace attributes; no standalone emitter release verified."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/monitoring-usage",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Monitoring",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/monitoring-usage",
+        "marker": "Quick start",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/monitoring-usage",
+        "marker": "Monitoring",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/monitoring-usage",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Quick start",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/legal-and-compliance",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Legal agreements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://claude.com/pricing",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Claude Code",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/changelog",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "2.1.331",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://claude.com/product/claude-code",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Claude Code",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/data-usage",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Telemetry services",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local emitter exports to chosen collector/backend; Anthropic operational telemetry separate.",
+    "notes": "Prompt/response content defaults off; response inherits prompt flag when unset. Tool details off by default with documented built-in server name exception. Managed endpoint precedence and beta override version-dependent. Repo settings cannot enable/change exporter destination or capture content. Subprocesses do not inherit OTel variables. Collector retention and redaction unproven. Vendor documents local plaintext transcripts with default 30-day cleanup (Desktop/Cowork exception); provider-side retention/training depends on account and terms. Separate user-initiated feedback/transcript uploads can contain code. No actual provider settings verified."
+  },
+  "falsifiers": [
+    "Exporter precedence or content defaults change.",
+    "Synthetic collector stores unexpected content."
+  ],
+  "notes": "OTel feature not independent product. Separate metrics/logs/optional traces and Anthropic operational telemetry; managed precedence thresholds 2.1.217, 2.1.223, 2.1.251, built-in server-name exception 2.1.214. No universal redaction, collector retention or installed version proof. Model traffic independent. Parent data-usage docs separate operational usage metrics, error reports, explicit feedback/transcript sharing, and inference traffic. Metrics default on with direct Claude API; error reports conditional (Pro/Max/Ultra sign-in, v2.1.198+, direct API, no ZDR/HIPAA). Metrics/error reports have separate opt-outs; disabling nonessential traffic also affects feature flags, and WebFetch safety check/official marketplace auto-install have separate opt-outs. Third-party provider defaults differ. No independent emitter release identified."
+}

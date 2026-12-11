@@ -1,0 +1,185 @@
+{
+  "format_version": "0.1",
+  "id": "bifrost",
+  "name": "Bifrost",
+  "kind": "product",
+  "layers": [
+    "model-access",
+    "model-routing"
+  ],
+  "does": "Self-hostable HTTP AI gateway for unified model access, weighted routing, failover, virtual-key governance, caching and observability; embedded Go SDK. v1.5.0 documents MCP virtual-key tool authorization at execution time.",
+  "pieces": [
+    {
+      "piece": "Gateway",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Gateway includes persistent configuration and request log stores; storage configuration varies."
+        },
+        {
+          "mode": "vps",
+          "notes": "Gateway includes persistent configuration and request log stores; storage configuration varies."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Dev-branch root license; enterprise terms separately unverified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Open-source self-hosted gateway; host and model costs separate.",
+    "limits": "Enterprise trial 14 days, no card; paid amount not published on overview.",
+    "self_host_cost_note": "Host and upstream model costs separate.",
+    "trial": {
+      "expires": "14 days from trial start per enterprise overview",
+      "card_required": false
+    }
+  },
+  "links": {
+    "official": "https://github.com/maximhq/bifrost",
+    "docs": "https://docs.getbifrost.ai/overview"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream repository release helm-chart-v2.1.50 published 2026-11-25 (read 2026-11-26); earlier helm-chart-v2.1.49 published 2026-11-19. Component-specific where noted. Activity is not quality or adoption. HTTP transport stable release v2.6.0 published 2026-11-19 (read 2026-11-24)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/maximhq/bifrost/blob/dev/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Bifrost AI Gateway",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/maximhq/bifrost/blob/dev/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/maximhq/bifrost/releases/latest",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-release",
+        "marker": "helm-chart-v2.1.49",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/maximhq/bifrost/releases/latest",
+        "accessed": "2026-11-26 12:48 Pacific",
+        "type": "official-release",
+        "marker": "helm-chart-v2.1.50",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/overview",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Open source features",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/enterprise/overview",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Try Enterprise free",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/maximhq/bifrost/releases/latest",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "helm-chart-v2.1.49",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/maximhq/bifrost/dev/LICENSE",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/quickstart/gateway/setting-up",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Protect the Dashboard",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/features/observability/default",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "What’s Captured",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/providers/request-options",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Complete Reference",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/maximhq/bifrost/releases/tags/transports%2Fv2.6.0",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-release",
+        "marker": "Bifrost HTTP v2.6.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/changelogs/v1.5.0",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "execution-time allow-list",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/features/governance/budget-and-limits",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Example 3: Failover Strategy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/changelogs/v1.5.0",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "MCP Clients on All VKs",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "overlaps": [
+      "litellm",
+      "cloudflare-ai-gateway"
+    ],
+    "connects_to": [
+      "ollama"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Protect dashboard, credentials, persistent configuration and logs; quickstart excerpt says initially no dashboard password. Configure virtual-key tool allow-lists and separate upstream identity. OSS multi-node Postgres budgeting unsupported; independently prevent premium fallback and preserve assignment-wide holds. Verify anonymous rejection and global client allowances before treating empty key configuration as denial."
+  },
+  "falsifiers": [
+    "Gateway no longer supports self-host or virtual keys.",
+    "Trial terms differ.",
+    "Content remains logged after disabling content logging."
+  ],
+  "privacy": {
+    "data_location": "Self-hosted gateway configuration/logs and configured upstream providers.",
+    "self_hostable": true,
+    "notes": "Content may be logged. Configure log-content and raw capture controls; enterprise private VPC/on-prem available. No guarantee of upstream residency."
+  },
+  "notes": "v1.5.0 documents MCP tool authorization; rolling governance docs distinguish OSS single-node budgeting from enterprise clustering. Premium budget fallback is documented, not authorized. Exact deployed edition, upstream cost and enforcement UNRUN. v1.5.0 also documents an opt-in all-virtual-key MCP-client allowance. Explicit auth and global grants must be qualified; anonymous MCP tool scope is unverified here."
+}

@@ -1,0 +1,129 @@
+{
+  "format_version": "0.1",
+  "id": "google-colab",
+  "name": "Google Colab",
+  "kind": "service",
+  "layers": [
+    "agent-workspace",
+    "hosting"
+  ],
+  "does": "Hosted interactive Jupyter notebooks with variable compute and optional user-controlled local or remote runtime; AI assistance available subject to eligibility.",
+  "pieces": [
+    {
+      "piece": "Hosted notebooks and runtime",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free and paid allocations; notebook saved separately from account-private transient runtime."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "User-managed local runtime",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local Jupyter or demonstration Docker runtime; host access risk."
+        },
+        {
+          "mode": "vps",
+          "notes": "Remote machine via SSH tunnel, including Compute Engine example."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Google Terms of Service and Colab Additional Terms of Service",
+    "class": "service-terms",
+    "notes": "Third-party components separately licensed; local runtime image license not verified."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free managed runtime, variable dynamic resources, up to 12 hours; no guaranteed allocation.",
+    "limits": "Paid compute units and Pro/Pro+; Pro+ up to 24 hours with sufficient units. Free managed runtime restrictions on remote control and bypassing notebook UI; unrelated services and abuse prohibited. Exact paid amounts not verified. Eligible paid Google AI plans can include Colab compute units; regional availability applies and free trials are excluded. Direct pricing page returned sign-in only; numeric prices remain unverified. Free managed runtimes without a positive compute-unit balance restrict distributed computing workers and prioritize active notebook programming. Restrictions on unrelated web services and remote proxies apply to managed runtimes."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "No verified release or commit history establishing status."
+  },
+  "links": {
+    "official": "https://research.google.com/colaboratory/faq.html",
+    "docs": "https://research.google.com/colaboratory/local-runtimes.html"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://research.google.com/colaboratory/faq.html",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Which activities are restricted in Colab?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://research.google.com/colaboratory/local-runtimes.html",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "By default, all code cell outputs are stored in Google Drive.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://colab.research.google.com/terms",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "you must have a Google Payments account",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://research.google.com/colaboratory/faq.html",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Colab does not publish these limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://research.google.com/colaboratory/faq.html",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "will be retained for up to 18 months.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://research.google.com/colaboratory/faq.html",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "running distributed computing workers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.googleblog.com/announcing-the-colab-mcp-server-connect-any-ai-agent-to-google-colab/",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Colab Notebooks as a Tool",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/colab/api/reference/mcp",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "MCP Tools",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "sign_up": "Google account; direct paid services require Google Payments account. AI eligibility includes age 18+ and supported locale.",
+    "move_off": "Export .ipynb notebooks; runtime VM ephemeral. Local and dedicated runtime routes documented; Drive mount not supported on those routes."
+  },
+  "falsifiers": [
+    "UNRUN: With separate approval, use a dummy notebook and inspect whether output omission and notebook sharing behave as documented.",
+    "UNRUN: In isolated local runtime, inspect whether harmless synthetic local files are accessible as warned."
+  ],
+  "privacy": {
+    "data_location": "Notebooks stored in Google Drive or loaded from GitHub; account-private temporary hosted VM; alternative user-controlled runtime.",
+    "notes": "Local runtime code may access local files; cell outputs saved in Drive by default unless omitted. Sharing notebook does not share local runtime. Drive mount grants code access to Drive files. For generative AI features, Google says it collects prompts, related code, generated outputs, usage and feedback for product/ML improvement; human review may occur. The FAQ describes de-identified storage for up to 18 months with deletion requests no longer fulfillable; avoid sensitive/personal information. Scope is Colab generative AI, not all notebook/runtime data; enterprise-specific terms and actual behavior not checked."
+  },
+  "notes": "2026-12-04 factual update: Google documents a local-agent MCP bridge to an interactive Colab browser notebook and a separate remote Colab API MCP interface at https://colaboratory.googleapis.com/mcp with setup, authentication and eligible runtime requirements. These interfaces do not establish entitlement to unattended free managed compute or exemption from runtime restrictions. No execution or account compatibility tested."
+}

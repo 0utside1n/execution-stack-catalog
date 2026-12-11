@@ -1,0 +1,226 @@
+{
+  "format_version": "0.1",
+  "id": "nginx",
+  "name": "nginx",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "Web server and reverse proxy; in the guide, the single front door inside the private network.",
+  "pieces": [
+    {
+      "piece": "nginx",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker Official Image nginx."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-2-Clause",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Open-source nginx software is free to use under its BSD license; separate commercial offerings exist.",
+    "self_host_cost_note": "Host, operations, storage and certificates where applicable remain separate."
+  },
+  "version": {
+    "latest": "stable 1.30.8 (mainline 1.31.10)",
+    "released": "2026-11-23",
+    "source": "https://nginx.org/en/download.html"
+  },
+  "links": {
+    "official": "https://nginx.org",
+    "repo": "https://github.com/nginx/nginx",
+    "docs": "https://nginx.org/en/docs/"
+  },
+  "relations": {
+    "connects_to": [
+      "tailscale"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Config by hand; keep it tailnet-only."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official November 23 2026 stable/mainline security releases; tagged API dates corroborate."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://nginx.org/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Copyright (C) 2011-2026 Nginx, Inc.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/download.html",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "Stable (recommended for production)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nginx/nginx/releases/tags/release-1.30.7",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "release-1.30.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nginx/nginx/releases/tags/release-1.31.9",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "release-1.31.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/docs/beginners_guide.html",
+        "marker": "Starting, Stopping, and Reloading Configuration",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://nginx.org/en/docs/beginners_guide.html",
+        "marker": "Starting, Stopping, and Reloading Configuration",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://nginx.org/",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "nginx-1.30.7 stable and nginx-1.31.9 mainline versions have been released",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/LICENSE",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-repo",
+        "marker": "Redistribution and use in source and binary forms",
+        "read": "full"
+      },
+      {
+        "url": "https://nginx.org/en/download.html",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-release",
+        "marker": "Mainline version",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/docs/beginners_guide.html",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Starting, Stopping, and Reloading Configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Example Configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/docs/http/configuring_https_servers.html",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Configuring HTTPS servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nginx/nginx/releases/tags/release-1.30.7",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-release",
+        "marker": "release-1.30.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nginx/nginx/releases/tags/release-1.31.9",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-release",
+        "marker": "release-1.31.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Example Configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "proxy_ssl_verify off;",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/download.html",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Mainline version",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "nginx-1.30.7 stable and nginx-1.31.9 mainline versions have been released",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/en/download.html",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-release",
+        "marker": "Stable version",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nginx.org/",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-release",
+        "marker": "Latest News",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nginx/nginx/releases/tags/release-1.30.8",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-release",
+        "marker": "release-1.30.8",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nginx/nginx/releases/tags/release-1.31.10",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-release",
+        "marker": "release-1.31.10",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted proxy; TLS termination can expose plaintext at the proxy; separate upstream connection can use HTTP.",
+    "self_hostable": true,
+    "notes": "Proxy buffering can write response data to temporary disk; key custody and durable log/cache scope depend on config. Upstream HTTPS is a separate transport boundary: proxy_ssl_verify defaults off; CA trust and server identity/SNI need explicit verification in deployment."
+  },
+  "falsifiers": [
+    "Official release/download evidence shows newer stable or mainline version.",
+    "Actual deployment exposes a public app listener or does not authenticate upstream as intended."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Configuration reload checks syntax and keeps previous configuration on failure. Reverse proxy is routing, not an authorization boundary or backup. Guide intends a private-only front door; check binds, policy, application auth, upstream transport, log/cache retention and streaming independently. No runtime tests. Private VPN access does not establish upstream TLS or per-app authorization. Vendor docs confirm upstream verification defaults off. November 23 security releases supersede November 18 figures; Exa homepage was stale."
+}

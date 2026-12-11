@@ -1,0 +1,156 @@
+{
+  "format_version": "0.1",
+  "id": "docker-mcp-gateway",
+  "name": "Docker MCP Gateway",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Docker MCP Gateway is a CLI plugin and proxy for MCP server lifecycle, routing, credentials and profiles. Runs with Docker Desktop Toolkit or separately with Docker Engine.",
+  "pieces": [
+    {
+      "piece": "Gateway CLI and local server containers",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Desktop or standalone Docker Engine installation; Linux/macOS/Windows paths documented."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "MIT gateway code; infrastructure, Docker Desktop eligibility, individual server images and upstream services are separate. Exact self-host total cost unknown."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream docker/mcp-gateway commit dated 2026-11-19 (within six months). Project activity only; specific feature release, stable version and tests remain unverified."
+  },
+  "links": {
+    "official": "https://github.com/docker/mcp-gateway/blob/main/README.md",
+    "docs": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway.md",
+    "repo": "https://github.com/docker/mcp-gateway"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/docker/mcp-gateway/blob/main/README.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "Docker MCP Plugin and Docker MCP Gateway",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/docker/mcp-gateway/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Desktop license agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/docker/mcp-gateway/commit/4b5180c5ba8e1b456c53b36b7f90f17964131a16",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "4b5180c5ba8e1b456c53b36b7f90f17964131a16",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Docker MCP features",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Desktop license agreement",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/docker/mcp-gateway/blob/main/LICENSE",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/docker/mcp-gateway/releases",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "v0.44.3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "How it works",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway.md",
+        "accessed": "2026-11-24 10:36 Pacific",
+        "type": "official-docs",
+        "marker": "Install the MCP Gateway manually",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/release-notes/",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-release",
+        "marker": "4.100.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/docker/mcp-gateway/main/README.md",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-repo",
+        "marker": "License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/docker/mcp-gateway/releases/tag/v0.44.3",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-release",
+        "marker": "v0.44.3",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "connects_to": [
+      "docker-mcp-toolkit",
+      "docker-engine"
+    ]
+  },
+  "notes": "Gateway MIT applies to its code only; the Desktop-dependent route has separate Docker Subscription Service Agreement eligibility, and Docker Engine/Moby and server images have separate terms. Standalone deployment costs remain unknown.\nManual standalone Engine installation documented. MIT code license distinct from Desktop, image and hosted terms. v0.44.3 visible as pre-release 2026-10-26; stable version not established.\nv0.44.3 tag was published 2026-10-26 as a prerelease; Docker Desktop 4.99.0 release notes dated 2026-11-09 list MCP CLI v0.44.3 as bundled. The latest-release API gave 404 in this correction. This does not prove absence of a stable release. Exact latest standalone version remains unverified.\nDocumented standalone route needs a functioning Docker Engine; Desktop route uses its bundled Gateway. Do not interpret `connects_to` as requiring both Toolkit and a separately selected Engine. VPS is a deferred conditional mapping; exact supported rented host not established. Log/configuration/credential recovery remains unknown.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose Desktop-integrated or standalone Engine route; configure profiles, server credentials and client connection. Verify upstream availability, logging/credential storage and policy boundaries."
+  },
+  "falsifiers": [
+    "Standalone Engine route requires Desktop.",
+    "Code license no longer MIT.",
+    "Gateway no longer injects credentials or routes requests/results."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Gateway runs with local Docker Engine, routes requests/results, injects credentials into containers and logs/traces calls.",
+    "notes": "Remote servers/upstream APIs may process elsewhere (inference); retention, logging settings, credential storage and isolation not checked."
+  }
+}

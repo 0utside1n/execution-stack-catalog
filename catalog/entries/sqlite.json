@@ -1,0 +1,134 @@
+{
+  "format_version": "0.1",
+  "id": "sqlite",
+  "name": "SQLite",
+  "kind": "library",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Embedded SQL database engine; no separate server process; stores data in a disk database file.",
+  "pieces": [
+    {
+      "piece": "SQLite library and database file",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Public domain dedication",
+    "class": "unknown",
+    "notes": "Schema has no public-domain class; do not treat this as proprietary licensing."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Infrastructure and optional support separate."
+  },
+  "links": {
+    "official": "https://www.sqlite.org/about.html",
+    "docs": "https://www.sqlite.org/copyright.html"
+  },
+  "privacy": {
+    "data_location": "Application-selected database file.",
+    "self_hostable": true
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Plan transaction-safe backups and concurrency behavior."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release 3.54.1 dated 2026-10-16; activity is not deployment or quality proof."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://www.sqlite.org/about.html",
+        "marker": "SQLite is an embedded SQL database engine",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://www.sqlite.org/copyright.html",
+        "marker": "SQLite is in the public domain and does not require a license",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://www.sqlite.org/backup.html",
+        "marker": "Using the SQLite Online Backup API",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:40 Pacific"
+      },
+      {
+        "url": "https://www.sqlite.org/about.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Single-file database",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/backup.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Using the SQLite Online Backup API",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/copyright.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "SQLite Is Public Domain",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/changes.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "2026-10-16 (3.54.1)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/prosupport.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Professional Support & Extension Products",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/about.html",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "SQLite is an embedded SQL database engine",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/copyright.html",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "SQLite is in the public domain and does not require a license",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Official dedication or storage architecture changes."
+  ],
+  "notes": "Online backup API supports incremental copying while other database users continue; target database is overwritten. VACUUM INTO and sqlite3_rsync are separately documented. Plain live file copying is not a verified safe backup.\n\nOptional commercial support and proof-of-title products do not make core SQLite a paid engine. Online backup technique distinct from copying a live database file.",
+  "version": {
+    "latest": "3.54.1",
+    "released": "2026-10-16",
+    "source": "https://www.sqlite.org/changes.html"
+  }
+}

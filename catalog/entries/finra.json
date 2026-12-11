@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "finra",
+  "name": "FINRA short data",
+  "kind": "product",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "US short interest (twice a month) and daily short sale volume.",
+  "pieces": [
+    {
+      "piece": "FINRA short data",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: REST from any container"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Free (non-commercial)",
+    "class": "source-available",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained. Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

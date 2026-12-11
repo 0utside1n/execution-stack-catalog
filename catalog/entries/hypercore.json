@@ -1,0 +1,125 @@
+{
+  "format_version": "0.1",
+  "id": "hypercore",
+  "name": "Hypercore",
+  "kind": "library",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Replicating log library using signed Merkle trees and sparse replication; not by itself a complete immutable backup.",
+  "pieces": [
+    {
+      "piece": "Library and log storage",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs with application and local storage; replication must be designed."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root main LICENSE; not release-pinned or dependency-audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Infrastructure and replication costs not determined."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release v11.40.4 dated 2026-11-12; activity is not deployment or quality proof."
+  },
+  "links": {
+    "official": "https://github.com/holepunchto/hypercore",
+    "docs": "https://docs.pears.com/building-blocks/hypercore"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/holepunchto/hypercore",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Features",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/holepunchto/hypercore/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/holepunchto/hypercore/main/README.md",
+        "marker": "Sparse replication",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/holepunchto/hypercore/main/README.md",
+        "marker": "User Data is a key-value store",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://github.com/holepunchto/hypercore",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Hypercore is a secure, distributed append-only log.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.pears.com/building-blocks/hypercore",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Hypercore",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/holepunchto/hypercore/main/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/holepunchto/hypercore/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v11.40.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/holepunchto/hypercore/main/README.md",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "storage",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Design peer trust, storage and recovery; validate separately."
+  },
+  "falsifiers": [
+    "Replication, truncation or storage semantics change."
+  ],
+  "notes": "Version 10 README notes truncation support and incompatibility with previous versions. Append-only terminology alone does not prove immutable retention; actual latest not rechecked. Persisted local userData is not replicated and can include encryption keys. Replication/truncation semantics are not immutable backup.\n\nLatest release receipt reports v11.40.4 while README still calls 10 latest. Preserve that discrepancy; do not infer wire compatibility, immutable retention or successful recovery from replication.",
+  "privacy": {
+    "data_location": "Local configured storage and replicated peers; encryption settings need review.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v11.40.4",
+    "released": "2026-11-12",
+    "source": "https://github.com/holepunchto/hypercore/releases/latest"
+  }
+}

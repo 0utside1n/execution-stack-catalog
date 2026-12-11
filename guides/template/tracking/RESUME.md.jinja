@@ -1,0 +1,22 @@
+---
+build: "{{ build_name }}"
+template_version: "{{ template_version }}"
+guide_ref: "guide/plan.yaml"
+remote: "none"                  # "none" or "private"; never a URL with a token in it
+environment: ""                 # which environment this session worked in
+step: "0.1"                     # current plan step
+level: {{ agent_level_default }}
+level_set: "{{ generated_date }}"
+pinned: []                      # [{service, version, digest}] for the main pieces, once known
+last_session: ""
+next_step: "0.1"
+---
+
+# Where we left off
+
+Read this file first in every session. One line per finished step, newest last. No secret, key, token or private address ever goes here.
+
+| Date | Step | Checkpoint result | Notes |
+|---|---|---|---|
+
+<!-- ESC guide template 0.2.4. Basis: the source-pattern review keep: guide build RESUME template (guide_version becomes template_version and guide_ref; one product version becomes a pinned list). -->

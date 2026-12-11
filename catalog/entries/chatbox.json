@@ -1,0 +1,151 @@
+{
+  "format_version": "0.1",
+  "id": "chatbox",
+  "name": "Chatbox (Community Edition and optional Chatbox AI service)",
+  "kind": "product",
+  "layers": [
+    "chat-client"
+  ],
+  "does": "Multi-provider desktop chat client with local and remote model endpoints, plus an optional hosted AI service. Community Edition source is GPLv3; commercial service and other distributions have separate terms.",
+  "pieces": [
+    {
+      "piece": "Desktop Community Edition application",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Windows, macOS and Linux installers; local and remote configured endpoints. Local data storage per repository and privacy policy."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional Chatbox AI service",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor-operated model service, free quota and subscription plans; no BYOK needed for this mode. Provider guide documents no local model support in this service mode."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0 (Community Edition); separate Pro and hosted terms unverified",
+    "class": "mixed",
+    "notes": "Repository identifies Community Edition GPLv3. Do not extend that license to proprietary Pro distribution, optional service or upstream models; exact terms unverified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Vendor pricing page shows free plan with 10,000 compute points resetting daily; entitlement details uncertain.",
+    "limits": "Lite displayed $3.50/month and $3.99/month; billing-period context and currency not established. BYOK provider charges separate. No purchase or account check."
+  },
+  "version": {
+    "latest": "v1.24.4",
+    "released": "2026-11-12",
+    "source": "https://github.com/chatboxai/chatbox/releases/tag/v1.24.4"
+  },
+  "links": {
+    "official": "https://chatboxai.app/en/",
+    "repo": "https://github.com/chatboxai/chatbox",
+    "docs": "https://chatboxai.app/en/guide/getting-started/choose-provider",
+    "pricing": "https://chatboxai.app/en/pricing"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest GitHub release displayed v1.24.4 dated 2026-11-12, within six months; no runtime readiness finding."
+  },
+  "privacy": {
+    "data_location": "Vendor privacy policy describes local chat history and transient hosted service request processing; BYOK connects directly to configured providers.",
+    "notes": "Policy effective 2023-08-29 says hosted messages are not retained after generating the response; upstream processing and operational verification remain open. IP/device/config log data and analytics/payment services may apply. Policy does not establish credential encryption or actual retention."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Select CE distribution or vendor offering, configure local/remote provider, review upstream terms and data backup, verify version/platform parity. README and manifest give different development Node version ranges; not required for installer."
+  },
+  "relations": {
+    "overlaps": [
+      "open-webui",
+      "cherry-studio",
+      "jan",
+      "librechat",
+      "anythingllm"
+    ],
+    "connects_to": [
+      "ollama"
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: In an authorized disposable CE install, verify local versus remote endpoint routing and local conversation storage with dummy content.",
+    "UNRUN: Verify advertised plan quota and release/distribution license on an already-authorized account; do not purchase.",
+    "UNRUN: Verify CE release assets, manifest and licensing correspond to actual installed build."
+  ],
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/chatboxai/chatbox/main/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "GNU GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://chatboxai.app/en/guide/getting-started/choose-provider",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Bring Your Own Key (BYOK)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://chatboxai.app/en/privacy",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Collection and Use of Personal Information",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/chatboxai/chatbox",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Chatbox (Community Edition)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://chatboxai.app/en/pricing",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Choose Your Plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chatboxai/chatbox/main/README.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Chatbox (Community Edition)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chatboxai/chatbox/main/package.json",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "xyz.chatboxapp.ce",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chatboxai/chatbox/main/doc/FAQ.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Message sending failed, showing",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/chatboxai/chatbox/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "v1.24.4 - 2026.11.12",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Two distinct full extracted raw repository documents (manifest D15, historical FAQ D16) support application identity and configurable model-provider boundary; FAQ historical billing/model access guidance is not current evidence. Current license/release/feature/privacy/pricing facts separately marked excerpt-only. Raw manifest 0.0.1 is not app release version. Mobile/web variants documented in repository, exact CE/Pro distribution and deployment modes not independently established; do not infer parity."
+}

@@ -1,0 +1,97 @@
+{
+  "format_version": "0.1",
+  "id": "conditional-context-loading",
+  "name": "Conditional context loading",
+  "kind": "pattern",
+  "layers": [
+    "context-delivery",
+    "skills-mcp"
+  ],
+  "does": "Architecture pattern: load an index, then selected context and supporting files as needed. Hermes skills provide a documented example rather than a standalone router.",
+  "pieces": [
+    {
+      "piece": "On-demand context selection and local skill store",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Architecture pattern rather than a standalone SKU; each implementing client, model and storage provider has separate costs."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Hermes documents an implementation example; no generic router product identified."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills",
+        "accessed": "2026-11-23 16:25 Pacific",
+        "type": "official-docs",
+        "marker": "Progressive Disclosure",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Progressive Disclosure",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://agentskills.io/specification",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Progressive disclosure",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Progressive disclosure",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/website/docs/user-guide/features/skills.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Progressive Disclosure",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Conditional Activation (Fallback Skills)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/website/docs/user-guide/features/skills.md",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "External dirs are not a write-protection boundary",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "An implementation eagerly reads all resource bodies at session start.",
+    "A selected reference cannot be loaded on demand.",
+    "A claimed permission gate can be bypassed by an ordinary allowed tool."
+  ],
+  "notes": "The complete Agent Skills source defines startup metadata, activated instructions and references loaded as needed; optional allowed-tools remains experimental. Hermes documents progressive disclosure, tool-availability-based activation, trusted project skills and local/external directory precedence. Writable external dirs are not a write-protection boundary; optional skill-write approval is not a generic tool authorization gate.",
+  "privacy": {
+    "notes": "Hermes documents local/profile/project/external skill files and selected skill contents in agent context. Shared external directories may be modified if writable; local CLI credential setup and non-secret config injection are implementation-specific. Model-provider visibility, retention and authorization remain independent of progressive loading."
+  }
+}

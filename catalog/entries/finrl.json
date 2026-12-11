@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "finrl",
+  "name": "FinRL / FinRL-X",
+  "kind": "library",
+  "layers": [
+    "trading-research-agents"
+  ],
+  "does": "Deep reinforcement-learning environments and agents for trading research; new users are pointed to FinRL-X (FinRL-Trading).",
+  "pieces": [
+    {
+      "piece": "FinRL / FinRL-X",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip / from source"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (FinRL), Apache-2.0 (FinRL-X)",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Active; 16700 stars, last push 2026-10-27 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/AI4Finance-Foundation/FinRL"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/AI4Finance-Foundation/FinRL",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Learning and experimenting with reinforcement learning for trading. Trade-off: Academic; RL results overfit easily; PyPI package lags GitHub. Version: FinRL v0.3.8 (GitHub); finrl-trading 2.0.2 (PyPI) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

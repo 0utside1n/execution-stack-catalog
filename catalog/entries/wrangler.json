@@ -1,0 +1,58 @@
+{
+  "format_version": "0.1",
+  "id": "wrangler",
+  "name": "Wrangler",
+  "kind": "product",
+  "layers": [
+    "serverless"
+  ],
+  "does": "Cloudflare's command-line tool for building, running locally and deploying Workers and managing D1, R2, KV and other resources.",
+  "pieces": [
+    {
+      "piece": "CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT OR Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "4.171.0",
+    "source": "https://registry.npmjs.org/wrangler"
+  },
+  "links": {
+    "official": "https://github.com/cloudflare/workers-sdk"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "workerd"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "npm 4.171.0; metadata modified 2026-12-03."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/wrangler",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "4.171.0",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "The private registry-home repo uses a local-only Wrangler D1 configuration.",
+  "checked": "2026-12-06"
+}

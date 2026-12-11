@@ -1,0 +1,160 @@
+{
+  "format_version": "0.1",
+  "id": "google-drive",
+  "name": "Google Drive (free account)",
+  "kind": "service",
+  "layers": [
+    "free-service",
+    "backup",
+    "context-delivery"
+  ],
+  "does": "Free cloud file storage shared with Gmail and Photos; reachable from most chat apps through connectors.",
+  "pieces": [
+    {
+      "piece": "Drive storage",
+      "modes": [
+        {
+          "mode": "free-service"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Google Terms of Service",
+    "class": "service-terms",
+    "notes": "US country version effective July 30, 2026 was excerpt-read; jurisdiction-specific terms must be checked separately."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "15 GB per Google account, shared across Drive, Gmail and Photos.",
+    "limits": "Over quota restricts create/edit and other functions; content eligible for deletion after two years over quota with at least three months notice. Inactive personal accounts may be deleted after two years, subject to exceptions/notices. Shared files charged to original owner. Paid pricing varies by country."
+  },
+  "links": {
+    "official": "https://drive.google.com/",
+    "docs": "https://support.google.com/drive/answer/2375123"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current service documentation exists; dated release or commit within six months not established under ESC formats/maturity.json."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://support.google.com/drive/answer/2375123",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "up to 15 GB",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/3024190",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "Google Takeout",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.google.com/drive/answer/2375123",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "marker": "15 GB",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/drive/api/guides/manage-downloads",
+        "accessed": "2026-11-23 12:07 Pacific",
+        "type": "official-docs",
+        "marker": "Exported content is limited to 10 MB.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.google.com/drive/answer/2375123",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Buy more Google storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.google.com/drive/answer/9312312?hl=en",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "If you’re over your quota for 2 years or longer",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/12418290?hl=en",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Inactive Google Account Policy",
+        "read": "full"
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/3024190",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Export type",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/drive/api/guides/manage-downloads",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Export Google Workspace document content",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://policies.google.com/privacy?hl=en",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Google Privacy Policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://policies.google.com/terms?hl=en",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Google Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/27441",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-docs",
+        "marker": "Create a Google Account",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "regions": "n/a",
+    "sign_up": "Google Account; existing non-Gmail email supported with verification; ordinary account creation describes phone verification as optional. Anti-abuse and paid-storage payment requirements not established.",
+    "move_off": "Google Takeout zip/tgz; one-time archive or scheduled exports every two months for a year where eligible, split at chosen size, about seven-day archive expiry. 50 GB maximum inherited, not newly verified. Changes between export request and archive creation may be omitted. No export/restore test."
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "n8n",
+      "obsidian"
+    ],
+    "overlaps": [
+      "github-free"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Folder layout and naming."
+  },
+  "privacy": {
+    "data_location": "Google servers.",
+    "self_hostable": false,
+    "notes": "General Google Privacy Policy effective October 16, 2026 describes data collection/use and controls; opening section only. Drive-specific residency and data-processing terms unverified."
+  },
+  "falsifiers": [
+    "Free storage amount changes.",
+    "Current over-quota or inactive-account policies differ."
+  ],
+  "notes": "The documented 10 MB limit applies to Google Workspace native export via files.export. For backup, verify separate file types, download paths and your actual exports. Takeout scheduling/expiry and native export limit documented separately; source evidence is excerpt only."
+}

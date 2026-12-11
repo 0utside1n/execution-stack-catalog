@@ -1,0 +1,200 @@
+{
+  "format_version": "0.1",
+  "id": "free-first",
+  "name": "Free first",
+  "for_whom": "Someone who wants to pay nothing beyond their existing chat subscription.",
+  "origin": "Seed lens, v0.1.",
+  "assumptions": [
+    {
+      "id": "F1",
+      "text": "No monthly bill. One-time costs also count against an option."
+    },
+    {
+      "id": "F2",
+      "text": "A free tier counts as free while use stays inside it, whether or not a card is asked for at sign-up."
+    },
+    {
+      "id": "F3",
+      "text": "A time-limited trial credit is not free; it needs a move-off plan."
+    },
+    {
+      "id": "F4",
+      "text": "Running on your own computer counts as free (power and hardware already owned)."
+    }
+  ],
+  "grade_scale": [
+    "fits",
+    "partly",
+    "poor",
+    "unknown"
+  ],
+  "grades": [
+    {
+      "entry": "n8n",
+      "piece_mode": "n8n app / own-computer",
+      "grade": "fits",
+      "rests_on": [
+        "F4"
+      ],
+      "why": "Community Edition has no licence fee when self-hosted."
+    },
+    {
+      "entry": "n8n",
+      "piece_mode": "n8n app / paid-hosted",
+      "grade": "poor",
+      "rests_on": [
+        "F1"
+      ],
+      "why": "Cloud plans start at EUR 20/month."
+    },
+    {
+      "entry": "openclaw",
+      "grade": "fits",
+      "rests_on": [
+        "F4"
+      ],
+      "why": "MIT software on your own machine; model costs separate."
+    },
+    {
+      "entry": "open-webui",
+      "grade": "fits",
+      "rests_on": [
+        "F4"
+      ],
+      "why": "Free to self-host within its licence."
+    },
+    {
+      "entry": "typingmind",
+      "grade": "poor",
+      "rests_on": [
+        "F1"
+      ],
+      "why": "One-time paid licence."
+    },
+    {
+      "entry": "hermes-agent",
+      "grade": "fits",
+      "rests_on": [
+        "F4"
+      ],
+      "why": "MIT software on your own machine."
+    },
+    {
+      "entry": "cloudflare-workers",
+      "grade": "fits",
+      "rests_on": [
+        "F2"
+      ],
+      "why": "Free plan with daily limits."
+    },
+    {
+      "entry": "cloudflare-d1",
+      "grade": "fits",
+      "rests_on": [
+        "F2"
+      ],
+      "why": "Free plan with daily row limits."
+    },
+    {
+      "entry": "cloudflare-vectorize",
+      "grade": "fits",
+      "rests_on": [
+        "F2"
+      ],
+      "why": "Free plan with monthly dimension limits."
+    },
+    {
+      "entry": "google-cloud-free-trial",
+      "piece_mode": "Trial credit / trial-credit",
+      "grade": "partly",
+      "rests_on": [
+        "F3"
+      ],
+      "why": "USD 300 for 90 days, then it stops."
+    },
+    {
+      "entry": "google-cloud-free-trial",
+      "piece_mode": "Always Free e2-micro VM / vps",
+      "grade": "fits",
+      "rests_on": [
+        "F2"
+      ],
+      "why": "Always-free VM in three US regions; card required."
+    },
+    {
+      "entry": "hetzner-cloud",
+      "grade": "poor",
+      "rests_on": [
+        "F1"
+      ],
+      "why": "From about EUR 5.49/month."
+    },
+    {
+      "entry": "obsidian",
+      "piece_mode": "Obsidian app / own-computer",
+      "grade": "fits",
+      "rests_on": [
+        "F4"
+      ],
+      "why": "Free without limits."
+    },
+    {
+      "entry": "obsidian",
+      "piece_mode": "Obsidian Sync / paid-hosted",
+      "grade": "poor",
+      "rests_on": [
+        "F1"
+      ],
+      "why": "USD 4/month and up."
+    },
+    {
+      "entry": "beads",
+      "grade": "fits",
+      "rests_on": [
+        "F4"
+      ],
+      "why": "MIT, local."
+    },
+    {
+      "entry": "github-free",
+      "grade": "fits",
+      "rests_on": [
+        "F2"
+      ],
+      "why": "Free plan."
+    },
+    {
+      "entry": "google-drive",
+      "grade": "fits",
+      "rests_on": [
+        "F2"
+      ],
+      "why": "15 GB free."
+    },
+    {
+      "entry": "custom-typed-registry",
+      "grade": "fits",
+      "rests_on": [
+        "F2"
+      ],
+      "why": "Designed inside free tiers; unproven."
+    }
+  ],
+  "context_labels": [
+    {
+      "entry": "cloudflare-workers",
+      "context": "Nothing needs an always-on server, and small scheduled or on-demand jobs are enough.",
+      "label": "best-practice-in-context",
+      "reasons": [
+        "Free daily allowance covers light personal use.",
+        "Pairs with free code hosting and a free cloud drive for backups, so the whole path stays free."
+      ],
+      "rests_on": [
+        "F2"
+      ],
+      "evidence": [
+        "cloudflare-workers sources"
+      ]
+    }
+  ]
+}

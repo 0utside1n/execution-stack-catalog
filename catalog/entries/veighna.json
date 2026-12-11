@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "veighna",
+  "name": "VeighNa",
+  "kind": "product",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Python trading platform with a desktop app, strategy engines, GUI backtester, charts, data manager, paper account and risk manager. Includes vnpy.alpha factor research.",
+  "pieces": [
+    {
+      "piece": "VeighNa",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: desktop app (hard to containerise)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 46082 stars, last push 2026-10-06 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/vnpy/vnpy"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/vnpy/vnpy",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Only option with desktop UI, engine and broker gateways in one package. Trade-off: Built mainly for Chinese markets. Version: 4.5.0 (Oct 2026) Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

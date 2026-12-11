@@ -1,0 +1,121 @@
+{
+  "format_version": "0.1",
+  "id": "madr",
+  "name": "MADR",
+  "kind": "template",
+  "layers": [
+    "context-delivery"
+  ],
+  "does": "Markdown templates for recording architectural decisions in a project repository.",
+  "pieces": [
+    {
+      "piece": "Markdown ADR templates in project repository",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT OR CC0-1.0",
+    "class": "mixed",
+    "notes": "Tagged 4.0.0 README explicitly permits either license; prior GitHub NOASSERTION metadata is inherited and does not negate the explicit dual-license statement."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Scoped to copying and adapting the public dual-licensed Markdown templates; optional tools, hosting and model costs separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default-branch latest returned commit dated 2026-08-28 UTC; release 4.0.0 dated 2024-09-17; official API selected fields only."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/adr/madr/blob/develop/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Markdown Architectural Decision Records",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/adr/madr",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/adr/madr/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/adr/madr/commits?per_page=1",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Bump DavidAnson/markdownlint-cli2-action from 24.1.0 to 24.2.0 (#233)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adr/madr/develop/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "SPDX-License-Identifier: MIT OR CC0-1.0",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/adr/madr/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/adr/madr/commits?per_page=1",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "Bump DavidAnson/markdownlint-cli2-action from 24.1.0 to 24.2.0 (#233)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adr/madr/4.0.0/README.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "SPDX-License-Identifier: MIT OR CC0-1.0",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/adr/madr/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/adr/madr",
+    "repo": "https://github.com/adr/madr"
+  },
+  "version": {
+    "latest": "4.0.0",
+    "released": "2024-09-17",
+    "source": "https://github.com/adr/madr/releases/tag/4.0.0"
+  },
+  "falsifiers": [
+    "Template distribution changes from MIT OR CC0-1.0.",
+    "The documented decision templates cease to be available as Markdown.",
+    "An implementation is shown to enforce decisions by a separate gate; that would require distinguishing the gate from the template."
+  ],
+  "notes": "MADR supplies full, minimal and bare Markdown decision templates. Copy the template into a project and adapt it per decision. This records architectural rationale; it does not execute or enforce decisions. The full v4.0.0 README confirms all four variants and the dual license; the newer default branch is not the release.",
+  "privacy": {
+    "data_location": "Project repository, e.g. docs/decisions.",
+    "notes": "Inference: local files remain local unless published/synced or supplied to an agent; repository and model-provider terms govern remote copies. Retention and access controls not supplied by the template."
+  }
+}

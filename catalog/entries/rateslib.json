@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "rateslib",
+  "name": "rateslib",
+  "kind": "library",
+  "layers": [
+    "trading-analytics"
+  ],
+  "does": "Fixed income and FX derivatives library.",
+  "pieces": [
+    {
+      "piece": "rateslib",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Proprietary",
+    "class": "proprietary-paid",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 368 stars, last push 2026-05-20 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/attack68/rateslib"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/attack68/rateslib",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Modern curve building. Trade-off: Not open source: free for personal use only; commercial use needs a subscription. Version: 2.7.1 (Apr 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

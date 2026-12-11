@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "vnpyex",
+  "name": "VeighNa CTA examples",
+  "kind": "product",
+  "layers": [
+    "trading-rules"
+  ],
+  "does": "Strategies bundled with vnpy_ctastrategy.",
+  "pieces": [
+    {
+      "piece": "VeighNa CTA examples",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 227 stars, last push 2026-10-05 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/vnpy/vnpy_ctastrategy"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/vnpy/vnpy_ctastrategy",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Readable, simple rules; MIT. Trade-off: Written for VeighNa. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

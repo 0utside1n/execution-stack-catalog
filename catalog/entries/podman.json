@@ -1,0 +1,164 @@
+{
+  "format_version": "0.1",
+  "id": "podman",
+  "name": "Podman",
+  "kind": "product",
+  "layers": [
+    "container-runtime"
+  ],
+  "does": "Daemonless container engine for OCI images, containers and pods, with Docker-comparable CLI and API; Compose uses an external provider.",
+  "pieces": [
+    {
+      "piece": "Podman engine",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Linux directly; Windows/macOS via Podman-managed VM."
+        },
+        {
+          "mode": "vps",
+          "notes": "Linux; rootless or rootful configuration."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache License 2.0",
+    "class": "osi-open-source",
+    "notes": "Apache-2.0 header and ending notice observed at v6.2.1 tag (excerpt-only); prior raw main LICENSE full read remains historical."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Compute, storage and registries separate."
+  },
+  "links": {
+    "official": "https://podman.io/",
+    "docs": "https://docs.podman.io/en/latest/Introduction.html",
+    "repo": "https://github.com/containers/podman"
+  },
+  "privacy": {
+    "data_location": "Host/VM and per-user storage, mounted host paths and remote registries; telemetry/registry retention unverified.",
+    "self_hostable": true
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Check Compose, networking, storage and workload security before replacing Docker."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Tag v6.2.1 published 2026-11-24T17:00:07Z; upstream policy generally supports latest release, with 5.8 LTS through 2027-06-07. Distribution-specific support separate."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://podman.io/",
+        "marker": "Latest stable Podman 6.2.0",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.podman.io/en/latest/Introduction.html",
+        "marker": "To summarize, Podman makes it easy to find, run, build and share containers.",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.podman.io/en/latest/markdown/podman.1.html",
+        "marker": "Only the Podman database",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://podman.io/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Latest stable Podman 6.2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.podman.io/en/latest/Introduction.html",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "To summarize, Podman makes it easy to find, run, build and share containers.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.podman.io/en/latest/markdown/podman.1.html",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Only the Podman database",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.podman.io/en/latest/markdown/podman-compose.1.html",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Run Compose workloads via an external compose provider",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/containers/podman/releases",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "v6.2.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containers/podman/main/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containers/podman/main/README.md",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Podman: A tool for managing OCI containers and pods",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/podman-container-tools/community/blob/main/SUPPORT.md",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-repo",
+        "marker": "Supported Versions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/containers/podman/releases/tag/v6.2.1",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-release",
+        "marker": "Published: 2026-11-24T17:00:07Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containers/podman/v6.2.1/LICENSE",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "6.2.1 (tagged release; homepage v0.1 label 6.2.0)",
+    "released": "2026-11-24",
+    "source": "https://github.com/containers/podman/releases/tag/v6.2.1"
+  },
+  "falsifiers": [
+    "Homepage stable release or OCI workflow support changes.",
+    "Upstream support table or tag license changes."
+  ],
+  "notes": "Rootless uses user namespaces and user-specific storage; host files accessible to that user remain relevant. Optional transient-store loses container/volume metadata across reboot, not volume bytes. Compose delegates to external provider; Docker-compatible CLI/API does not guarantee all Compose semantics. Podman Desktop is a separate UI and version; not evaluated as its own product. Upstream support policy: latest GitHub release generally supported; 5.8 LTS through 2027-06-07. No runtime/registry traffic verification.",
+  "relations": {
+    "overlaps": [
+      "docker-engine"
+    ]
+  }
+}

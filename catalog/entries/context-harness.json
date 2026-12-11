@@ -1,0 +1,152 @@
+{
+  "format_version": "0.1",
+  "id": "context-harness",
+  "name": "Context Harness",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "knowledge-rag"
+  ],
+  "does": "Local-first archive and context tool for Codex and Claude Code conversations. Stable v0.1.7 documents Markdown archives, memory and sync state; current main also describes OKF indexes and trajectory exports.",
+  "pieces": [
+    {
+      "piece": "Local archive and context tool",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Current root LICENSE grants use and redistribution subject to retaining notices. Dependencies, historical and service rights remain separate."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Scoped to use/copy of MIT-licensed local code, not a hosted plan. Computing, storage, coding-agent and model-provider costs separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest published non-prerelease, non-draft release v0.1.7 on 2026-06-17 (UTC); official API selected fields only."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/yinjialu/context-harness/blob/78de963fee9d/README.md",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "context-harness",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/yinjialu/context-harness",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/yinjialu/context-harness/blob/78de963fee9d/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/yinjialu/context-harness/blob/main/README.md",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "context-harness",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/yinjialu/context-harness/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yinjialu/context-harness/main/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Data Directory Layout",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yinjialu/context-harness/main/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/yinjialu/context-harness/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/yinjialu/context-harness",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yinjialu/context-harness/main/README.md",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "Hooks",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yinjialu/context-harness/v0.1.7/README.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Data Directory Layout",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yinjialu/context-harness/v0.1.7/pyproject.toml",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "requires-python = \">=3.11\"",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/yinjialu/context-harness/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/yinjialu/context-harness",
+    "repo": "https://github.com/yinjialu/context-harness"
+  },
+  "falsifiers": [
+    "Source or runtime shows conversation or trajectory uploads contrary to stated local export behavior.",
+    "Archives and runtime are not separate in the supported installation.",
+    "The current root LICENSE ceases to be MIT."
+  ],
+  "notes": "Tagged v0.1.7 documents three skills, configurable data home, user/project hook scope and transcript-specific sync. Its package manifest specifies Python 3.11+ and no declared runtime dependencies; README uses uv. Current main separately documents OKF indexes, global instruction-file imports, additional adapter skill and structured trajectory exports. These newer main features are not established for v0.1.7.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "v0.1.7: separate configurable local data home stores conversation Markdown, memory and sync state. Main adds optional structured trajectory export files.",
+    "notes": "Tagged README confirms hooks archive transcripts and can be user- or project-scoped. Main README says trajectory exports are not uploaded by Context Harness; that claim is not pinned to v0.1.7. Local transcripts and tool results can contain sensitive data; client/provider traffic, retention, redaction and file permissions untested."
+  },
+  "version": {
+    "latest": "v0.1.7",
+    "released": "2026-06-17",
+    "source": "https://github.com/yinjialu/context-harness/releases/tag/v0.1.7"
+  }
+}

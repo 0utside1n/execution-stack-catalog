@@ -1,0 +1,144 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-sandbox-sdk",
+  "name": "Cloudflare Sandbox SDK",
+  "kind": "service",
+  "layers": [
+    "agent-workspace",
+    "hosting",
+    "sandbox"
+  ],
+  "does": "Managed Cloudflare container sandbox execution on Workers Paid; SDK 1.0 uses application-owned Durable Objects. Dynamic Workers are a separate documented execution option.",
+  "pieces": [
+    {
+      "piece": "Managed container sandbox and SDK helpers",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown",
+    "notes": "Published @cloudflare/sandbox package metadata identifies Apache-2.0; applies to SDK, not a verified license for managed Cloudflare execution or its service terms."
+  },
+  "cost": {
+    "model": "mixed",
+    "paid_from": "$5 USD/month Workers Paid",
+    "limits": "Containers: 25 GiB-hours memory, 375 vCPU-minutes and 200 GB-hours disk included monthly; extra $0.0000025/GiB-second memory, $0.000020/vCPU-second CPU, $0.07 per million GB-seconds disk. Active CPU and provisioned memory/disk while running; egress, Workers, Durable Objects and logs may add charges. Snapshots free in public beta; future GA pricing unknown. No separate SDK fee established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Sandbox SDK 1.x published; container Durable Object scheduling policy described as public beta. SDK version does not establish platform GA."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/sandbox/",
+    "docs": "https://developers.cloudflare.com/sandbox/sdk/migrate/changes-in-1-0/",
+    "repo": "https://github.com/cloudflare/sandbox-sdk",
+    "pricing": "https://developers.cloudflare.com/containers/platform/pricing/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/sandbox/",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Sandboxes on Cloudflare",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/sandbox/sdk/migrate/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Support for Sandbox SDK 0.x",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/sandbox/sdk/migrate/changes-in-1-0/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Decisions your code makes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/@cloudflare%2fsandbox/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"1.0.3\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/sandbox/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Available on Workers Paid plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/sandbox/sdk/migrate/changes-in-1-0/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "The package writes nothing to Durable Object storage.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/sandbox-sdk/main/package.json",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Application-owned sandbox patterns and workspace file operations for Cloudflare Containers",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/sandbox/concepts/security/",
+        "accessed": "2026-11-24 09:36 Pacific",
+        "type": "official-docs",
+        "marker": "The sandbox is therefore the smallest unit of trust.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/containers/platform/pricing/",
+        "accessed": "2026-11-24 09:36 Pacific",
+        "type": "official-pricing",
+        "marker": "Containers are billed for every 10ms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/sandbox/sdk/migrate/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Support for Sandbox SDK 0.x",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/sandbox/sdk/migrate/plan-the-move/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "What the switch does to live sandboxes",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "glue",
+    "what": "SDK 1.0 moves lifecycle, backup, process tracking and persistent records into application code."
+  },
+  "notes": "SDK 0.x bug/security support ends 2026-12-31; existing deployments may continue. Migration to 1.0 is one-way; in-place migration ends old commands and does not carry files to new containers. Application must plan preservation and recovery. SDK 1.0.3 is not platform GA evidence. No migration or runtime tests run. Plan prerequisite is Workers Paid; not proof of included sandbox usage.",
+  "plan_required": "paid-plan",
+  "stale_after": "P30D",
+  "falsifiers": [
+    "UNRUN: A disposable sandbox without Internet enabled unexpectedly reaches an external test endpoint without an application-provided path.",
+    "UNRUN: A disposable SDK 1.0 application with no explicit persistence code records a preview or snapshot ID in application storage by itself."
+  ],
+  "privacy": {
+    "data_location": "Cloudflare managed containers (documented microVM isolation); application records, if saved, reside in application-owned Durable Object storage.",
+    "notes": "Application controls data supplied to the sandbox and outbound access; 1.0 migration says default Internet access disabled, and credentials may stay in Worker. Persistence/retention and region constraints not established. Processes within one sandbox share resources; separate sandboxes per user/job. Keep credentials in Worker rather than supplying them to sandbox."
+  },
+  "version": {
+    "latest": "1.0.3",
+    "source": "https://registry.npmjs.org/@cloudflare%2fsandbox/latest"
+  }
+}

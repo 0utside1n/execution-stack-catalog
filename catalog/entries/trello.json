@@ -1,0 +1,69 @@
+{
+  "format_version": "0.1",
+  "id": "trello",
+  "name": "Trello",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "workflow-automation"
+  ],
+  "does": "Hosted card and board work tracking with rules, button actions and scheduled automations.",
+  "pieces": [
+    {
+      "piece": "Trello Cloud board and automation",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free up to 10 collaborators and 10 boards per Workspace; unlimited cards, 10 MB/file, 250 Workspace command runs/month.",
+    "paid_from": "USD 5/user/month annually or USD 6 monthly (Standard).",
+    "limits": "Standard lists 1,000 Workspace command runs/month; Premium unlimited command runs and simple data export."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://support.atlassian.com/trello/docs/automation-overview/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://support.atlassian.com/trello/docs/automation-overview/",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Automation types",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://trello.com/pricing",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-pricing",
+        "marker": "250 Workspace command runs per month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://trello.com/pricing",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-pricing",
+        "marker": "250 Workspace command runs per month",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Automation triggers are not effect authorization. Account terms, export details and actual plan entitlements unverified.",
+  "falsifiers": [
+    "Proposed check: workspace Free command-run quota differs from the published plan.",
+    "Proposed check: expected export or advanced checklist is available on a different tier."
+  ]
+}

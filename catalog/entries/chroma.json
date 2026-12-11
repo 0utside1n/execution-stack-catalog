@@ -1,0 +1,174 @@
+{
+  "format_version": "0.1",
+  "id": "chroma",
+  "name": "Chroma",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "storage-db"
+  ],
+  "does": "Stores documents, embeddings and metadata; supports dense, sparse and hybrid retrieval, full-text and regex search, metadata filters and multimodal retrieval.",
+  "pieces": [
+    {
+      "piece": "Open-source Chroma database",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-hosted; exact VPS requirements not read."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Chroma Cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Starter $0/month plus usage and free credits; not unlimited free hosting."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Apache-2.0 main license read in full; 1.5.9 tag LICENSE heading confirmed; cloud terms and full tagged license terms not re-read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Local open-source code has no license fee. Cloud Starter $0/month plus $5 free credits, then usage; 10 databases and 10 members.",
+    "paid_from": "Starter usage: $2.50/GiB written, $0.33/GiB/month stored, $0.0075/TiB queried, $0.09/GiB returned; Team $250/month plus usage, $100 credits. Currency not explicitly shown in extracted page.",
+    "limits": "Credit card accepted for Starter and Team; mandatory card at signup not verified. Service pauses at usage limits; credit rollover exceptions apply.",
+    "self_host_cost_note": "Infrastructure, operations, embedding providers and backup costs separate."
+  },
+  "provider": {
+    "sign_up": "Card accepted for Starter/Team; requirement not verified.",
+    "move_off": "Vendor offers help moving Cloud to self-managed; cross-region move requires new database and reindex. Collection Get supports pagination, IDs, documents, metadata and embeddings. Backup completeness/consistency not tested.",
+    "regions": "Multi-tenant AWS us-east-1 (Virginia), GCP europe-west1 (Belgium); vendor says each database stored/processed in selected region. Core API both; Sync, CLI and Search Agent US-only in table."
+  },
+  "version": {
+    "latest": "1.5.9",
+    "released": "2026-05-05",
+    "source": "https://api.github.com/repos/chroma-core/chroma/releases/latest"
+  },
+  "links": {
+    "official": "https://www.trychroma.com/",
+    "docs": "https://docs.trychroma.com/docs/overview/introduction",
+    "repo": "https://github.com/chroma-core/chroma",
+    "pricing": "https://www.trychroma.com/pricing"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release 1.5.9 published 2026-05-05T05:55:40Z; main commit 1a3ac2c7c623adbd03ed2508dc27b98cdf26016d dated 2026-11-07T04:52:06Z, within six months. Activity not quality."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.trychroma.com/docs/overview/introduction",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Chroma is licensed under Apache 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chroma-core/chroma/main/LICENSE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chroma-core/chroma/main/docs/mintlify/docs/overview/introduction.mdx",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "What Chroma Offers",
+        "read": "full"
+      },
+      {
+        "url": "https://www.trychroma.com/pricing",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-pricing",
+        "marker": "Starter planper month + $5 in free credits",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/chroma-core/chroma/releases/tag/1.5.9",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-release",
+        "marker": "1.5.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chroma-core/chroma/1.5.9/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/chroma-core/chroma/releases/latest",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "\"published_at\": \"2026-05-05T05:55:40Z\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/chroma-core/chroma/commits/main",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "\"date\": \"2026-11-07T04:52:06Z\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.trychroma.com/cloud/getting-started",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Regions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.trychroma.com/guides/deploy/observability",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Telemetry vs Observability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.trychroma.com/docs/overview/oss",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "As of version 1.5.4, Chroma no longer collects product telemetry.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.trychroma.com/cloud/getting-started",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Feature availability by region",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.trychroma.com/docs/querying-collections/query-and-get",
+        "accessed": "2026-11-24 10:06 Pacific",
+        "type": "official-docs",
+        "marker": "With pagination",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "notes": "Documents, embeddings and metadata stored; local/self-managed option and remote managed cloud supported. Cloud region, retention, telemetry and provider-side processing unverified; external embedding providers can receive content depending on configuration (inference). OSS docs state product telemetry removed as of 1.5.4; older observability docs still refer to anonymous telemetry. Version-specific statement for 1.5.9; actual egress not tested. Operator-configured OpenTelemetry distinct. Cloud region claim not external provider location or retention."
+  },
+  "falsifiers": [
+    "Proposed check: verify selected component license obligations, actual model/hosting requirements and free-credit/card terms.",
+    "Proposed check: compare original documents, embeddings and metadata after export/restore; missing records or unexpected egress would falsify portability or local-only assumptions."
+  ],
+  "notes": "No matching filename among 216 pinned catalog entries; alias and cross-pack dedup not exhaustive. No product test. Candidate identity confirmed by official repository and docs;",
+  "checked": "2026-11-24"
+}

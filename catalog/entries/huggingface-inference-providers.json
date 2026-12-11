@@ -1,0 +1,96 @@
+{
+  "format_version": "0.1",
+  "id": "huggingface-inference-providers",
+  "name": "Hugging Face Inference Providers",
+  "kind": "service",
+  "layers": [
+    "model-access"
+  ],
+  "does": "Hosted Hugging Face inference routing and billing; OpenRouter selects language-model provider. A pinned provider does not fall back.",
+  "pieces": [
+    {
+      "piece": "Inference routing and provider compute",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hugging Face service terms",
+    "class": "service-terms",
+    "notes": "General service terms excerpt; supplemental and provider/model terms not fully inspected."
+  },
+  "cost": {
+    "model": "usage",
+    "limits": "Free accounts no included monthly credits; PRO $2/month; Team/Enterprise $2 per seat monthly shared general compute credits. Additional credits purchased; provider rates passed through. HF Inference uses compute seconds × hardware rate."
+  },
+  "links": {
+    "official": "https://huggingface.co/docs/inference-providers/pricing",
+    "pricing": "https://huggingface.co/docs/inference-providers/pricing",
+    "docs": "https://huggingface.co/docs/inference-providers/routing"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://huggingface.co/docs/inference-providers/pricing",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Included Monthly Credits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/inference-providers/pricing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Included Monthly Credits",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/docs/inference-providers/security",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Data Security/Privacy",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/docs/inference-providers/routing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Routing and Providers",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/terms-of-service",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Inference Providers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/inference-providers/main/pricing.md",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "Included Monthly Credits",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Current free plan includes monthly credits.",
+    "Pinned provider silently falls back.",
+    "HF stores routed request/response contrary to docs."
+  ],
+  "notes": "Current pricing HTML and raw markdown corroborate included-credit table; a search snippet about custom provider keys was not corroborated in returned pricing text. Do not infer that feature is available or absent.",
+  "privacy": {
+    "data_location": "HF router and upstream inference providers.",
+    "self_hostable": false,
+    "notes": "HF claims no routed content stored, debug logs up to 30 days without user data or tokens, no training. Provider policies separate."
+  }
+}

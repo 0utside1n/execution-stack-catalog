@@ -1,0 +1,119 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-workers-logs",
+  "name": "Cloudflare Workers Logs",
+  "kind": "service",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Stored invocation and custom logs for Workers.",
+  "pieces": [
+    {
+      "piece": "Logs",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Effective 2026-12-01: Workers Logs uses shared account-level Observability ingestion and storage allowances. Free: 0.5 GB ingestion/day, seven-day retention. Existing Enterprise contract terms remain until renewal."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "0.5 GB uncompressed ingestion/day shared per account across included Observability products; seven-day retention; storage not metered. Effective 2026-12-01.",
+    "limits": "Free stops new ingestion at its daily allowance and resumes at 00:00 UTC; retained data remains queryable until expiry. Paid shared allowances per billing cycle: 50 GB ingestion with USD 0.25/GB overage, and separately 10 GB-month storage with USD 0.10/GB-month overage. Usage continues with overage charges; allowances cannot offset each other, and unused allowances expire at cycle end; retained queryable data can count toward storage in the next cycle. Existing Free, Pro and Business switch 2026-12-01; Enterprise at contract renewal. Paid data already stored on 2026-12-01 counts toward storage from that date; ingestion charges apply only to data received from that date."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+        "accessed": "2026-11-26 12:55 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing; Limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+        "accessed": "2026-11-26 23:47 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing; Limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/observability/pricing/",
+        "accessed": "2026-11-26 23:47 Pacific",
+        "type": "official-pricing",
+        "marker": "When you reach your allowance",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+        "accessed": "2026-12-09 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing; Limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/observability/pricing/",
+        "accessed": "2026-12-09 23:52 Pacific",
+        "type": "official-pricing",
+        "marker": "When you reach your allowance; Existing customers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/index.md",
+        "accessed": "2026-12-09 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing; Limits",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/observability/pricing/index.md",
+        "accessed": "2026-12-09 23:52 Pacific",
+        "type": "official-pricing",
+        "marker": "When you reach your allowance; Existing customers",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-12-09",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Added by earlier research (report v0.2); November 26 historical sources retained. Earlier research documented the previous Workers Free 200,000 events/day and three-day retention and Workers Paid 20 million events/month plus USD 0.60/million; those event-count prices were time-limited through 2026-11-30 for the switching plans. Earlier research describes the December 1 shared volume regime from current official docs. Ingestion measures uncompressed event size including attributes and excludes dropped events. Storage is GB-month (sum of daily maximum queryable GB divided by 30), not ingestion volume; at steady seven-day retention, storage overage can begin around 43 GB ingested before the 50 GB ingestion allowance. Actual storage varies and may cross billing cycles. Separate technical limits: 5 billion logs/account/day (1% head sampling after threshold), 256 KB/log (truncated above limit), maximum seven-day retention. Enterprise renewal date, individual account entitlement, balances and exact paid billing-cycle dates were not checked; legacy Log Explorer is separate. Configurable longer retention is announced, not treated as current. No automatic refresh or live account test. Source credit: Cloudflare Developer Documentation (Workers Logs and Observability pricing), CC BY 4.0; summarized and combined with historical pricing and illustrative calculations. Service terms remain separate.",
+  "plan_required": "free",
+  "quota": [
+    {
+      "unit": "GB ingestion",
+      "scope": "Free Observability; shared across included products per account",
+      "amount": 0.5,
+      "reset": "daily at 00:00 UTC",
+      "at_limit": "Stops new ingestion until daily reset; existing retained data stays queryable until expiry."
+    },
+    {
+      "unit": "GB ingestion",
+      "scope": "Paid Observability; shared across included products per account",
+      "amount": 50,
+      "reset": "billing cycle; unused allowance does not carry over",
+      "at_limit": "Continues; USD 0.25 per additional GB."
+    },
+    {
+      "unit": "GB-month storage",
+      "scope": "Paid Observability; shared across included products per account; separate from ingestion",
+      "amount": 10,
+      "reset": "billing cycle; unused allowance does not carry over",
+      "at_limit": "Continues; USD 0.10 per additional GB-month."
+    }
+  ],
+  "stale_after": "P30D"
+}

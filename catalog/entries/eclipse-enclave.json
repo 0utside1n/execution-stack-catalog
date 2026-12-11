@@ -1,0 +1,101 @@
+{
+  "format_version": "0.1",
+  "id": "eclipse-enclave",
+  "name": "Eclipse Enclave",
+  "kind": "library",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Incubating Eclipse runtime for pluggable coding agents in isolated containers; experimental QEMU backend lacks network filtering in published 1.0.1.",
+  "pieces": [
+    {
+      "piece": "Enclave runtime",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Linux, macOS or Windows via WSL2; rootful Docker with buildx or Podman, Git >=2.26 with identity; separate Git worktrees and network gateway."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT (tag v1.0.1 LICENSE)",
+    "class": "osi-open-source",
+    "notes": "Direct tagged project license grants use, modification and redistribution subject to preserving copyright and permission notice. Other components, dependencies, agents and HomeShell terms not verified."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Incubating. Published 1.0.1 corrects unpublished 1.0.0 archives; rolling pre-release dated 2026-11-24. Release binaries unsigned."
+  },
+  "links": {
+    "official": "https://projects.eclipse.org/projects/ecd.enclave",
+    "repo": "https://github.com/eclipse-enclave/enclave"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://projects.eclipse.org/projects/ecd.enclave",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Eclipse Enclave",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://projects.eclipse.org/projects/ecd.enclave",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Incubating",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/eclipse-enclave/enclave",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Check the prerequisites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/eclipse-enclave/enclave/releases",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "Rolling Release",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/eclipse-enclave/enclave/releases/tag/v1.0.1",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "The first official release of Eclipse Enclave.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-enclave/enclave/v1.0.1/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "1.0.1 (published stable); rolling pre-release separate",
+    "released": "31 Oct (2026 inferred from project page)",
+    "source": "https://github.com/eclipse-enclave/enclave/releases/tag/v1.0.1"
+  },
+  "falsifiers": [
+    "UNRUN: Under documented container configuration a benign session can read a dummy host file outside worktree and authorized mounts.",
+    "UNRUN: A harmless request to a test domain denied by configured gateway is allowed under the container backend (not experimental QEMU).",
+    "UNRUN: A disposable session fails to retain documented history/config across restarts."
+  ],
+  "privacy": {
+    "data_location": "Host persists agent logins, config, history and memory across sessions; isolated containers see worktree and chosen mounts.",
+    "self_hostable": true,
+    "notes": "Container gateway restricts and logs outbound domains per repo docs; supported secrets may be inserted by gateway rather than exposed in guest. QEMU experimental lacks network filtering in 1.0.1; do not generalize container guarantees. External agent/model data flow, log retention and credential protection not fully checked."
+  }
+}

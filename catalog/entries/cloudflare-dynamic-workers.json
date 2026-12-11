@@ -1,0 +1,73 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-dynamic-workers",
+  "name": "Cloudflare Dynamic Workers (Worker Loader)",
+  "kind": "service",
+  "layers": [
+    "serverless",
+    "sandbox"
+  ],
+  "does": "Load and run code in isolated Workers created at runtime by a parent Worker that controls bindings and outbound access.",
+  "pieces": [
+    {
+      "piece": "Loader",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid; 1,000 unique Dynamic Workers/month included (FACT-helper)."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "paid_from": "Workers Paid USD 5/month base",
+    "limits": "Outbound inherits parent unless set to null (FACT-helper)."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/dynamic-workers/"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "cloudflare-sandbox-sdk"
+    ]
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/sandbox/",
+        "accessed": "2026-11-26 13:00 Pacific",
+        "type": "official-docs",
+        "marker": "Available on Workers Paid plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dynamic-workers/pricing/",
+        "accessed": "2026-11-26 12:59 Pacific",
+        "type": "official-pricing",
+        "marker": "Dynamic Workers pricing",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-26",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Based on official-page excerpts read 2026-11-26. Included quota is the inherited earlier estimate in the existing mode note, not a free plan.",
+  "plan_required": "paid-plan",
+  "quota": {
+    "unit": "unique Dynamic Workers",
+    "scope": "Workers Paid; included allowance",
+    "amount": 1000,
+    "reset": "monthly"
+  },
+  "stale_after": "P30D"
+}

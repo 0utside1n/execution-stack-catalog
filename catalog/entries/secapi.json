@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "secapi",
+  "name": "sec-api.io",
+  "kind": "product",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "SEC filing search, extraction and a real-time filing stream.",
+  "pieces": [
+    {
+      "piece": "sec-api.io",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: REST from any container"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Commercial",
+    "class": "proprietary-paid",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active. Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://sec-api.io/pricing"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://sec-api.io/pricing",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Trade-off: Vendor lock-in Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,118 @@
+{
+  "format_version": "0.1",
+  "id": "github-gh-skill",
+  "name": "GitHub CLI skill manager",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "GitHub CLI gh skill preview manages skill discovery, installation, preview, publishing and updates; Copilot docs state a minimum CLI version of 2.90.0.",
+  "pieces": [
+    {
+      "piece": "GitHub CLI skill command",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "GitHub CLI parent repository only; individual skills and services separate. Redistribution requires copyright and permission notices."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream cli/cli commit dated 2026-11-23 (within six months). Project activity only; specific feature release, stable version and tests remain unverified."
+  },
+  "links": {
+    "official": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Adding agent skills for GitHub Copilot",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cli.github.com/manual/gh_skill",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "gh skill",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cli/cli/blob/761ea6d6915b74b5479e29e25019d4d9f09e58c7/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cli/cli/commit/761ea6d6915b74b5479e29e25019d4d9f09e58c7",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "761ea6d6915b74b5479e29e25019d4d9f09e58c7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Adding agent skills for GitHub Copilot",
+        "read": "full"
+      },
+      {
+        "url": "https://cli.github.com/manual/gh_skill",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "gh skill",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cli/cli/761ea6d6915b74b5479e29e25019d4d9f09e58c7/LICENSE",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/cli/cli/releases/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "GitHub CLI 2.105.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cli.github.com/manual/gh_auth_login",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-docs",
+        "marker": "gh auth login",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Preview; Copilot documentation states CLI 2.90.0 minimum. Manages skill source, ref and tree SHA; version pinning skips updates; preview does not verify safety. Publish supports dry-run.",
+  "falsifiers": [
+    "Official gh skill changes preview status or minimum CLI version.",
+    "Latest parent release endpoint supersedes v2.105.0.",
+    "Official credential-store behavior or license differs; installed version contradicts documented pin/preview behavior."
+  ],
+  "privacy": {
+    "notes": "Parent gh auth defaults to system credential storage, with plaintext fallback when unavailable and environment-token options. Skill manager accesses remote GitHub repositories; exact per-command scopes, telemetry and retention not established. Preview is not a sandbox or safety verification."
+  },
+  "version": {
+    "latest": "v2.105.0",
+    "released": "2026-11-18T00:18:35Z",
+    "source": "https://api.github.com/repos/cli/cli/releases/latest"
+  }
+}

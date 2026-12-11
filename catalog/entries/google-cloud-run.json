@@ -1,0 +1,138 @@
+{
+  "format_version": "0.2",
+  "id": "google-cloud-run",
+  "name": "Google Cloud Run (services, jobs, sandboxes)",
+  "kind": "service",
+  "layers": [
+    "serverless",
+    "container-runtime",
+    "sandbox"
+  ],
+  "does": "Runs containers as request services or run-to-completion jobs; REST run/status/cancel for jobs; nested code sandboxes in Preview.",
+  "pieces": [
+    {
+      "piece": "Jobs",
+      "holds_data": false,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Billing account required; free allowance 240,000 vCPU-s + 450,000 GiB-s/month per billing account."
+        },
+        {
+          "mode": "trial-credit",
+          "notes": "USD 300 / 90 days; stops if not upgraded (FACT-helper)."
+        }
+      ]
+    },
+    {
+      "piece": "Services",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Google Cloud terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Jobs: 240,000 vCPU-s and 450,000 GiB-s per month, aggregated per billing account.",
+    "paid_from": "USD 0.000018/vCPU-s, USD 0.000002/GiB-s (us-central1)",
+    "limits": "Task 168 h per attempt; 1-min minimum billing (FACT-helper)."
+  },
+  "provider": {
+    "regions": "Many; free allowance priced at Tier 1.",
+    "sign_up": "Billing account with verified payment method (FACT-helper).",
+    "move_off": "Container images are portable."
+  },
+  "links": {
+    "official": "https://cloud.google.com/run",
+    "pricing": "https://cloud.google.com/run/pricing"
+  },
+  "relations": {
+    "connects_to": [
+      "google-cloud-free-trial",
+      "google-cloud-remote-mcp"
+    ],
+    "overlaps": [
+      "github-actions",
+      "cloudflare-containers",
+      "modal"
+    ]
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://cloud.google.com/run/pricing",
+        "accessed": "2026-11-26 13:00 Pacific",
+        "type": "official-pricing",
+        "marker": "aggregated across projects by billing account",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Services, jobs, worker pools, and instances: four ways to run your code",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.cloud.google.com/run/docs/locations",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Cloud Run locations",
+        "read": "full"
+      },
+      {
+        "url": "https://cloud.google.com/run/pricing",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "Services (Requests-based billing)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/run/docs/use-cloud-run-mcp",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Server URL or Endpoint",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-09",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Plan needed: billing account with a payment method. Usage within the monthly allowance is not charged; past it, usage is billed (spend caps lag). Based on official-page excerpts read 2026-11-26. Scope is Jobs only; no hard spending cap is implied.\n\n2026-12-09 factual update: Managed Cloud Run remote MCP is an administrative surface, not a separate workload runner. The global endpoint and regional endpoint (regional is Preview) use Streamable HTTP; supported actions include listing and deployment under applicable permissions. Existing Jobs cost figures are not MCP or services entitlement.",
+  "plan_required": "billing-account",
+  "quota": [
+    {
+      "unit": "vCPU-s",
+      "scope": "Cloud Run Jobs; per billing account",
+      "amount": 240000,
+      "reset": "monthly",
+      "at_limit": "Billed beyond included allowance."
+    },
+    {
+      "unit": "GiB-s",
+      "scope": "Cloud Run Jobs; per billing account",
+      "amount": 450000,
+      "reset": "monthly",
+      "at_limit": "Billed beyond included allowance."
+    }
+  ],
+  "stale_after": "P30D",
+  "privacy": {
+    "data_location": "Cloud Run docs state customer data associated with a resource is stored in selected region; separate linked products and processing not established.",
+    "notes": "Do not assume complete system residency; service filesystem disposable."
+  },
+  "falsifiers": [
+    "Current official pricing changes billing-account free discount or regional price tiers.",
+    "Selected resource type does not support assumed lifecycle, region or persistence."
+  ]
+}

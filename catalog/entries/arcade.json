@@ -1,0 +1,128 @@
+{
+  "format_version": "0.1",
+  "id": "arcade",
+  "name": "Arcade MCP gateways",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Arcade gateways federate selected MCP tools through the Arcade Engine. Arcade Cloud can route calls to hybrid workers you run; a full Arcade platform can also run in a Kubernetes cluster you manage.",
+  "pieces": [
+    {
+      "piece": "Managed gateway",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Arcade Cloud, fully managed; infrastructure in the United States. Free and paid plans on the pricing page."
+        }
+      ]
+    },
+    {
+      "piece": "Optional hybrid worker MCP server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Run the worker locally over HTTP, expose it through a tunnel such as ngrok, Cloudflare Tunnel or Tailscale Funnel, and register its public URL in Arcade. Arcade Cloud still runs the Engine, so this is not standalone."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free plan: $0 per month, 2,000 tool calls per month, on Arcade Cloud, no credit card required.",
+    "paid_from": "Team: $25 per month platform fee plus $0.01 per tool call, on Arcade Cloud.",
+    "limits": "Enterprise is custom priced and lists Arcade Cloud, your VPC or fully air-gapped deployment.",
+    "self_host_cost_note": "Price and licence of the Helm self-host chart are not stated on the pages read; cluster, PostgreSQL and Redis costs are the operator's."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "links": {
+    "official": "https://docs.arcade.dev/en/operate/governance/mcp-gateways",
+    "docs": "https://docs.arcade.dev/en/operate/deploy/helm",
+    "pricing": "https://www.arcade.dev/pricing"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.arcade.dev/en/operate/governance/mcp-gateways",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Combine tools from multiple servers into a single endpoint"
+      },
+      {
+        "url": "https://docs.arcade.dev/en/operate/deploy/on-prem",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Your server is exposed to Arcade’s cloud engine using a public URL"
+      },
+      {
+        "url": "https://docs.arcade.dev/en/operate/deploy/helm",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "deploys the full Arcade platform onto a Kubernetes cluster you manage"
+      },
+      {
+        "url": "https://docs.arcade.dev/en/operate/deploy/architecture",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "These bundled instances have no backups and no high availability."
+      },
+      {
+        "url": "https://docs.arcade.dev/en/operate/deploy/worker-trust-boundaries",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Arcade Cloud withholds static secrets from API-registered servers"
+      },
+      {
+        "url": "https://www.arcade.dev/pricing",
+        "accessed": "2026-12-02 13:31 Pacific",
+        "type": "official-pricing",
+        "read": "full",
+        "marker": "2,000 tool calls / month to take real actions"
+      },
+      {
+        "url": "https://docs.arcade.dev/en/operate/deploy/arcade-cloud",
+        "accessed": "2026-12-02 13:27 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "All of Arcade Cloud’s infrastructure is located in the United States"
+      },
+      {
+        "url": "https://docs.arcade.dev/en/operate/deploy",
+        "accessed": "2026-12-02 13:27 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Zero infrastructure"
+      }
+    ]
+  },
+  "checked": "2026-12-02",
+  "notes": "Gateways are reached over Streamable HTTP. Gateway sign-in modes are Arcade Auth, User Source and Arcade Headers; with Arcade Headers the client holds a project API key that can run any tool in the project, not only the gateway's tools. Remote MCP servers that Arcade does not host can be registered; their hosting is outside Arcade's control. A full platform on Kubernetes needs Kubernetes 1.30+, Helm 3.8+, PostgreSQL 16 to 18, Redis, an OIDC provider, ingress or Gateway API, TLS and a DNS name; no own-computer or vps mode is listed for it because no page states one. Optional usage reporting is off by default.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Arcade Cloud infrastructure, storage and processing are in the United States. Hybrid workers receive tool calls routed through the Arcade Cloud Engine. A full self-hosted platform runs the Engine, Coordinator and state stores on a Kubernetes cluster you manage.",
+    "notes": "Self-hosted PostgreSQL holds identities, tool and gateway definitions, encrypted tokens and secrets, execution history and audit logs; Redis holds rebuildable state; the Helm-bundled databases have no backups or high availability. Arcade Cloud withholds static secrets from API-registered servers; in a self-hosted deployment secret sharing for API-registered servers defaults to on. Redaction matches exact values of 10 or more characters only. On Arcade Cloud, platform logs, audit trails and metrics are kept up to 1 year; training data is collected with organization-level consent, can be opted out, and is kept up to 5 years. Read from documentation, not tested."
+  },
+  "falsifiers": [
+    "Project-level keys become restricted to selected gateway tools.",
+    "The hybrid setup no longer routes calls and results through the Arcade Cloud Engine.",
+    "The Helm self-host route for the full Engine and Coordinator is removed or limited to workers.",
+    "Arcade Cloud no longer withholds static secrets from API-registered servers, or self-hosted secret sharing no longer defaults to on."
+  ],
+  "custom_work_left": {
+    "level": "config",
+    "what": "Cloud gateway setup and sign-in mode; a hybrid worker also needs deployment, a reachable public URL and registration. A full Kubernetes platform is much more work and is not assessed."
+  }
+}

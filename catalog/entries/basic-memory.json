@@ -1,0 +1,147 @@
+{
+  "format_version": "0.1",
+  "id": "basic-memory",
+  "name": "Basic Memory",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Local Markdown-based assistant memory with optional cloud synchronization.",
+  "pieces": [
+    {
+      "piece": "Local memory",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional cloud synchronization",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source",
+    "notes": "AGPL version 3 confirmed from v1.0.0 root LICENSE heading; full license terms and managed-cloud terms not re-read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Local open-source software has no vendor fee; infrastructure costs separate.",
+    "paid_from": "$19/workspace/month (Cloud; currency not explicit in excerpt).",
+    "trial": {
+      "expires": "7 days",
+      "card_required": null,
+      "amount": "500 credits; trial usage does not incur overage charges."
+    },
+    "limits": "Cloud: 1,900 credits/month, 2 members, 3 agent keys, 2 concurrent agents, 7-day snapshots; additional credits $0.01 each. Default $38 monthly spend limit; one-day grace before database-dependent work pauses. Older seat-based plans retain pricing unless switched; README advertises older $15 beta offer; verify eligibility and currency.",
+    "self_host_cost_note": "Local infrastructure, model and sync alternatives separate."
+  },
+  "links": {
+    "official": "https://github.com/basicmachines-co/basic-memory",
+    "pricing": "https://basicmemory.com/pricing"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest upstream release v1.0.0 published 2026-10-29T23:45:31Z; activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/basicmachines-co/basic-memory/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Cloud vs. local",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/basicmachines-co/basic-memory/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://basicmemory.com/pricing",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Simple plans. No surprises.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/basicmachines-co/basic-memory/releases/latest",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-release",
+        "marker": "v1.0.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://basicmemory.com/pricing",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "The trial never bills for usage",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/main/README.md",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "Cloud vs. local",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/basicmachines-co/basic-memory/releases/latest",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "\"published_at\": \"2026-10-29T23:45:31Z\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.basicmemory.com/cloud/cloud-guide",
+        "accessed": "2026-11-24 10:06 Pacific",
+        "type": "official-docs",
+        "marker": "Download archives",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.basicmemory.com/cloud/web-app",
+        "accessed": "2026-11-24 10:06 Pacific",
+        "type": "official-docs",
+        "marker": "Snapshots",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "move_off": "Cloud docs document ZIP project downloads and imports, push/pull local sync and snapshots. Team downloads require User Admin or above; attachment completeness and restore fidelity not tested."
+  },
+  "version": {
+    "latest": "v1.0.0",
+    "released": "2026-10-29",
+    "source": "https://api.github.com/repos/basicmachines-co/basic-memory/releases/latest"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "notes": "Local Markdown stored on device; optional cloud sync, exportable Markdown. Region and retention beyond plan snapshot period not verified. Cloud login alone does not change routing or start sync. Hosted deletion is asynchronous, removing project database rows and storage-prefix objects; local sync directory remains unless separately removed. Actual timing/purge not tested."
+  },
+  "falsifiers": [
+    "Proposed check (not executed): compare exported Markdown and attachment coverage with original notes.",
+    "Proposed check (not executed): actual workspace plan, included credits or spend cap differ from published assumptions."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "format_version": "0.1",
+  "id": "cline",
+  "name": "Cline",
+  "kind": "product",
+  "layers": [
+    "coding-agent"
+  ],
+  "does": "Coding agent with desktop app, CLI (interactive or headless), VS Code and JetBrains extensions, SDK, and Kanban task board. Supports cloud model providers and local runtimes.",
+  "pieces": [
+    {
+      "piece": "CLI and desktop/editor clients",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local agent core also powers SDK integrations and Kanban task board; independent deployment details for these are not established."
+        }
+      ]
+    },
+    {
+      "piece": "Optional Cline/ClinePass hosted model access",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor usage billing or subscription, with some free-model options; users may instead use external or local providers."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 for detected repository; JetBrains plugin not open-sourced (inherited)",
+    "class": "mixed",
+    "notes": "Current repository LICENSE confirms Apache-2.0; current JetBrains and enterprise terms remain unverified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Individual open-source extension has no platform fee; free model options documented, precise quotas unverified.",
+    "limits": "Usage-billing provider requires account sign-in; ClinePass is advertised at $9.99/month (currency not explicit in authorization excerpt); BYOK cloud provider charges may apply; local model compute is user-provided."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recent v4.1.27 release observed November 2026, within six months of check per ESC maturity definition; repository release stream; other edition cadence not checked. Not a runtime reliability or adoption claim."
+  },
+  "links": {
+    "official": "https://github.com/cline/cline",
+    "docs": "https://docs.cline.bot/cline-overview",
+    "pricing": "https://cline.bot/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/cline/cline/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Desktop App",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/cline/cline",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "cline/cline",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cline.bot/cline-overview",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Everything below runs on Cline’s agent core.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cline.bot/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Is Cline free?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cline/cline/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v4.1.27",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cline/cline/blob/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cline.bot/enterprise-solutions/monitoring/telemetry",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Telemetry is on by default",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cline.bot/getting-started/authorizing-with-cline",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Bring Your Own Key (BYOK)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cline.bot/features/auto-approve",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Auto Approve is evaluated per tool call.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: Synthetic prompts sent with an independently configured local provider appear in Cline telemetry after documented exclusions and effective telemetry settings are checked; this would contradict the provider-specific telemetry claim.",
+    "UNRUN: A configured local-runtime provider cannot be selected and used with the supported client and prerequisites; check edition/version before rejecting the compatibility claim.",
+    "UNRUN: On a disposable, separately approved configuration with automatic approvals disabled, a synthetic action requiring permission executes without the expected prompt; check effective mode first."
+  ],
+  "notes": "Detailed Auto Approve documentation qualifies the general overview: per-category automatic approvals exist; model classification of commands is not a fixed allowlist; a mode can auto-approve all actions. Human approval for each consequential action is therefore not guaranteed. Headless CLI and edition-specific effective controls remain to be checked.",
+  "privacy": {
+    "data_location": "Local client; prompts go to the chosen model provider (including local runtimes when configured).",
+    "notes": "Vendor telemetry docs state default-on usage/error events, device identifier and account/organization association when signed in. Cline/ClinePass requests may include prompts and responses in telemetry; other providers receive prompts directly and Cline telemetry does not record them. Opt-out is documented; some events may continue until hub restart. Retention, credential persistence and isolation are not verified."
+  },
+  "relations": {
+    "connects_to": [
+      "ollama"
+    ]
+  },
+  "version": {
+    "latest": "v4.1.27 (repository latest release stream; desktop, CLI, SDK and JetBrains versions not established separately)",
+    "source": "https://github.com/cline/cline/releases/tag/v4.1.27"
+  }
+}

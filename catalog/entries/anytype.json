@@ -1,0 +1,133 @@
+{
+  "format_version": "0.1",
+  "id": "anytype",
+  "name": "Anytype",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Local-first notes and object workspace with end-to-end encrypted sync; the sync network can be self-hosted.",
+  "pieces": [
+    {
+      "piece": "Anytype apps",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Desktop app holds the local API used by its MCP server."
+        }
+      ]
+    },
+    {
+      "piece": "Sync network",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Anytype's own network; 'Free to start'."
+        },
+        {
+          "mode": "vps",
+          "notes": "any-sync Docker Compose bundle; about 1 GB RAM; MongoDB, Redis, Garage."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Client: Any Source Available License 1.0; sync bundle licence unverified in recovery",
+    "class": "mixed",
+    "notes": "Client text permits noncommercial use or commercial use in Allowed Networks. Sync bundle LICENSE fetch failed; inherited MIT statement not reconfirmed."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "100 MB remote storage, 10 shared channels, unlimited private channels.",
+    "limits": "Plus 1 GB, Pro 10 GB, Ultra 100 GB remote storage; visible rates $4/$8/$16 per month respectively, currency and monthly/yearly toggle state unverified."
+  },
+  "version": {
+    "latest": "anytype-ts v0.57.4",
+    "released": "2026-10-03",
+    "source": "https://github.com/anyproto/anytype-ts/releases"
+  },
+  "links": {
+    "official": "https://anytype.io",
+    "repo": "https://github.com/anyproto/anytype-ts",
+    "docs": "https://doc.anytype.io",
+    "pricing": "https://anytype.io/pricing/"
+  },
+  "relations": {
+    "overlaps": [
+      "obsidian",
+      "docmost"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Agents on a server cannot reach notes without a running Anytype client (per the guide)."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Client release v0.57.4 (03 Oct; year not shown, inferred 2026)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/anyproto/anytype-ts/main/LICENSE.md",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Any Association makes available its Software",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/anyproto/anytype-ts/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v0.57.4 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://anytype.io/pricing/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "Free to start",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/anyproto/anytype-ts/releases/tags/v0.57.4",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v0.57.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://anytype.io/pricing/",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-pricing",
+        "marker": "100 MB of remote storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anyproto/anytype-ts/main/LICENSE.md",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "Any Source Available License 1.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/anyproto/anytype-ts/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"v0.57.9-alpha\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your devices; sync nodes yours or Anytype's.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Proposed check: selected deployment network is not an Allowed Network for intended commercial use.",
+    "Proposed check: free remote allowance differs from documented plan."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Latest endpoint returned v0.57.9-alpha dated 2026-11-20, but prerelease flag false; do not identify alpha as stable or replace stable version without clarification. Commercial client use limited to Allowed Networks; self-host bundle terms and plan eligibility need separate verification."
+}

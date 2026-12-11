@@ -1,0 +1,95 @@
+{
+  "format_version": "0.2",
+  "id": "gemini-api",
+  "name": "Google Gemini API (AI Studio key)",
+  "kind": "service",
+  "layers": [
+    "model-access"
+  ],
+  "does": "Google's developer model API with a per-project free tier and a paid billing tier; OpenAI-compatible endpoint.",
+  "pieces": [
+    {
+      "piece": "API",
+      "holds_data": false,
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Free tier per project; limits shown after login."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Billing account; prepay minimum USD 5 (FACT-helper)."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Google APIs Terms + Gemini API Additional Terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Selected models free; RPM/TPM/RPD per project; RPD resets midnight Pacific (FACT-helper).",
+    "limits": "Unpaid content may be used to improve products and human-reviewed; paid-only for apps offered in EEA/UK/CH; 18+."
+  },
+  "links": {
+    "official": "https://ai.google.dev/",
+    "docs": "https://aistudio.google.com/docs/pricing"
+  },
+  "relations": {
+    "overlaps": [
+      "gemini-embedding"
+    ]
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://aistudio.google.com/docs/terms",
+        "accessed": "2026-11-26 12:46 Pacific",
+        "type": "official-docs",
+        "marker": "Unpaid and Paid Services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ai.google.dev/gemini-api/terms-archive/terms_05_20_25",
+        "accessed": "2026-11-26 13:02 Pacific",
+        "type": "official-docs",
+        "marker": "human reviewers may read, annotate",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "Current terms page states different unpaid data use."
+  ],
+  "checked": "2026-11-26",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Plan needed: free. Data use: unpaid: used for product improvement, human review (FACT-helper current excerpt P1 S18; corroborated by archived official terms 2025-05-20); paid: not used for improvement. Based on official-page excerpts read 2026-11-26. Plan facet refers to selected free models in eligible regions, not all models or users. Numeric limits are account-visible and unverified.",
+  "plan_required": "free",
+  "quota": [
+    {
+      "unit": "requests/min",
+      "scope": "Eligible free models; per project and model",
+      "reset": "per minute",
+      "at_limit": "HTTP 429 reported in earlier research."
+    },
+    {
+      "unit": "tokens/min",
+      "scope": "Eligible free models; per project and model",
+      "reset": "per minute",
+      "at_limit": "HTTP 429 reported in earlier research."
+    },
+    {
+      "unit": "requests/day",
+      "scope": "Eligible free models; per project and model",
+      "reset": "daily midnight Pacific",
+      "at_limit": "HTTP 429 reported in earlier research."
+    }
+  ],
+  "data_use": "Unpaid content may improve products and may be human reviewed (current excerpt and archived terms corroboration). Paid terms differ; region and age restrictions apply.",
+  "stale_after": "P7D"
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "zenagent",
+  "name": "GoRules Agent",
+  "kind": "product",
+  "layers": [
+    "trading-rules"
+  ],
+  "does": "HTTP server evaluating ZEN decision models.",
+  "pieces": [
+    {
+      "piece": "GoRules Agent",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: gorules/agent image"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 11 stars, last push 2026-10-12 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/gorules/agent-public"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/gorules/agent-public",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Rules shared across containers. Trade-off: Not needed if rules run inside the engine container. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

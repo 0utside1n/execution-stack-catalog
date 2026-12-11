@@ -1,0 +1,151 @@
+{
+  "format_version": "0.1",
+  "id": "claude-code-hooks",
+  "name": "Claude Code hooks (PreToolUse HTTP)",
+  "kind": "product",
+  "layers": [
+    "approvals",
+    "coding-agent"
+  ],
+  "does": "Claude Code PreToolUse HTTP hooks call a validation service and can block covered tool calls based on a valid decision response.",
+  "pieces": [
+    {
+      "piece": "Claude Code client",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "HTTP validation endpoint",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "paid_from": "US$20/month Claude Pro (monthly billing); annual subscription advertised $200 billed upfront",
+    "limits": "Subscription usage limits apply; API token billing separate. Exact feature entitlement and regional taxes vary.",
+    "self_host_cost_note": "Hook endpoint hosting and integration separate; actual costs unknown."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://code.claude.com/docs/en/hooks"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-docs",
+        "marker": "HTTP response handling",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Requires Claude Code v2.1.295 or later",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "HTTP response handling",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks.md",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-docs",
+        "marker": "Block the action when a hook fails",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code/latest",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"2.1.331\"",
+        "read": "full"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/costs.md",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Claude Code charges by API token consumption",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/data-usage.md",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-docs",
+        "marker": "Data training policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/README.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "Data collection, usage, and retention",
+        "read": "full"
+      },
+      {
+        "url": "https://claude.com/pricing",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Everything in Free, plus:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/anthropics/claude-code/releases/latest",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v2.1.331\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-pricing",
+        "marker": "$20 per month (US)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Do not equate a non-2xx status with a denial. onFailure=block requires v2.1.295+; coverage, managed settings, timeout and failure behavior must be tested for the actual deployment. No guarantee of enforcement outside covered tools. Excerpt-only: HTTP 2xx empty body is success; non-2xx and malformed responses generally do not block absent applicable failure-block behavior. PreToolUse is before matched tool calls, not every possible path; cloud/local settings differ. v2.1.295 is a documented minimum for the failure option, not the latest client release. Documented excerpt: PreToolUse supplies tool name, input and use ID; HTTP URL and environment-variable interpolation allowlists are described. Failure blocking is opt-in on most events; check the exact hook type and applicable settings. These are documentation claims, not verified configuration. Published 2.1.331 independently identified through npm and GitHub release metadata; npm installation deprecated per README. Pro pricing and token billing are separate. README and registry license pointer do not establish an explicit distribution grant.",
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Configure and verify validation endpoint, failure behavior and covered tool calls."
+  },
+  "falsifiers": [
+    "Matched tool action executes after an explicit documented deny.",
+    "An error path proceeds despite the claimed fail-closed behavior.",
+    "An action outside hook coverage is treated as covered."
+  ],
+  "privacy": {
+    "self_hostable": null,
+    "data_location": "Hook input includes tool name, input and use ID; HTTP handler receives a payload at the configured endpoint. Actual endpoint location, credential and retention behavior unchecked.",
+    "notes": "Documented URL and environment interpolation allowlists may constrain HTTP hook handling. No guarantee of local-only traffic or redaction. Vendor data policy distinguishes consumer opt-in training from commercial no-training unless opted in; feedback may transmit conversation/code. Actual account settings, retention and endpoint data path remain unknown."
+  },
+  "version": {
+    "latest": "2.1.331 (npm dist-tag and GitHub release)",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/anthropics/claude-code/releases/latest"
+  }
+}

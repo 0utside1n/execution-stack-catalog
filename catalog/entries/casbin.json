@@ -1,0 +1,145 @@
+{
+  "format_version": "0.1",
+  "id": "casbin",
+  "name": "Casbin (node-casbin)",
+  "kind": "library",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Node.js authorization library that evaluates access policies within an integrating application.",
+  "pieces": [
+    {
+      "piece": "Node-Casbin in caller application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Source licence permits no-charge copyright and patent rights subject to terms; preserve licence, change notices and applicable attribution on redistribution; patent termination, trademark limits and no warranty apply. Branch LICENSE also includes MIT-licensed node-ip-derived implementation; preserve its permission/copyright notice; NOTICE identifies ASF and original Casbin portions. Exact npm tarball contents unverified."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No licence charge for the identified open-source code under its terms. Compute, storage, integration, support and managed services separate; actual costs unknown."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-11-21 (4769fe8737e6). Within six months."
+  },
+  "links": {
+    "official": "https://github.com/apache/casbin-node-casbin/blob/master/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/apache/casbin-node-casbin/blob/master/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Apache Casbin (Incubating) — Node-Casbin",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/apache/casbin-node-casbin/blob/master/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/apache/casbin-node-casbin/branches/master",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "4769fe8737e6",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://casbin.apache.org/docs/overview/",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "What Casbin Does Not Do",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apache/casbin-node-casbin/master/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Package-name migration",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apache/casbin-node-casbin/master/package.json",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"5.52.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/casbin/latest",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"5.51.1\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apache/casbin-node-casbin/master/README.md",
+        "accessed": "2026-11-24 09:28 Pacific",
+        "type": "official-repo",
+        "marker": "Package-name migration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apache/casbin-node-casbin/master/LICENSE",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apache/casbin-node-casbin/master/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "The IP address handling implementation",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/casbin",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-release",
+        "marker": "5.51.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apache/casbin-node-casbin/master/NOTICE",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-repo",
+        "marker": "Apache Casbin (Incubating)",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "The application must enforce returned decisions. Incubation does not establish production maturity or package lineage; verify adapter and release separately. Published legacy npm casbin latest tag is 5.51.1. The repository describes a planned apache-casbin migration; branch manifest 5.52.0 does not prove a release. The new package latest endpoint returned HTTP 404 in this session. Node engines on branch: 20 or >=22; installed adapter compatibility unverified. Branch LICENSE excerpt starts with Apache-2.0 and ends with additional permission-notice wording; complete LICENSE/NOTICE and distributed artifact review remain necessary. Registry publication date now recorded; published metadata labels Apache-2.0. Source licence read in full; package content and operating costs remain unverified. Planned apache-casbin endpoint returned 404 again on 2026-11-24; Apache release not established. Legacy published version remains distinct.",
+  "falsifiers": [
+    "A published Apache-approved distribution contradicts the pending migration account.",
+    "A caller action proceeds despite a deny or missing policy decision: enforcement is not established.",
+    "A deployment sends policy/request data to a remote service despite a local-only claim."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Policy model, rules and request attributes in caller or selected policy storage.",
+    "notes": "Local evaluation is supported; database adapters and caller telemetry can change data flows. Not an authentication/password store. Retention, credentials and actual outbound traffic unverified."
+  },
+  "version": {
+    "latest": "5.51.1 (legacy npm casbin latest tag)",
+    "source": "https://registry.npmjs.org/casbin",
+    "released": "2026-06-25"
+  }
+}

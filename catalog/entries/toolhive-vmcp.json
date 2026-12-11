@@ -1,0 +1,174 @@
+{
+  "format_version": "0.1",
+  "id": "toolhive-vmcp",
+  "name": "ToolHive Virtual MCP Server",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "vMCP combines local or remote MCP backends behind one endpoint, with tool routing, authentication and optional composite workflows. Local CLI evaluation and shared Kubernetes deployments are separate modes.",
+  "pieces": [
+    {
+      "piece": "Local CLI evaluation",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Shared operator deployment",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Self-managed Kubernetes cluster; VPS hosting is inferred, not verified as a packaged offer."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Release-tag LICENSE identifies Apache-2.0 for containing repository. Individual image, dependency and NOTICE obligations not audited."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "ToolHive Community software has no subscription charge; infrastructure, container/cluster/database, remote tools and model/API usage may cost extra. Enterprise is separately licensed annually; exact quote unknown.",
+    "limits": "Community support; no enterprise SLA implied."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Containing ToolHive runtime stable release within six months."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Virtual MCP Server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Virtual MCP Server",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/intro",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "What is vMCP?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/local-cli",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.68.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "\"spdx_id\": \"Apache-2.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/faq",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Is ToolHive free to use?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/platform/",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Product offerings",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/audit-logging",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Configuration options",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/stacklok/toolhive/v0.68.0/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/reference/helm/operator",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Chart version: `0.66.0`",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/concepts/embedded-auth-server",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "MCPServer vs. VirtualMCPServer",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/concepts/embedded-auth-server",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "Two-layer architecture",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/concepts/embedded-auth-server",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "Automatic token refresh",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/concepts/embedded-auth-server",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "Session storage",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://docs.stacklok.com/toolhive/guides-vmcp/",
+    "docs": "https://docs.stacklok.com/toolhive/guides-vmcp/"
+  },
+  "falsifiers": [
+    "The local CLI mode cannot aggregate a local group.",
+    "A documented supported backend type cannot be aggregated in the stated release.",
+    "A workflow approval gate fails to prevent a scoped dummy action in a later approved test."
+  ],
+  "notes": "Local CLI mode requires CLI v0.24.0+, a container runtime and a running ToolHive group. Quick mode uses anonymous authentication confined to loopback by the documented implementation; non-loopback requires configured client authentication. Local audit logging defaults off; local sessions have a documented 30-minute inactivity default. Optional embeddings can use local or external services. Shared Kubernetes operation is distinct. Opened operator chart reference shows chart 0.66.0 and vMCP image v0.66.0; search excerpt showed 0.67.1 instead. These are documentation snapshots, not latest chart or installed versions.\n\n2026-12-10 targeted documentary clarification: Embedded authorization server is available only on Kubernetes Operator deployments, not local quick mode. vMCP inline authServerConfig supports CIMD or DCR, upstream sign-in and signed ToolHive JWTs; CIMD identity stays inside the AS, which uses separately configured upstream credentials. Each backend needs explicit upstreamInject or tokenExchange mapping. Available act/roles may feed audit and policy; delegation minting is separately configured. Refresh uncertainty can result in new ToolHive tokens even if upstream checks fail transiently; active ID claims may remain stale when providers never return new ID tokens. Default in-memory session storage loses upstream tokens on pod restart; persistent Redis Sentinel is configurable. This is not evidence of task-bound effect authorization or guaranteed fail-closed renewal. Exact edition and enforcement unverified.",
+  "privacy": {
+    "data_location": "vMCP routes requests to selected local or remote backends; optional embeddings can use external services; usage metrics sent externally by default.",
+    "self_hostable": true,
+    "notes": "Cluster audit config defaults: disabled; request/response payload inclusion both false; max payload 1024 bytes; output stdout if no log file. Enabled audit may include IP, user agent and OIDC identity; file output can use persistent volume and owner-only permissions. Operator chooses log pipeline and retention; no universal duration or actual redaction verified. Local quick mode anonymous loopback; optional audit off by default. Usage telemetry distinct from audit logs."
+  },
+  "version": {
+    "latest": "v0.68.0",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/stacklok/toolhive/releases/latest"
+  }
+}

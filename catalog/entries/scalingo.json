@@ -1,0 +1,109 @@
+{
+  "format_version": "0.1",
+  "id": "scalingo",
+  "name": "Scalingo",
+  "kind": "service",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Managed application container hosting with vertical and horizontal scaling and separately billed managed database add-ons.",
+  "pieces": [
+    {
+      "piece": "Application container",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Paid managed application containers, ephemeral runtime disk; separately billed resources."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown",
+    "notes": "Exact service terms not read; no rights inferred."
+  },
+  "cost": {
+    "model": "mixed",
+    "paid_from": "S 256 MB container: EUR 7.20 standard or EUR 8.64 SecNumCloud per estimated 30 days excl. VAT, pricing excerpt 2026-11-24.",
+    "trial": {
+      "amount": "Eligible resource-limited trial; no credit amount stated",
+      "expires": "30 days; paid billing starts automatically at expiry",
+      "card_required": null
+    },
+    "limits": "Trial one app, up to five S/M containers, valid payment method; eligible database list missing. Max 8 GB/container; default ten containers per process type. Monthly billing based on resource lifespan. Nonpayment may suspend resources and later delete data. No permanent free app runtime established."
+  },
+  "provider": {
+    "regions": "osc-fr1 and osc-secnum-fr1, Paris, France (3DS Outscale); account access may vary.",
+    "sign_up": "Eligible trial requires billing profile and valid payment method. Billing documentation supports prepaid credits, SEPA and debit/credit card; exact trial payment method eligibility and account approval unverified.",
+    "move_off": "Application disk ephemeral on restart or redeploy; use separate durable storage. Code and database export path not verified; no migration test."
+  },
+  "links": {
+    "official": "https://scalingo.com/pricing",
+    "docs": "https://doc.scalingo.com/platform/app/scaling/scaling",
+    "pricing": "https://scalingo.com/pricing"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current official docs read; service release/version not established."
+  },
+  "privacy": {
+    "data_location": "Published app regions in Paris; external storage location and metadata/subprocessors not established.",
+    "self_hostable": false,
+    "notes": "Hosted managed runtime; application disk is temporary."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://scalingo.com/pricing",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Containers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://doc.scalingo.com/platform/internals/regions",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Regions",
+        "read": "full"
+      },
+      {
+        "url": "https://doc.scalingo.com/platform/app/filesystem",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "File System and File Storage",
+        "read": "full"
+      },
+      {
+        "url": "https://doc.scalingo.com/platform/billing/process",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Invoicing",
+        "read": "full"
+      },
+      {
+        "url": "https://doc.scalingo.com/platform/getting-started/free-trial",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "What happens at the end of the free trial?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://doc.scalingo.com/platform/app/scaling/scaling",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Limitations",
+        "read": "full"
+      }
+    ]
+  },
+  "falsifiers": [
+    "Official trial docs change duration, payment gate or auto billing.",
+    "Pricing table changes container specs or rates.",
+    "Region, filesystem or scaling docs contradict stated boundaries."
+  ],
+  "checked": "2026-11-24",
+  "notes": "PROPOSED candidate only. Four full official documentation reads; pricing and trial excerpts explicitly partial. No account check, runtime test, licence review or rank."
+}

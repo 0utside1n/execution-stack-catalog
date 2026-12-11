@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "fastapi",
+  "name": "FastAPI",
+  "kind": "product",
+  "layers": [
+    "trading-interface"
+  ],
+  "does": "Python web framework.",
+  "pieces": [
+    {
+      "piece": "FastAPI",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 104224 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/fastapi/fastapi"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/fastapi/fastapi",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Wrapping a library as a service. Trade-off: Only needed when containers must talk over the network. Version: 0.162.0 Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

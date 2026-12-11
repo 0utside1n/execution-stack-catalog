@@ -1,0 +1,65 @@
+{
+  "id": "elevenlabs-tts",
+  "name": "ElevenLabs text-to-speech API",
+  "kind": "service",
+  "layers": [
+    "voice"
+  ],
+  "does": "Hosted API generating streaming speech from text and a chosen voice; multiple formats and models.",
+  "pieces": [
+    {
+      "piece": "Hosted TTS API",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "API key; voice ID, text, output configuration; plan restrictions on formats."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Unknown (service terms not read)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Creator or higher for 192 kbps MP3; Pro or higher for 44.1 kHz PCM per docs. Current fees/free allowance not checked."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://elevenlabs.io",
+    "docs": "https://elevenlabs.io/docs/api-reference/text-to-speech/stream"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://elevenlabs.io/docs/resources/zero-retention-mode.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Zero Retention Mode (Enterprise)",
+        "read": "full"
+      },
+      {
+        "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/stream.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Streaming audio data",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": null,
+    "data_location": "Vendor-hosted API; regional endpoints listed",
+    "notes": "Default retention; eligible enterprise API requests can use enable_logging=false for zero retention. Web UI excluded; usage analytics still recorded; voice cloning samples not covered. Account eligibility and default retention duration unverified."
+  },
+  "falsifiers": [
+    "UNRUN: Verify entitlement and output-format restrictions with separately approved non-sensitive request.",
+    "UNRUN: Check eligible zero-retention request excludes content from history while permitting usage metadata."
+  ],
+  "notes": "TTS API scope, not separate cloning or orchestration. Default example model eleven_multilingual_v2 not latest-version evidence. Terms and pricing unverified.",
+  "checked": "2026-11-24"
+}

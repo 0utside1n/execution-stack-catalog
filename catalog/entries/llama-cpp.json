@@ -1,0 +1,91 @@
+{
+  "format_version": "0.1",
+  "id": "llama-cpp",
+  "name": "llama.cpp",
+  "kind": "library",
+  "layers": [
+    "model-access"
+  ],
+  "does": "C/C++ local and cloud model inference runtime built on ggml; includes CLI generation and an OpenAI-compatible serving interface for compatible model files.",
+  "pieces": [
+    {
+      "piece": "Inference runtime (CLI or server)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Code license; model files have separate terms."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Code licensed without a fee; host hardware, power, storage and model costs separate."
+  },
+  "links": {
+    "official": "https://github.com/ggml-org/llama.cpp",
+    "docs": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+    "repo": "https://github.com/ggml-org/llama.cpp"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest non-prerelease returned v1.0.0, published 2026-11-13; within six months. Activity is not support or quality."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/LICENSE",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/examples/simple/README.md",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "llama.cpp/example/simple",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "LLM inference in C/C++",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "v1.0.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Runtime can run locally with model files; examples also download models from Hugging Face.",
+    "notes": "Local operation does not establish absence of network traffic; verify model downloads, binding and logs."
+  },
+  "falsifiers": [
+    "Deferred: selected GGUF model cannot execute or server cannot accept intended compatible API requests.",
+    "Deferred: measured RAM/VRAM or throughput fails the workload budget.",
+    "Deferred: offline local model run produces unexpected external network traffic."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Separate runtime, not an Ollama replacement claim. Detailed hardware/backend matrix, model terms, nightly versions and exact server features unverified.",
+  "version": {
+    "latest": "v1.0.0",
+    "released": "2026-11-13",
+    "source": "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest"
+  }
+}

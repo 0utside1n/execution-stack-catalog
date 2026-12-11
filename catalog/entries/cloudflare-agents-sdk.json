@@ -1,0 +1,194 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-agents-sdk",
+  "name": "Cloudflare Agents SDK",
+  "kind": "library",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "TypeScript SDK for Cloudflare agents and MCP servers, with durable agent lifecycle, state, scheduling, channels, harnesses and MCP client/server APIs. Stateless remote MCP handlers can run without persistent agent sessions.",
+  "pieces": [
+    {
+      "piece": "Cloudflare Agents SDK",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Basic agents run on SQLite Durable Objects on Workers Free (Cloudflare changelog 2025-04-07); tools that use Sandbox or Dynamic Workers need Paid."
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    },
+    {
+      "piece": "Durable agent SQL state and runtime (when using Agent)",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "SQLite Durable Object component eligible on Workers Free; no whole-stack eligibility claim."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "SQLite Durable Objects supported on Paid."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Repository LICENSE and package manifest agree; preserve copyright and licence notice; hosted services and dependencies separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Workers Free platform: 100,000 requests/day and 10 ms CPU/invocation; SQLite Durable Objects supported. Complete deployment fit not established.",
+    "paid_from": "USD 5/month per Workers account for base Workers Paid; inference, storage and other services may add costs.",
+    "limits": "Agent runtime, MCP routes, SQL storage, models and observability depend on selected deployment; no all-in cost claim."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/",
+    "repo": "https://github.com/cloudflare/agents",
+    "pricing": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "createMcpHandler"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/post/2025-04-07-durable-objects-free-tier/",
+        "accessed": "2026-11-26 12:55 Pacific",
+        "type": "official-release",
+        "read": "excerpt-only",
+        "marker": "Durable Objects on Workers Free plan"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/agents/main/LICENSE",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/agents/main/packages/agents/package.json",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "0.34.0",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/index.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "How the server works",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/agents/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "agents-0.34.0.tgz",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Workers Paid plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Connections persist in the agent's SQL storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/agents/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "Version: 0.34.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Build Agents on Cloudflare",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/api-reference/callable-methods/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "Callable methods",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/api-reference/schedule-tasks/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "Work in flight at that moment stops",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "Schedules are stored as jobs in the Lifecycle job queue",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/agents/security",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "Reporting a Vulnerability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/runtime/routing/authentication/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "Check the caller in your Worker",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Workers deployment mode shown. Application policy and storage are separate. npm latest 0.34.0 indicated and main manifest agrees; release date unverified. Agent runtime uses Durable Object lifecycle; stateless remote MCP handler is a different variant. Documented capabilities include state, scheduling, channels, MCP client and harnesses, with optional dependencies. Client auto-exposes tools on connection and persists connection state in agent SQL; enforce least privilege separately. Workers Free component eligibility is documented but full deployment and portability untested. Routing authentication documentation places caller checks in Worker before Durable Object routing; named-agent ownership must be checked. Trusted forwarded headers depend on no other unchecked route. Scheduler stores jobs in Lifecycle queue; in-flight work can stop at eviction. Security reporting available; advisory applicability not assessed.",
+  "checked": "2026-11-26",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Production app must authenticate and authorize access to the correct agent instance on HTTP and WebSocket routes before forwarding. Per-method authorization and tenant boundaries are application work; a readonly connection is not a universal write guard. Scheduled jobs persist across eviction, but in-flight work can stop; recovery and duplicate-effect handling need design. Verify security advisories for exact installed version."
+  },
+  "falsifiers": [
+    "The documented stateless handler persists state across requests without separate storage.",
+    "An authless deployment enforces user authorization by default.",
+    "The package licence differs from MIT in the actual distributed release."
+  ],
+  "privacy": {
+    "data_location": "Worker deployment plus optional durable SQL agent state; MCP connections persist in agent SQL storage. Other KV, D1 or Durable Object storage can support stateless handlers.",
+    "self_hostable": null,
+    "notes": "Connected MCP tools become available automatically in the documented client flow. App-level tool scoping, stored OAuth credential protection, retention and regions need separate review. Local development is not proof of independent production hosting."
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "cloudflare-durable-objects",
+      "workers-oauth-provider"
+    ]
+  },
+  "version": {
+    "latest": "0.34.0",
+    "source": "https://registry.npmjs.org/agents/latest"
+  }
+}

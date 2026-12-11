@@ -1,0 +1,15 @@
+# guide/ is read-only for the agent
+
+This folder holds the guide generated for {{ build_name }}: `plan.yaml` and one file per step. It was generated from ESC template {{ template_version }} and `stack-spec.json` (SHA-256 recorded in `.esc/build.json`).
+
+**Rule R-ESC-03:** the coding agent reads this folder and never writes to it. A step that is wrong becomes a gap row in `tracking/GAPS.md` and a proposal file in `tracking/guide-proposals/` ({{ guide_fix_method }}). You apply an accepted proposal yourself, and `plan.yaml` records it under `local_edits`.
+
+Why: if the agent could edit the guide, it could change a checkpoint to make its own work pass. In the original arrangement this template learned from, the guide sat in a separate read-only folder. Here the guide is inside the build repo, so a rule alone keeps it apart.
+
+**Enforcing the rule (optional, offered at step F2):** the rule above is words only. Two ways can enforce it:
+- a path-deny for `guide/` in the coding agent's own settings, if the agent supports one. This is not a catalogued asset yet: you set it yourself (Tier C), and record it in `tracking/DECISIONS.md`;
+- a command guard such as the catalogued `claude-code-bash-guard` asset, enabled only through an enable step (`E-enable-asset`) once its gate is met (your yes after an outside review).
+
+Until one of them is enabled and tested, treat this rule as unenforced. Record that in `tracking/GAPS.md`.
+
+<!-- ESC guide template 0.2.4. Basis: the source-pattern review keep: principle 12/13 (read-only guide) and the guard and settings assets as gated options; design v0.1 sections 3.6 and 4.1. -->

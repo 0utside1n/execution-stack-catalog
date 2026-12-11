@@ -1,0 +1,153 @@
+{
+  "format_version": "0.1",
+  "id": "cedar",
+  "name": "Cedar (cedar-wasm)",
+  "kind": "library",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Authorization policy language, evaluator and schema validator; includes a Wasm interface for JavaScript/TypeScript.",
+  "pieces": [
+    {
+      "piece": "Cedar evaluation library in application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Source licence permits no-charge copyright and patent rights subject to terms; preserve licence, change notices and applicable attribution on redistribution; patent termination, trademark limits and no warranty apply. NOTICE identifies Cedar Contributors. Exact npm tarball contents unverified."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No licence charge for the identified open-source code under its terms. Compute, storage, integration, support and managed services separate; actual costs unknown."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-11-23 (6eea3a4ad86a). Within six months."
+  },
+  "links": {
+    "official": "https://github.com/cedar-policy/cedar/blob/main/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/cedar-policy/cedar/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Crates in This Workspace",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cedar-policy/cedar/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/cedar-policy/cedar/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "6eea3a4ad86a",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cedar-policy/cedar/main/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Crates in This Workspace",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cedar-policy/cedar/main/cedar-wasm/Cargo.toml",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "version.workspace = true",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cedar-policy/cedar/main/cedar-wasm/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Alternate loading strategies",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@cedar-policy%2fcedar-wasm/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"4.15.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cedar-policy/cedar/main/README.md",
+        "accessed": "2026-11-24 09:28 Pacific",
+        "type": "official-repo",
+        "marker": "Crates in This Workspace",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cedarpolicy.com/auth/authorization.html",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-docs",
+        "marker": "Policy evaluation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cedar-policy/cedar/main/LICENSE",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cedar-policy/cedar/main/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "Grant of Copyright License",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@cedar-policy%2fcedar-wasm",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-release",
+        "marker": "4.15.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cedar-policy/cedar/main/NOTICE",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-repo",
+        "marker": "Copyright Cedar Contributors",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Calling application must enforce the result; installed Wasm version and API compatibility not verified. Rust engine, schema validation and JavaScript/TypeScript bindings; npm latest tag 4.15.0. Node CommonJS/ESM and web loading paths differ; illustrative dependency versions are not release evidence. Documented excerpt: forbid overrides permit and absence of a satisfied policy yields Deny. Policy evaluation errors are skipped and reported in diagnostics; a decision can be Allow despite an error. The consuming application must interpret diagnostics; default-deny is not a blanket fail-closed guarantee. Registry publication date now recorded; published metadata labels Apache-2.0. Source licence read in full; package content and operating costs remain unverified.",
+  "falsifiers": [
+    "npm latest tag changes or published package differs from stated package identity.",
+    "Caller proceeds despite a deny, or schema validation is mistaken for enforcement.",
+    "Runtime loads or sends policy inputs externally contrary to deployment claims.",
+    "An integration claims every evaluation error blocks, but returns Allow with diagnostics for a policy error."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Policy, entities and authorization request supplied to evaluator in caller runtime.",
+    "notes": "Local loading supported; custom remote WASM loading and application storage or logging may introduce network traffic. Credentials, retention and actual egress unknown."
+  },
+  "version": {
+    "latest": "4.15.0 (@cedar-policy/cedar-wasm npm latest tag)",
+    "source": "https://registry.npmjs.org/@cedar-policy%2fcedar-wasm",
+    "released": "2026-11-16"
+  }
+}

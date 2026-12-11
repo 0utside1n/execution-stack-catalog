@@ -1,0 +1,135 @@
+{
+  "format_version": "0.1",
+  "id": "mcpjungle",
+  "name": "MCPJungle",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Self-hosted gateway exposing multiple MCP servers through one endpoint, with tool grouping, access-control and observability features.",
+  "pieces": [
+    {
+      "piece": "Self-hosted gateway",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Shared self-managed deployment is documented; VPS-specific requirements not checked."
+        }
+      ]
+    },
+    {
+      "piece": "Gateway configuration database",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "SQLite default for local evaluation; PostgreSQL can also be local."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MPL-2.0",
+    "class": "osi-open-source",
+    "notes": "Release 0.4.7 root license read in full. Distributed covered source and modifications remain under MPL; executable distribution requires access to corresponding covered source; larger works may use other terms subject to MPL compliance; preserve substantive notices. Other components and hosted terms separate."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease GitHub release 0.4.7 published 2026-10-30; repository activity beyond release not fully audited."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/mcpjungle/MCPJungle/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Why MCPJungle?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/mcpjungle/MCPJungle",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/mcpjungle/MCPJungle/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.mcpjungle.com/governance/overview.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Development mode versus enterprise mode",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.mcpjungle.com/deployment/database.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Configure mcpjungle's database",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.mcpjungle.com/governance/upstream-authentication.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Current limitations",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mcpjungle/MCPJungle/main/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "Mozilla Public License Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/mcpjungle/MCPJungle/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mcpjungle/MCPJungle/0.4.7/LICENSE",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "3. Responsibilities",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/mcpjungle/MCPJungle",
+    "repo": "https://github.com/mcpjungle/MCPJungle",
+    "docs": "https://docs.mcpjungle.com/"
+  },
+  "version": {
+    "latest": "0.4.7",
+    "released": "2026-10-30",
+    "source": "https://github.com/mcpjungle/MCPJungle/releases/tag/0.4.7"
+  },
+  "falsifiers": [
+    "Development-mode gateway actually requires authentication in the matching version.",
+    "Enterprise client can access a server outside its documented allowlist.",
+    "Upstream OAuth is per-user rather than gateway-wide in the matching version.",
+    "Registered servers or groups do not persist in the configured database."
+  ],
+  "privacy": {
+    "data_location": "Gateway configuration persists in operator-selected SQLite or PostgreSQL; upstream tool calls can leave the gateway for registered remote services.",
+    "self_hostable": true,
+    "notes": "Development mode disables gateway authentication. Enterprise mode requires authentication, explicit server allowlists, and PostgreSQL. Upstream static credentials/custom headers and beta OAuth are separate; OAuth token stored and gateway-wide, not per user. Encryption, token storage location and logging retention not verified."
+  }
+}

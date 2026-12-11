@@ -1,0 +1,80 @@
+{
+  "format_version": "0.1",
+  "id": "openai-realtime-api",
+  "name": "OpenAI Realtime API",
+  "kind": "service",
+  "layers": [
+    "voice"
+  ],
+  "does": "Hosted realtime speech-to-speech sessions that keep conversation state and call tools. Browsers connect over WebRTC and servers over WebSocket.",
+  "pieces": [
+    {
+      "piece": "Hosted Realtime speech service",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Billed per token. Browser clients use short-lived credentials created by your own server."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Unknown (API terms not read)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "usage",
+    "limits": "gpt-realtime-2.1 model page, per 1M tokens: audio input $32, cached $0.4, output $64; text input $4, cached $0.4, output $24; image input $5, cached $0.5. The main pricing page and taxes were not read. Input transcription is billed separately."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://developers.openai.com/api/docs/guides/realtime",
+    "docs": "https://developers.openai.com/api/docs/guides/realtime.md"
+  },
+  "privacy": {
+    "self_hostable": null,
+    "data_location": "Hosted model service; your application integration is separate.",
+    "notes": "The service keeps the conversation state. Region, retention, training use and isolation were not checked. No zero-retention claim is made."
+  },
+  "falsifiers": [
+    "UNRUN: verify documented session behavior with separately approved non-sensitive audio.",
+    "UNRUN: compare usage receipts with the per-token model and optional transcription; check retention terms first."
+  ],
+  "notes": "gpt-realtime-2.1 is served on the v1/realtime endpoint and billed per token. GPT-Live (gpt-live-1.1) is a separate model on v1/live/sessions, billed per second of session time. The application server that issues credentials and runs tools is your own code, not an OpenAI piece. API terms, retention and the main pricing page were not read; whether gpt-realtime-2.1 is the newest realtime model was not checked.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/realtime.md",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Build a speech-to-speech voice agent with the Realtime API."
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/voice-latency-cost.md",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Realtime API costs"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1.md",
+        "accessed": "2026-12-02 13:31 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Model ID: `gpt-realtime-2.1`"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/models/gpt-live-1.1.md",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "GPT-Live-1.1 can listen while it speaks."
+      }
+    ]
+  },
+  "checked": "2026-12-02"
+}

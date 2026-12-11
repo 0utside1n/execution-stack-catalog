@@ -1,0 +1,163 @@
+{
+  "format_version": "0.1",
+  "id": "inngest",
+  "name": "Inngest",
+  "kind": "product",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Event-driven durable function execution with queue, state, retries and dashboard; hosted service and self-host server.",
+  "pieces": [
+    {
+      "piece": "Inngest control service",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        },
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Queue and run state",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Default in-memory Redis, periodic SQLite snapshots."
+        },
+        {
+          "mode": "vps",
+          "notes": "External Redis optional."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Optional managed external Redis."
+        }
+      ]
+    },
+    {
+      "piece": "History and persistence",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "SQLite single-node."
+        },
+        {
+          "mode": "vps",
+          "notes": "External Postgres documented."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Optional managed external database."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "SSPL-1.0 (Apache 2.0 future license)",
+    "class": "source-available",
+    "notes": "Main-branch file names SSPL 1.0 and future Apache 2.0; conversion dates and version-specific rights unverified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Cloud $0/mo: 50,000 executions, 5 concurrent steps, 3 workers; no card; max run 30 days; stops at quota (excerpt).",
+    "paid_from": "Pro $99/mo (ISO currency unverified; excerpt)",
+    "limits": "Execution = run plus each step. Pro 1M then $50/1M; Business $499/mo 10M then $25/1M; max run 90/366 days. Enterprise custom. Region, ISO currency, commitment, egress unverified.",
+    "self_host_cost_note": "Own compute, persistence and support costs separate."
+  },
+  "links": {
+    "official": "https://www.inngest.com/docs/self-hosting",
+    "repo": "https://github.com/inngest/inngest",
+    "pricing": "https://www.inngest.com/pricing"
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Integrate SDK endpoints; plan production persistence, authentication, support and backups."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official latest release API reported v1.53.0, published 2026-11-12T23:02:00Z (UTC)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.inngest.com/docs/self-hosting",
+        "accessed": "2026-11-23 16:25 Pacific",
+        "type": "official-docs",
+        "marker": "How to self-host Inngest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/inngest/inngest/blob/main/LICENSE.md",
+        "accessed": "2026-11-23 16:25 Pacific",
+        "type": "official-repo",
+        "marker": "Server Side Public License, Version 1.0, Oct 16, 2018",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.inngest.com/docs/self-hosting",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Using external services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.inngest.com/pricing",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Maximum run length",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/inngest/inngest/main/LICENSE.md",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "Offering the Program as a Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/inngest/inngest/releases/tag/v1.53.0",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v1.53.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/inngest/inngest/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "published_at",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test. Self-host single-node mode described as beta; external Redis/Postgres optional; dedicated support not guaranteed. Docs distinguish 1.0 self-host support from beta single-node CLI; inconsistent Postgres availability wording. Release excerpt warns of duplicate wakes/step execution during old/new executor transitions. No exactly-once external side effects promised.",
+  "relations": {
+    "overlaps": [
+      "n8n"
+    ]
+  },
+  "falsifiers": [
+    "Pinned release licence differs.",
+    "Billing unit or quota differs.",
+    "Recovery behavior differs from configuration docs."
+  ],
+  "privacy": {
+    "data_location": "Self-host queue/run state and history in selected Redis/SQLite/Postgres; cloud region unverified.",
+    "self_hostable": true,
+    "notes": "Payloads, step outputs/errors and event history persist; plan retention/access/backup. Postgres cleanup not automatic."
+  },
+  "version": {
+    "latest": "v1.53.0",
+    "source": "https://github.com/inngest/inngest/releases/tag/v1.53.0",
+    "released": "2026-11-12"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "format_version": "0.1",
+  "id": "git-bug",
+  "name": "git-bug",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Distributed issue tracker stored in Git with offline operation, CLI/UI and bridges to other trackers.",
+  "pieces": [
+    {
+      "piece": "Git-integrated tracker",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GNU General Public License v3",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "GPLv3 source available; optional remotes/bridges and infrastructure costs separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest stable release published 2026-11-07 (within six months)."
+  },
+  "links": {
+    "official": "https://github.com/git-bug/git-bug/blob/trunk/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/git-bug/git-bug/blob/trunk/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "marker": "Native workflow",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/git-bug/git-bug/blob/trunk/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "marker": "GNU GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://api.github.com/repos/git-bug/git-bug/branches/trunk",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "marker": "77a7c182081e",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/git-bug/git-bug/trunk/README.md",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "The web UI is packed inside the same go binary",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/git-bug/git-bug/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.12.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/git-bug/git-bug/trunk/LICENSE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "GNU GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Git remotes are optional separate infrastructure; public web workflow WIP and bridge-specific versions unverified.",
+  "falsifiers": [
+    "Proposed check: local issue operations fail when disconnected.",
+    "Proposed check: bridge round trips lose issue fields or identities; check each bridge separately."
+  ],
+  "privacy": {
+    "data_location": "Git repository; optional Git remotes and bridges can exchange issue data with external trackers.",
+    "self_hostable": true,
+    "notes": "Local HTTP web UI is bundled in the binary; the public OAuth portal is described as unfinished. Remote bridge permissions, data retention and export fidelity not checked."
+  },
+  "version": {
+    "latest": "v0.12.0",
+    "released": "2026-11-07",
+    "source": "https://api.github.com/repos/git-bug/git-bug/releases/latest"
+  }
+}

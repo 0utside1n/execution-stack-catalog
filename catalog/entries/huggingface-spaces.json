@@ -1,0 +1,135 @@
+{
+  "format_version": "0.1",
+  "id": "huggingface-spaces",
+  "name": "Hugging Face Spaces",
+  "kind": "service",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Git-backed hosting for static HTML, Gradio and Docker Spaces; creation entitlement depends on type and plan.",
+  "pieces": [
+    {
+      "piece": "Hosted Space",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Static hosting and eligible Gradio ZeroGPU hosting; no universal free Docker runtime."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Subscriber-gated compute Spaces and separately metered accelerator upgrades."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hugging Face Terms of Service",
+    "class": "service-terms",
+    "notes": "Hosted service terms; repository and model content licences separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Static free. CPU Basic hardware $0/hour (2 vCPU, 16GB RAM, 50GB ephemeral disk); new Gradio/Docker compute Spaces generally require PRO personal or Team/Enterprise organization. Eligible free personal accounts in good standing may host up to two Gradio ZeroGPU Spaces. Free hardware sleeps when idle. Free personal ZeroGPU host eligibility: verified email and account older than 30 days; Gradio SDK only.",
+    "limits": "Hardware billed per minute in starting/running state; no build charge per GPU docs excerpt. Paid hardware runs indefinitely by default; free sleeps. Outbound ports 80,443,8080 only. Runtime disk ephemeral; attach Storage Buckets for persistence. ZeroGPU user daily quota: anonymous 2 min, free 5 min, PRO/Team 40 min, Enterprise 60 min; resets 24h after first usage. Paid eligible tiers may extend quota at displayed $1/10 min; xlarge uses 2x quota. Host caps: free personal 2, PRO 10, Team/Enterprise organization 50. Bucket rates remain unresolved.",
+    "paid_from": "CPU Upgrade 8 vCPU/32GB $0.03/hour; T4 small $0.40/hour, T4 medium $0.60/hour, L4 $0.80/hour, L40S $1.80/hour, A10G small $1/hour as displayed. Currency code and subscription prices not confirmed. Subscription and usage distinct."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Recent release/commit date not verified."
+  },
+  "links": {
+    "official": "https://huggingface.co/docs/hub/spaces-overview",
+    "pricing": "https://huggingface.co/docs/hub/en/spaces-gpus"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://huggingface.co/docs/hub/spaces-overview",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Hardware resources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/terms-of-service",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/spaces-storage",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Attached Volumes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/spaces-overview",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Hardware resources",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/spaces-storage",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Attached Volumes",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/en/spaces-gpus",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Hardware Specs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/billing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "PRO subscription",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Usage Tiers",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/storage-buckets-access",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Choosing an Access Method",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/docs/hub/storage-buckets",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Buckets vs Repositories",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "move_off": "Clone source Git repo separately from runtime data. Ephemeral disk is lost on restart/stop. Attached buckets are mutable and non-versioned; documented access paths include CLI sync for batch transfer/backup and S3-compatible tools. Independent export/restore not run.",
+    "sign_up": "PRO requires card; compute billed separately; organizations may use AWS/GCP marketplace billing subject to approval. Free signup/card gate and actual entitlement unverified. ZeroGPU hosting eligibility and host caps are now documented; actual account entitlement remains untested."
+  },
+  "falsifiers": [
+    "Current creation docs contradict paid entitlement or two-ZeroGPU exception.",
+    "Hardware or billing docs change rates or charge states.",
+    "Visibility/SDK/storage docs contradict client-side exposure or disk persistence."
+  ],
+  "notes": "only cited fields rechecked. Earlier receipts and unrelated facts inherited; grade reflects strongest evidence, not blanket verification. No runtime or account test.",
+  "privacy": {
+    "data_location": "Individual Space region/residency not established. Organization data location controls mentioned in billing excerpt; no universal guarantee.",
+    "self_hostable": false,
+    "notes": "Public source and app visible; protected source private but app public, paid entitlement; private collaborators only. Static Spaces expose variables and secrets in client JavaScript; avoid confidential material. Runtime ephemeral, attached buckets separate."
+  }
+}

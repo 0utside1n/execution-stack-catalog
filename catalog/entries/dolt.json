@@ -1,0 +1,91 @@
+{
+  "format_version": "0.1",
+  "id": "dolt",
+  "name": "Dolt",
+  "kind": "product",
+  "layers": [
+    "storage-db",
+    "task-graph"
+  ],
+  "does": "MySQL-compatible SQL database with Git-style version control of data: branch, merge, diff, clone, push and pull tables.",
+  "pieces": [
+    {
+      "piece": "Dolt database (CLI and sql-server)",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker images published (dolthub/dolt, dolthub/dolt-sql-server)."
+        }
+      ]
+    },
+    {
+      "piece": "DoltHub hosting",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Pricing not read."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "mixed",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "links": {
+    "official": "https://github.com/dolthub/dolt"
+  },
+  "relations": {
+    "connects_to": [
+      "beads"
+    ],
+    "overlaps": [
+      "sqlite"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Dolt 2.0 released mid-2026 (InfoQ, July 2026); mirror lists 2.2.3 files dated 2026-07-30."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://infoq.com/news/2026/07/dolt-version-control",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "lead",
+        "marker": "Dolt is available on GitHub under an Apache 2.0 license.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/dolthub/dolt",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "official-repo",
+        "marker": "Dolt ships with a MySQL compatible database server built in.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://sourceforge.net/projects/dolt.mirror/files/v2.2.3/",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "lead",
+        "marker": "dolt-2.2.3-1.x86_64.rpm",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your machine, or DoltHub when used.",
+    "self_hostable": true
+  },
+  "notes": "Beads stores its data in Dolt. Dolt 2.0 added beta version-controlled vector indexes (InfoQ). Latest release number not read from an official page.",
+  "checked": "2026-12-06"
+}

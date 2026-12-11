@@ -1,0 +1,143 @@
+{
+  "format_version": "0.1",
+  "id": "toolhive",
+  "name": "ToolHive Desktop and CLI",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Desktop UI and CLI discover, configure and run local containerized MCP servers and can manage remote MCP proxies. The Kubernetes operator, self-hosted registry and virtual MCP gateway are distinct surfaces.",
+  "pieces": [
+    {
+      "piece": "Desktop and CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Release-tag LICENSE identifies Apache-2.0. CLI/runtime v0.68.0 and desktop v0.42.0. Redistribution conditions and relevant notices apply; dependency/binary license audit remains open."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "ToolHive Community software has no subscription charge; infrastructure, container/cluster/database, remote tools and model/API usage may cost extra. Enterprise is separately licensed annually; exact quote unknown.",
+    "limits": "Community support; no enterprise SLA implied."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "CLI/runtime v0.68.0 and UI v0.42.0 published within six months; selected official API fields."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.stacklok.com/toolhive/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "What is ToolHive?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "What is ToolHive?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/local-cli",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.68.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive-studio/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.42.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "\"spdx_id\": \"Apache-2.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive-studio",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "\"spdx_id\": \"Apache-2.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/faq",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Is ToolHive free to use?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/platform/",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Product offerings",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/stacklok/toolhive/v0.68.0/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/stacklok/toolhive-studio/v0.42.0/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-cli/client-configuration",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Add remote MCP servers to Claude Desktop",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://docs.stacklok.com/toolhive/",
+    "docs": "https://docs.stacklok.com/toolhive/"
+  },
+  "falsifiers": [
+    "A supported local mode does not use containers for the claimed local workload.",
+    "A documented remote-proxy mode does not support the claimed interface."
+  ],
+  "notes": "Separate releases: CLI/runtime v0.68.0 (2026-11-23), desktop UI v0.42.0 (2026-11-24). Local vMCP uses the CLI; shared operator deployment is distinct. FAQ states desktop manages its bundled CLI and can conflict with separate standalone CLI; release numbers are not proof of the bundled CLI version. Local runtimes include Docker and Podman; Kubernetes uses cluster runtime. Community and Enterprise are distinct.\n\n2026-12-10 targeted documentary clarification: For Claude Desktop third-party LLM gateway mode, ToolHive applies remote connector configuration. Claude Desktop itself performs OAuth and calls the final absolute HTTPS endpoint (no redirects), without the local ToolHive MCP proxy. This bypass is distinct from hosted Claude custom MCP and ordinary ToolHive local proxy mode; do not count local proxy policies as mediation of this path. Actual configured client and endpoint enforcement unverified.",
+  "privacy": {
+    "data_location": "Local runtime and chosen remote endpoints; default usage metrics sent to update service.",
+    "self_hostable": true,
+    "notes": "FAQ documents usage metrics enabled by default, reports every 15 minutes per proxy/vMCP, anonymous random IDs and approximate city derived from IP. Vendor says tool names, arguments/results and most server identifiers are excluded; built-in registry server name is an exception. Opt-out and update-check controls exist. Local encrypted secrets store protected by OS keyring; 1Password and Kubernetes Vault options. Actual telemetry, collector retention and redaction untested."
+  },
+  "version": {
+    "latest": "v0.68.0",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/stacklok/toolhive/releases/latest"
+  }
+}

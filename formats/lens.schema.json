@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "esc/formats/lens.schema.json",
+  "title": "ESC grading lens",
+  "description": "A named, readable set of assumptions. A lens may grade entries and mark context best-practice labels; every grade and label names the assumptions it rests on. Lenses are switchable views: no lens is the default and none prunes entries.",
+  "x-format-version": "0.1",
+  "type": "object",
+  "required": ["id", "name", "assumptions", "grade_scale"],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {"const": "0.1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "name": {"type": "string"},
+    "for_whom": {"type": "string", "description": "Who this lens suits, in one line."},
+    "origin": {"type": "string", "description": "Where these assumptions came from (e.g. implied by an earlier report's grades)."},
+    "assumptions": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["id", "text"], "additionalProperties": false,
+      "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "source": {"type": "string"}}
+    }},
+    "grade_scale": {"type": "array", "items": {"type": "string"}, "description": "Grade words used, e.g. fits, partly, poor, unknown."},
+    "grades": {"type": "array", "items": {
+      "type": "object", "required": ["entry", "grade", "rests_on", "why"], "additionalProperties": false,
+      "properties": {
+        "entry": {"type": "string"},
+        "piece_mode": {"type": "string", "description": "Optional: which piece and hosting mode the grade is for."},
+        "grade": {"type": "string"},
+        "rests_on": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "why": {"type": "string"}
+      }
+    }},
+    "context_labels": {"type": "array", "description": "Best practice in a stated context only. The user can still choose otherwise.", "items": {
+      "type": "object", "required": ["entry", "context", "label", "reasons", "rests_on"], "additionalProperties": false,
+      "properties": {
+        "entry": {"type": "string"},
+        "context": {"type": "string", "description": "When this applies, e.g. 'self-hosting or on a VPS'."},
+        "label": {"enum": ["best-practice-in-context", "common-choice-in-context", "avoid-in-context"]},
+        "reasons": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "rests_on": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    }}
+  }
+}

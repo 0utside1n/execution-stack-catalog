@@ -1,0 +1,123 @@
+{
+  "format_version": "0.1",
+  "id": "crewai",
+  "name": "CrewAI Flows",
+  "kind": "library",
+  "layers": [
+    "workflow-automation",
+    "agent-workspace"
+  ],
+  "does": "Python agent-orchestration framework with Crews and event-driven Flows; separate AMP control plane.",
+  "pieces": [
+    {
+      "piece": "Python library in user application",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Library runs in its application's Python environment; host choice inferred."
+        },
+        {
+          "mode": "vps",
+          "notes": "Deployment depends on the user's application."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Current main-branch license re-read via raw upstream text; MIT grant verified. Release-pinned license and AMP terms not separately checked."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting, model/provider and operational charges may apply; specific amounts and eligibility unverified."
+  },
+  "links": {
+    "official": "https://github.com/crewAIInc/crewAI",
+    "repo": "https://github.com/crewAIInc/crewAI",
+    "docs": "https://docs.crewai.com/en/concepts/flows"
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Implement workflow and persistence; separate AMP terms and feature availability unverified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest public non-prerelease release 1.15.45 published 2026-11-24 UTC."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/crewAIInc/crewAI",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "crewAIInc/crewAI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/crewAIInc/crewAI/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "CrewAI Flows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/crewAIInc/crewAI/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Permission is hereby granted, free of charge",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.crewai.com/en/concepts/flows",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Flow Persistence",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.crewai.com/en/telemetry",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Opt-In Further Telemetry Sharing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/crewAIInc/crewAI/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"1.15.45\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/crewAIInc/crewAI/main/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Permission is hereby granted, free of charge",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.crewai.com/en/telemetry",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "AMP tracing is covered separately in Tracing.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Latest release and main-branch license verified separately. Flow and telemetry capabilities remain excerpt-only (v1.15.45 documentation); not an installed version or tested opt-out. Scope: Python library; AMP service separate.",
+  "falsifiers": [
+    "Deferred: telemetry remains active after opt-out or flow state cannot be restored."
+  ],
+  "privacy": {
+    "data_location": "Python application and configured providers; external telemetry possible",
+    "notes": "Excerpt-only docs: default telemetry collects tool names/roles; share_crew includes additional task/agent content. CREWAI_DISABLE_TELEMETRY and separate AMP tracing setting CREWAI_TRACING_ENABLED=false documented; verify actual runtime."
+  },
+  "version": {
+    "latest": "1.15.45",
+    "released": "2026-11-24",
+    "source": "https://api.github.com/repos/crewAIInc/crewAI/releases/latest"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-ai-search",
+  "name": "Cloudflare AI Search",
+  "kind": "service",
+  "layers": [
+    "knowledge-rag",
+    "serverless"
+  ],
+  "does": "Managed retrieval: ingests sources, converts to Markdown, chunks, embeds, keeps keyword and vector indexes, syncs, and serves search with an MCP search tool.",
+  "pieces": [
+    {
+      "piece": "AI Search instance",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Listed for Workers Free with included usage."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Usage above included amounts is metered."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "usage",
+    "free_tier": "Included monthly per account: 5 million ingestion tokens, 10 GB-month storage, 1,000 semantic and 1,000 full-text queries.",
+    "limits": "Billing begins 1 December 2026. Workers Free: 100 instances, 100,000 files/instance, 500 crawl pages/day. Paid: 5,000 instances included; 1M files/instance (500K hybrid). Both: 100 namespaces. Above included usage: base ingestion $0.75/million tokens, image processing additional $0.50/million, storage $2/GB-month, semantic/vector/hybrid $0.75/1,000, full-text $0.10/1,000; extra paid instances $0.10/month. Currency not explicit in retrieved text. Workers AI embedding/reranking included; generation, rewriting, summaries, external models and connected source R2 can be billed separately."
+  },
+  "provider": {
+    "move_off": "Keep original sources separately. Built-in storage supports listing/viewing/deleting uploaded items via Items API or dashboard; connected-source extracted Markdown stored in AI Search. No complete portable index export, original-byte bulk download or restore guarantee established."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/ai-search/",
+    "pricing": "https://developers.cloudflare.com/ai-search/platform/limits-pricing/",
+    "docs": "https://developers.cloudflare.com/ai-search/api/search/mcp/"
+  },
+  "relations": {
+    "overlaps": [
+      "cloudflare-vectorize",
+      "qdrant",
+      "pgvector"
+    ],
+    "connects_to": [
+      "cloudflare-workers"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Per-document access, source versions in citations and delete timing are yours. Protecting a custom hostname with Access does not protect the default hostname: set default_domain_enabled to false."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Generally available (Pack D P04-P08); pricing page current."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/ai-search/platform/limits-pricing/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-pricing",
+        "marker": "AI Search billing begins on December 1, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-search/api/search/mcp/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-docs",
+        "marker": "Access only protects the custom hostname",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-search/platform/limits-pricing/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "AI Search billing begins on December 1, 2026.",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-search/api/search/mcp/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Access only protects the custom hostname",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/index.md",
+        "accessed": "2026-11-24 10:06 Pacific",
+        "type": "official-docs",
+        "marker": "Upload and manage files",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare.",
+    "self_hostable": false,
+    "notes": "Service retains uploaded files or extracted Markdown copies; source deletion/replacement removes kept copy on next sync. MCP requires public endpoint (instance or namespace); Access on custom hostname does not secure generated hostname unless default_domain_enabled is false. Actual tenant isolation, region, deletion timing and export not tested. Built-in storage powered by R2 and Vectorize; external sources include website, R2 and D1. Extracted Markdown copies count toward storage; exact retention and original-byte bulk export unverified."
+  },
+  "falsifiers": [
+    "Default endpoint reachable after default_domain_enabled is false.",
+    "Included usage removed or billing date moved again."
+  ],
+  "notes": "Distinct from Vectorize (a full pipeline, not a vector store).",
+  "checked": "2026-11-24"
+}

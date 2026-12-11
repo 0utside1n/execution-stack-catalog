@@ -1,0 +1,141 @@
+{
+  "id": "pipecat",
+  "name": "Pipecat",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Python framework for realtime voice and multimodal agents combining speech/model services, transports and processors.",
+  "pieces": [
+    {
+      "piece": "Self-managed Python voice orchestration framework",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local execution; Python 3.11–3.14 per source."
+        },
+        {
+          "mode": "vps",
+          "notes": "Distributed deployment documented; rented server proposed placement."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-2-Clause",
+    "class": "osi-open-source",
+    "notes": "Framework only; connected service terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No framework license fee; compute, transport and third-party API charges may apply; amounts unverified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Provisional: official latest-release metadata excerpt lists publication 2026-11-22; full release page and asset list not read."
+  },
+  "links": {
+    "official": "https://github.com/pipecat-ai/pipecat",
+    "docs": "https://github.com/pipecat-ai/pipecat",
+    "repo": "https://github.com/pipecat-ai/pipecat"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/pipecat-ai/pipecat/main/LICENSE",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 2-Clause License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pipecat-ai/pipecat/main/README.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "Pipecat: Real-Time Voice & Multimodal AI Agents",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/pipecat-ai/pipecat/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "v1.17.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/live.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Understand the two parts",
+        "read": "full"
+      },
+      {
+        "url": "https://ai.google.dev/gemini-api/docs/live",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Gemini Live API overview",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/livekit/agents/main/livekit-agents/pyproject.toml",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "A powerful framework for building realtime voice AI agents",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/livekit/agents/main/README.md",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "building realtime, programmable participants that run on servers"
+      },
+      {
+        "url": "https://docs.pipecat.ai/api-reference/server/services/tts/kokoro",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "runs entirely on the host machine with no external API calls"
+      },
+      {
+        "url": "https://docs.pipecat.ai/api-reference/server/services/tts/piper",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Piper runs entirely locally, providing complete privacy"
+      }
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: Run minimal approved local pipeline with non-sensitive audio and inspect network routing.",
+    "UNRUN: Verify adapter/version compatibility and each provider retention policy."
+  ],
+  "notes": "Links represent listed service adapters, not working deployments or guaranteed compatibility. Pipecat Cloud separate held lead.  Release version and date from excerpt-only official API metadata; full release details not verified. External routing/data handling is inferred, not a verified retention or egress guarantee. LiveKit overlap is a comparative inference from framework descriptions, not validated compatibility. Evidence grade denotes strongest source only; some facts rely on excerpt-only receipts. Check the field-specific evidence before accepting the proposal.",
+  "checked": "2026-12-02",
+  "version": {
+    "latest": "v1.17.0",
+    "released": "2026-11-22",
+    "source": "https://api.github.com/repos/pipecat-ai/pipecat/releases/latest"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Self-managed framework; data goes wherever the configured services and transports send it.",
+    "notes": "Docs list both hosted and local services, so a pipeline can be fully local or send audio and text to third parties. Retention, logging and telemetry of the framework and each service were not checked."
+  },
+  "relations": {
+    "connects_to": [
+      "ollama",
+      "mem0",
+      "piper-tts",
+      "deepgram",
+      "elevenlabs-tts",
+      "openai-realtime-api",
+      "silero-vad",
+      "kokoro-tts"
+    ],
+    "overlaps": [
+      "livekit-agents"
+    ]
+  }
+}

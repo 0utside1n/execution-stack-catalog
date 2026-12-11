@@ -1,0 +1,149 @@
+{
+  "format_version": "0.1",
+  "id": "cherry-studio",
+  "name": "Cherry Studio",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "knowledge-rag",
+    "skills-mcp",
+    "agent-workspace"
+  ],
+  "does": "Desktop workstation for multi-model conversations, agents, knowledge bases and automation; connects cloud providers and local Ollama/LM Studio, supports MCP and skills.",
+  "pieces": [
+    {
+      "piece": "Desktop application",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Community desktop client; local models via Ollama or LM Studio; data local by default, remote calls depend on configured services."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional built-in model service",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Official relay to upstream provider, sign-in/plan requirements vary; not an offline inference engine."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source",
+    "notes": "Community edition; repository README permits compliant commercial use and offers separate commercial license. Enterprise, mobile, dependencies/model terms not verified."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Community advertised free, Enterprise pricing by inquiry; model-provider fees and subscription quotas separate/unverified. v2.2.3 release notes say built-in Qwen requires Cherry AI sign-in."
+  },
+  "links": {
+    "official": "https://github.com/CherryHQ/cherry-studio",
+    "repo": "https://github.com/CherryHQ/cherry-studio",
+    "docs": "https://cherryai.com/docs/en/about/privacypolicy/"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure providers, knowledge-base processing, privacy toggles and backup target. For migration, use full backup (slim omits knowledge-base files), verify restored entries and retrieval. v1 upgrades to v2.2.3 need intermediate v2.2.2 per release notes; separate Enterprise/mobile licensing and deployment unverified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Repo latest redirect v2.2.3; operational maturity and enterprise/mobile parity not established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/CherryHQ/cherry-studio",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "CherryHQ/cherry-studio",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/CherryHQ/cherry-studio/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Cherry Studio is an AI workstation for Windows, macOS, and Linux.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/CherryHQ/cherry-studio/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/CherryHQ/cherry-studio/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "Downloads (v2.2.3)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cherry-ai.com/",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "lead",
+        "marker": "Cherry Studio 社区版完全免费且开源",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/CherryHQ/cherry-studio",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "Keep conversation history and knowledge bases on your device",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/main/LICENSE",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cherryai.com/docs/en/about/privacypolicy/",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "IV. Built-in Model Services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cherryai.com.cn/docs/en-us/knowledge-base/data",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Full backup vs. slim backup",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test.",
+  "relations": {
+    "overlaps": [
+      "open-webui"
+    ],
+    "connects_to": [
+      "ollama"
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: Authorized disposable local-only setup; inspect network destinations during chat/backup for unexpected outbound conversation content.",
+    "UNRUN: In approved test environment verify local Ollama/LM Studio and MCP integration; absence contradicts README.",
+    "UNRUN: Compare existing v2.2.3 crash reporting and feedback attachment settings against release notes.",
+    "UNRUN: With non-sensitive documents, verify offline boundaries independently for parsing, OCR, embedding, re-ranking and chat; restore a full versus slim backup in a disposable target and compare retrieval. Compare built-in relay versus user-configured direct provider using approved dummy requests."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Desktop local API keys, chat history, settings and knowledge-base content; built-in model service relays request content through vendor and upstream provider; BYOK connections go directly to configured provider per policy.",
+    "notes": "Policy effective 2026-08-20: basic operational and product-improvement telemetry collected by default; both can be disabled. Vendor claims built-in relay discards request content after inference; upstream policy separate. Optional WebDAV/S3-compatible/Nutstore backup and external services can transfer data. Knowledge-base parsing/OCR/embeddings/re-ranking/chat can each use cloud services. Full backup includes knowledge-base files; slim backup cannot restore full knowledge base. v2.2.3 diagnostic/feedback scope remains relevant; actual credential encryption, retention, telemetry and backup behavior UNRUN."
+  },
+  "version": {
+    "latest": "v2.2.3",
+    "source": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.3"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-durable-objects",
+  "name": "Cloudflare SQLite Durable Objects",
+  "kind": "service",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Cloudflare SQLite Durable Objects provide object-scoped persistent storage and a synchronous transaction API.",
+  "pieces": [
+    {
+      "piece": "Cloudflare SQLite Durable Objects",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Workers Free, SQLite backend only: 100,000 requests/day, 13,000 GB-s/day, 5 million rows read/day, 100,000 rows written/day, 5 GB stored SQL in total; resets 00:00 UTC."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid supports SQLite; legacy key-value storage is available only to accounts already holding a key-value-backed namespace. USD 5/month/account minimum plus usage."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare Self-Serve Subscription Agreement",
+    "class": "service-terms",
+    "notes": "Agreement excerpt read; service-specific terms and applicable contractual version not fully reviewed. Not a software license."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "100k requests/day; 13k GB-s/day; 5m rows read/day; 100k rows written/day; 5 GB total.",
+    "paid_from": "USD 5/account/month Workers Paid minimum",
+    "limits": "Free excess operations fail; 00:00 UTC reset. Paid overages; stored data excluded from usage spending cap. Calling Worker billed separately. Per-object capacity: 1 GB Free / 10 GB Paid according to limits FAQ (table lists 10 GB without plan qualification); 100 Free / 500 Paid classes per account. Paid overages rounded to next billing unit. Pricing checked 2026-11-24; FAQ/table evidence excerpt-only."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/",
+    "docs": "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/",
+    "pricing": "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "transactionSync"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "accessed": "2026-11-26 13:01 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "Daily free limits reset at 00:00 UTC"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "transactionSync",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "SQLite storage backend",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "minimum charge of $5 USD per month",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/reference/data-location/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Restrict Durable Objects to a jurisdiction",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/limits/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "SQLite-backed Durable Objects general limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Self-Serve Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "Compute billing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-pricing",
+        "marker": "SQLite storage backend",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/api/alarms/",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Background",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-pricing",
+        "marker": "SQLite storage backend",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Storage transaction scope is the object. Cross-service effects require separate handling. SQLite Free eligibility now documented; account eligibility not checked. The Free account-wide storage quota is not the same as the per-object capacity. Full storage blocks writes; reads/deletes remain possible (excerpt-only).\n\n2026-12-09 factual update: One alarm per Durable Object at a time. At-least-once alarm execution; uncaught error retries with exponential backoff starting at two seconds, up to six retries. No proof of external-effect completion.",
+  "checked": "2026-12-10",
+  "plan_required": "free",
+  "quota": [
+    {
+      "unit": "requests",
+      "scope": "Workers Free account; SQLite backend only",
+      "amount": 100000,
+      "reset": "daily 00:00 UTC",
+      "at_limit": "Free operations fail."
+    },
+    {
+      "unit": "GB-s",
+      "scope": "Workers Free account; SQLite backend only",
+      "amount": 13000,
+      "reset": "daily 00:00 UTC",
+      "at_limit": "Free operations fail."
+    },
+    {
+      "unit": "rows read",
+      "scope": "Workers Free account; SQLite backend only",
+      "amount": 5000000,
+      "reset": "daily 00:00 UTC",
+      "at_limit": "Free operations fail."
+    },
+    {
+      "unit": "rows written",
+      "scope": "Workers Free account; SQLite backend only",
+      "amount": 100000,
+      "reset": "daily 00:00 UTC",
+      "at_limit": "Free operations fail."
+    },
+    {
+      "unit": "GB SQL stored",
+      "scope": "Workers Free account; SQLite backend only",
+      "amount": 5,
+      "reset": "storage capacity (not recurring)"
+    }
+  ],
+  "stale_after": "P30D",
+  "falsifiers": [
+    "Free plan no longer supports SQLite or quotas change.",
+    "Cross-object transaction scope becomes documented.",
+    "Jurisdiction rules change."
+  ],
+  "privacy": {
+    "data_location": "Object runs and stores data in selected jurisdiction; Workers may access globally.",
+    "notes": "Hints are not residency guarantees."
+  },
+  "provider": {
+    "regions": "EU, US, FedRAMP-Moderate jurisdictions; location hints not guarantees.",
+    "sign_up": "Account/plan and card eligibility not verified.",
+    "move_off": "Managed PITR 30 days (excerpt); independent export/restore unverified."
+  }
+}

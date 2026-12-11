@@ -1,0 +1,146 @@
+{
+  "format_version": "0.1",
+  "id": "pinecone",
+  "name": "Pinecone vector database",
+  "kind": "service",
+  "layers": [
+    "knowledge-rag",
+    "storage-db"
+  ],
+  "does": "Managed database for full-text, dense and sparse vector, and hybrid retrieval from one index; supports integrated embeddings and reranking.",
+  "pieces": [
+    {
+      "piece": "Managed database",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Pinecone Master Subscription Agreement",
+    "class": "service-terms",
+    "notes": "Published agreement dated 2026-02-23 governs purchase and use of services; applicable orders, supplemental terms and DPA may also apply. Agreement introduction and selected clauses read only."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Starter includes vector and document indexes; up to 2 GB storage, 2M write units/month, 1M read units/month, 1 GB egress/month, 5 indexes and 100 namespaces/index. Embedding promotion doubles eligible included tokens through 2026-12-31.",
+    "paid_from": "$20/month flat (Builder; currency not explicitly verified in excerpt).",
+    "trial": {
+      "amount": "$300 credits on Standard",
+      "expires": "3 weeks",
+      "card_required": null
+    },
+    "limits": "Standard minimum $50/month; Starter is AWS us-east-1 only; Builder and higher select available cloud/region. Starter/Builder usage past monthly allowance is blocked until reset or upgrade. Backup/restore is listed for Standard and Enterprise; Enterprise includes BYOC."
+  },
+  "links": {
+    "official": "https://docs.pinecone.io/guides/get-started/overview",
+    "pricing": "https://www.pinecone.io/pricing/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.pinecone.io/guides/get-started/overview",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Pinecone Database",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.pinecone.io/pricing/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-pricing",
+        "marker": "Starter",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.pinecone.io/terms/",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-docs",
+        "marker": "Website Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.pinecone.io/guides/get-started/overview",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-docs",
+        "marker": "What you can do",
+        "read": "full"
+      },
+      {
+        "url": "https://www.pinecone.io/pricing/",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-pricing",
+        "marker": "Plan comparison",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.pinecone.io/legal/master-subscription-agreement/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Master Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.pinecone.io/reference/api/versioning.md",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "Specify an API version",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.pinecone.io/reference/pinecone-sdks.md",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "SDK versions",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.pinecone.io/release-notes/2026.md",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-release",
+        "marker": "Java SDK no longer writes malformed API keys to logs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.pinecone.io/guides/indexes/back-up-an-index.md",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "Back up an index",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.pinecone.io/reference/api/2026-07/control-plane/create_backup.md",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "Create a backup of an index",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "overlaps": [
+      "cloudflare-vectorize",
+      "qdrant"
+    ]
+  },
+  "falsifiers": [
+    "Proposed check (not executed): compare selected plan's current quota, region and backup/restore entitlements with the pricing table; verify actual selected-account entitlement separately."
+  ],
+  "notes": "Official latest control-plane reference redirects to API 2026-07; versioning documentation calls that the latest stable API in its example. The SDK mapping lists Python v10.x, Node.js v9.x, Go v7.x for 2026-07; Java is marked coming soon. The 2026-11-14 changelog separately records Java SDK v6.3.1 fixes a malformed-key logging issue. Stable API support minimum 12 months; releases quarterly. These are API/SDK facts, not a single managed-service release. Verify selected SDK patch and compatibility before implementation.",
+  "privacy": {
+    "data_location": "Starter: AWS us-east-1; paid plans offer selectable available cloud regions. Enterprise BYOC places deployment in the customer's cloud account and VPC.",
+    "notes": "Integrated embedding processes input text on the hosted service; data retention, training policy, export guarantees and exact hosted terms not verified. BYOC is not evidence of self-managed open-source deployment. Published MSA section 13.4 provides up to 30 days of retrieval access on written request following termination; section 8.1 permits specified processing including providing, operating, improving and supporting the service. Do not infer no-training or universal retention guarantees."
+  },
+  "provider": {
+    "regions": "Starter AWS us-east-1; other plans select available cloud/region; Enterprise BYOC scope per plan.",
+    "move_off": "Published MSA section 13.4 permits up to 30 days of retrieval access after termination on written request. Export format and tested migration/restore not verified. Serverless index backups can be created through SDK/API/console; index created from backup inherits schema. This is vendor backup/restore, not proof of portable export or plan entitlement."
+  }
+}

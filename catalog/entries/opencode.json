@@ -1,0 +1,192 @@
+{
+  "format_version": "0.1",
+  "id": "opencode",
+  "name": "OpenCode",
+  "kind": "product",
+  "layers": [
+    "coding-agent",
+    "skills-mcp"
+  ],
+  "does": "Coding agent with CLI, desktop and web interfaces; V2 documentation describes built-in SKILL.md discovery and loading. Inference plans are separate.",
+  "pieces": [
+    {
+      "piece": "CLI and desktop clients",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Agent server and web UI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Remote/always-on host documented; VPS is a taxonomy mapping, not a tested deployment."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (dev repository license)",
+    "class": "osi-open-source",
+    "notes": "Applies to repository code; inference and hosted-service terms separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "OpenCode Go $10/month inference subscription, not agent software price. Enterprise docs mention signed-out free tier. Currency, exact allowances and enterprise/provider terms unverified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "V2.4.1 release dated 2026-11-23; GitHub latest endpoint still reports V1.19.6 dated 2026-11-17. Both within six months."
+  },
+  "links": {
+    "official": "https://opencode.ai/docs",
+    "repo": "https://github.com/anomalyco/opencode",
+    "docs": "https://opencode.ai/docs/cli/web"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://opencode.ai/docs",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Intro",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/anomalyco/opencode/blob/dev/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/docs/cli/web",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Standalone",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/docs/skills/",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Discovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/docs/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "OpenCode is an open source coding agent.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anomalyco/opencode/dev/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://opencode.ai/docs/cli/web",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Sessions last 30 days",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/docs/enterprise",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Older clients ignore these statements.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/docs/permissions",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "The last matching rule wins",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/anomalyco/opencode/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v1.19.6\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/legal/privacy-policy",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "open source software that is not provided to you on a hosted basis",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/docs/skills/",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-docs",
+        "marker": "OpenCode automatically searches these locations:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opencode.ai/docs/cli/",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-docs",
+        "marker": "Every local OpenCode client",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/anomalyco/opencode/releases?per_page=5",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v2.4.1\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/anomalyco/opencode/releases/tags/v2.4.1",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v2.4.1\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/@opencode/cli/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"2.4.1\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/anomalyco/opencode/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v1.19.6\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Web UI shares server; remote exposure requires access protection. OpenWork documented OpenCode-based workbench, not equivalent (inherited). V2 built-in SKILL.md discovery and skill loading independently reread; third-party terms and compatibility separate. V2.4.1 confirmed by release list, exact release and @opencode/cli latest package; GitHub latest endpoint returns V1.19.6, so do not equate channels or assert one overall latest. V2 managed policy minimum versions 2.2.3/2.2.6; permissions last matching rule wins, unmatched asks, external_directory defaults allow; not OS sandbox. No runtime validation.",
+  "falsifiers": [
+    "UNRUN: with pinned V2 release verify default bind, pairing expiry, cookie duration and password-change invalidation.",
+    "UNRUN: compare benign ask/deny and managed policy precedence with version-specific documentation.",
+    "UNRUN: compare publisher package dist-tags and GitHub V1/V2 artifacts; a mismatch would qualify the version claim."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Agent server local or remote; web and TUI use same server.",
+    "notes": "V2 web docs: localhost default, password protection, five-minute single-use pairing links, 30-day cookie sessions, password change signs out all. Remote OpenTunnel claims end-to-end encryption; initial consent then remembered. Default shared local server owns sessions/config/integrations/permissions/tool execution; private standalone server optional. CLI uninstall does not remove session data, configuration or state. Enterprise controls version-specific; older clients ignore them. Hosted privacy policy distinguishes self-run open source from hosted service and describes personal data in prompts. Credential storage and provider retention unverified."
+  },
+  "version": {
+    "latest": "2.4.1 (V2 CLI)",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/anomalyco/opencode/releases/tags/v2.4.1"
+  }
+}

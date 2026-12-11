@@ -1,0 +1,128 @@
+{
+  "format_version": "0.1",
+  "id": "neon-pgvector",
+  "name": "Neon Postgres and pgvector",
+  "kind": "service",
+  "layers": [
+    "storage-db",
+    "knowledge-rag"
+  ],
+  "does": "Neon-hosted Postgres supports pgvector for storing and querying embeddings.",
+  "pieces": [
+    {
+      "piece": "Neon Postgres and pgvector",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Product Specific Schedule (Neon)",
+    "class": "service-terms",
+    "notes": "Dated October 14, 2026; underlying Databricks contract and account-specific terms not fully read. Not the pgvector code license."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Pricing excerpt: $0, no card, 100 projects, 100 CU-hours monthly per project, 1 GB storage per project."
+  },
+  "links": {
+    "official": "https://github.com/neondatabase/website/blob/main/content/faqs/enable-pgvector-extension.md",
+    "pricing": "https://neon.com/pricing",
+    "docs": "https://neon.com/docs/extensions/pgvector"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/neondatabase/website/blob/main/content/faqs/enable-pgvector-extension.md",
+        "accessed": "2026-11-23 13:27 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://neon.com/docs/extensions/pgvector",
+        "marker": "Enable the pgvector extension",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://neon.com/docs/extensions/pgvector",
+        "marker": "pgvector is available on every Neon plan",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://neon.com/docs/introduction/point-in-time-restore",
+        "marker": "A branch is a copy-on-write clone",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://neon.com/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Neon — Postgres backends for apps and agents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://neon.com/docs/extensions/pgvector",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "The pgvector extension",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://neon.com/pricing",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Neon pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://neon.com/terms-of-service",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Product Specific Schedule (Neon)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://neon.com/docs/changelog",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "Postgres 19",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://neon.com/docs/import/migrate-from-postgres",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Migrate data from Postgres with pg_dump and pg_restore",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Neon documents pgvector on all plans without an add-on. Verify database quota and billing for the chosen plan.\n\npgvector available on every Neon plan without paid add-on; enabled per database, check installed version rather than assuming documentation example is latest. Extension enabled per database; check exact supported version. Vendor says available on every plan. Branching can copy production data and rewind within the history window; not an independent off-provider backup. Returned page title Branching.\n\nNeon documents Postgres 19 availability, not the version running in any particular database or extension. Logical export/import is separate from hosted branching; restore portability and extension compatibility still need testing.",
+  "checked": "2026-11-24",
+  "relations": {
+    "overlaps": [
+      "pgvector",
+      "supabase-pgvector"
+    ]
+  },
+  "falsifiers": [
+    "Plan eligibility or per-database enablement changes."
+  ],
+  "privacy": {
+    "data_location": "Vector embeddings stored in managed Neon database.",
+    "self_hostable": false
+  }
+}

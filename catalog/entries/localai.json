@@ -1,0 +1,106 @@
+{
+  "format_version": "0.1",
+  "id": "localai",
+  "name": "LocalAI",
+  "kind": "product",
+  "layers": [
+    "model-access",
+    "chat-client",
+    "agent-workspace"
+  ],
+  "does": "Self-hosted model-serving API and web interface for several modalities; model-specific backends run separately from the core and can be hosted on other machines.",
+  "pieces": [
+    {
+      "piece": "Core API and web interface",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Model backends",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root code license; model weights, backends and dependencies separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Code license; compute, power, storage, bandwidth and model terms separate."
+  },
+  "links": {
+    "official": "https://github.com/mudler/LocalAI",
+    "docs": "https://localai.io/docs/overview/",
+    "repo": "https://github.com/mudler/LocalAI"
+  },
+  "version": {
+    "latest": "v5.0.1",
+    "released": "2026-11-20",
+    "source": "https://api.github.com/repos/mudler/LocalAI/releases/latest"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease returned v5.0.1, published 2026-11-20; dated release metadata excerpt only."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://localai.io/docs/overview/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "How it works",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mudler/LocalAI/master/LICENSE",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/mudler/LocalAI/releases/latest",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-release",
+        "marker": "v5.0.1",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Core and backends run on selected machines; docs say files and models stay on own machines and outside-service features are opt-in.",
+    "notes": "Default downloads and optional external calls must be checked; persistent data paths need backup planning, not proven restore."
+  },
+  "falsifiers": [
+    "Deferred: selected backend or model fails API or hardware checks.",
+    "Deferred: persistent chats/files fail restore or unexpected egress occurs."
+  ],
+  "checked": "2026-11-24",
+  "notes": "First-layer model-access proposed because core model API and separate inference backends are explicit. UI and agent functions overlap other layers; coordinate with G1. Do not assume Windows/native or GPU/model support for every backend. No full network audit.",
+  "relations": {
+    "overlaps": [
+      "ollama"
+    ],
+    "connects_to": [
+      "llama-cpp",
+      "vllm"
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-registrar",
+  "name": "Cloudflare Registrar",
+  "kind": "service",
+  "layers": [
+    "domains"
+  ],
+  "does": "Domain registration and renewal with registry/ICANN charges passed through without markup; auto-renew enabled by default and DNSSEC supported.",
+  "pieces": [
+    {
+      "piece": "Managed registration and domain contact records",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare Domain Registration Agreement",
+    "class": "service-terms",
+    "notes": "Domain Registration Agreement effective 2026-11-09 incorporates applicable self-service or enterprise agreement, registry and other policies; excerpts only."
+  },
+  "cost": {
+    "model": "subscription",
+    "paid_from": "At-cost policy; public TLD price table located but numeric rows not retrieved; exact minimum unknown.",
+    "limits": "Renewable registration term; recurring renewal payment is required to keep the registration; optional auto-renew is not a lifetime purchase. Schema subscription is a proposed recurring-term encoding, not a claim about subscription contract form."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/registrar/",
+    "docs": "https://developers.cloudflare.com/registrar/get-started/register-domain/",
+    "pricing": "https://pricing.registrar.cloudflare.com/"
+  },
+  "privacy": {
+    "data_location": "Managed registration contacts; redaction subject to registry policy. No residency or retention guarantee established.",
+    "self_hostable": false
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Verify TLD availability, renewal, transfer and nameserver constraints before selection."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Dated 2026-09-30 announcement of registrar API transfer-in beta; product version and installed status unknown."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/registrar/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Registrar",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/registrar/get-started/register-domain/index.md",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites and restrictions",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/registrar/get-started/register-domain/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites and restrictions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/registrar/faq/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Can I use my own (third-party) nameservers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Export records",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/domains/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "lead",
+        "marker": "Never pay more than we do",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/domain-registration-agreement/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Domain Registration Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/product/registrar/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "Cloudflare Registrar API beta now supports domain transfers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Account recovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/registrar/account-options/transfer-out-from-cloudflare/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Transfer domain out from Cloudflare",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Self-Serve Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/tld-policies/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "TLD Policies",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/privacypolicy/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Privacy Policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pricing.registrar.cloudflare.com/",
+        "accessed": "2026-11-24 12:46 Pacific",
+        "type": "official-pricing",
+        "marker": "Domain Prices",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/registrar/",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Registrar",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "sign_up": "Verified email, registration contacts and payment details; no signup performed (inherited v0.1).",
+    "move_off": "Apex must use Cloudflare nameservers while registered there; external subdomain delegation is possible. To change apex DNS provider, transfer registrar subject to locks; outgoing workflow and zone-admin custody documented."
+  },
+  "notes": "Registration/transfer/contact changes can impose locks, generally 60 days with exceptions; typical expiry grace/suspension/redemption timeline not guaranteed. Account recovery requires email and recognized device or manual verification. Registrar transfer does not export other platform settings.",
+  "falsifiers": [
+    "Nameserver policy, fees or supported TLDs change."
+  ]
+}

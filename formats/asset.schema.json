@@ -1,0 +1,564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "esc/formats/asset.schema.json",
+  "title": "ESC reusable asset",
+  "description": "One reusable piece of working material (script, hook, skill, agent, rule, settings preset, template, CI workflow, glue, tracking kit, test suite) that can be carried into a stack build. Facts and a quality verdict only; no rank. Every asset carries a verification block; untested is the default and is stated, not hidden.",
+  "x-format-version": "0.1",
+  "x-status": "DRAFT, PROPOSED (not approved)",
+  "type": "object",
+  "required": [
+    "format_version",
+    "id",
+    "name",
+    "kind",
+    "safety_role",
+    "does",
+    "language",
+    "runs",
+    "serves",
+    "source",
+    "adaptation",
+    "privacy",
+    "quality",
+    "verification",
+    "enable_gate",
+    "checked"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable slug; never reused. Equals the file name in assets/."
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "script",
+        "hook",
+        "skill",
+        "agent",
+        "rule",
+        "settings",
+        "template",
+        "ci-workflow",
+        "glue",
+        "tracking-kit",
+        "test-suite",
+        "method-doc"
+      ],
+      "description": "hook = runs on a harness or git event; rule = standing instructions for an agent; settings = a config preset; glue = code or config that joins two entries."
+    },
+    "safety_role": {
+      "enum": [
+        "none",
+        "guard",
+        "check",
+        "scanner",
+        "hardening"
+      ],
+      "description": "guard = blocks actions (an agent hook, a deny list); check = reports pass/fail; scanner = looks for secrets or risky content; hardening = changes a system to make it safer (users, sudoers, firewall)."
+    },
+    "does": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "What it does, one or two plain sentences."
+    },
+    "language": {
+      "type": "string",
+      "description": "bash, python, powershell, json, yaml, markdown, ..."
+    },
+    "runs": {
+      "type": "object",
+      "required": [
+        "where",
+        "trigger",
+        "as"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "where": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "own-computer",
+              "server",
+              "container",
+              "ci",
+              "agent-harness",
+              "any"
+            ]
+          }
+        },
+        "trigger": {
+          "type": "string",
+          "description": "What starts it, e.g. 'Claude Code PreToolUse on Bash and file tools', 'git pre-commit', 'by hand once'."
+        },
+        "as": {
+          "enum": [
+            "user",
+            "root",
+            "agent-user",
+            "ci-runner",
+            "not-applicable"
+          ],
+          "description": "Which account it runs as."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Runtimes and tools it needs, with minimum versions where known."
+        }
+      }
+    },
+    "serves": {
+      "type": "object",
+      "required": [
+        "layers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Layer ids from formats/layers.json."
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Catalog entry ids it works with or for."
+        }
+      }
+    },
+    "connects": {
+      "type": "array",
+      "description": "How it joins other parts. 'to' is an entry or asset id, or a plain name when there is no entry yet.",
+      "items": {
+        "type": "object",
+        "required": [
+          "to",
+          "via"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "via": {
+            "enum": [
+              "stdin-json",
+              "exit-code",
+              "stdout-context",
+              "cli-args",
+              "files",
+              "env-var",
+              "http-api",
+              "unix-socket",
+              "git-hook",
+              "compose-network",
+              "mcp",
+              "ssh"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "repo",
+        "path",
+        "commit",
+        "license"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repository URL, or 'private: <name>' when the source is not public."
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "size_bytes": {
+          "type": "integer"
+        },
+        "license": {
+          "type": "object",
+          "required": [
+            "spdx",
+            "class"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "spdx": {
+              "type": "string",
+              "description": "SPDX id, e.g. MIT, Apache-2.0; 'NOASSERTION' when unknown."
+            },
+            "class": {
+              "enum": [
+                "osi-open-source",
+                "source-available",
+                "fair-code",
+                "proprietary-free",
+                "proprietary-paid",
+                "service-terms",
+                "mixed",
+                "unknown"
+              ]
+            },
+            "notice": {
+              "type": "string",
+              "description": "What the licence requires when copying (e.g. keep the copyright and permission notice)."
+            }
+          }
+        },
+        "copied_into_esc": {
+          "type": "boolean",
+          "description": "true only when the code itself sits in this repo under assets/files/<id>/."
+        }
+      },
+      "description": "Exact source location or all three location fields null when the implementation is not distributed. Null is not a revision.",
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "repo": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "path": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "commit": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "copied_into_esc"
+            ],
+            "properties": {
+              "repo": {
+                "type": "null"
+              },
+              "path": {
+                "type": "null"
+              },
+              "commit": {
+                "type": "null"
+              },
+              "copied_into_esc": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "adaptation": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "additionalProperties": false,
+      "description": "What must change to use it in another stack.",
+      "properties": {
+        "level": {
+          "enum": [
+            "none",
+            "config",
+            "paths",
+            "rewrite",
+            "unknown"
+          ]
+        },
+        "what": {
+          "type": "string"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "personal_material"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "personal_material": {
+          "enum": [
+            "none-seen",
+            "present",
+            "scrubbed"
+          ],
+          "description": "none-seen means a full read found none; it is not a guarantee."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Kind and location only; never the personal value."
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "reason",
+        "basis",
+        "reviewed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "keep",
+            "rework",
+            "drop"
+          ],
+          "description": "keep = meets current professional practice as read; rework = sound idea, needs named changes first; drop = not carried into ESC (kept here only to say why)."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rework_needed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "basis": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Official practice sources the verdict rests on.",
+          "items": {
+            "type": "object",
+            "required": [
+              "url",
+              "accessed",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "accessed": {
+                "type": "string",
+                "description": "YYYY-MM-DD HH:MM Pacific."
+              },
+              "type": {
+                "enum": [
+                  "official-docs",
+                  "official-repo",
+                  "standard",
+                  "style-guide",
+                  "prior-report"
+                ]
+              },
+              "marker": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "read": {
+                "enum": [
+                  "full",
+                  "excerpt-only"
+                ]
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "type": "string",
+          "description": "Date of the quality review, YYYY-MM-DD."
+        },
+        "reviewed_how": {
+          "type": "string",
+          "description": "e.g. 'code read, not run; agent review'."
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "status",
+        "risk_if_wrong",
+        "before_use",
+        "tests"
+      ],
+      "additionalProperties": false,
+      "description": "Required for every asset. A structured statement of what has and has not been proven, not a disclaimer. Rules enforced by the ESC check code, not by this schema (the schema subset ESC uses has no if/then): a test with result pass or fail needs run_by and run_on; status tested needs at least one test run outside the source repo CI, and every such test passed with a run_by (listed 'source repo CI' rows are ignored for this); safety_role guard, scanner or hardening needs risk_if_wrong medium or high, a non-empty known_gaps and enable_gate.needs other than 'none'; safety_role guard needs 'user-yes-after-outside-review'.",
+      "properties": {
+        "status": {
+          "enum": [
+            "untested",
+            "partly-tested",
+            "tested",
+            "failed"
+          ],
+          "description": "untested = no test listed here has been run in a user's own setup (results from the source repo's CI may be listed but do not change the status); partly-tested = at least one user-side test passed and none failed; tested = at least one test was run in a user's setup and every test run in a user's setup passed, each with run_by and run_on (listed source-repo CI results are ignored for this); failed = any test failed."
+        },
+        "risk_if_wrong": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "What a wrong or missing result could cost: high = data loss, secret leak, security bypass or locked-out system."
+        },
+        "before_use": {
+          "type": "string",
+          "description": "What the user must do before relying on it, in plain words."
+        },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "how",
+              "expected",
+              "result"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "what": {
+                "type": "string",
+                "description": "The behaviour being proven."
+              },
+              "how": {
+                "type": "string",
+                "description": "The exact way to test it, safely (throwaway folder, sandbox, test account)."
+              },
+              "expected": {
+                "type": "string"
+              },
+              "result": {
+                "enum": [
+                  "not-run",
+                  "pass",
+                  "fail"
+                ]
+              },
+              "run_by": {
+                "enum": [
+                  "the owner",
+                  "a user",
+                  "source repo CI",
+                  "an agent session",
+                  "an outside reviewer"
+                ],
+                "description": "A role, never a name."
+              },
+              "run_on": {
+                "type": "string",
+                "description": "YYYY-MM-DD."
+              },
+              "environment": {
+                "type": "string",
+                "description": "Where it ran; for a CI result, the run link."
+              }
+            }
+          }
+        },
+        "known_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things the tests do not cover."
+        }
+      }
+    },
+    "enable_gate": {
+      "type": "object",
+      "required": [
+        "needs"
+      ],
+      "additionalProperties": false,
+      "description": "What must happen before the asset is switched on in a real build.",
+      "properties": {
+        "needs": {
+          "enum": [
+            "none",
+            "user-yes",
+            "user-yes-after-test",
+            "user-yes-after-outside-review"
+          ]
+        },
+        "why": {
+          "type": "string"
+        }
+      }
+    },
+    "related_assets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Asset ids it needs or pairs with (e.g. its test suite)."
+    },
+    "falsifiers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "checked": {
+      "type": "string",
+      "description": "Date the asset facts were last checked, YYYY-MM-DD."
+    }
+  }
+}

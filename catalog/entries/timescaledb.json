@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "timescaledb",
+  "name": "TimescaleDB",
+  "kind": "product",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "PostgreSQL extension for time series: hypertables, compression and continuous aggregates.",
+  "pieces": [
+    {
+      "piece": "TimescaleDB",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: official image (timescale/timescaledb or timescale/timescaledb-ha)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 core + Timescale License",
+    "class": "mixed",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Active; 23300 stars, last push 2026-10-24 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/timescale/timescaledb"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/timescale/timescaledb",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "SQL time-series storage when several services or users share data. Trade-off: A database server to run and back up; more than a desktop needs. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

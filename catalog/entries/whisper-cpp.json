@@ -1,0 +1,98 @@
+{
+  "id": "whisper-cpp",
+  "name": "whisper.cpp",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Local Whisper-model inference for speech transcription; microphone streaming and HTTP server examples.",
+  "pieces": [
+    {
+      "piece": "Local inference engine, model weights and optional interfaces",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Model download; CPU-only or hardware acceleration; microphone example uses SDL2."
+        },
+        {
+          "mode": "vps",
+          "notes": "Inference: Linux/Docker on suitable self-managed rented compute."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Runtime license only; weights and dependencies require separate checks."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "MIT runtime has no license fee; hardware/hosting costs not priced."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Provisional: official latest-release metadata excerpt lists publication 2026-11-23; full release page and asset list not read."
+  },
+  "links": {
+    "official": "https://github.com/ggml-org/whisper.cpp",
+    "docs": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/examples/stream/README.md",
+    "repo": "https://github.com/ggml-org/whisper.cpp"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/README.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Support for CPU-only inference",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/examples/server/README.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Simple http server.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/examples/stream/README.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Sliding window mode with VAD",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/ggml-org/whisper.cpp/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "v1.9.6",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local inference possible",
+    "notes": "Offline capability documented in excerpt. Server example warns about sandbox and file uploads; authentication, logging and egress unverified."
+  },
+  "falsifiers": [
+    "UNRUN: With weights present, block external network access and transcribe non-sensitive audio; unexpected outbound audio or failure challenges offline capability.",
+    "UNRUN: Inspect example server exposure/authentication before remote use."
+  ],
+  "notes": "Not upstream Whisper weights or a hosted Whisper API. Weights license not checked. CPU/GPU and server details excerpt-backed. Release version and date from excerpt-only official API metadata; full release details not verified. Evidence grade denotes strongest source only; some facts rely on excerpt-only receipts. Check the field-specific evidence before accepting the proposal.",
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v1.9.6",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/ggml-org/whisper.cpp/releases/latest"
+  }
+}

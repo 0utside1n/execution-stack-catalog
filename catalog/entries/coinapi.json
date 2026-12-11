@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "coinapi",
+  "name": "CoinAPI",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Normalised crypto market data across many exchanges.",
+  "pieces": [
+    {
+      "piece": "CoinAPI",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Commercial",
+    "class": "proprietary-paid",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active. Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://www.coinapi.io/products/market-data-api/pricing"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://www.coinapi.io/products/market-data-api/pricing",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Trade-off: Complex metering Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

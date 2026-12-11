@@ -1,0 +1,145 @@
+{
+  "format_version": "0.1",
+  "id": "os-keyring",
+  "name": "@napi-rs/keyring",
+  "kind": "library",
+  "layers": [
+    "credentials"
+  ],
+  "does": "Node bindings for OS credential storage backends; backend selection and persistence depend on the platform.",
+  "pieces": [
+    {
+      "piece": "Node binding (uses the OS credential backend)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Use platform credential backend; Linux persistence varies by backend."
+        }
+      ]
+    },
+    {
+      "piece": "Persistent OS credential backend (where supported)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Volatile Linux kernel keyutils fallback",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root main LICENSE; transitive rights and exact npm version unverified."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release v2.1.2 dated 2026-10-19; activity is not deployment or quality proof."
+  },
+  "links": {
+    "official": "https://github.com/Brooooooklyn/keyring-node"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Brooooooklyn/keyring-node",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Linux backend selection",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Brooooooklyn/keyring-node/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Brooooooklyn/keyring-node/main/README.md",
+        "marker": "Linux backend selection",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Brooooooklyn/keyring-node/main/README.md",
+        "marker": "Linux backend selection",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://github.com/Brooooooklyn/keyring-node",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Node.js binding",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Brooooooklyn/keyring-node/main/README.md",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "will not persist across reboots",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Brooooooklyn/keyring-node/main/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Brooooooklyn/keyring-node/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v2.1.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.npmjs.com/package/@napi-rs/keyring",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "Version: 2.1.2",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Select platform/backend and verify persistence and access control in the deployment."
+  },
+  "falsifiers": [
+    "Backend fallback or persistence semantics change."
+  ],
+  "notes": "OS credential backend holds secrets; binding is not itself a vault. Linux tries Secret Service then kernel keyutils in-memory store. Explicit backend selection fails if unavailable; kernel store does not survive reboot. Linux Secret Service and kernel-memory fallback have different persistence characteristics. Do not assume fallback survives reboot.\n\nSplit persistent backend from volatile keyutils fallback; keyring binding is not itself an independent vault. Linux fallback may lose credentials on reboot; validate backend and re-provisioning method. Package and upstream release agree on 2.1.2.",
+  "privacy": {
+    "data_location": "Configured OS credential backend; Linux Secret Service or kernel keyring.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v2.1.2",
+    "released": "2026-10-19",
+    "source": "https://github.com/Brooooooklyn/keyring-node/releases/latest"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "format_version": "0.2",
+  "id": "google-agents-cli",
+  "name": "Google Agents CLI (Agent Starter Pack successor)",
+  "kind": "product",
+  "layers": [
+    "coding-agent",
+    "agent-workspace"
+  ],
+  "does": "CLI and agent skills for building, evaluating and deploying agents on Google Cloud.",
+  "pieces": [
+    {
+      "piece": "CLI and skills",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Target cloud resources and models are billed separately."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://google.github.io/agents-cli/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://google.github.io/agents-cli/",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "The whole lifecycle, one CLI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://google.github.io/agents-cli/",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Open source under Apache 2.0.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/GoogleCloudPlatform/agent-starter-pack",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-repo",
+        "marker": "Agent Starter Pack is now Agents CLI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/GoogleCloudPlatform/agent-starter-pack",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-repo",
+        "marker": "Nov 15, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://google.github.io/agents-cli/guide/security/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Prompt-response logging",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-adk",
+      "google-cloud-run"
+    ]
+  },
+  "notes": "Agent Starter Pack repository was archived 2026-11-15; its last maintained release was v0.41.3. From 1.0.0 the old package installs google-agents-cli and old command invokes agents-cli. Command names changed. The archive is not retirement of Agents CLI.\n\n2026-12-10 factual qualification: Deployment documentation says project-root environment entries are copied to deployed environments. Generated Terraform for ADK Python can configure full prompt/response logging to GCS and BigQuery; a bare deployment without the logs bucket does not. Cloud Run is private by default. These are documented defaults and options, not deployed-project evidence.",
+  "checked": "2026-12-10"
+}

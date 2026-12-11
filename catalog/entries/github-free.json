@@ -1,0 +1,151 @@
+{
+  "format_version": "0.2",
+  "id": "github-free",
+  "name": "GitHub Free",
+  "kind": "service",
+  "layers": [
+    "free-service",
+    "backup",
+    "context-delivery"
+  ],
+  "does": "Free code hosting with unlimited private repos, an Actions compute allowance, Codespaces hours and Pages for public repos.",
+  "pieces": [
+    {
+      "piece": "Repositories",
+      "modes": [
+        {
+          "mode": "free-service"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Actions",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "USD 12/month included compute on private repos (a money amount, not fixed minutes); 500 MB artifact storage; usage is blocked at the limit when no payment method is on file. Shared with cloud sandboxes; public standard hosted and self-hosted runners do not draw from it."
+        }
+      ]
+    },
+    {
+      "piece": "Pages",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Public repos only on Free."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GitHub Terms of Service",
+    "class": "service-terms",
+    "notes": "Effective April 27, 2026; opening summary/headings only, full contract not reviewed."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "GitHub Free personal lists USD 12/month included eligible Actions/cloud-sandbox compute, 120 Codespaces core-hours/month and 15 GB Codespaces storage/month. Confirm billing eligibility and other service limits.",
+    "limits": "No branch protection or rulesets on private repos under Free (prior report). Pages needs a public repo. With a payment method on file, usage past the allowance is billed unless a budget stops it. Shared dollar compute allowance, not fixed Actions minutes; artifact/package storage and cache separate."
+  },
+  "provider": {
+    "regions": "n/a",
+    "sign_up": "Personal GitHub.com account and verified email; free signup supports Google or Apple social login; 2FA recommended. No card or runner-specific verification conclusion.",
+    "move_off": "Mirror clone preserves Git history; fetch LFS separately and clone wikis separately. Migration archives omit data such as LFS/discussions/packages and lack supported documented GitHub restore. Full service backup/restore requires separate coverage; no restore tested."
+  },
+  "links": {
+    "official": "https://github.com/",
+    "docs": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "beads",
+      "obsidian"
+    ],
+    "overlaps": [
+      "google-drive"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Repo layout and any Actions."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current service documentation exists; dated release or commit within six months not established under ESC formats/maturity.json."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "2,000 GitHub Actions minutes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "GitHub Free for personal accounts"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "accessed": "2026-11-26 13:00 Pacific",
+        "type": "official-docs",
+        "marker": "expressed as a monetary amount",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "GitHub Free for personal accounts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "How use of GitHub Actions is measured",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/backing-up-a-repository",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Backing up a Git repository with the Git CLI",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "GitHub Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-docs",
+        "marker": "Creating an account on GitHub",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "GitHub servers.",
+    "self_hostable": false
+  },
+  "falsifiers": [
+    "Actions allowance or Pages rule change.",
+    "Official backup docs change migration archive inclusions or documented restore support."
+  ],
+  "checked": "2026-11-26",
+  "plan_required": "free",
+  "stale_after": "P30D",
+  "notes": "Allowance meters are recorded on github-actions and github-codespaces; do not count this overview as additional quota."
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "frequi",
+  "name": "FreqUI (reference)",
+  "kind": "product",
+  "layers": [
+    "trading-interface"
+  ],
+  "does": "Vue web UI over a REST API: trades, orders, P&L, charts, backtests.",
+  "pieces": [
+    {
+      "piece": "FreqUI (reference)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 1102 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/freqtrade/frequi"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/freqtrade/frequi",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Design reference for the API/UI split. Trade-off: GPL-3.0 and tied to Freqtrade; copy ideas, not code. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

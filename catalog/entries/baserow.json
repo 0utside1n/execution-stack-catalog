@@ -1,0 +1,149 @@
+{
+  "format_version": "0.1",
+  "id": "baserow",
+  "name": "Baserow",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "storage-db",
+    "workflow-automation",
+    "skills-mcp"
+  ],
+  "does": "No-code database, app builder and automations with an official MCP server; cloud or self-hosted.",
+  "pieces": [
+    {
+      "piece": "Baserow server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Baserow Cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Has a free plan."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT Expat (OSE/client JavaScript); CC BY-SA 4.0 docs; Baserow Premium Edition and Enterprise Edition licenses",
+    "class": "mixed",
+    "notes": "Premium and Enterprise license files require valid subscription for production use of covered non-OSE code; development/testing copying and modification permitted under stated conditions. Separate subscription terms and release-tag parity not reviewed."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Cloud Free: 3,000 rows, 2 GB storage and 2,000 monthly automation credits per workspace; 500 external app users.",
+    "limits": "Enterprise-only auth_form requires enterprise code; Premium/Enterprise covered production code needs a valid subscription. Exact self-hosted paid tiers and subscription terms unverified."
+  },
+  "version": {
+    "latest": "2.4.3",
+    "released": "2026-11-14",
+    "source": "https://api.github.com/repos/baserow/baserow/releases/latest"
+  },
+  "links": {
+    "official": "https://baserow.io/",
+    "repo": "https://github.com/baserow/baserow",
+    "pricing": "https://baserow.io/pricing",
+    "docs": "https://baserow.io/docs/development%2Fmcp-server"
+  },
+  "relations": {
+    "overlaps": [
+      "nocodb"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "MCP has tool groups and destructive annotations; workflow publication is destructive and off by default in tool table. Clients should ask before publish; actual enforcement, one-winner claims and per-effect approvals remain untested."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest stable release published 2026-11-14 (within six months)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/baserow/baserow",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "marker": "non-enterprise features under the MIT License",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://baserow.io/pricing",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "marker": "3,000 rows per workspace",
+        "read": "excerpt-only",
+        "type": "official-pricing"
+      },
+      {
+        "url": "https://baserow.io/docs/development%2Fmcp-server",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "marker": "publish_workflow makes one live and is destructive",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://baserow.io/pricing",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "3,000 rows per workspace",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/baserow/baserow/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"2.4.3\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://baserow.io/docs/development%2Fmcp-server",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Typical LLM workflow",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/baserow/baserow/develop/LICENSE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Baserow Open Source Edition",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/baserow/baserow/develop/premium/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "The Baserow Premium Edition license",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/baserow/baserow/develop/enterprise/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "The Baserow Enterprise Edition license",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your server or Baserow Cloud.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "MCP key scopes cannot exclude destructive tools.",
+    "Export loses attachments, permissions or automations."
+  ],
+  "notes": "Alternative to NocoDB and Airtable-style task homes. MCP documentation describes endpoint-specific undo history shared across clients; concurrent writes can interrupt undo. Enterprise auth_form requires enterprise code.",
+  "checked": "2026-11-24"
+}

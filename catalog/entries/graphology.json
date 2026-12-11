@@ -1,0 +1,101 @@
+{
+  "format_version": "0.1",
+  "id": "graphology",
+  "name": "Graphology",
+  "kind": "library",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "JavaScript/TypeScript graph object (directed, undirected, mixed, multi) with typed attributes and a separate standard library: DAG tools (cycle check, will-create-cycle, topological sort and generations), components, traversal, shortest paths, metrics, layouts.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "free-serverless",
+          "notes": "Bundled into a Cloudflare Worker; Workers compatibility not tested (Hub E1 gate UNRUN)."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "0.26.0",
+    "released": "2025-01-26",
+    "source": "https://registry.npmjs.org/graphology"
+  },
+  "links": {
+    "official": "https://graphology.github.io/",
+    "repo": "https://github.com/graphology/graphology",
+    "docs": "https://graphology.github.io/standard-library"
+  },
+  "relations": {
+    "overlaps": [
+      "dagrejs-graphlib",
+      "networkx"
+    ],
+    "connects_to": [
+      "cloudflare-workers",
+      "cytoscape-js"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "A strict adapter using only add methods, validated IDs, link row ID as edge key."
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "Core 0.26.0 published 2025-01-26; graphology-dag 0.4.1 2023-12-09; graphology-components 1.5.4 2022-06-18 (npm registry)."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/graphology",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "0.26.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/graphology-dag",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "0.4.1",
+        "read": "full"
+      },
+      {
+        "url": "https://graphology.github.io/standard-library",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "official-docs",
+        "marker": "Standard library",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/graphology/graphology/blob/master/CHANGELOG.md",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "official-repo",
+        "marker": "ESM support.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "A Workers build or run fails for the pinned version.",
+    "A newer core release appears (would change maturity)."
+  ],
+  "notes": "npm registry 2026-12-06: core depends on 'events'; standard-library packages add graphology-utils, graphology-indices and mnemonist; core unpacked size 2,729,833 bytes. Earlier source review of tag 0.26.0: global node and edge registers are Map-backed; strict addNode and keyed edge methods reject duplicates; separate merge methods upsert; adjacency tables are plain objects.",
+  "checked": "2026-12-06"
+}

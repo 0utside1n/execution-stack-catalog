@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "vibe",
+  "name": "Vibe-Trading",
+  "kind": "product",
+  "layers": [
+    "trading-research-agents"
+  ],
+  "does": "Natural-language research workspace: market research, LLM-written strategy code run on its own backtest engines, reports, MCP server with 82 tools, exports to Pine / MT5 / vn.py.",
+  "pieces": [
+    {
+      "piece": "Vibe-Trading",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: Dockerfile + compose in repo"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 36760 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/HKUDS/Vibe-Trading"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/HKUDS/Vibe-Trading",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Broadest single package and it has a UI. Trade-off: LLM-centric; very fast churn. Version: 0.1.18 (21 Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

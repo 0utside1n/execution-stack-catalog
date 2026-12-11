@@ -1,0 +1,133 @@
+{
+  "format_version": "0.1",
+  "id": "context7",
+  "name": "Context7",
+  "kind": "service",
+  "layers": [
+    "skills-mcp",
+    "context-delivery"
+  ],
+  "does": "Retrieves programming-library documentation and code examples by library/version through MCP, CLI and API.",
+  "pieces": [
+    {
+      "piece": "Hosted documentation service",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free public library allowance also available."
+        }
+      ]
+    },
+    {
+      "piece": "MCP/CLI integration",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Enterprise self-hosted deployment",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Enterprise licence; on-premise deployment documented, desktop suitability not tested."
+        },
+        {
+          "mode": "vps",
+          "notes": "Own infrastructure, Enterprise licence; VPS feasibility not tested."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (public MCP repository); enterprise/backend terms not verified",
+    "class": "mixed",
+    "notes": "Public client repository MIT; do not imply hosted backend is open source."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "1,000 API calls/month; 20 daily bonus calls after exhaustion until next month; public libraries.",
+    "paid_from": "$10 per seat/month Pro; $5 per 1,000 additional calls; private repository parsing $5 per 1M tokens; Enterprise custom. Currency code not stated.",
+    "limits": "Pro 2,000 calls per seat/month; Free private repos unavailable; Enterprise self-hosting only."
+  },
+  "links": {
+    "official": "https://context7.com/",
+    "docs": "https://context7.com/docs/overview",
+    "repo": "https://github.com/upstash/context7",
+    "pricing": "https://context7.com/docs/plans-pricing.md"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Hosted documentation and metadata in US/EU infrastructure; Enterprise on-premise alternative.",
+    "notes": "Vendor docs: client-generated query, library ID/name, client metadata and session identifiers sent; queries reranked by LLMs; anonymous query benchmarking outside Enterprise; API logs 30 days, deleted data removed within 30 days of request. Enterprise queries not stored for benchmarking; on-prem public lookups can go to cloud unless disabled. No claim client redaction is enforced or all data have a 30-day lifetime."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/upstash/context7/master/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Works in two modes",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/upstash/context7/master/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://context7.com/docs/plans-pricing.md",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-pricing",
+        "marker": "Plan comparison",
+        "read": "full"
+      },
+      {
+        "url": "https://context7.com/docs/enterprise/on-premise.md",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-docs",
+        "marker": "On-Premise Deployment",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://context7.com/docs/security/data-privacy.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "Data Retention",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/upstash/context7/releases/latest",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "@upstash/context7-pi@0.2.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@upstash/context7-mcp/latest",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"4.8.0\"",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Plan no longer offers on-premise deployment.",
+    "Public client license changes.",
+    "Library lookup/version retrieval is removed."
+  ],
+  "notes": "Published MCP package 4.8.0 (Node >=20.18.1); repository latest release is separate Pi package 0.2.0, not hosted or MCP release. CLI runtime requirements separate. Hosted logs and query use now documented; full enterprise/backend legal terms and actual configured behavior not verified.",
+  "version": {
+    "latest": "4.8.0 (@upstash/context7-mcp npm package; not hosted backend)",
+    "source": "https://registry.npmjs.org/@upstash/context7-mcp/latest"
+  }
+}

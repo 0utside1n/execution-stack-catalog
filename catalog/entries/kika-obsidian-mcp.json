@@ -1,0 +1,107 @@
+{
+  "format_version": "0.1",
+  "id": "kika-obsidian-mcp",
+  "name": "kika-obsidian-mcp",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "context-delivery"
+  ],
+  "does": "Local stdio MCP server for reading and editing Obsidian vault notes and Bases directly, without an Obsidian plugin or cloud service.",
+  "pieces": [
+    {
+      "piece": "Local stdio MCP server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python 3.10+ recommended; local Markdown vault and a stdio-capable MCP client; no Obsidian plugin or running app required."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root repository MIT license text read in full; redistribution requires retaining copyright and permission notices in copies or substantial portions. Separate dependencies, edition and hosted terms not verified."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease GitHub release v0.3.0 published 2026-07-11; repository activity beyond release not fully audited."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/aka-kika/kika-obsidian-mcp/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "What it does",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/aka-kika/kika-obsidian-mcp",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/aka-kika/kika-obsidian-mcp/releases/latest",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aka-kika/kika-obsidian-mcp/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "Safety model",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aka-kika/kika-obsidian-mcp/main/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/aka-kika/kika-obsidian-mcp/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/aka-kika/kika-obsidian-mcp",
+    "repo": "https://github.com/aka-kika/kika-obsidian-mcp"
+  },
+  "version": {
+    "latest": "v0.3.0",
+    "released": "2026-07-11",
+    "source": "https://github.com/aka-kika/kika-obsidian-mcp/releases/tag/v0.3.0"
+  },
+  "relations": {
+    "connects_to": [
+      "obsidian"
+    ]
+  },
+  "falsifiers": [
+    "Server sends outbound network traffic during an ordinary note read.",
+    "Read-only mode permits a note/base write.",
+    "Path traversal or symlink handling allows reads/writes outside the configured vault.",
+    "Backup-on-write enabled but prior content not copied before update/delete."
+  ],
+  "privacy": {
+    "data_location": "Server reads and writes local vault Markdown and .base files directly; optional update/delete backups go inside the vault.",
+    "self_hostable": true,
+    "notes": "README states no external server network calls; no remote HTTP API or API key required. Read-only and backup-on-write are optional and default false. Client or vault sync may transmit results independently; no conflict resolution or sync awareness. Path-isolation and read-only enforcement require installed checks."
+  }
+}

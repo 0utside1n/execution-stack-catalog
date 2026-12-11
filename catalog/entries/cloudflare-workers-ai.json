@@ -1,0 +1,90 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-workers-ai",
+  "name": "Cloudflare Workers AI",
+  "kind": "service",
+  "layers": [
+    "model-access"
+  ],
+  "does": "Hosted open-weight model inference from Workers or REST, with an OpenAI-compatible route.",
+  "pieces": [
+    {
+      "piece": "Inference",
+      "holds_data": false,
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "10,000 Neurons/day free; fails on Free past limit."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid overage per 1,000 Neurons."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare terms; per-model licences apply",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "10,000 Neurons/day, resets 00:00 UTC.",
+    "limits": "Model-specific Neuron rates; text 300 RPM default (FACT-helper)."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/workers-ai/",
+    "pricing": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "cloudflare-ai-gateway"
+    ],
+    "overlaps": [
+      "workers-ai-bge-m3"
+    ]
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "accessed": "2026-11-26 13:00 Pacific",
+        "type": "official-pricing",
+        "marker": "All limits reset daily at 00:00 UTC",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+        "accessed": "2026-11-26 12:46 Pacific",
+        "type": "official-docs",
+        "marker": "Our commitments",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/platform/errors/",
+        "accessed": "2026-11-26 12:50 Pacific",
+        "type": "official-docs",
+        "marker": "Errors table",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-26",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Plan needed: free. Data use: no training on customer content (FACT-helper). Quota: 10000 neurons, daily 00:00 UTC; at limit: error (429, code 3036). Based on official-page excerpts read 2026-11-26.",
+  "plan_required": "free",
+  "quota": {
+    "unit": "Neurons",
+    "scope": "Workers Free account; shared model pool",
+    "amount": 10000,
+    "reset": "daily 00:00 UTC",
+    "at_limit": "Free operations fail; 429 code 3036 reported."
+  },
+  "data_use": "Cited Cloudflare excerpt reports no training on customer content; retention specifics not established.",
+  "stale_after": "P7D"
+}

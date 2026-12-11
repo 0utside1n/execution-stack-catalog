@@ -1,0 +1,105 @@
+{
+  "format_version": "0.1",
+  "id": "custom-typed-registry",
+  "name": "Custom typed task registry on Workers + D1 (one documented build)",
+  "kind": "custom-build",
+  "layers": [
+    "task-graph",
+    "approvals",
+    "skills-mcp"
+  ],
+  "does": "Typed task-registry design using Worker operations, D1, dependency checks, claims, approvals, journal, remote MCP and recovery copy. Bounded M1 subset passed synthetic hosted tests; later runtime integration remains prospective.",
+  "pieces": [
+    {
+      "piece": "Home Worker + D1",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Designed for Workers Free and D1 Free."
+        }
+      ]
+    },
+    {
+      "piece": "Intake Worker",
+      "modes": [
+        {
+          "mode": "free-serverless"
+        }
+      ]
+    },
+    {
+      "piece": "Recovery copy",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Cloud drive."
+        }
+      ]
+    },
+    {
+      "piece": "Exports and public builder",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "GitHub repo."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not set (design only)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Design target only; Workers and D1 Free quotas documented, actual workload capacity not measured.",
+    "limits": "Workers Free: 100,000 requests/day, 10 ms CPU per HTTP request; D1 Free: 5M rows read/day, 100k rows written/day, 5 GB total storage and 10 databases. Hitting free daily D1 quota returns errors; query scans and index writes count."
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "cloudflare-d1",
+      "google-drive",
+      "github-free"
+    ],
+    "overlaps": [
+      "beads"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "M2 lease/reaper, full hosted permission and concurrency qualification, release gates, independent recovery and migration; separate Approval Inbox integration."
+  },
+  "maturity": {
+    "custom_level": "prototyped",
+    "basis": "M1 subset passed stated synthetic hosted checks and accepted 2026-12-02; full design not qualified or used in production."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/limits/",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Account plan limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/platform/pricing/index.md",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-pricing",
+        "marker": "What happens if I exceed the daily limits",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare and a cloud drive.",
+    "self_hostable": false
+  },
+  "notes": "Example of a custom registry design, not a deployed product. Platform quotas are documented, not measured against this workload. Runtime concurrency, permission enforcement, recovery and cutover remain unverified.",
+  "falsifiers": [
+    "A hosted proof shows D1 cannot protect claims or numbering (design names a Durable Object fallback)."
+  ],
+  "checked": "2026-12-09"
+}

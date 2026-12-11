@@ -1,0 +1,76 @@
+{
+  "format_version": "0.2",
+  "id": "google-workspace-cli",
+  "name": "Official Google Workspace CLI (gwscli)",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "coding-agent"
+  ],
+  "does": "Unified terminal client for Workspace services, with packaged agent skills and interactive terminal access.",
+  "pieces": [
+    {
+      "piece": "Installed CLI and skills",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Exact CLI licence not verified",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "No separate CLI tool charge; underlying Workspace tier and quotas, host and service costs apply. Actual price and eligibility depend on route and account."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://developers.google.com/workspace/guides/workspace-cli"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.google.com/workspace/guides/workspace-cli",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Use the Google Workspace command-line interface (CLI)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "MCP requirement enforcement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/workspace-cli",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "incurs no separate tool charge",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/cli/release-notes",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-release",
+        "marker": "November 24, 2026",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-workspace-mcp"
+    ]
+  },
+  "notes": "Distinct from community CLI projects and Google Cloud CLI. Official gwscli or MCP for covered external agentic access from 2027-02-01; separate 2027-04-01 billing/quota milestone. Auth, entitlement and downstream data rules need route-specific assessment.\n\n2026-12-10 factual qualification: Google announced GA on November 24, 2026. No separate CLI tool charge; requests count toward the project’s underlying Workspace tier and quotas. Host and service costs are separate. Licence and actual entitlement remain unverified.",
+  "checked": "2026-12-10"
+}

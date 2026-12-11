@@ -1,0 +1,100 @@
+{
+  "format_version": "0.1",
+  "id": "github-issues-projects",
+  "name": "GitHub Issues and Projects",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Hosted work tracking with table, board and roadmap views, configurable fields, and native blocking/blocked-by issue relationships; Projects integrates issues and pull requests.",
+  "pieces": [
+    {
+      "piece": "GitHub Issues and Projects",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GitHub Terms of Service",
+    "class": "service-terms",
+    "notes": "GitHub retains service IP; separate terms may apply to enterprise plans or installed code."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Issue dependencies available on GitHub Free."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://docs.github.com/en/issues/planning-and-tracking-with-projects"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "marker": "Planning and tracking with Projects",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "marker": "Creating issue dependencies",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-docs",
+        "marker": "Who can use this feature?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Adding metadata to your items",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "GitHub Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "GitHub General Privacy Statement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/exporting-your-projects-data",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "You can download a view as a _.tsv_ (tab-separated) file.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Native blocked status is not an enforced claim or approval boundary; triage permission required; API quotas and export unverified. Docs describe up to 50 fields per project including built-in metadata, CLI dependency flags and project automation via built-in workflows, GraphQL and Actions. No enforcement of readiness or one-winner claim inferred.",
+  "falsifiers": [
+    "Proposed check: a GitHub Free account cannot create native issue dependencies with at least triage permission.",
+    "Proposed check: blocked issues can be worked or closed despite an unresolved dependency; check before treating a dependency as an enforced gate."
+  ],
+  "privacy": {
+    "data_location": "GitHub-hosted; general privacy statement says personal data can be processed in local region, US and other operating countries. Project record residency and export completeness not verified.",
+    "notes": "Third-party integrations governed by their own policies; enterprise data-residency/self-hosting options not researched. Docs support exporting individual accessible project views as TSV; this is not a full backup/restore or issue-relationship export guarantee."
+  }
+}

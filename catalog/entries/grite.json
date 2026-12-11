@@ -1,0 +1,122 @@
+{
+  "format_version": "0.1",
+  "id": "grite",
+  "name": "grite",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Git-backed local issue/task tracker: stores changes in a dedicated Git ref as an append-only event log and documents deterministic concurrent merge rules.",
+  "pieces": [
+    {
+      "piece": "Local CLI and Git repository",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "MIT-licensed local code; infrastructure separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Main branch commit 33afee09adda dated 2026-07-02, rechecked 2026-11-24; within six months. Stable release v0.5.3 published 2026-05-07, older than six months."
+  },
+  "links": {
+    "official": "https://grite.neullabs.com/faq/",
+    "repo": "https://github.com/neul-labs/grite"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/neul-labs/grite/blob/main/README.md",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "marker": "What is Grite?",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/neul-labs/grite/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "marker": "MIT License",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://grite.neullabs.com/faq/",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "marker": "How are merge conflicts avoided?",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://api.github.com/repos/neul-labs/grite/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "marker": "33afee09adda",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://grite.neullabs.com/faq/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "What exactly is stored in git?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/neul-labs/grite/main/LICENSE",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/neul-labs/grite/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.5.3\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/neul-labs/grite/branches/main",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "33afee09adda9e7e5be464e846bca800da56212c",
+        "read": "full"
+      },
+      {
+        "url": "https://grite.neullabs.com/faq/",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "The only runtime dependency is git 2.38 or later.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Deterministic merge is not proof of exclusive claims or owner approval. Concurrent and recovery behavior untested. Official FAQ documents Git 2.38+ as only runtime dependency; daemon optional. No hard catalog prerequisite ID added because the mapping is not established.",
+  "falsifiers": [
+    "Proposed check: two valid concurrent event logs merge to different task states.",
+    "Proposed check: a clone/backup that omits refs/grite/wal cannot recover issues.",
+    "Proposed check: signing does not detect a modified event in the documented threat model."
+  ],
+  "privacy": {
+    "data_location": "Issue events in the Git object store under refs/grite/wal, outside the working tree; no required separate server/database.",
+    "self_hostable": true,
+    "notes": "Optional daemon accelerates queries. Optional signing concerns provenance, not encryption. Remote sync, access control and backups not verified."
+  },
+  "version": {
+    "latest": "v0.5.3",
+    "released": "2026-05-07",
+    "source": "https://api.github.com/repos/neul-labs/grite/releases/latest"
+  }
+}

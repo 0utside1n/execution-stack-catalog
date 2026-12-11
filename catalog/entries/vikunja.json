@@ -1,0 +1,108 @@
+{
+  "format_version": "0.1",
+  "id": "vikunja",
+  "name": "Vikunja",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Task manager with self-host setup, API, CLI, and integrations.",
+  "pieces": [
+    {
+      "piece": "Self-hosted Vikunja server",
+      "modes": [
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Vikunja Cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GNU Affero General Public License v3",
+    "class": "osi-open-source",
+    "notes": "Source code only; hosted terms and dependencies separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "paid_from": "EUR 4/month Personal or EUR 40/year; cloud prices include VAT.",
+    "trial": {
+      "expires": "14 days",
+      "card_required": null
+    },
+    "self_host_cost_note": "Free self-hosting for any number of users; infrastructure, maintenance and backups separate.",
+    "limits": "Cloud trial requires a payment method, not specifically a card. Optional self-host Pro in private beta; not yet cloud."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit dated 2026-11-23, within six months."
+  },
+  "links": {
+    "official": "https://vikunja.io/docs/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://vikunja.io/docs/",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "API & Integrations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/go-vikunja/vikunja/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vikunja.io/pricing/",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Self-host Vikunja for free, forever.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/go-vikunja/vikunja/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "9898722",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vikunja.io/docs/",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "API & Integrations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://vikunja.io/pricing/",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-pricing",
+        "marker": "Self-hosting Vikunja stays free",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "AGPL v3 root license confirmed; hosted terms and Pro features separate.",
+  "falsifiers": [
+    "Proposed check: base self-hosting requires a paid subscription.",
+    "Proposed check: documented free trial charges before the trial ends."
+  ],
+  "privacy": {
+    "data_location": "Self-hosted instance or managed cloud, depending on chosen deployment.",
+    "self_hostable": true,
+    "notes": "Cloud residency and retention not established; self-host operator handles backups."
+  }
+}

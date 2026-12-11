@@ -1,0 +1,112 @@
+{
+  "format_version": "0.1",
+  "id": "metamcp",
+  "name": "MetaMCP",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Self-hosted Docker Compose MCP proxy aggregating servers and applying middleware. Remote endpoints require a proxy for stdio-only clients; upstream repository is archived.",
+  "pieces": [
+    {
+      "piece": "Self-hosted Docker Compose proxy",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Development README documents online/VPS deployment with at least 2–4 GB memory; reverse proxy must handle long-lived connections."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "ai-dev root license text read in full, consistent with README MIT label; redistribution requires retaining copyright and permission notices. Stable tag, dependencies and hosted terms not verified."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "dormant",
+    "basis": "GitHub metadata confirms archived=true, default branch ai-dev and last push 2026-11-12; latest stable v2.4.22 published 2025-12-19. Downstream fork separate."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/metatool-ai/metamcp/blob/ai-dev/README.md",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "MetaMCP Endpoint",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/metatool-ai/metamcp",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/metatool-ai/metamcp/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/metatool-ai/metamcp/ai-dev/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "Log Levels",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/metatool-ai/metamcp/ai-dev/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "The above copyright notice and this permission notice",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/metatool-ai/metamcp/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/metatool-ai/metamcp",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "\"archived\": true",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/metatool-ai/metamcp",
+    "repo": "https://github.com/metatool-ai/metamcp",
+    "docs": "https://docs.metamcp.com"
+  },
+  "version": {
+    "latest": "v2.4.22",
+    "released": "2025-12-19",
+    "source": "https://github.com/metatool-ai/metamcp/releases/tag/v2.4.22"
+  },
+  "falsifiers": [
+    "A client can access a private namespace using a public key in the tested configuration.",
+    "Secret environment references are persisted as plaintext resolved values in exported config.",
+    "Remote endpoint is not compatible with the documented transports.",
+    "Current authoritative repository metadata is no longer archived, requiring maturity reassessment."
+  ],
+  "privacy": {
+    "data_location": "Client requests and results pass through the self-managed MetaMCP proxy and its configured upstream MCP servers.",
+    "self_hostable": true,
+    "notes": "README documents Postgres volume, local backend log files, runtime environment references for stdio secrets, bearer key or OAuth endpoint access, and optional OIDC. Logging payloads, retention, DB encryption and actual tenant enforcement not verified. Auth and metadata hints are not approval gates."
+  }
+}

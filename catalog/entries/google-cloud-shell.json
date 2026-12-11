@@ -1,0 +1,136 @@
+{
+  "format_version": "0.1",
+  "id": "google-cloud-shell",
+  "name": "Google Cloud Shell",
+  "kind": "service",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Google-hosted interactive browser terminal and editor on a temporary Linux VM; optional persistent home or ephemeral mode.",
+  "pieces": [
+    {
+      "piece": "Google Cloud Shell",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Temporary Debian VM; interactive session limits; ephemeral mode has no persistent home."
+        }
+      ]
+    },
+    {
+      "piece": "Persistent home directory",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "5 GB per user, shared across projects; inactivity deletion applies."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Google service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free with Google Cloud account; default 50 hours per week, 5 GB persistent home storage.",
+    "limits": "Quota resets every 7 days; 40 minutes inactivity/noninteractive; session cap 12 hours; home may be deleted after 120 days inactivity. Other cloud resources may cost separately."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/shell/docs/quotas-limits",
+    "docs": "https://docs.cloud.google.com/shell/docs/how-cloud-shell-works",
+    "pricing": "https://cloud.google.com/shell/pricing"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release notes list July 28, 2026 security update."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/shell/docs/quotas-limits",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "marker": "weekly quota",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/shell/docs/quotas-limits",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "The default weekly Cloud Shell quota is 50 hours.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/shell/docs/using-cloud-shell",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Choose ephemeral mode",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/shell/docs/release-notes",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "The Cloud Shell Editor is built with Code OSS",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/shell/docs/how-cloud-shell-works",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "directory is private to you and can't be accessed by other users.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/terms",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Google Cloud Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/shell/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Cloud Shell is free for users with a Google Cloud account.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/shell/docs/auth",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "This authorization lasts the lifetime of your Cloud Shell session.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/shell/docs/using-web-preview",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "restricts access over HTTPS to your user account only.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Default quota is 50 hours per week. Keep durable data separately and check the inactivity policy.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: With separate approval, verify read-only quota display against documented default.",
+    "UNRUN: In a disposable session, compare harmless home and non-home files after VM replacement; unexpected persistence boundaries falsify the stated distinction."
+  ],
+  "privacy": {
+    "data_location": "Google-managed per-user session VM; persistent home private to user, optional ephemeral mode.",
+    "notes": "First use requests authorization to access Google Cloud resources; home deletion after inactivity. Do not treat temporary VM as durable storage. Cloud Shell authorization provides temporary session-wide Google Cloud credentials; VM restart or browser closure requires reauthorization in a new session. Web Preview uses an account-restricted HTTPS proxy; this is not per-action approval or application isolation."
+  },
+  "provider": {
+    "sign_up": "Google Cloud account; users under 18 or with unknown age cannot use Cloud Shell per quotas page.",
+    "regions": "Closest available region assigned automatically; no manual region choice.",
+    "move_off": "Download files; keep durable data outside temporary VM."
+  },
+  "version": {
+    "latest": "Rolling service; single service version not verified. Editor Code OSS 1.109.5 documented 2026-03-26.",
+    "source": "https://docs.cloud.google.com/shell/docs/release-notes"
+  }
+}

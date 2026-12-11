@@ -1,0 +1,162 @@
+{
+  "format_version": "0.1",
+  "id": "temporal",
+  "name": "Temporal",
+  "kind": "product",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Temporal Service persists event history and queues tasks; SDK Workers replay deterministic workflow code and execute Activities with configurable retries.",
+  "pieces": [
+    {
+      "piece": "Temporal server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Documented local development server, not production validation."
+        },
+        {
+          "mode": "vps",
+          "notes": "Server infrastructure is an inferred deployment option; production requirements unverified."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Temporal Cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Usage-metered managed service; trial credits conditional, account eligibility unverified."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Application SDK Workers",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Development runtime."
+        },
+        {
+          "mode": "vps",
+          "notes": "User-managed application worker; hosting inference."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Repository root text; hosted service and component terms separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "trial": {
+      "amount": "$150 introductory credits (currency not explicit in excerpt)",
+      "expires": "90 days"
+    },
+    "limits": "No base fee; active history $0.042/GB-hour, retained $0.00105/GB-hour; developer support 10% usage; volume $25/M actions advertised; Business support greater of $500/mo or 10% usage. $150/90-day trial not permanent free tier. Signup/card, ISO currency, region, egress and eligibility unknown.",
+    "paid_from": "PAYG $50/M actions (ISO currency unknown; excerpt)"
+  },
+  "links": {
+    "official": "https://github.com/temporalio/temporal",
+    "repo": "https://github.com/temporalio/temporal",
+    "pricing": "https://temporal.io/pricing",
+    "docs": "https://docs.temporal.io/encyclopedia/architecture/temporal-sdks"
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Implement workflow workers; choose managed cloud or configure self-host persistence/infrastructure. Exact deployment and release unverified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official latest release API reported v1.32.2, published 2026-11-02T18:38:48Z (UTC)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/temporalio/temporal",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "temporalio/temporal",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/temporalio/temporal/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Download and Start Temporal Server Locally",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/temporalio/temporal/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://temporal.io/pricing",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Pay-As-You-Go",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://temporal.io/pricing",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Pay-as-you-go",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/temporalio/temporal/main/LICENSE",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.temporal.io/encyclopedia/architecture/temporal-sdks",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "How SDKs work with the Temporal Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/temporalio/temporal/releases/tag/v1.32.2",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v1.32.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/temporalio/temporal/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "published_at",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test.",
+  "falsifiers": [
+    "Replay diverges from deterministic event history.",
+    "Activity retry behavior differs from configured policy; external effects need idempotency.",
+    "Action/storage rates or trial expiry differ."
+  ],
+  "privacy": {
+    "data_location": "Event history in Temporal Service, including Activity results; self-host selected persistence or Temporal Cloud.",
+    "self_hostable": true,
+    "notes": "Workers run app code separately. Cloud residency, retention and encryption details unverified."
+  },
+  "version": {
+    "latest": "v1.32.2",
+    "source": "https://github.com/temporalio/temporal/releases/tag/v1.32.2",
+    "released": "2026-11-02"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "format_version": "0.1",
+  "id": "restic",
+  "name": "restic",
+  "kind": "product",
+  "layers": [
+    "backup"
+  ],
+  "does": "Command-line backup tool: encrypted, deduplicated snapshots to local disk, SFTP, a REST server or S3-style storage.",
+  "pieces": [
+    {
+      "piece": "restic CLI",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Image restic/restic under backup and restore profiles in the guide."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Backup repository (encrypted backup data and metadata)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "BSD-2-Clause",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "Off-site storage is paid separately."
+  },
+  "version": {
+    "latest": "v0.20.0",
+    "released": "2026-11-19",
+    "source": "https://github.com/restic/restic/releases/latest"
+  },
+  "links": {
+    "official": "https://restic.net",
+    "repo": "https://github.com/restic/restic",
+    "docs": "https://restic.readthedocs.io"
+  },
+  "relations": {
+    "connects_to": [
+      "postgresql",
+      "openclaw",
+      "google-drive"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Schedules, an add-only key for the machine, restore drills (see backup-restore-drill)."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release v0.20.0 dated 2026-11-19; activity is not deployment or quality proof."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/restic/restic/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 2-Clause License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/restic/restic/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "restic 0.19.1 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://restic.readthedocs.io/en/stable/010_introduction.html",
+        "marker": "Quickstart guide",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html",
+        "marker": "The place where your backups will be saved",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://restic.readthedocs.io/en/stable/060_forget.html",
+        "marker": "Removing backup snapshots",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://restic.readthedocs.io/en/stable/060_forget.html",
+        "marker": "Removing backup snapshots",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/restic/restic/master/LICENSE",
+        "marker": "BSD 2-Clause License",
+        "read": "full",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://restic.net/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Backups done right!",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Preparing a new repository",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://restic.readthedocs.io/en/stable/050_restore.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Restoring from a snapshot",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/restic/restic/master/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 2-Clause License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/restic/restic/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "restic 0.20.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Configured local or remote repository; backup data encrypted, password required.",
+    "self_hostable": true
+  },
+  "notes": "No native object-lock support; no-delete keys may fail when restic clears its lock files (per the guide, to check per store).\n\nBackup repository, not just CLI, stores encrypted backup data and metadata. Forget and prune distinct; append-only retention and independent restore need verification. Documentation version not necessarily latest release. Pruning locks the repository and prevents backup runs; forget and prune are separate. Run integrity checks after pruning. Exact append-only backend behavior and restoration remain untested.\n\nRepository password is required to recover data. Provider-specific delete protection, repository retention and actual restore tests remain separate; no general object-lock guarantee inferred. Release changed from 0.19.1 to 0.20.0.",
+  "falsifiers": [
+    "Lose the password, lose the backups (by design)."
+  ],
+  "checked": "2026-11-24"
+}

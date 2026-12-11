@@ -1,0 +1,139 @@
+{
+  "format_version": "0.1",
+  "id": "beszel",
+  "name": "Beszel",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Self-hosted hub and per-system agent for host and container metrics, historical charts and alerts.",
+  "pieces": [
+    {
+      "piece": "Beszel hub",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Beszel agent",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "MIT software; no separate software fee established.",
+    "self_host_cost_note": "Host, storage and notification costs separate."
+  },
+  "version": {
+    "latest": "v0.21.2",
+    "released": "2026-11-12 (release page/assets date)",
+    "source": "https://github.com/henrygd/beszel/releases"
+  },
+  "links": {
+    "official": "https://beszel.dev",
+    "repo": "https://github.com/henrygd/beszel",
+    "docs": "https://beszel.dev/guide/what-is-beszel"
+  },
+  "relations": {
+    "overlaps": [
+      "cadvisor",
+      "grafana",
+      "prometheus"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current release list shows ongoing releases; not runtime tested."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://beszel.dev/guide/hub-installation",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "persistent storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.beszel.dev/guide/what-is-beszel",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Beszel consists of two main components: the hub and the agent.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/henrygd/beszel/main/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/henrygd/beszel/main/readme.md",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Beszel consists of two main components",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/henrygd/beszel/releases",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "v0.21.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://beszel.dev",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Released under the MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://beszel.dev/guide/hub-installation",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "/var/run/docker.sock:/var/run/docker.sock:ro",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.beszel.dev/guide/hub-installation",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Backing up the hub",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://beszel.dev/guide/environment-variables",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Currently only used to store the system fingerprint",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Hub data persists on chosen host; agent data mount separate; optional backup destination chosen by operator."
+  },
+  "notes": "Hub uses PocketBase and keeps metrics history. Hub backup can use disk or S3-compatible storage, or copy hub data with hub stopped. Agent persistent data directory currently stores deterministic system fingerprint per current docs; leave holds_data unset for agent since backup necessity and version-specific behavior remain unproven. Direct Docker socket read-only mount and host networking do not establish least privilege; vendor documents filtered socket proxy and optional disabling of container metrics. Retention, effective access and notification/restore test remain open.",
+  "checked": "2026-11-24"
+}

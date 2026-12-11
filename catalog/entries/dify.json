@@ -1,0 +1,185 @@
+{
+  "format_version": "0.1",
+  "id": "dify",
+  "name": "Dify",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "workflow-automation",
+    "knowledge-rag"
+  ],
+  "does": "Visual builder for AI apps, agent workflows and knowledge (RAG) pipelines, with model and tool management; cloud or self-hosted.",
+  "pieces": [
+    {
+      "piece": "Dify app (Community Edition)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker Compose or local source code; default Compose bundles database/vector store; persistent data and config require backup."
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker Compose or local source code; default Compose bundles database/vector store; persistent data and config require backup."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Dify Cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Managed service, including Sandbox free plan."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Dify Enterprise",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Enterprise Kubernetes deployment documented; exact supported hosting contract not checked. VPC marketing lead only."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Dify Open Source License (modified Apache 2.0)",
+    "notes": "Source-available classification: modified Apache 2.0 permits commercial use within conditions, but written authorization/commercial licence required for multi-workspace multi-tenancy or altering frontend logo/copyright. Direct license text read; Enterprise contract not checked.",
+    "class": "source-available"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Community Edition free under its licence, single workspace. Cloud Sandbox free: 200 message credits, one workspace and member, five apps, 50 knowledge documents, 50 MB storage, 30 days of logs, 5000 API requests/month as listed; credit reset not stated.",
+    "paid_from": "USD 59/month per workspace or USD 590/year (Professional). Team USD 159/month or USD 1590/year. Enterprise custom.",
+    "limits": "Professional 5000 message credits/month; Team 10000/month. Additional model-provider charges and credit reset rules not fully checked.",
+    "self_host_cost_note": "Self-host infrastructure, external models, storage and operations separately; enterprise commercial licence custom."
+  },
+  "version": {
+    "latest": "v1.20.0",
+    "released": "18 Nov (year not shown in heading; 2026 inferred from release body)",
+    "source": "https://github.com/langgenius/dify/releases/tag/1.20.0"
+  },
+  "links": {
+    "official": "https://dify.ai/",
+    "repo": "https://github.com/langgenius/dify",
+    "docs": "https://docs.dify.ai/",
+    "pricing": "https://dify.ai/pricing.md"
+  },
+  "relations": {
+    "overlaps": [
+      "n8n",
+      "open-webui"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Compose deployment: minimum 2 CPU cores and 4 GiB RAM, Compose >=2.35.0, Git and OpenSSL; configure credentials, TLS, storage and backups. App export/import uses YAML DSL; from 1.18.0 .ifpkg includes app files but not logs or knowledge bases. Restore and migration untested."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Public release v1.20.0 marked Latest, 18 Nov; year inferred from release content."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/langgenius/dify/blob/main/LICENSE",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-repo",
+        "marker": "modified version of the Apache License 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langgenius/dify/releases",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-release",
+        "marker": "Dify 1.19.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://dify.ai/pricing.md",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Sandbox — Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.dify.ai/en/self-host/deploy/overview",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Deploy Dify",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langgenius/dify/blob/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "modified version of the Apache License 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langgenius/dify/releases",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v1.20.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langgenius/dify/releases/tag/1.20.0",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "New HITL: bring approvals into your team's messaging tools",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://dify.ai/privacy",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Content and AI interaction data.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Before Deployment",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/langgenius/dify/main/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "modified version of the Apache License 2.0",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.dify.ai/en/self-host/deploy/overview.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Deploy Dify",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.dify.ai/en/learn/key-concepts.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Dify DSL",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted application data resides on the infrastructure the operator manages; default Compose has persistent volumes, PostgreSQL and Weaviate. SaaS collects account information and AI inputs/outputs under LangGenius controller privacy policy (updated 2026-06-30).",
+    "self_hostable": true,
+    "notes": "Enterprise processor activities governed separately by DPA. External model/tool calls may move data; exact destinations, retention, telemetry and DPA terms not verified. Self-hosting is not proof of offline operation. Secret-type workflow variables are excluded from exports unless explicitly included; app package is not a backup of logs or knowledge bases."
+  },
+  "falsifiers": [
+    "UNRUN: an app exported from a disposable instance cannot be imported as documented on a compatible instance.",
+    "UNRUN: app package includes logs or knowledge bases contrary to documented DSL scope.",
+    "Licence changes or forbids the intended single-workspace use."
+  ],
+  "notes": "Not a task authority or per-effect approval gate. v1.20.0 release describes Human Input review forms/IM messaging with identity verification; configurable workflow approval is not proof of an enforced gate for all consequential actions.",
+  "checked": "2026-11-24"
+}

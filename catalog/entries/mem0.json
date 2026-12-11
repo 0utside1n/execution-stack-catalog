@@ -1,0 +1,228 @@
+{
+  "format_version": "0.1",
+  "id": "mem0",
+  "name": "Mem0",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Memory SDK, self-hosted server and managed platform for AI agents, with memory scoped to users, sessions and agents. Open-source and managed feature sets differ.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Self-hosted server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Cloud platform",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Library-mode vector and history stores",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Documented defaults: local Qdrant and SQLite history; configurable."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed deployment; configure persistent locations."
+        }
+      ]
+    },
+    {
+      "piece": "Server-mode PostgreSQL/pgvector store",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Default bundled Postgres/pgvector; connection configurable."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed server deployment; configure persistent volumes."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Apache-2.0 main LICENSE read in full; v2.2.1 tagged heading/ending agree; npm 3.3.1 declares Apache-2.0. Hosted platform, bundled/dependency licenses separate."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Cloud first 30 days: 10,000 adds, 1,000 retrievals and included model calls. BYO LLM key: 50,000 adds, 10,000 retrievals/month.",
+    "limits": "Cloud usage above allowances is metered with a user-set monthly cap; model calls included for first 30 days, then the user's LLM key. Custom limits/prices separately agreed. Cloud graph memory, Dream, user profiles and on-prem deployment are listed in Custom, not Free. Actual entitlements and overage rates unverified.",
+    "self_host_cost_note": "Library/server infrastructure, database, LLM and embedding charges separate."
+  },
+  "links": {
+    "official": "https://github.com/mem0ai/mem0",
+    "docs": "https://docs.mem0.ai/open-source/overview",
+    "pricing": "https://mem0.ai/pricing"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official Python SDK v2.2.1 and Node SDK v3.3.1 repository releases published 2026-09-25; activity only."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/mem0ai/mem0/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Self-Hosted Server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/mem0ai/mem0/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://mem0.ai/pricing",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Free and custom plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/mem0ai/mem0/releases/latest",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-release",
+        "marker": "ts-v3.3.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://mem0.ai/pricing",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "Free and custom plans",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mem0ai/mem0/main/README.md",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "Self-Hosted Server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mem0ai/mem0/main/pyproject.toml",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "version = \"2.2.1\"",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.mem0.ai/open-source/overview.md",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Default components",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/mem0ai/mem0/releases/tags/v2.2.1",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-release",
+        "marker": "Mem0 Python SDK (v2.2.1)",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.mem0.ai/platform/features/memory-export.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Available Filters",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.mem0.ai/open-source/setup.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Auth is now on by default.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mem0ai/mem0/main/LICENSE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/mem0ai/mem0/releases/tags/ts-v3.3.1",
+        "accessed": "2026-11-24 09:58 Pacific",
+        "type": "official-release",
+        "marker": "Mem0 Node SDK (v3.3.1)",
+        "read": "full"
+      },
+      {
+        "url": "https://pypi.org/project/mem0ai/2.2.1/",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "mem0ai 2.2.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/mem0ai/3.3.1",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"3.3.1\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mem0ai/mem0/v2.2.1/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "privacy": {
+    "self_hostable": true,
+    "notes": "OSS library defaults to local Qdrant (/tmp/qdrant) and SQLite history (~/.mem0/history.db), while server defaults to bundled PostgreSQL/pgvector. Both default to OpenAI models; components are configurable. Self-hosted server auth is documented on by default (setup excerpt). Region, retention, subprocessors and fully local inference remain unverified. Structured export is documented for Platform but not proof of full raw-data restore.",
+    "data_location": "Configured storage backend for OSS library/server; managed platform data held by vendor (specific region not established)."
+  },
+  "falsifiers": [
+    "Proposed check: chosen surface cannot scope memories to intended user/session/agent.",
+    "Proposed check: account allowances, cap or included model-call period differ from published Free terms.",
+    "Proposed check: self-hosted deployment sends memory text to unintended external model provider or allows unauthorized retrieval."
+  ],
+  "notes": "Python SDK 2.2.1 and Node SDK 3.3.1 published distributions have separate GitHub releases dated 2026-09-25. Managed-platform performance is not an OSS guarantee. Library, self-hosted server and cloud are alternatives; choose only pieces for the selected operating mode and plan persistence for selected stores.",
+  "provider": {
+    "move_off": "Platform docs describe schema-defined, filtered asynchronous memory exports, retrievable by export ID or filter. Completeness, entitlement, raw-history export and import/restore fidelity not verified."
+  },
+  "version": {
+    "latest": "2.2.1 (Python SDK); 3.3.1 (Node SDK, separately versioned)",
+    "released": "2026-09-25",
+    "source": "https://pypi.org/project/mem0ai/2.2.1/"
+  }
+}

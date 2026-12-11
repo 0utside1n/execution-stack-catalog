@@ -1,0 +1,119 @@
+{
+  "format_version": "0.1",
+  "id": "mcp-registry",
+  "name": "Official MCP Registry",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Public metadata catalog and API for downstream aggregators. It points to installable packages or reachable MCP servers; namespace authentication verifies publisher ownership, not the safety of server code.",
+  "pieces": [
+    {
+      "piece": "Official MCP Registry",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Official MCP Registry Terms of Service (effective 2025-09-02)",
+    "class": "service-terms",
+    "notes": "Public registry metadata CC0 1.0. Implementation release v1.8.16 LICENSE states code/spec contributions transition from MIT to Apache-2.0; unconsented legacy contributions remain MIT, non-spec documentation CC-BY-4.0. Distinct from service terms and listed packages; exact file-by-file license mapping unverified."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://modelcontextprotocol.io/registry/about"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official registry implementation latest stable release v1.8.16 published 2026-11-23; service documentation still labels it preview."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://modelcontextprotocol.io/registry/about",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "type": "official-docs",
+        "marker": "The MCP Registry Ecosystem",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modelcontextprotocol.io/registry/about.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Relationship with Other MCP Registries",
+        "read": "full"
+      },
+      {
+        "url": "https://modelcontextprotocol.io/registry/terms-of-service.md",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-docs",
+        "marker": "Effective date: 2025-09-02",
+        "read": "full"
+      },
+      {
+        "url": "https://modelcontextprotocol.io/registry/faq.md",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-docs",
+        "marker": "Can I delete/unpublish my server?",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/registry/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v1.8.16\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/registry",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "\"spdx_id\": \"NOASSERTION\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/registry/v1.8.16/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "The MCP project is undergoing a licensing transition",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/version",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "\"version\":\"1.8.16\"",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/official-registry-api.md",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Registry version information",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Service preview; private-only servers excluded; official implementation not designed for supported self-hosting. Public version endpoint returned 1.8.16 (build 2026-11-23); distinct from latest repository release tag v1.8.16. Publisher metadata limit 4 KB; terms may require registration information and age 18. Price and operational log retention remain unknown.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Official service starts accepting private-only server listings.",
+    "Official codebase becomes supported for self-hosting.",
+    "Official service starts hosting and scanning server binaries itself rather than delegating code scans."
+  ],
+  "privacy": {
+    "data_location": "Public service stores published server metadata, including installation instructions and endpoint references.",
+    "self_hostable": false,
+    "notes": "Publisher metadata may contain personal information and be processed downstream. Terms say use may be monitored. Published version metadata is immutable; deleted status hides default discovery but preserves retrievable historical metadata. Service log retention remains unknown."
+  },
+  "version": {
+    "latest": "1.8.16",
+    "source": "https://registry.modelcontextprotocol.io/v0.1/version"
+  }
+}

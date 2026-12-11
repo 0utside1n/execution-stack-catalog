@@ -1,0 +1,144 @@
+{
+  "format_version": "0.1",
+  "id": "syncthing",
+  "name": "Syncthing",
+  "kind": "product",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Continuous peer-to-peer file sync between your own devices; sync, not backup.",
+  "pieces": [
+    {
+      "piece": "Syncthing process",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Synchronized files on selected peers",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MPL-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "v2.1.7",
+    "released": "2026-10-21",
+    "source": "https://github.com/syncthing/syncthing/releases"
+  },
+  "links": {
+    "official": "https://syncthing.net",
+    "repo": "https://github.com/syncthing/syncthing",
+    "docs": "https://docs.syncthing.net"
+  },
+  "relations": {
+    "connects_to": [
+      "tailscale"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Folder pairs; keep a real backup as well."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v2.1.7 on 2026-10-21."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/syncthing/syncthing/main/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Mozilla Public License Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/syncthing/syncthing/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v2.1.7 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.syncthing.net/users/faq.html",
+        "marker": "What is Syncthing?",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.syncthing.net/users/faq.html",
+        "marker": "creation, modification or deletion of files",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://syncthing.net/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "continuous file synchronization program",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.syncthing.net/users/faq.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "What is Syncthing?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/syncthing/syncthing/main/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "Mozilla Public License Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/syncthing/syncthing/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v2.1.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.syncthing.net/users/versioning.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "File Versioning",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your own computer or server.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "LICENSE changes from MPL-2.0."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Creation, modification and deletion replicate across peers. File synchronization is not independent backup. File data stays on selected devices; metadata/discovery/relay exposure still needs verification. Deletion propagates across peers. File synchronization does not itself provide an independent backup.\n\nFile versioning defaults to off and is per-device/folder; it can archive versions replaced or deleted by another peer, not proof of independent immutable retention or comprehensive local-change recovery. Synchronization is not a backup by itself."
+}

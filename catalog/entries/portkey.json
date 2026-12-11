@@ -1,0 +1,216 @@
+{
+  "format_version": "0.1",
+  "id": "portkey",
+  "name": "Portkey AI Gateway",
+  "kind": "product",
+  "layers": [
+    "model-access",
+    "model-routing"
+  ],
+  "does": "LLM gateway and local console; routes requests across providers or models with fallback, retries and load balancing. Separate cloud and enterprise deployments; vendor docs also describe an external MCP gateway surface.",
+  "pieces": [
+    {
+      "piece": "Gateway and console",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Cloud service",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root code license; cloud pricing and terms separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Dev plan documentation advertises 10,000 requests/month (excerpt-only; current entitlement not verified).",
+    "limits": "Hosted price, paid-plan quotas, current signup, overage and regional availability not verified; pricing URL redirects to enterprise contact page.",
+    "self_host_cost_note": "MIT-licensed gateway code; compute, storage and model-provider charges are separate."
+  },
+  "links": {
+    "official": "https://github.com/Portkey-AI/gateway",
+    "docs": "https://docs.portkey.ai/docs/aigw/product/ai-gateway/fallbacks",
+    "pricing": "https://portkey.ai/pricing"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current returned default-branch commit 669825cbe89e dated 2026-05-25 (within six calendar months on 2026-11-24); repo metadata archived=false and pushed_at 2026-11-20. Push timestamp is not a release or commit date; hosted support not established."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://github.com/Portkey-AI/gateway/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "AI Gateway"
+      },
+      {
+        "url": "https://github.com/Portkey-AI/gateway/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "MIT License"
+      },
+      {
+        "url": "https://api.github.com/repos/Portkey-AI/gateway/releases/latest",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-release",
+        "read": "excerpt-only",
+        "marker": "v1.15.2"
+      },
+      {
+        "url": "https://api.github.com/repos/Portkey-AI/gateway/commits?per_page=1",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "669825cbe89e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Portkey-AI/gateway/main/README.md",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "Reliable Routing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portkey.ai/docs/aigw/product/ai-gateway/fallbacks",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Trigger on Specific Status Codes",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Portkey-AI/gateway/main/LICENSE",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://portkey.ai/pricing",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "lead",
+        "marker": "See Prisma AIRS AI Gateway in Action",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Portkey-AI/gateway/releases/latest",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-release",
+        "marker": "v1.15.2",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.portkey.ai/docs/aigw/self-hosting/hybrid-deployments/architecture",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Core components",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portkey.ai/docs/product/product-feature-comparison",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "10k requests/month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Portkey-AI/gateway/commits?per_page=1",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "669825cbe89ee51569918b8f78a9db486fd69dd4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Portkey-AI/gateway",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "2026-11-20T03:19:48Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Portkey-AI/gateway/main/docs/installation-deployments.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Deploy on [Cloudflare Workers]",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portkey.ai/docs/aigw/product/ai-gateway/fallbacks",
+        "accessed": "2026-11-24 11:12 Pacific",
+        "type": "official-docs",
+        "marker": "Trigger on Specific Status Codes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Portkey-AI/docs-core/blob/main/product/mcp-gateway/external-mcp-servers.mdx",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Two independent authentication layers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Portkey-AI/gateway/blob/main/README.md",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MCP Gateway",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Portkey-AI/docs-core/blob/main/product/mcp-gateway/observability.mdx",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "What gets logged",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Portkey-AI/docs-core/blob/main/MCP-Gateway-Roadmap.md",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "Budgeting",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v1.15.2",
+    "released": "2026-01-12",
+    "source": "https://github.com/Portkey-AI/gateway/releases/tag/v1.15.2"
+  },
+  "relations": {
+    "overlaps": [
+      "litellm",
+      "cloudflare-ai-gateway"
+    ],
+    "connects_to": [
+      "ollama"
+    ]
+  },
+  "falsifiers": [
+    "Deferred: a configured matching error does not trigger next provider/model in the documented fallback order.",
+    "Deferred: data-flow inspection contradicts documented local gateway or hybrid log/control-plane boundary.",
+    "Deferred: compare actual deployment feature availability and provider compatibility with documentation."
+  ],
+  "notes": "Current public docs are branded Prisma AIRS AI Gateway and the former pricing page redirects to a Palo Alto Networks contact page; OSS gateway release and enterprise product terms must be kept separate. README mentions Gateway 2.0 pre-release, not established as latest stable. Some feature/plan/privacy evidence remains excerpt-only. Deployment guide also describes a Workers route; no free-serverless mode claimed until the runtime and free-plan limits are established. Do not infer local console persistence or free commercial entitlement. External MCP gateway documents two independent authentication layers; README advertises tool permissions and argument/result logs. Exact MCP code distribution, license, edition and price remain unverified; do not apply model-gateway MIT or historical free quotas to MCP. MCP roadmap lists MCP-specific budgeting as not planned; current implementation remains unverified. Do not infer a hard tool-call spend cap from model budgets.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Gateway and local console may run locally. Hosted and enterprise hybrid data paths differ. Hybrid docs describe customer-environment processing but management backend can read log detail.",
+    "notes": "Excerpt-only: feature comparison says new fully air-gapped deployments no longer provisioned; legacy deployments separate. Confirm raw-log storage, control-plane access, upstream model-provider data transfer and retention for the chosen offering. MCP tool argument/result logging can contain sensitive data; confirm redaction, access, retention and deployment boundary before use. MCP observability docs describe automatic capture of tool arguments and complete returned data; roadmap lists payload controls as a milestone, not current proof."
+  }
+}

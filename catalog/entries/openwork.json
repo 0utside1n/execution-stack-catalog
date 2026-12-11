@@ -1,0 +1,205 @@
+{
+  "format_version": "0.1",
+  "id": "openwork",
+  "name": "OpenWork",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "coding-agent"
+  ],
+  "does": "Desktop agent workbench built on OpenCode, with optional cloud and self-hostable control plane.",
+  "pieces": [
+    {
+      "piece": "Desktop app",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "macOS, Windows and Linux; embedded local server; standalone local use does not require OpenWork account."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Self-hosted control plane",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker Compose evaluation on one machine."
+        },
+        {
+          "mode": "vps",
+          "notes": "Team deployment on own server/private infrastructure; production design requires database, TLS and backup planning."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Hosted team control plane and optional workers; plan/entitlement limits separate."
+        }
+      ]
+    },
+    {
+      "piece": "Standalone workspace server and web client",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local server runtime."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-hosted server for web client; not a desktop remote-workspace connection."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT outside ee and exceptions; OpenWork EE License inside ee",
+    "class": "mixed",
+    "notes": "EE exceptions include development/testing and time-limited evaluation; earlier FSL versions retain terms; specified client-side assets use MIT. EE code gets MIT grant two years after that version is first public."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "MIT desktop free, no OpenWork account required for local use per vendor. EE production exception up to five users excluding enterprise features; evaluation up to 30 days; development/testing free under EE terms.",
+    "limits": "Pricing lists Team $10/user/month, cloud computer $50/member/month and managed inference $10/user/month add-ons for Team/Enterprise; Enterprise custom. Currency code not confirmed. Pricing and subscription terms disagree on SSO/analytics entitlement.",
+    "self_host_cost_note": "Own provider/infrastructure costs separate; EE production terms apply to self-hosted deployments."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Non-prerelease v0.18.72 published 2026-11-23 UTC."
+  },
+  "links": {
+    "official": "https://github.com/different-ai/openwork",
+    "pricing": "https://openworklabs.com/pricing",
+    "repo": "https://github.com/different-ai/openwork",
+    "docs": "https://openworklabs.com/docs/start-here/self-host"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/different-ai/openwork/blob/dev/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Why OpenWork instead of Claude Cowork",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/different-ai/openwork/contents/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/different-ai/openwork/blob/dev/ee/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "The OpenWork Enterprise Edition (EE) License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openworklabs.com/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "lead",
+        "marker": "Does OpenWork send my files to the cloud?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/different-ai/openwork/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.18.72\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/different-ai/openwork/dev/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/different-ai/openwork/dev/ee/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "The OpenWork Enterprise Edition (EE) License",
+        "read": "full"
+      },
+      {
+        "url": "https://openworklabs.com/terms/subscription",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "3. Free entitlements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openworklabs.com/docs/changelog",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-release",
+        "marker": "v0.18.72: Bring your team’s skills into OpenWork with their files",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openworklabs.com/privacy",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "The Desktop App does not collect, track, or transmit any data during normal use.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openworklabs.com/pricing",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-pricing",
+        "marker": "Self-hosting the control plane is free for organizations with up to 5 users",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openworklabs.com/desktop",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "lead",
+        "marker": "Signing in to a model provider is separate from signing in to OpenWork Cloud.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/different-ai/openwork/dev/README.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "It is built on [OpenCode]",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openworklabs.com/docs/start-here/self-host",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Worker runtimes use filesystem state",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Built on OpenCode; native opencode entry confirmed at pinned ESC commit. The standalone remote runtime uses its web client; the desktop embedded server listens on loopback. Team Den connection is distinct. No deployment tested.",
+  "falsifiers": [
+    "UNRUN: With disposable workspace and local model, inspect outbound traffic for undisclosed workspace content or normal-use vendor telemetry.",
+    "UNRUN: Compare tagged license boundaries against intended deployment and written plan terms."
+  ],
+  "privacy": {
+    "data_location": "Vendor describes desktop files as local, model prompts sent to chosen provider; optional hosted cloud workers and control plane distinct.",
+    "self_hostable": true,
+    "notes": "Policy claims desktop normal use does not collect/track/transmit data to vendor; opt-in bug reports include diagnostics and are held until issue resolution. Product page states model sign-in separate from cloud sign-in, required for schedules/team sharing. Provider/cloud retention, credential storage and isolation not verified. Self-hosted workers use filesystem and OpenCode SQLite state; Den uses MySQL-compatible state. Docs distinguish embedded loopback server, standalone server/web client and team control plane. Production credential handling and actual retention remain untested."
+  },
+  "relations": {
+    "connects_to": [
+      "opencode"
+    ]
+  },
+  "version": {
+    "latest": "v0.18.72",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/different-ai/openwork/releases/latest"
+  }
+}

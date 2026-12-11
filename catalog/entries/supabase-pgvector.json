@@ -1,0 +1,120 @@
+{
+  "format_version": "0.1",
+  "id": "supabase-pgvector",
+  "name": "Supabase with pgvector",
+  "kind": "service",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Hosted Supabase Postgres integration using the vector extension (pgvector) to store embeddings and perform similarity queries; enables vector indexes and filtered searches.",
+  "pieces": [
+    {
+      "piece": "Supabase with pgvector",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Supabase Terms of Service v4.1 (2026-10-09)",
+    "class": "service-terms",
+    "notes": "Hosted service contract distinct from upstream pgvector licence. Complete upstream LICENSE text inspected: PostgreSQL-style permissive licence permits use, copying, modification and distribution without fee subject to notices and disclaimers. Hosted agreement introduction read; exact deployed extension build and selected contract not verified."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free: 2 active projects, 500 MB database size, shared CPU/500 MB RAM, 5 GB egress and 5 GB cached egress; free projects paused after one week of inactivity.",
+    "paid_from": "Pro from $25/month; first project included; additional projects from $10/month. Currency of plan price not explicitly verified (compute table says USD).",
+    "limits": "Pro 8 GB disk per project included; daily backups retained 7 days. Free plan recommended to export data regularly; actual account/extension entitlement not tested."
+  },
+  "links": {
+    "official": "https://supabase.com/docs/guides/database/extensions/pgvector",
+    "pricing": "https://supabase.com/pricing"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://supabase.com/docs/guides/database/extensions/pgvector",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "marker": "pgvector: Embeddings and vector similarity",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://supabase.com/docs/guides/database/extensions/pgvector.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Storing vectors",
+        "read": "full"
+      },
+      {
+        "url": "https://supabase.com/pricing",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-pricing",
+        "marker": "Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://supabase.com/docs/guides/platform/regions",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Data residency",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://supabase.com/docs/guides/platform/backups",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Types of backups",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://supabase.com/terms",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://supabase.com/docs/guides/ai/vector-indexes.md",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "Limits",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/LICENSE",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-repo",
+        "marker": "Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Hosted integration only; separate ESC pgvector entry covers upstream extension. Version varies by project/Postgres deployment and was not verified; extension licence and hosted account entitlement remain distinct. For pgvector >=0.7.0, documented index limits are vector 2,000, halfvec 4,000 and bit 64,000 dimensions. HNSW and IVFFlat are approximate indexes; check project extension version and distance operator before selecting schema. These are index limits, not maximum storage dimensions.",
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Enable vector extension; choose embedding generation and compatible dimensions; configure indexes, filters, access controls and database backup/restore."
+  },
+  "falsifiers": [
+    "Proposed check: verify selected project can enable vector extension and report exact extension version; compare limits and backup entitlement against current plan.",
+    "Proposed check: verify actual data region and test filtered retrieval and backup/restore in an authorized test project.",
+    "Proposed check: confirm installed vector extension version and intended indexed type/dimension; if filtered approximate retrieval returns too few rows, verify iterative scans and query behavior."
+  ],
+  "privacy": {
+    "data_location": "Primary project data stored in selected primary region; general region groups may select a jurisdiction different from a user's expectation. Region cannot be changed in place; migrate to a new project.",
+    "self_hostable": false,
+    "notes": "This entry describes hosted Supabase only; does not deny self-hosted Supabase or upstream pgvector. Paid daily backup availability/retention varies by plan; Free users advised to export off-site. Database backups exclude Storage API objects and custom-role passwords."
+  },
+  "provider": {
+    "regions": "Primary project region selected at creation; select exact region for jurisdiction-sensitive primary data. General groups may span jurisdictions.",
+    "move_off": "Region changes require migration to a new project. Free projects should maintain off-site logical exports; paid daily database backup entitlements vary. Database backup excludes Storage API objects and custom-role passwords."
+  }
+}

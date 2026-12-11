@@ -1,0 +1,124 @@
+{
+  "format_version": "0.1",
+  "id": "oracle-cloud-always-free",
+  "name": "Oracle Cloud Free Tier",
+  "kind": "provider",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Oracle Cloud offers bounded Always Free resources and separate time-limited trial credits.",
+  "pieces": [
+    {
+      "piece": "Cloud compute/resources",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Customer-managed cloud compute subject to quotas and capacity."
+        },
+        {
+          "mode": "trial-credit",
+          "notes": "Separate time-limited credits for eligible resources."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Oracle Cloud Services Agreement (referenced in Free Tier FAQ)",
+    "class": "service-terms",
+    "notes": "Agreement itself not reopened; classification only from FAQ reference; contract detail unverified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Up to two AMD E2.1.Micro instances (each 1/8 OCPU, 1GB RAM); A1 Flex first 1500 OCPU-hours and 9000 GB-hours/month, equivalent to 2 OCPU/12GB. 200GB combined boot/block home-region storage, five volume backups; 10TB outbound/month. Free-only object storage 20GB, 50k requests/month. Paid/trial tier breakdown needs reconciliation. Subject to capacity and home-region eligibility.",
+    "trial": {
+      "amount": "USD 300",
+      "expires": "30 days or credit exhaustion, whichever occurs first",
+      "card_required": true
+    },
+    "limits": "Idle reclaim: over seven days CPU p95 <20%, network <20%, memory <20% for A1. No guaranteed capacity or Always Free SLA. Compute section minimum boot volume 47GB; block section says 50GB; default 50GB. Paid trial resources may be reclaimed at expiry. Paid rates unresolved. Official Free Tier guide: if A1 resources exceed 2 OCPUs/12GB at trial end, all existing A1 instances are disabled and deleted after 30 days unless upgraded; paid trial resources reclaimed unless upgraded. PAYG has no commitment; monthly/annual flex arrangements separate."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Recent release/commit date not verified."
+  },
+  "links": {
+    "official": "https://www.oracle.com/cloud/free/faq/"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://www.oracle.com/cloud/free/faq/",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Who is eligible for Oracle Cloud Free Tier?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.oracle.com/cloud/free/faq/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Who is eligible for Oracle Cloud Free Tier?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Available Shapes",
+        "read": "full"
+      },
+      {
+        "url": "https://www.oracle.com/cloud/free/faq/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "One Oracle Cloud Free Trial or Always Free account is permitted per person.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "When Your Trial Period Ends",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.oracle.com/iaas/Content/Block/Tasks/export.htm",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Option 2: Create a Bootable Image for a Boot Volume and Export It",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-docs",
+        "marker": "Free Trial",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-docs",
+        "marker": "1,500 OCPU hours",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "sign_up": "One Free Trial or Always Free account/person. Contact and credit/debit card for verification; PIN debit, virtual, single-use and prepaid cards not accepted per FAQ excerpt. Temporary hold typically removed within 3–5 days. Country/region/account eligibility and approval unverified. Most users need a mobile phone number and credit card under Free Tier documentation; exact account-specific gate remains untested.",
+    "regions": "Always Free compute and block volumes in tenancy home region; capacity and availability domains vary. Signup region list may differ. Free Tier/Always Free unavailable in US Government Cloud regions.",
+    "move_off": "OCI documents manual extraction and conversion of non-boot block volumes, plus custom boot-image export through Object Storage and download to a workstation. Requires suitable capacity, permissions and target format; costs and actual restore/migration untested."
+  },
+  "falsifiers": [
+    "Current official shape/quota docs contradict A1/AMD allowance, storage, egress or home-region restriction.",
+    "FAQ changes trial, payment eligibility or idle-reclaim policy."
+  ],
+  "notes": "only cited fields rechecked. Earlier receipts and unrelated facts inherited; grade reflects strongest evidence, not blanket verification. No runtime or account test.",
+  "privacy": {
+    "data_location": "Always Free compute and block volumes in home region; restrictions vary by service. Account metadata/subprocessors unassessed.",
+    "self_hostable": false,
+    "notes": "Customer-managed VM on vendor infrastructure; not self-hostable OCI service."
+  }
+}

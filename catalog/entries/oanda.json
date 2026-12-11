@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "oanda",
+  "name": "OANDA v20 clients",
+  "kind": "product",
+  "layers": [
+    "trading-broker-gateway"
+  ],
+  "does": "Stale clients; the v20 REST API itself is stable",
+  "pieces": [
+    {
+      "piece": "OANDA v20 clients",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "dormant",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Unmaintained; 416 stars, last push 2023-12-11 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/hootnot/oanda-api-v20"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/hootnot/oanda-api-v20",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: oandapyV20 0.7.2 (2021) Broker: built-in Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

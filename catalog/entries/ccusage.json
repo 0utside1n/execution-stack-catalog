@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1",
+  "id": "ccusage",
+  "name": "ccusage",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Local CLI usage and cost-log analyzer.",
+  "pieces": [
+    {
+      "piece": "CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root code license."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://github.com/ccusage/ccusage"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream repository release v20.1.1 published 2026-11-23; component-specific where noted. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/ccusage/ccusage/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Supported Sources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/ccusage/ccusage/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/ccusage/ccusage/releases/latest",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-release",
+        "marker": "v20.1.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ccusage/ccusage/main/apps/ccusage/README.md",
+        "marker": "Supported Sources",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ccusage/ccusage/main/LICENSE",
+        "marker": "MIT License",
+        "read": "full",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ccusage/ccusage/main/apps/ccusage/README.md",
+        "marker": "Nothing from your agent logs is sent",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://ccusage.com/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Local Data Sources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ccusage/ccusage/main/apps/ccusage/README.md",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Supported Sources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ccusage/ccusage/main/LICENSE",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/ccusage/ccusage/releases/latest",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "v20.1.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ccusage.com/guide/telemetry",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "What Is Stored",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ccusage.com/guide/cost-modes",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Cost Modes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ccusage.com/guide/environment-variables",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Agent Data Directories",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ccusage.com/guide/telemetry",
+        "accessed": "2026-11-24 13:07 Pacific",
+        "type": "official-docs",
+        "marker": "Collection is on by default after the first-run notice",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v20.1.1",
+    "released": "2026-11-23",
+    "source": "https://github.com/ccusage/ccusage/releases/tag/v20.1.1"
+  },
+  "falsifiers": [
+    "Inputs, telemetry or price retrieval controls change.",
+    "Synthetic offline traffic test contradicts docs."
+  ],
+  "notes": "Local supported agent logs including Claude Code/Codex/Hermes/OpenClaw/Gemini CLI; daily/weekly/monthly/session reports, JSON. LiteLLM/models.dev/bundled/override prices. Offline embedded; no-offline retrieves; display uses no pricing table. Costs not invoices. Vendor claims self-compiled builds lack collector address. Installation/build egress separate. Exact paths per CLI, local retention and runtime traffic unverified; MIT grant not a price schedule. Documented roots: Claude ~/.config/claude and ~/.claude; Codex ~/.codex; Hermes ~/.hermes; OpenClaw ~/.openclaw and legacy roots; Gemini ~/.gemini/tmp. Environment-variable overrides, multiple roots and canonical dedupe are documented for supported sources; actual data files and per-adapter version not verified. Report offline option is CLI/config, not an environment variable. CCUSAGE_TELEMETRY_DISABLED, DO_NOT_TRACK and CI documented as disable-ping controls; separate pricing control still applies.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local agent usage logs; vendor collector receives pseudonymous daily event by default after first-run notice in official builds unless disabled.",
+    "notes": "Official release collection is on by default after first-run notice and sends at most one eligible ping per UTC day; event, persistent random ID, version, OS, architecture, first command (not args). No logs sent per vendor; Cloudflare processes IP; raw 3 months, aggregates persist. Offline/CI/opt-out controls. Online price retrieval separate; no network capture. Log input roots and exported JSON may contain sensitive metadata; scope permissions and report retention separately (proposed control, not vendor guarantee)."
+  }
+}

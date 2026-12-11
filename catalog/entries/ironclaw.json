@@ -1,0 +1,163 @@
+{
+  "format_version": "0.1",
+  "id": "ironclaw",
+  "name": "IronClaw",
+  "kind": "product",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Assistant runtime with local binary, hosted Agent Hub, WASM and Docker execution boundaries; supports selected inference providers and MCP tools.",
+  "pieces": [
+    {
+      "piece": "IronClaw runtime",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local binary with embedded state and loopback web UI."
+        },
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted Agent Hub private instance; price unknown."
+        }
+      ]
+    },
+    {
+      "piece": "Optional PostgreSQL state",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "For documented served/multi-user profiles."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Managed PostgreSQL; TLS and master-key configuration."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT OR Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Provider selection includes local inference or external provider accounts/credentials; exact fees and hosted Agent Hub pricing not verified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest stable promotion 1.4.1 dated 2026-09-29."
+  },
+  "links": {
+    "official": "https://github.com/nearai/ironclaw",
+    "repo": "https://github.com/nearai/ironclaw",
+    "docs": "https://docs.ironclaw.com/quickstart"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/nearai/ironclaw/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "WASM Sandbox",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nearai/ironclaw/contents/LICENSE-MIT",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nearai/ironclaw/contents/LICENSE-APACHE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ironclaw.com/quickstart",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Installing locally",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/nearai/ironclaw/releases/latest",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "1.4.1 - 2026-09-29",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/nearai/ironclaw/blob/main/README.md",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "Credential injection",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/nearai/ironclaw/main/LICENSE-MIT",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.ironclaw.com/capabilities/database",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "No database server is required to get started.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ironclaw.com/capabilities/llm-providers",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Provider Overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/nearai/ironclaw/main/LICENSE-APACHE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ironclaw.com/using/webui",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "approve requests when the agent asks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ironclaw.com/hub/installing",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "ask your approval before installing anything.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Execution confinement is not itself approval. Current docs directly describe human approval for chat package installation and a sensitive-action approval interface. Broader gate coverage and release-pinned enforcement remain unverified; first layer unchanged.",
+  "falsifiers": [
+    "UNRUN: With separate approval, inspect disposable state configuration and verify whether no database server is required for local default.",
+    "UNRUN: With separately approved harmless dummy tool, inspect declared WASM capability and credential-injection boundaries; unexpected access falsifies confinement claim.",
+    "UNRUN: In a separately approved disposable setup, check that a harmless test package requested in chat cannot install without the documented approval; community package path remains separately gated."
+  ],
+  "privacy": {
+    "data_location": "Local embedded state by default; served/multi-user PostgreSQL option; hosted instance also documented.",
+    "self_hostable": true,
+    "notes": "Encrypted credentials with master key from keychain or headless configuration; TLS for remote PostgreSQL. WASM capabilities and Docker per-job boundaries documented; external inference provider data handling depends on choice. No universal approval or isolation proof. WebUI operator token grants full operator privileges; SSO users do not inherit them. WebUI binds loopback by default. Vendor docs describe a sensitive-action approval interface and explicit chat package-install approval, with community packages requiring separate operator acknowledgement; not proof of every consequential action being gated."
+  },
+  "version": {
+    "latest": "1.4.1",
+    "released": "2026-09-29",
+    "source": "https://github.com/nearai/ironclaw/releases/tag/ironclaw-v1.4.1"
+  }
+}

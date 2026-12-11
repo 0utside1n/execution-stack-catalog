@@ -1,0 +1,289 @@
+{
+  "format_version": "0.1",
+  "id": "langfuse",
+  "name": "Langfuse",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "LLM tracing, evaluation and usage monitoring platform with self-hosted and cloud options.",
+  "pieces": [
+    {
+      "piece": "Langfuse Web",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Langfuse Worker",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "PostgreSQL",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "ClickHouse",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Redis or Valkey queue/cache",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Queue jobs and cached prompts; noeviction; Redis >=7 or Valkey >=8. Backup/restore requirement for pending jobs unknown; do not mark holds_data false."
+        },
+        {
+          "mode": "vps",
+          "notes": "Queue jobs and cached prompts; noeviction; Redis >=7 or Valkey >=8. Backup/restore requirement for pending jobs unknown; do not mark holds_data false."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Queue jobs and cached prompts; noeviction; Redis >=7 or Valkey >=8. Backup/restore requirement for pending jobs unknown; do not mark holds_data false."
+        }
+      ]
+    },
+    {
+      "piece": "S3-compatible or supported blob storage",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Cloud platform",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional AI gateway (beta)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT Expat core / Langfuse Enterprise license / third-party licenses",
+    "class": "mixed",
+    "notes": "Enterprise directories excluded; enterprise agreement/license required with development/testing exception; feature gates separate from hosting."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Cloud Hobby: 50,000 units/month, 30 days data access, 2 users; no credit card required.",
+    "paid_from": "$29/month (Core; currency not explicit in excerpt).",
+    "limits": "Core 100,000 units/month and 90 days access; extra $8/100k units, volume discounts; unit definition and actual plan eligibility not verified.",
+    "self_host_cost_note": "OSS unlimited core/no software fee; hosting/storage/model costs separate. Enterprise custom with commercial ClickHouse bundle; project retention/server masking/project RBAC/audit gates. Scheduled exports self-hosted."
+  },
+  "links": {
+    "official": "https://github.com/langfuse/langfuse"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Platform v4.85.0 published Nov 24; not installed."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/langfuse/langfuse/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Self-Host Langfuse",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Portions of this software are licensed as follows:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/pricing",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Hobby",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/langfuse/langfuse/releases/latest",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-release",
+        "marker": "v4.84.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/self-hosting",
+        "marker": "Storage Components",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://langfuse.com/self-hosting",
+        "marker": "Storage Components",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://langfuse.com/self-hosting",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Storage Components",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/pricing",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Hobby (Free)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/langfuse/langfuse/main/LICENSE",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Portions of this software are licensed as follows:",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/langfuse/langfuse/main/ee/LICENSE",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Langfuse Enterprise license",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/langfuse/langfuse/releases/latest",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "v4.85.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Every AI call. One platform.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/self-hosting/configuration/backups",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Backup Strategies",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/pricing-self-host",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Open Source (Free)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/docs/administration/data-retention",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Data Retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Export to blob storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/self-hosting/deployment/infrastructure/cache",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Cache (Redis/Valkey)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/docs/administration/data-retention",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "What does project retention delete?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://langfuse.com/self-hosting/configuration/backups",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Backup Strategies",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v4.85.0",
+    "released": "2026-11-24",
+    "source": "https://github.com/langfuse/langfuse/releases/tag/v4.85.0"
+  },
+  "falsifiers": [
+    "Architecture, release, licensing or retention gates change.",
+    "Synthetic restore missing queue, media, trace or transactional state."
+  ],
+  "notes": "PG transactional/users/projects, CH traces/observations/scores, Redis/Valkey queue/cache refs, blob raw events/media/export; Web+Worker; optional gateway/model calls. Compose no HA/scaling/backups. PG dump/snapshot/managed; CH snapshots incl zookeeper/native/managed; blob replication/sync/snapshot. No Redis backup section; do not assume holds_data false. Scheduled exports not full backups; CH <25.11 Parquet incomplete output may go unreported. External media feature gate distinct from required object store. Verify secrets/config and cross-store consistency. Redis/Valkey holds queue work and cached prompts; API-key cache stores hashed/encrypted values per docs. Supported Redis >=7 (7.2 recommended v4), Valkey >=8; noeviction required. Drain/account for queued jobs before replacing the cache, and cluster key prefixes can change; raw event blob storage does not alone establish automatic replay. Backup docs cover PG, ClickHouse including coordination volumes, and blob storage (SeaweedFS chart v2+, MinIO Compose); no coordinated recovery runbook proved. Versioned blob deletion markers/noncurrent objects need separate lifecycle; retention does not cover audit logs or saved dataset data.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Selected four stores or managed cloud; configured model/API/gateway destinations separate.",
+    "notes": "Self-host indefinite absent policy; cloud history visibility not deletion. Enterprise project retention excludes audit logs and saved datasets/media exceptions. Optional playground/eval/gateway model traffic. Redis durability and cross-store restore unproven. Redis prompt cache is a sensitive-data location, including if externally managed; default prompt/key cache TTL 300s. Actual queue persistence, cross-store recovery, credentials/config recovery and deletion across backups still unverified."
+  }
+}

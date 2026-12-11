@@ -1,0 +1,63 @@
+{
+  "format_version": "0.1",
+  "id": "cytoscape-js",
+  "name": "Cytoscape.js",
+  "kind": "library",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "JavaScript graph library for interactive visualisation, with a headless mode for graph analysis and traversal.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Browser or Node."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "3.35.0",
+    "source": "https://registry.npmjs.org/cytoscape"
+  },
+  "links": {
+    "official": "https://js.cytoscape.org/",
+    "repo": "https://github.com/cytoscape/cytoscape.js"
+  },
+  "relations": {
+    "connects_to": [
+      "graphology",
+      "dagrejs-graphlib"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "3.35.0; npm metadata modified 2026-11-10."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/cytoscape",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "3.35.0",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Earlier research places it as a viewer or read-model companion rather than the semantic core.",
+  "checked": "2026-12-06"
+}

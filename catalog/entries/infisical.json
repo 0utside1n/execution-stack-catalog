@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "infisical",
+  "name": "Infisical",
+  "kind": "product",
+  "layers": [
+    "credentials"
+  ],
+  "does": "Self-hostable secrets manager with a web UI, CLI, SDKs and secret rotation.",
+  "pieces": [
+    {
+      "piece": "Infisical",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: docker compose (docker-compose.prod.yml)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (ee/ directories under an enterprise licence)",
+    "class": "mixed",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Active; 29600 stars, last push 2026-10-27 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/Infisical/infisical"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/Infisical/infisical",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Several services or people sharing secrets with an audit trail. Trade-off: Heavy: needs Postgres, Redis and a server; fast release cadence. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

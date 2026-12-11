@@ -1,0 +1,87 @@
+{
+  "format_version": "0.1",
+  "id": "cursor-skills",
+  "name": "Cursor skills",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Cursor skills load reusable instructions from project and user skill directories; Cloud Agents synchronize skills separately and self-hosted workers have separate scope.",
+  "pieces": [
+    {
+      "piece": "Local Cursor client skill loading",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Cloud Agent skill synchronization",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "New Free plan has limited core usage; legacy Hobby also limited; individual skill entitlement not established.",
+    "limits": "Vendor docs distinguish new X Subscription from legacy plans. New Plus excludes Cloud Agents; Premium and above include them. Price shown $8/month Plus and $30/month Premium (currency not specified in excerpt). Exact local/cloud skill entitlement and additional usage charges depend on plan."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "links": {
+    "official": "https://cursor.com/docs/skills"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://cursor.com/docs/skills",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Skill directories",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://prod.cursor.com/help/account-and-billing/pricing",
+        "accessed": "2026-11-23 16:31 Pacific",
+        "type": "official-pricing",
+        "marker": "What plans are available?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cursor.com/docs/skills",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Use personal skills with Cloud Agents",
+        "read": "full"
+      },
+      {
+        "url": "https://prod.cursor.com/help/account-and-billing/pricing",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-pricing",
+        "marker": "What plans are available?",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Official sync scope includes .agents/skills or scheduled automations contrary to current documentation.",
+    "Team admin sync control or self-hosted worker path behavior differs.",
+    "Current pricing documentation establishes different entitlement or currency."
+  ],
+  "notes": "Documented project/user skill paths include .cursor/skills and .agents/skills plus compatibility paths for Claude and Codex. Only ~/.cursor/skills personal folder is eligible for opt-in sync; changes upload to private synced storage. Manually started Cloud Agents, including self-hosted workers, can receive synced skills; automations instead use repository skills. Team publish and personal sync are separate. Worker home paths and menus differ.",
+  "privacy": {
+    "notes": "Opt-in personal skill sync uploads changed files to private synced storage. Team admin can disable sync; publishing for a team uses a separately hosted repository. Local skill files do not establish offline inference. Worker credential, model and retention boundaries unverified."
+  }
+}

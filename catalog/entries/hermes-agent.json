@@ -1,0 +1,151 @@
+{
+  "format_version": "0.1",
+  "id": "hermes-agent",
+  "name": "Hermes Agent (Nous Research)",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "chat-client",
+    "skills-mcp"
+  ],
+  "does": "Open-source agent that builds its own skills, keeps persistent memory and searchable past conversations, works with many model providers and can reach you through messaging apps.",
+  "pieces": [
+    {
+      "piece": "Hermes agent",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Installers for Linux, macOS, WSL2, Windows; Android via Termux; desktop app."
+        },
+        {
+          "mode": "vps",
+          "notes": "Docs mention a small VPS, Docker or SSH."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional remote terminal sandbox",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Documented optional remote execution backends such as Modal; separate from hosting the agent."
+        }
+      ]
+    },
+    {
+      "piece": "Hermes Cloud hosted agent",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Nous-hosted agent instances managed from Portal; actual pricing and retention unverified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "Model/API costs separate; optional Nous Portal subscription routes inference and hosted tools. Hosted Hermes Cloud is a separate documented path; exact current prices and entitlement not verified."
+  },
+  "version": {
+    "latest": "v0.23.4",
+    "released": "2026-11-23",
+    "source": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.4"
+  },
+  "links": {
+    "official": "https://github.com/NousResearch/hermes-agent",
+    "docs": "https://hermes-agent.nousresearch.com/docs/",
+    "repo": "https://github.com/NousResearch/hermes-agent"
+  },
+  "relations": {
+    "overlaps": [
+      "openclaw"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Model keys, MCP server config, channels."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v0.23.4 notes dated 2026-11-23; UI shows Nov 24. Standalone desktop installer not updated in this patch."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-repo",
+        "marker": "The agent that grows with you",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/NousResearch/hermes-agent/releases",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-release",
+        "marker": "v0.22.5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/security",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "The approval system supports three modes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/NousResearch/hermes-agent/releases/latest",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "November 23, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/developer-guide/session-storage?format=txt",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Named profiles are isolated directories",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/integrations/nous-portal",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "the Portal refresh token is automatically shared across all profiles",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/guides/manage-hermes-cloud-with-mcp",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Hermes Cloud runs hosted Hermes Agent instances for you.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Own machine or chosen backend; named profile directories and SQLite session storage.",
+    "self_hostable": true,
+    "notes": "Session history, metadata and model configuration persist. Documented dangerous-command approval modes smart/manual/off; scope conditional, not universal consequential-action approval. Container and credential controls require further complete reads. Portal routes requests to external providers; routing can change. Its OAuth refresh token is documented as shared across profiles, despite separate session databases. Cloud management MCP can expose lifecycle mutations or be filtered to read-only tools; membership checks do not establish universal human approval."
+  },
+  "falsifiers": [
+    "UNRUN: LICENSE file not MIT.",
+    "UNRUN: With separate approval, inspect disposable profile paths for separate SQLite state; shared state would falsify named-profile separation.",
+    "UNRUN: Inspect approval settings with harmless dummy command; compare documented mode semantics without bypassing safety."
+  ],
+  "checked": "2026-11-24"
+}

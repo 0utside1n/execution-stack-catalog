@@ -1,0 +1,204 @@
+{
+  "format_version": "0.1",
+  "id": "obot",
+  "name": "Obot",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "MCP hosting platform that runs user-published servers, controls access through roles and policies, and audits gateway activity. Workload isolation differs by Docker or Kubernetes deployment; grants and upstream identity are separate.",
+  "pieces": [
+    {
+      "piece": "Obot",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Obot Cloud managed service",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Dedicated hosted control plane offered as seven-day trial; infrastructure and service terms separate."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (v0.29.1 tagged root source); subscription and managed-service terms separate",
+    "class": "mixed",
+    "notes": "v0.29.0 docs describe the same self-hosted image across editions with license-key entitlements; root main LICENSE MIT. EULA/ELA and managed-service agreement distinguish OSS rights from commercial terms; MSA §§21,31.17 retain proprietary-component terminology. Exact release/package notices and order terms unqualified. Tagged v0.29.1 root LICENSE independently reopened; exact image dependencies and commercial entitlements still unqualified."
+  },
+  "cost": {
+    "model": "mixed",
+    "trial": {
+      "amount": "7 days of hosted access (vendor offer)",
+      "expires": "7 days",
+      "card_required": null
+    },
+    "limits": "Public standard Cloud price $199/month (currency not labeled), 10 users/devices, 30-day audit retention, 10 GiB monthly egress, 7-day advertised trial. Self-host Community audit default 90 days configurable. Actual account eligibility, currency, taxes, extra fees, card and headroom unknown.",
+    "self_host_cost_note": "MIT repository source and separately contracted hosted service; infrastructure, support, proprietary components and upstream services may cost extra.",
+    "free_tier": "Self-host Community free up to 100 users and 100 devices; free registration adds identity-provider entitlements. Infrastructure and upstream costs separate."
+  },
+  "links": {
+    "official": "https://docs.obot.ai/security/policy-coverage/",
+    "docs": "https://docs.obot.ai/security/policy-coverage/",
+    "repo": "https://github.com/obot-platform/obot",
+    "pricing": "https://obot.ai/obot-cloud-trial/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease GitHub release v0.28.2 published 2026-11-19; repository activity beyond release not fully audited."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.obot.ai/security/policy-coverage/",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "type": "official-docs",
+        "marker": "Managing User Roles",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.obot.ai/security/policy-coverage/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Security Model",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.obot.ai/security/audit-data/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Audit data and retention",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obot-platform/obot/main/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/obot-platform/obot/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://obot.ai/obot-cloud-trial/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Start your free 7-day trial of Obot Cloud",
+        "read": "full"
+      },
+      {
+        "url": "https://obot.ai/managed-services-agreement/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Effective Date: August 21, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.obot.ai/mcp-gateway/access/",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Grants are additive",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.obot.ai/security/authentication/",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Identities are provider-scoped",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.obot.ai/enterprise/overview/",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "How Obot validates a license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/obot-platform/obot/blob/main/LICENSE",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://obot.ai/eula/",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Open Source",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://obot.ai/ela/",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Effective Date",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://obot.ai/pricing/",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "10 users and 10 devices included",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://obot.ai/managed-services-agreement/",
+        "accessed": "2026-12-10 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "post-termination period for data retrieval",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.obot.ai/architecture/data-lifecycle/",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Application encryption is disabled by default",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/obot-platform/obot/releases/tag/v0.29.1",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-release",
+        "marker": "Tool calls across replicas",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obot-platform/obot/v0.29.1/LICENSE",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Docker deployment shares the host daemon; Kubernetes uses a separate pod per MCP server. Verify edition and policy for the chosen deployment. v0.29.0: component ceiling, additive profile grants, instance narrowing; as-is mode may expose future tools. Separate client grant and upstream identity. Registration sends contact and installation information; startup and 24-hour license validation; cached entitlement during outage until known expiry (unexpiring may continue); rejection/expiry may downgrade, unsupported enterprise auth can yield 402 on gateway/skills/device APIs. Offline option documented, eligibility unknown. Exact selected edition and stable release qualification UNRUN. v0.29.1 (Dec 8, latest label) reports owner-replica routing and consistent catalog use across discovery, policy, audit and execution; mixed-version rolling upgrades can temporarily fail. No runtime qualification.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Docker deployment no longer exposes the host Docker daemon in the matching version.",
+    "Kubernetes MCP servers do not use separate pods or documented default security policies.",
+    "Non-Auditor can view full sensitive gateway payloads without being granted Auditor.",
+    "Default audit retention differs from 90 days in the matching version."
+  ],
+  "privacy": {
+    "data_location": "Self-hosted Obot gateway audit records include MCP requests, results, identity and timestamps; exports can move them to separate storage.",
+    "self_hostable": true,
+    "notes": "v0.28.0 docs: MCP/LLM audit and device scan defaults 90 days; zero disables automatic cleanup. Auditor add-on can view full payloads/headers, Admin/Owner only metadata without Auditor. Optional analytics reports aggregate installation information; update checks separate. Docker mounts host Docker socket; Kubernetes per-server pods with documented default restrictions. v0.29.0 selective application encryption disabled by default; no blanket DB or prior-data migration claim. Managed MSA effective 2026-08-21: export before termination, no post-termination retrieval period; vendor operational backups inaccessible, personal data restricted except provisioning/support; testing/benchmarking written consent, model training consent and support access distinct. Order terms and deployment unqualified; keep durable records outside service."
+  },
+  "version": {
+    "latest": "v0.29.1",
+    "released": "2026-12-08",
+    "source": "https://github.com/obot-platform/obot/releases/tag/v0.29.1"
+  }
+}

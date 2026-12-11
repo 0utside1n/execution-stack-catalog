@@ -1,0 +1,155 @@
+{
+  "format_version": "0.1",
+  "id": "graphiti",
+  "name": "Graphiti",
+  "kind": "library",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Python framework for temporal context graphs with source-linked episodes, time-aware facts and hybrid semantic, lexical and graph retrieval. An application supplies storage and model dependencies.",
+  "pieces": [
+    {
+      "piece": "Graphiti library",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Selected graph database (external or embedded backend)",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Compatible local backend; not every backend supports this mode."
+        },
+        {
+          "mode": "vps",
+          "notes": "Compatible self-managed backend."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Compatible managed database such as Neptune; separate terms."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Apache-2.0 main LICENSE read in full; v0.32.1 tagged license heading and ending agree. Bundled/dependency licenses and hosted Zep terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Framework license is no-charge; graph database, inference, embeddings, hosting and operations may incur charges. Zep managed service is separate."
+  },
+  "links": {
+    "official": "https://github.com/getzep/graphiti/blob/main/pyproject.toml",
+    "docs": "https://help.getzep.com/graphiti/getting-started/overview",
+    "repo": "https://github.com/getzep/graphiti"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest upstream core repository release v0.32.1 published 2026-11-24. Release notes say it supersedes 0.32.0 without functional changes; active describes recency, not quality."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/getzep/graphiti/blob/main/pyproject.toml",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "description = \"A temporal graph building library\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/getzep/graphiti/releases/latest",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-release",
+        "marker": "mcp-v1.1.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getzep/graphiti/main/pyproject.toml",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-repo",
+        "marker": "version = \"0.32.1\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getzep/graphiti/main/README.md",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-repo",
+        "marker": "Reference MCP and REST servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getzep/graphiti/main/LICENSE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://help.getzep.com/graphiti/getting-started/overview.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Hybrid Search",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/getzep/graphiti/releases/latest",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.32.1\"",
+        "read": "full"
+      },
+      {
+        "url": "https://help.getzep.com/graphiti/other/telemetry.md",
+        "accessed": "2026-11-24 09:58 Pacific",
+        "type": "official-docs",
+        "marker": "Telemetry is enabled by default.",
+        "read": "full"
+      },
+      {
+        "url": "https://pypi.org/project/graphiti-core/0.32.1/",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "graphiti-core 0.32.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getzep/graphiti/v0.32.1/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Configure graph database and model/embedding dependencies; their hosting, licenses and usage charges are separate."
+  },
+  "falsifiers": [
+    "Proposed check: a pinned version cannot trace a derived fact to its source episode or retain its temporal validity window.",
+    "Proposed check: a supposedly local deployment sends episode content to an unintended external endpoint or emits unexpected telemetry.",
+    "Proposed check: the chosen graph backend and model combination fails documented ingestion or retrieval."
+  ],
+  "notes": "Core v0.32.1 supersedes 0.32.0; release notes document Kuzu removal, Relate embedded driver and group-scoped UUID checks. PyPI lists graphiti-core 0.32.1; MCP and dependency versions remain separate.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Graph records reside in the selected graph backend; LLM and embedding data path depends on configured providers.",
+    "notes": "Default LLM/embedding provider is OpenAI in README. Vendor telemetry docs say initialization sends an anonymous UUID, version, architecture and provider labels via PostHog by default; episode content, queries, keys and paths are not documented event fields. Set GRAPHITI_TELEMETRY_ENABLED=false before initialization to disable. Reference MCP/REST servers lack auth per README excerpt; self-hosting does not establish an entirely local or access-controlled stack."
+  },
+  "version": {
+    "latest": "0.32.1 (Graphiti core; published Python distribution and repository release)",
+    "released": "2026-11-24",
+    "source": "https://pypi.org/project/graphiti-core/0.32.1/"
+  }
+}

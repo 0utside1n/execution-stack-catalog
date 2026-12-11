@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "jupyter",
+  "name": "JupyterLab",
+  "kind": "product",
+  "layers": [
+    "trading-interface"
+  ],
+  "does": "Browser notebook environment.",
+  "pieces": [
+    {
+      "piece": "JupyterLab",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: official images"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 15375 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/jupyterlab/jupyterlab"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/jupyterlab/jupyterlab",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "NautilusTrader ships an official JupyterLab image with an example backtest. Trade-off: Not an app for day-to-day use. Version: 4.6.4 Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,86 @@
+{
+  "format_version": "0.1",
+  "id": "bge-m3",
+  "name": "BGE-M3 (open weights)",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "model-access"
+  ],
+  "does": "BAAI's open-weight multilingual embedding model: 1,024-dimension dense vectors, plus sparse and multi-vector outputs in the original model, about 8,192-token input. The hosted Workers AI copy is a separate entry.",
+  "pieces": [
+    {
+      "piece": "Open model weights",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Colab or a PC."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "You pay for the machine or Colab session that runs it."
+  },
+  "links": {
+    "official": "https://huggingface.co/BAAI/bge-m3"
+  },
+  "relations": {
+    "connects_to": [
+      "workers-ai-bge-m3",
+      "qdrant",
+      "sentence-transformers"
+    ],
+    "overlaps": [
+      "qwen3-embedding-0-6b",
+      "embeddinggemma-300m",
+      "nemotron-3-embed-1b"
+    ]
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release dates not checked."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "BGE-M3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3/raw/main/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "license: mit",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2506.05176",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-docs",
+        "marker": "BGE-M3 (Dense)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "The model card's stated input length or licence differs from the facts above."
+  ],
+  "notes": "Receipts for the card and licence are the 2026-11-24 reads recorded in workers-ai-bge-m3. The Qwen3 Embedding paper lists BGE-M3 (dense) below the Qwen3 embedding models in its comparison tables (third-party run by Qwen). Whether Workers AI returns the sparse output is not verified.",
+  "checked": "2026-12-06"
+}

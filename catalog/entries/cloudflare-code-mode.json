@@ -1,0 +1,211 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-code-mode",
+  "name": "Cloudflare Code Mode",
+  "kind": "library",
+  "layers": [
+    "skills-mcp",
+    "context-delivery"
+  ],
+  "does": "Library that wraps an MCP server as one code tool, or an OpenAPI catalog as search and execute tools, running model-written code in an isolated Worker.",
+  "pieces": [
+    {
+      "piece": "@cloudflare/codemode on Workers",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Documented DynamicWorkerExecutor needs Workers Paid; custom or browser executors exist, other production hosting not established."
+        }
+      ]
+    },
+    {
+      "piece": "Optional durable Code Mode execution state",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Documented durable variant uses Durable Object facet and Dynamic Workers executor."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Package manifest and npm metadata; repository MIT notice; hosted runtime fees separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Dynamic Workers paid-only. Per monthly billing period: 1,000 unique Dynamic Workers included; additional $0.002 per Dynamic Worker per day. Requests and CPU usage share the Workers Standard allowance (10M requests and 30M CPU ms/month) and existing Workers bill, not separate Dynamic Workers allowances. Standard excess $0.30/M requests and $0.02/M CPU ms. Worker ID and code determine uniqueness; count resets daily. Startup and execution CPU both billed. Base Workers Paid USD 5/month per account; actual all-in cost unverified.",
+    "paid_from": "USD 5/month per Workers Paid account, before applicable Dynamic Workers and other overages."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/",
+    "docs": "https://developers.cloudflare.com/agents/tools/codemode/mcp/",
+    "pricing": "https://developers.cloudflare.com/dynamic-workers/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "cloudflare-agents-sdk",
+      "cloudflare-durable-objects"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Experimental API. Publishing codeMcpServer/openApiMcpServer lacks durable per-operation approvals; upstream handlers/host callbacks must enforce auth before effects. Durable consumer runtime pauses marked methods and replays recorded calls; replay: reexecute calls run again. Rejection does not undo completed actions. Rollback is compensating only where configured revert exists; missing connectors/revert methods remain applied, and reverts can fail. Default DynamicWorkerExecutor timeout 60 seconds is not an action-count budget or signed one-use owner grant. Implement identity-bound approval, idempotency, least privilege, effect limits, audit and partial failure policy. Documented stale-execution expiry defaults to 24 hours; it is a callable API, not proof of automatic expiry or emergency kill-switch. Pausable connector calls need sequential ordering; concurrency may reach replay cursor in different order. Audit record deletion/pruning and raw-result retention require an application retention/access policy."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub API lists a commit touching packages/codemode on 2026-11-23 (851909732f4eccdfa12c9d924fd54c7eaa20b695); vendor still calls API experimental; activity does not imply stability."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-docs",
+        "marker": "Code Mode is experimental and may have breaking changes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/tools/codemode/mcp/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-docs",
+        "marker": "durable Code Mode runtime",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/agents/main/LICENSE",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/agents/main/packages/codemode/package.json",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "0.5.6",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dynamic-workers/pricing/index.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-pricing",
+        "marker": "Workers Paid plan",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/index.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Sandbox and authorization boundary",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@cloudflare%2fcodemode/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "0.5.6",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/tools/codemode/mcp/index.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Use an AI SDK tool collection",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Workers Paid plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/tools/codemode/durable-runtime/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Create a durable Code Mode runtime",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/tools/codemode/api-reference/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Executor API",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dynamic-workers/pricing/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Dynamic Workers are currently only available on the Workers Paid plan.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/tools/codemode/api-reference/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "Running and paused executions are not pruned",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/agents/security",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "Reporting a Vulnerability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/cloudflare/agents/commits?path=packages/codemode&per_page=1",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "851909732f4eccdfa12c9d924fd54c7eaa20b695",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dynamic-workers/pricing/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-pricing",
+        "marker": "not as separate Dynamic Workers charges",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/tools/codemode/api-reference/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "expirePaused({ maxAgeMs? })",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/tools/codemode/api-reference/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "Concurrent calls can reach the replay cursor in a different order.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare Workers/Dynamic Workers; model code in isolated worker and host callbacks access upstream tools.",
+    "self_hostable": null,
+    "notes": "Default DynamicWorkerExecutor blocks direct fetch/connect per inherited S17. Host callbacks hold credentials, but results and specs can expose sensitive data. Durable runtime persists approvals/history/snippets in Durable Object facet; API reference default terminal execution retention count 50, not duration or complete deletion policy. Custom/iframe executor security boundary and physical location unverified. API documents audit retention of unmodified results even if model result transformed; terminal records pruned by count, default 50, not paused/running records. Explicit deletion exists; actual retention schedule and export not established."
+  },
+  "falsifiers": [
+    "An installed documented DynamicWorkerExecutor deployment succeeds on a Workers Free-only account.",
+    "A rejected execution undoes all previously applied effects without explicit rollback.",
+    "Rollback reverses effects for missing connectors or methods that provide no revert.",
+    "Replayed methods marked reexecute never execute again.",
+    "The default executor permits direct outbound network calls contrary to its documented configuration."
+  ],
+  "notes": "Package manifest and npm latest 0.5.6, MIT; experimental. Dynamic Workers paid plan for documented executor. Publishing uses legacy MCP SDK v1 handler; codeMcpServer offers one code tool, OpenAPI variant search/execute. Output truncation does not undo upstream calls. Inherited related claim: Cloudflare API MCP server supports step-up OAuth scopes (2026-10-19 changelog; earlier research F28/C18); not reverified here. Second pass: SDK API exposes custom Executor and browser iframe executor, but other deployment eligibility/isolation not verified. Durable state retention count default 50 terminal executions; default DynamicWorkerExecutor timeout 60 seconds. Replay reexecute methods may run again; reject does not undo prior actions; rollback only calls available compensators. Base Workers Paid US$5/month confirmed at platform level; no universal all-in bill. Security reporting route documented in monorepo; advisory applicability to Code Mode or installed dependency versions not assessed.",
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "0.5.6",
+    "source": "https://registry.npmjs.org/@cloudflare%2fcodemode/latest"
+  }
+}

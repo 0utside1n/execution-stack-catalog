@@ -1,0 +1,110 @@
+{
+  "format_version": "0.1",
+  "id": "vercel-hosting",
+  "name": "Vercel Hosting and Functions",
+  "kind": "service",
+  "layers": [
+    "serverless",
+    "hosting-provider"
+  ],
+  "does": "Managed web deployment and serverless functions under Hobby or paid plans; Hobby is personal/non-commercial only.",
+  "pieces": [
+    {
+      "piece": "Web deployment",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Hobby within published usage and fair-use limits; personal/non-commercial only."
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    },
+    {
+      "piece": "Vercel Functions (Fluid compute)",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Hobby: 300s max, 2 GB memory, 1 vCPU, single configurable region."
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Vercel Terms of Service",
+    "class": "service-terms",
+    "notes": "Hobby restricted to personal or non-commercial use; subject to discontinuation/termination; selected clauses only."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Hobby monthly: 4 active CPU-hours, 360 GB-hours provisioned memory, 1M invocations, 100 GB Fast Data Transfer, 10 GB Fast Origin Transfer. Most exceeded limits pause until 30 days.",
+    "trial": {
+      "amount": "USD20 Pro trial credit",
+      "expires": "14 days",
+      "card_required": null
+    },
+    "limits": "Hobby max 300s, 2 GB/1 vCPU; default 4.5 MB request body, ordinary response 4.5 MB. Pro rate examples distinct from Hobby. Scrapers and proxies/VPNs outside fair use."
+  },
+  "provider": {
+    "sign_up": "Hobby signup and card requirements unverified; Pro upgrade requires card details.",
+    "regions": "Functions default single iad1; configurable single region for Hobby; multiple regions Pro/Enterprise. Full region list not read.",
+    "move_off": "Portability, storage export and migration not verified."
+  },
+  "links": {
+    "official": "https://vercel.com/docs/plans/hobby",
+    "docs": "https://vercel.com/docs/functions/limitations",
+    "pricing": "https://vercel.com/docs/plans/hobby"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Managed service docs dated August/November 2026; no single service release version established."
+  },
+  "privacy": {
+    "data_location": "Configurable function region; broader content/log/storage location unverified.",
+    "notes": "Hobby/trial Pro terms permit AI training and third-party sharing for model training; team-account opt-out documented. Paid Pro not enabled by default. Account settings, full privacy and retention unverified."
+  },
+  "falsifiers": [
+    "Official terms change non-commercial or training clauses.",
+    "Fair use or Hobby allowances change.",
+    "Selected workload violates fair-use constraints or lacks required duration/region."
+  ],
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://vercel.com/docs/plans/hobby",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-pricing",
+        "marker": "Vercel Hobby Plan",
+        "read": "full"
+      },
+      {
+        "url": "https://vercel.com/docs/functions/limitations",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-docs",
+        "marker": "Vercel Functions Limits",
+        "read": "full"
+      },
+      {
+        "url": "https://vercel.com/docs/limits/fair-use-guidelines",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "Never fair use",
+        "read": "full"
+      },
+      {
+        "url": "https://vercel.com/legal/terms",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "personal or non-commercial use",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Three full docs reads and one terms excerpt. Distinct from existing vercel-skills entry; no deployment, test or account check."
+}

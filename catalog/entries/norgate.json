@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "norgate",
+  "name": "Norgate Data (commercial)",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Paid end-of-day database with a Python package.",
+  "pieces": [
+    {
+      "piece": "Norgate Data (commercial)",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Proprietary",
+    "class": "proprietary-paid",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active. Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://norgatedata.com"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://norgatedata.com",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Honest equity backtests (includes delisted stocks). Trade-off: Paid; needs the Norgate Data Updater, likely Windows-only (verify) — awkward in Linux containers. Version: 1.0.77 (Jul 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

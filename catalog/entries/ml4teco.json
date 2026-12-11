@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "ml4teco",
+  "name": "ML4T ecosystem",
+  "kind": "product",
+  "layers": [
+    "trading-analytics"
+  ],
+  "does": "ml4t-data (data acquisition and storage), ml4t-engineer (features, labels, leakage-safe datasets), ml4t-diagnostic (signal and backtest validation), ml4t-live (live runtime with risk checks and shadow mode).",
+  "pieces": [
+    {
+      "piece": "ML4T ecosystem",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Active; 51 stars, last push 2026-10-27 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/ml4t"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/ml4t",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Leak-aware ML research pipeline around ML4T Backtest. Trade-off: Very new (0.1-0.3) and changing almost daily. Version: data 0.3.1, engineer 0.2.1, diagnostic 0.1.9, live 0.1.3 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

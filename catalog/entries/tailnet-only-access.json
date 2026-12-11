@@ -1,0 +1,151 @@
+{
+  "format_version": "0.1",
+  "id": "tailnet-only-access",
+  "name": "Tailnet-only access (private by default)",
+  "kind": "pattern",
+  "layers": [
+    "private-network",
+    "approvals"
+  ],
+  "does": "Intended private-only service access: loopback or private address binds, narrow access rules, segmented container networks and a private front door; separately approved public access is an exception.",
+  "pieces": [
+    {
+      "piece": "Pattern",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "A practice; the mesh VPN it uses may have plan limits."
+  },
+  "relations": {
+    "connects_to": [
+      "tailscale",
+      "nginx",
+      "docker-engine"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Per-service policy, device approval and identity-provider MFA; check host binds, network memberships, firewall and off-tailnet denial. Keep independent recovery access; test streaming and webhook exceptions separately. Review the shared proxy port and app authorization separately, check direct-member scope, and retain versioned policy plus independent recovery."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Proposed network configuration; no deployment test performed."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://tailscale.com/docs/concepts/what-is-tailscale",
+        "marker": "Technical details",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://tailscale.com/docs/how-to/quickstart",
+        "marker": "Create a tailnet",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://tailscale.com/security",
+        "marker": "Tailscale sees your metadata, not your data",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://tailscale.com/docs/concepts/what-is-tailscale",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Technical details",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/security",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Tailscale sees your metadata, not your data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/how-to/quickstart",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Create a tailnet",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/concepts/control-data-planes",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "State, policies, and configurations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Packets are routed before the firewall rules can be applied",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/reference/syntax/policy-file",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "autogroup:member",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/features/tailnet-policy-file",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Tailnet policy file",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/features/tailnet-policy-file/manage-tailnet-policies",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Revert changes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Packet filtering and firewalls",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Private-only is a configuration goal, not a measured state. Docker documents Linux published-port routing that can bypass ufw. Shared nginx address/port is a network-level boundary, not per-app authorization; application or proxy-level auth and deliberate host routing remain necessary. No public application service listener is the goal; mesh transport and required connectivity are distinct. Public webhooks require a separate reviewed exception. The example policy autogroup:member can include invited direct members, so review against actual identities; no policy changes or tests.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "A service responds from an unapproved off-tailnet device without an intentional public exception.",
+    "An unauthorized tailnet peer can reach a restricted service.",
+    "A service binds to a wildcard address contrary to design.",
+    "Recovery depends entirely on the failed tailnet.",
+    "A member allowed to reach the shared proxy can access an app it should not access.",
+    "Docker-published app ports bypass intended firewall restrictions."
+  ],
+  "privacy": {
+    "data_location": "Pattern routes service access via private network; backend storage and proxy logs remain separate; vendor coordination can still hold metadata.",
+    "self_hostable": null,
+    "notes": "Actual data location depends on chosen components and configuration."
+  }
+}

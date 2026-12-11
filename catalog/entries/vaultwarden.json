@@ -1,0 +1,142 @@
+{
+  "format_version": "0.1",
+  "id": "vaultwarden",
+  "name": "Vaultwarden",
+  "kind": "product",
+  "layers": [
+    "credentials"
+  ],
+  "does": "Self-hosted server compatible with the Bitwarden apps, for the user's own passwords.",
+  "pieces": [
+    {
+      "piece": "Vaultwarden server",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "If the server dies, access dies: keep an offline export."
+        },
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "1.37.5",
+    "released": "2026-11-01",
+    "source": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5"
+  },
+  "links": {
+    "official": "https://github.com/dani-garcia/vaultwarden",
+    "repo": "https://github.com/dani-garcia/vaultwarden"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Backups, offline export; the agent never reads it."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release 1.37.5 dated 2026-11-01; activity is not deployment or quality proof."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/LICENSE.txt",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "1.37.4 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/dani-garcia/vaultwarden/releases/tags/1.37.4",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "1.37.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+        "accessed": "2026-11-24 08:15 Pacific",
+        "type": "official-docs",
+        "marker": "Backup required.",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+        "marker": "Backup required.",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+        "marker": "Backing up your vault",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:36 Pacific"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Unofficial Bitwarden compatible server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Backing up your vault",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/LICENSE.txt",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "Release 1.37.5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-release",
+        "marker": "Tag: 1.37.5",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your own computer or server.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "LICENSE changes from AGPL-3.0."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Vault data includes database entries and user/org/device metadata, separate attachments, sends/config and signing material. External MySQL/Postgres requires separate dumps. Backup and recovery must account for all retained state. Backup scope includes database, separate attachments, optional sends, configuration and key material; configuration can contain sensitive plaintext settings. External PostgreSQL/MySQL databases require separate dumps; online SQLite backup must preserve database consistency. No restore executed.\n\nHuman-facing password vault; do not treat it as a drop-in machine secret broker. Release 1.37.5 includes security fixes. Separate vault data, attachments, external database dumps and protected config/key custody; offline export alone may not cover all server data. Restore untested."
+}

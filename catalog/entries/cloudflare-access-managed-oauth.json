@@ -1,0 +1,117 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-access-managed-oauth",
+  "name": "Cloudflare Access Managed OAuth",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Cloudflare Access supplies OAuth 2.0 for supported Access-protected MCP applications; the origin must validate the Access JWT.",
+  "pieces": [
+    {
+      "piece": "Cloudflare Access Managed OAuth",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Enable managed OAuth on an MCP server application"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/index.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Token format",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "An OAuth client that supports RFC 8707",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Grant session duration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/ai/blob/34a8f4c00c0871883215a7114e9a7f3e7747ee1b/demos/remote-mcp-cf-access/README.md",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "Model Context Protocol (MCP) Server + Access OAuth",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/ai/blob/34a8f4c00c0871883215a7114e9a7f3e7747ee1b/demos/remote-mcp-cf-access-self-hosted/README.md",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "Access Self-Hosted App",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/workers-oauth-provider/blob/d2949f30a5fc7d396bb2d922c8f0a6f9eab185a2/README.md",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "OAuth 2.1 Provider Framework for Cloudflare Workers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/workers-oauth-provider/blob/d2949f30a5fc7d396bb2d922c8f0a6f9eab185a2/package.json",
+        "accessed": "2026-12-04 23:43 Pacific",
+        "type": "official-repo",
+        "marker": "@cloudflare/workers-oauth-provider",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Managed OAuth",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Access serves OAuth 2.0 to supported non-browser clients, including RFC 8707 clients. Origin must validate Access JWT; the MCP application must be served through Cloudflare in the same Zero Trust account. Do not enable managed OAuth for third-party OAuth configurations unable to validate the Access JWT. Default access token lifetime 15 minutes; grant refresh-token lifetime configurable; documentation recommends access tokens 5–15 minutes and grants 1–2 weeks. Refresh reevaluates Access policy; expiration of refresh token requires identity-provider authentication. OAuth grant, Access policy and refresh are not one-use owner approval. Exact immediate token revocation semantics, actual origin enforcement, plan eligibility and retention unverified.\n\n2026-12-04 factual update: The cloudflare/ai remote-mcp-cf-access demo acts as OAuth server to MCP clients and OAuth client to Access for SaaS OIDC; the separate remote-mcp-cf-access-self-hosted demo uses Access authentication and validates JWT signature, issuer and audience, with identity-based tool exposure. Managed OAuth intercepts the origin's unauthorized response; do not conflate it with the application's own OAuth server. The distinct @cloudflare/workers-oauth-provider library documents OAuth 2.1, resource-bound tokens and split authorization/resource Workers; its pinned package manifest declares version 1.4.0 and MIT (published release and complete license not independently verified). The handler still owns application scope, ownership and tenancy checks; advertised scopes are not automatic enforcement. None of these examples proves effect-specific approval, entitlement or deployment security.",
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure client/resource and origin-side JWT validation, least-privilege Access policy, token lifetime, direct-origin protection and application-level scoped owner approval for consequential operations. Exact deployment and revocation tests pending."
+  },
+  "falsifiers": [
+    "A configured supported origin accepts a missing or invalid Access assertion.",
+    "A refreshed grant continues to issue valid tokens after a documented Access policy denial.",
+    "Token validity or client compatibility differs from the documented configuration; verify with separately approved controlled deployment."
+  ],
+  "privacy": {
+    "data_location": "Access resolves opaque client tokens to identity and sends an assertion to the origin; exact data region and retention unverified.",
+    "self_hostable": null,
+    "notes": "Origin may be separately hosted. Access service itself is not established as self-hosted."
+  }
+}

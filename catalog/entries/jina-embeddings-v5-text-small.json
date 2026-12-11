@@ -1,0 +1,90 @@
+{
+  "format_version": "0.1",
+  "id": "jina-embeddings-v5-text-small",
+  "name": "jina-embeddings-v5-text-small",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "model-access"
+  ],
+  "does": "Jina AI's 677M multilingual text embedding model built on Qwen3-0.6B-Base, with task adapters: 1,024 dimensions (truncatable to 32), 32K-token input.",
+  "pieces": [
+    {
+      "piece": "Open model weights",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Jina and Elastic hosted APIs",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "CC-BY-NC-4.0",
+    "class": "source-available",
+    "notes": "Non-commercial licence on the weights."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Weights downloadable under a non-commercial licence.",
+    "paid_from": "Hosted API prices not read on the vendor page."
+  },
+  "links": {
+    "official": "https://jina.ai/models/jina-embeddings-v5-text-small/",
+    "repo": "https://huggingface.co/jinaai/jina-embeddings-v5-text-small"
+  },
+  "relations": {
+    "overlaps": [
+      "qwen3-embedding-0-6b",
+      "nemotron-3-embed-1b"
+    ]
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Released 2026-02-18 per the model card; later releases not checked."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://jina.ai/en-US/models/jina-embeddings-v5-text-small/",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "CC-BY-NC-4.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-small",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "scores 71.7 average on MTEB English v2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://jina.ai/news/jina-embeddings-v5-text-distilling-4b-quality-into-sub-1b-multilingual-embeddings",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Qwen3-0.6B with instructions at 64.3",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "The weights are relicensed for commercial use."
+  ],
+  "notes": "Vendor figures: MTEB English v2 71.7 and MMTEB 67.0, against 64.3 MMTEB for Qwen3-Embedding-0.6B with instructions. No Workers AI copy was seen.",
+  "checked": "2026-12-06"
+}

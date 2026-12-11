@@ -1,0 +1,83 @@
+# ESC formats v0.1 (DRAFT)
+
+Execution-Safety-Coordination (ESC) is an open, unranked catalog of the parts of a personal AI assistant stack. Readers pick by hosting mode and layer; nothing is pruned or ranked for them.
+
+Machine files are the record. This page explains them.
+
+| File | What it holds |
+|---|---|
+| `layers.json` | Layer list (expandable; layers can nest with `parent`). |
+| `hosting-modes.json` | Ways a piece can run (vendor app, paid hosted, own computer, VPS, free serverless, free service, trial credit). |
+| `maturity.json` | Levels for custom work (idea → stable) and status for third-party projects. |
+| `entry.schema.json` | One catalog entry: facts only. Format 0.2; 0.1 files stay valid. |
+| `lens.schema.json` | A grading lens: named assumptions, grades and context best-practice labels, each tied to its assumptions. |
+| `stack-spec.schema.json` | What a user's choices produce, for an implementing assistant. Format 0.2; 0.1 files stay valid. |
+| `asset.schema.json` | One reusable asset (script, hook, skill, template, glue...) with a required verification block. DRAFT, PROPOSED (not approved). |
+
+## Rules for entries
+
+1. Facts only. No rank, score or "best" inside an entry. Grades live in lenses.
+2. Every fact that can change (price, free tier, version, licence) has an official source with an access time and a short marker. A summarising fetch is marked `excerpt-only`.
+3. `pieces` lists each part that can be hosted differently, with every mode it supports.
+4. `relations` are facts about fit (connects to, replaces, overlaps), using entry ids.
+5. Custom builds use `kind: custom-build` and a `custom_level`; third-party projects use `project_status`.
+6. No personal material. Write "the owner" or "a user", never a name.
+7. Entries are added, never silently removed. A wrong fact is corrected with a new `checked` date and a source.
+8. Optional `pieces[].holds_data` is a boolean sourced for that exact piece. `true` makes the guide plan backup and restore for its user data; it does not claim a working backup or restore. Omitted means unknown, not false. Do not set `false` without evidence.
+9. Optional `requires` is a list of hard prerequisite entry or layer IDs for guide ordering. Do not infer it from overlap, compatibility, or a merely optional integration. Omitted means unknown; an explicitly empty list means no known hard prerequisites. Keep IDs unique and do not create cycles. The fields are additive; existing format 0.1 entries remain valid. `checks/esc_check.py` validates field types and ID syntax, and stops on a `requires` target that is neither an entry nor a layer, a target listed twice, an entry that requires itself, and a cycle.
+
+10. Entry format 0.2 adds optional `plan_required`, `quota`, `data_use`, `retired` and `stale_after`. All five require explicit `format_version: "0.2"` when present. Existing 0.1 entries (including legacy omitted version) remain valid; no mandatory migration. The facts describe the surveyed route, not a user's entitlement or authorization. Free does not mean every piece, plan or workload is free; identify the route in the quota scope or notes.
+    - One quota object or a nonempty list of objects records distinct published meters. Each has nonempty `unit` and `scope`; optional finite nonnegative numeric `amount`, `reset` and `at_limit`. Omission means unknown; zero is literal zero. Do not repeat the same scope, unit and reset. Distinguish account, project, model, piece, tier, reset, one-time credit, concurrent limit and storage. A published allowance is not remaining balance or a hard spending cap. At-limit behavior is sourced text, not an enforcement policy.
+    - `data_use` is scoped sourced text about training, retention or review; never infer permission to send data. Preserve original sources, access times, markers and full/excerpt labels when restructuring facts.
+    - `retired` is the confirmed effective whole-entry retirement date (YYYY-MM-DD), not exclusion from a lens or retirement of one login route. Keep the record for history; the stack checker stops on a chosen or explicit undecided selection or instance of a retired entry. Skipped references, lens grades and relations may retain history. The checker does not itself control a viewer, gateway or service.
+    - `stale_after` is a positive whole-day (`PnD`) or whole-hour (`PTnH`) ISO 8601 duration for fact recheck, not an automatic edit or a live freshness check. Suggested recheck intervals are 30 days for price/quota and seven days for model availability/retirement; use the shortest applicable window. Missing facets mean unknown, not false or free.
+
+## Rules for assets
+
+1. Every asset has a verification block. `untested` = no listed test has been run in a user's own setup (source-repo CI results may be listed but do not change the status); `partly-tested` = at least one user-side test passed and none failed; `tested` = at least one test was run in a user's setup and every test run in a user's setup passed, with who (a role) and when (listed source-repo CI rows are ignored for this); `failed` = any test failed.
+2. The quality verdict (keep, rework, drop) names the official practice sources it rests on, with access times.
+3. Guards, scanners and hardening assets never have an enable gate of `none`.
+4. The asset names its source repo, path, commit and licence (`license.spdx` holds an SPDX id, where entries use `license.name`). Code is not copied into ESC until it is scrubbed and its licence allows it.
+
+## Lenses
+
+A lens is a switchable view. It states its assumptions in plain words. Each grade and each context label names the assumption ids it rests on, so a reader can see why and disagree. No lens is the default.
+
+A context label (`best-practice-in-context`) says "in this situation, this is the usual good choice, because…". `common-choice-in-context` says many users pick it there. `avoid-in-context` names a situation where an option usually fits poorly. No label ever hides an option. A label's reasons stay within the lens's own assumptions.
+
+## Sources and times
+
+Access times are written `YYYY-MM-DD HH:MM Pacific`, meaning fixed UTC-7 (the project's clock convention). When several pages were read in one batch, the batch end time is used. Locators such as RR-n, DC-n or "Hub pointer" refer to the maintainer's private research registry; public readers cannot open them.
+
+## Stack spec
+
+A user's choices become `stack-spec.json` plus a generated `stack-spec.md`. Checks (connects, overlaps, licence, cost known, trial expiry, backup, approvals, credentials, restore drill planned) and gaps (unfilled layers, missing glue, custom work) are worked out from entry facts. The spec records choices only; it never says anything was installed or tested.
+
+Format 0.2 (accepted with 0.1; every 0.1 file stays valid). All new fields are optional; using any of them needs `format_version: "0.2"`.
+
+| Field | Meaning |
+|---|---|
+| `choices[].excluded_pieces` | Pieces left out on purpose, with an optional reason. |
+| `choices[].pending_pieces` | Pieces still open: `need: decision` (use it or not) or `need: mode` (used, but where it runs is not picked). |
+| `instances` and `choices[].piece_modes[].instance` | One running copy or account of one piece in one mode. Layers that share a copy name the same instance id. Optional `environment`, `count`, `note`. |
+| `environments` | Where self-run pieces run, in order, with role `rehearse` or `live` (for example own computer, then a VPS). An instance's environment has the same mode as the instance. |
+| `choices[].build_after` | Layer ids this choice is built after. |
+| `choices[].approval_tier` | `A`, `B` or `C`, for this decision and its build step. |
+| `choices[].assets` | Assets from `assets/` this choice brings, with `enable: now, later or no`. |
+| `choices[].when` | `core`, `optional` or `later` for this choice's build step. |
+| `agent_level_default` | Agent control level (1 to 4) a guide starts at. |
+
+Rules:
+
+1. In a 0.2 file every piece of a chosen entry is in exactly one place: used (`piece_modes`, one row per mode), excluded or pending. In a 0.1 file a piece left out means "not stated". Every instance is used by at least one `piece_modes` row.
+2. Several chosen rows for one layer form a set: all of them are built (for example uptime checks plus notifications under monitoring). An open choice between options is one undecided row. Two chosen rows never name the same entry for the same layer.
+3. A chosen row needs an entry. Pieces and modes must be ones the entry lists. Gap `between` ids are entry or layer ids.
+4. How a piece is delivered (image, package, hosted service) is an entry fact and is not in the spec.
+
+## Unavailable evidence and assets
+
+A catalog record with no distributable evidence sources uses an empty sources array and grade unchecked. It is not a verified product fact. A metadata-only asset with no distributable implementation uses null repo, path and commit, together with copied_into_esc false. A null is not a fabricated revision or installation permission. Existing exact source records remain valid. Historical entries excluded from new selections carry the retirement marker for this distribution; this does not assert that an external product has ceased operation.
+
+## Versioning
+
+Each file carries `format_version` (legacy entry format 0.1 also accepts omission). A change that breaks old files bumps the minor version and adds a line to `CHANGELOG.md`. An additive change may also bump it when the version changes what a missing value means (stack spec 0.2: a missing piece means "not stated" in 0.1 and is an error in 0.2); the checker then accepts both versions.

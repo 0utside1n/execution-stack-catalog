@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "nautilus",
+  "name": "NautilusTrader",
+  "kind": "product",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Rust-core, Python-driven engine. Same strategy code runs in backtest, sandbox and live. Pre-trade risk engine, Parquet catalog, HTML tearsheets.",
+  "pieces": [
+    {
+      "piece": "NautilusTrader",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: official images on ghcr.io"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "LGPL-3.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 30894 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/nautechsystems/nautilus_trader"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/nautechsystems/nautilus_trader",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Strongest deterministic engine and plug-in model. Trade-off: No UI. v2 still a release candidate. Version: 1.231.0 stable (Aug 2026); v2 RC in progress Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "financetoolkit",
+  "name": "FinanceToolkit",
+  "kind": "library",
+  "layers": [
+    "trading-analytics"
+  ],
+  "does": "Fundamental analysis calculations.",
+  "pieces": [
+    {
+      "piece": "FinanceToolkit",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 5466 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/JerBouma/FinanceToolkit"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/JerBouma/FinanceToolkit",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Fundamental filters and factors. Trade-off: Full data needs a paid Financial Modeling Prep key. Version: 2.3.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

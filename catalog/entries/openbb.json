@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "openbb",
+  "name": "OpenBB",
+  "kind": "library",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "One Python API over many data providers (equities, options, macro, fundamentals, news). Also an MCP server for agents.",
+  "pieces": [
+    {
+      "piece": "OpenBB",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip (no official image)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 74749 stars, last push 2026-10-24 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/OpenBB-finance/OpenBB"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/OpenBB-finance/OpenBB",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Best open data hub. Trade-off: Coverage depends on your provider API keys. Version: 5.0.0 (Sep 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

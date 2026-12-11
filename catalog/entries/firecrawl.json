@@ -1,0 +1,81 @@
+{
+  "format_version": "0.1",
+  "id": "firecrawl",
+  "name": "Firecrawl",
+  "kind": "service",
+  "layers": [
+    "web-search"
+  ],
+  "does": "Hosted web scraping and search API that returns pages as markdown or structured data; also search, crawl, map and an agent mode. SDKs and MCP server available.",
+  "pieces": [
+    {
+      "piece": "Hosted API",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "1,000 credits a month, no card, 2 concurrent requests."
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Firecrawl service terms; JavaScript SDK MIT",
+    "class": "service-terms",
+    "notes": "Licence of the self-hostable core not read."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "1,000 credits per month, no credit card; about 1,000 pages scraped or 500 searches.",
+    "limits": "Free credits reset monthly and do not roll over (billing docs). Paid plan prices not recorded here."
+  },
+  "links": {
+    "official": "https://www.firecrawl.dev/",
+    "pricing": "https://www.firecrawl.dev/pricing",
+    "docs": "https://docs.firecrawl.dev/billing"
+  },
+  "relations": {
+    "overlaps": [
+      "tavily",
+      "exa"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "JavaScript SDK 4.58.0; npm metadata modified 2026-12-02."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.firecrawl.dev/pricing.md",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "official-pricing",
+        "marker": "Credits: 1,000 per month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.firecrawl.dev/billing.md",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "official-docs",
+        "marker": "Unused free credits do not roll over.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/@mendable/firecrawl-js",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "4.58.0",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Firecrawl's service; retention not read.",
+    "self_hostable": null
+  },
+  "notes": "Named in the Hub's web reading playbook as a fetch route.",
+  "checked": "2026-12-06"
+}

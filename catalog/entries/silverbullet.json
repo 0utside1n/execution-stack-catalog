@@ -1,0 +1,79 @@
+{
+  "format_version": "0.1",
+  "id": "silverbullet",
+  "name": "SilverBullet",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Self-hosted Markdown knowledge workspace with browser/PWA offline use, shared spaces, accounts, comments, read-only publishing and desktop sync.",
+  "pieces": [
+    {
+      "piece": "SilverBullet server and data folder",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://silverbullet.md/server"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release API lists 2026-11-24."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://silverbullet.md/server",
+        "accessed": "2026-11-23 13:27 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://silverbullet.md/server",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "One container",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/silverbulletmd/silverbullet/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"3.0.0\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Operator supplies server, storage and backups. Hosted-plan terms are UNVERIFIED.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proposed check: configured data folder cannot recover the server's notes.",
+    "Proposed check: read-only publishing permits unintended writes."
+  ],
+  "privacy": {
+    "data_location": "Server data folder under operator control; optional browser offline copies, desktop sync and publishing.",
+    "self_hostable": true,
+    "notes": "Docs describe content staying in the environment unless shared. Auth, backup, restore and external connections not tested."
+  },
+  "version": {
+    "latest": "3.0.0",
+    "released": "2026-11-24",
+    "source": "https://api.github.com/repos/silverbulletmd/silverbullet/releases/latest"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "format_version": "0.1",
+  "id": "qwen3-embedding-0-6b",
+  "name": "Qwen3-Embedding-0.6B",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "model-access"
+  ],
+  "does": "Open-weight 0.6B text embedding model from the Qwen3 Embedding family: up to 1,024 dimensions (smaller sizes selectable), 32K-token context, task instruction on the query side. Also hosted on Workers AI.",
+  "pieces": [
+    {
+      "piece": "Open model weights",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs in Colab or on a PC with Sentence Transformers or Transformers; Qdrant publishes an ONNX export for FastEmbed (int8 file about 1.12 GB)."
+        },
+        {
+          "mode": "vps",
+          "notes": "CPU inference through the ONNX export is possible; speed on a given VPS not measured."
+        }
+      ]
+    },
+    {
+      "piece": "Workers AI hosted endpoint (@cf/qwen/qwen3-embedding-0.6b)",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Shared Workers AI daily allowance; account eligibility untested."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Usage above the allowance on Workers Paid."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Licence of the open weights. The Workers AI endpoint is used under Cloudflare's service terms."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Open weights: no licence fee. Workers AI: shared daily allowance (see workers-ai-bge-m3 for the platform allowance).",
+    "paid_from": "Workers AI model page lists $0.012 per M input tokens.",
+    "limits": "Workers AI lists 1,024 dimensions and 4,096 input tokens for this model; the open model card states a 32K context. Whether the hosted endpoint accepts a smaller output size or a query instruction is not verified.",
+    "self_host_cost_note": "You pay for the machine or Colab session that runs it."
+  },
+  "links": {
+    "official": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+    "repo": "https://github.com/QwenLM/Qwen3-Embedding",
+    "docs": "https://developers.cloudflare.com/workers-ai/models/qwen3-embedding-0.6b/"
+  },
+  "relations": {
+    "connects_to": [
+      "qdrant",
+      "fastembed",
+      "cloudflare-workers",
+      "sentence-transformers",
+      "qwen3-reranker-0-6b"
+    ],
+    "overlaps": [
+      "workers-ai-bge-m3",
+      "bge-m3",
+      "embeddinggemma-300m",
+      "nemotron-3-embed-1b",
+      "jina-embeddings-v5-text-small",
+      "gemini-embedding"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Pick one query instruction per retrieval task and use it consistently; store model id, version and dimensions with every vector."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release dates of the weights not checked."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Context Length: 32k",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qwenlm.github.io/blog/qwen3-embedding",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "under the Apache 2.0 license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2506.05176",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Qwen3-Embedding-0.6B | 0.6B | 61.82",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/post/2026-04-09-new-workers-ai-models/",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-docs",
+        "marker": "Qwen3-Embedding-0.6B supports up to 4,096 input tokens",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/models/qwen3-embedding-0.6b/",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-pricing",
+        "marker": "$0.012 per M input tokens",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/Qdrant/Qwen3-Embedding-0.6B-onnx",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-repo",
+        "marker": "converted by Qdrant for inference with FastEmbed",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Wherever the weights run; Cloudflare's network when the Workers AI endpoint is used.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "The Workers AI endpoint and the open weights give clearly different vectors for the same text (not tested).",
+    "The hosted endpoint's token limit or price changes from the figures above."
+  ],
+  "notes": "Vendor-run benchmark: MTEB English v2 retrieval subset 61.82 (Qwen paper). Qdrant's ONNX card says omitting the query instruction costs roughly 1% to 5% of retrieval quality. Matching 4B and 8B embedding models (2,560 and 4,096 dimensions) and 0.6B/4B/8B rerankers exist under the same licence; vectors from different sizes are not interchangeable.",
+  "checked": "2026-12-06"
+}

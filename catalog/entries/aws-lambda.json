@@ -1,0 +1,169 @@
+{
+  "format_version": "0.1",
+  "id": "aws-lambda",
+  "name": "AWS Lambda",
+  "kind": "service",
+  "layers": [
+    "serverless"
+  ],
+  "does": "AWS-managed serverless compute: Event Functions, HTTP Web Functions and individually managed MicroVM sessions. Pricing/lifecycle differ by primitive.",
+  "pieces": [
+    {
+      "piece": "Event Functions",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        },
+        {
+          "mode": "free-serverless",
+          "notes": "Eligible Event Functions monthly allowance; not guaranteed zero bill or eligibility."
+        }
+      ]
+    },
+    {
+      "piece": "Web Functions",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "HTTP servers; maximum 15 minutes per request, default 30s; free eligibility not established here."
+        }
+      ]
+    },
+    {
+      "piece": "MicroVMs",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Per-second running compute and snapshot storage while suspended; session up to 8 hours including suspension. Free eligibility not established."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AWS Service Terms",
+    "class": "service-terms",
+    "notes": "AWS Customer Agreement or other applicable agreement also governs use; opening section read only, Lambda-specific terms not exhausted."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "1 million requests and 400,000 GB-seconds per month for Lambda Event Functions.",
+    "trial": {
+      "amount": "USD100 new customers plus up to USD100 earned",
+      "expires": "Free account ends six months or exhaustion, whichever first; paid-plan credit expiry not verified. Advanced signup requires a valid payment method; card specifically not established.",
+      "card_required": null
+    },
+    "limits": "Event Function default 3s, max30min; Managed Instances eligible async/event source max90min excluding MQ and DocumentDB. Provisioned concurrency and other products may charge; local storage not persistent. Web Functions HTTP requests up to 15min (default 30s); MicroVM sessions up to 8h including suspension. MicroVM state preserved on suspend/resume; not indefinite backup. General regional concurrency quota listed 1000 adjustable; new accounts reduced limits."
+  },
+  "links": {
+    "official": "https://aws.amazon.com/lambda/pricing/",
+    "docs": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://aws.amazon.com/lambda/pricing/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-pricing",
+        "marker": "The free tier includes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aws.amazon.com/lambda/pricing/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Lambda Event Functions Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/us_en/awsaccountbilling/latest/aboutv2/free-tier.html",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "AWS Free Tier offers",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#quotas-other-services",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Function configuration, deployment, and execution",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Configure Lambda Event Function timeout",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html#getting-started-step1",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Step 1: Create your account",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aws.amazon.com/service-terms/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Universal Service Terms (Applicable to All Services)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-docs",
+        "marker": "How Lambda compute primitives compare",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/general/latest/gr/lambda-service.html",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "Service endpoints",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/security-dataprotection.html",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "Encryption in transit",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/security-encryption-at-rest.html",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "filter criteria object, Lambda",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-docs",
+        "marker": "Configure Lambda Event Function timeout",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Other AWS services and Lambda variants can incur separate charges.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Current allowance or region rate differs.",
+    "Current timeout documentation or actual account quota differs.",
+    "Selected compute primitive unavailable in region or has different state lifecycle/quota.",
+    "Event Functions TLS requirements or metadata logging guidance differs from receipt."
+  ],
+  "privacy": {
+    "data_location": "AWS-managed regional execution; precise data storage, log and transfer locations not established.",
+    "notes": "Event Functions security docs: HTTPS/TLS 1.2 required (1.3 recommended), filesystem connections encrypted in transit; sensitive metadata may enter billing/diagnostic logs. At-rest scope, Web Functions/MicroVM security, residency and full terms not established. Event/Web execution state not durable."
+  },
+  "provider": {
+    "sign_up": "Advanced signup outside India: verified email, contact/billing info, valid payment method, phone able to receive calls/SMS; identity verification may be requested. Other flows and account eligibility not established.",
+    "regions": "Regional general Lambda API endpoints include ca-central-1 and ca-west-1 (S49); exact availability of each compute primitive not verified; new accounts have lower quotas."
+  }
+}

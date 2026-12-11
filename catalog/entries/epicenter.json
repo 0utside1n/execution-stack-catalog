@@ -1,0 +1,87 @@
+{
+  "format_version": "0.1",
+  "id": "epicenter",
+  "name": "Epicenter",
+  "kind": "product",
+  "layers": [
+    "notes",
+    "skills-mcp"
+  ],
+  "does": "Developer-preview local app platform: Markdown records and app code live in a private Git repository; local server exposes app actions through MCP, and other devices can reach it through a private network.",
+  "pieces": [
+    {
+      "piece": "Local application and MCP service",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0-or-later",
+    "class": "osi-open-source",
+    "notes": "Root license index applies AGPL-3.0-or-later to packages/ and apps/; verify individual package and version."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "README says CLI needs Bun and Git, no AI account required; optional remote and AI integrations may incur costs."
+  },
+  "links": {
+    "official": "https://github.com/EpicenterHQ/epicenter",
+    "repo": "https://github.com/EpicenterHQ/epicenter"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure local data and integrations; hosted variants and exact package versions not checked."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current release and commit history not independently established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/EpicenterHQ/epicenter",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "EpicenterHQ/epicenter",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/EpicenterHQ/epicenter/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "epicenter serve",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/EpicenterHQ/epicenter/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Every package under packages/ and apps/ is licensed under",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/EpicenterHQ/epicenter",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "Nothing syncs and no one signs in",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test.",
+  "falsifiers": [
+    "Proposed check: local MCP listener exposes actions outside intended local/private-network boundary.",
+    "Proposed check: a remote backup excludes records needed to recover."
+  ],
+  "privacy": {
+    "data_location": "Single owner-controlled computer; data/ Markdown, apps/ code, Git-ignored local/ cache; optional origin backup remote.",
+    "self_hostable": true,
+    "notes": "README describes local-only listener and private-network access, not replica sync. External apps have their own data paths; runtime enforcement untested."
+  }
+}

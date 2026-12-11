@@ -1,0 +1,153 @@
+{
+  "format_version": "0.1",
+  "id": "cloudcli",
+  "name": "CloudCLI / claudecodeui",
+  "kind": "product",
+  "layers": [
+    "coding-agent",
+    "agent-workspace"
+  ],
+  "does": "Desktop/mobile and browser interface for coding-agent sessions, with local/server self-hosted UI, optional desktop companion, experimental sandbox mode, and managed cloud environments. Supports Claude Code, Cursor CLI and Codex; exact support varies by edition.",
+  "pieces": [
+    {
+      "piece": "Self-hosted CloudCLI UI",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "npm route needs Node.js 22+; ordinary mode runs on the host."
+        },
+        {
+          "mode": "vps",
+          "notes": "Vendor docs describe remote server setup."
+        }
+      ]
+    },
+    {
+      "piece": "CloudCLI Cloud",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Managed containerized environments persist files and session history."
+        }
+      ]
+    },
+    {
+      "piece": "Desktop companion",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Optional native app for macOS, Windows and Linux."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0-or-later work with AGPL section 7 additional terms; earlier third-party GPL-3.0 contributions retained; hosted terms unknown",
+    "class": "mixed",
+    "notes": "Relicensing notice identifies commit 004135ef0187023e1da29c4a7137a28a42ebf9af (2026-03-28). Siteboon earlier contributions relicensed; other earlier authors remain GPL-3.0, incorporated under GPL section 13. New contributions AGPL-3.0-or-later. Additional attribution, origin-marking, publicity and trademark terms apply. Full licence and hosted terms not read in this pass."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Self-hosted UI platform fee is free/open source; model subscriptions or provider charges separate.",
+    "paid_from": "€7/month (vendor pricing page and repository README)",
+    "trial": {
+      "expires": "2 days; includes 24 hours runtime"
+    },
+    "limits": "Advertised entry environment: 2 CPU cores and 4 GB RAM; card and eligibility requirements unverified.",
+    "self_host_cost_note": "Own hardware or VPS plus separate AI provider costs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recent v1.37.9 release observed November 2026, within six months of check per ESC maturity definition; UI repository release stream; hosted and companion cadence not checked. Not a runtime reliability or adoption claim."
+  },
+  "links": {
+    "official": "https://github.com/siteboon/claudecodeui",
+    "docs": "https://cloudcli.ai/docs",
+    "pricing": "https://cloudcli.ai/#pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/siteboon/claudecodeui/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Self-Hosted (Open source)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/siteboon/claudecodeui/contents/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/siteboon/claudecodeui/blob/main/README.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Self-Hosted (Docker Sandbox)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/siteboon/claudecodeui/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "1.37.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/siteboon/claudecodeui/blob/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "AGPL-3.0-or-later.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloudcli.ai/privacy",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Content in your environments:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloudcli.ai/docs",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Open Source (Self-hosting)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloudcli.ai/pricing",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-pricing",
+        "marker": "From €7/month · 2-day trial",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/main/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "RELICENSING NOTICE",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Local/server UI, optional companion, experimental isolated execution and paid managed containers are distinct. README and hosted page disagree on exact supported agent matrix (OpenCode is advertised for managed environments); do not assume every edition supports it. Ordinary self-hosted UI is not an isolation boundary. Known overlap with Opcode is interface scope, not equivalence.",
+  "falsifiers": [
+    "UNRUN: With a disposable local workspace and supported installed agent, the UI cannot discover or resume its session despite documented prerequisites.",
+    "UNRUN: A managed test environment loses synthetic file/session state across a documented stop/start lifecycle; this would contradict persistence for that lifecycle. Requires separate approval, no signup performed."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Self-hosted UI runs on user infrastructure; hosted edition stores environment files, repositories, credentials and agent conversation history on CloudCLI servers.",
+    "notes": "Cloud policy says prompts/responses pass between hosted environment and configured AI provider. Policy excludes self-hosted open-source UI. Managed data region, retention and backup/restore guarantees are not established. Ordinary self-hosted mode runs on host; experimental sandbox is documented separately, not independently tested."
+  },
+  "version": {
+    "latest": "v1.37.9 (CloudCLI UI repository release; hosted and desktop separate versions not established)",
+    "source": "https://github.com/siteboon/claudecodeui/releases/tag/v1.37.9",
+    "released": "2026-11-16"
+  }
+}

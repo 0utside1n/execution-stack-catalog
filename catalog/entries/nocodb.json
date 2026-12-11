@@ -1,0 +1,209 @@
+{
+  "format_version": "0.1",
+  "id": "nocodb",
+  "name": "NocoDB",
+  "kind": "product",
+  "layers": [
+    "storage-db",
+    "task-graph"
+  ],
+  "does": "Spreadsheet-style table app on top of a database (such as Postgres), with REST API and an MCP server.",
+  "pieces": [
+    {
+      "piece": "NocoDB app",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Image nocodb/nocodb."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Postgres data and metadata (self-hosted or external)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Attachments (local volume or configured object storage)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "NocoDB Cloud service",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "NocoDB Cloud."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Sustainable Use License (SUL)",
+    "class": "fair-code",
+    "notes": "Vendor license explanation read in full; SUL is not OSI-approved. Full legal license text and exact chosen release still require checking."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Community (self-hosted) $0; cloud Free plan up to 3 users, 1,000 records, 1 GB.",
+    "paid_from": "Pricing excerpt: $12 per seat per month on yearly view; currency/jurisdiction not independently established.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "2026.10.2",
+    "released": "2026-11-19",
+    "source": "https://github.com/nocodb/nocodb/releases/latest"
+  },
+  "links": {
+    "official": "https://www.nocodb.com",
+    "repo": "https://github.com/nocodb/nocodb",
+    "docs": "https://nocodb.com/docs",
+    "pricing": "https://www.nocodb.com/pricing"
+  },
+  "relations": {
+    "connects_to": [
+      "postgresql",
+      "n8n",
+      "openclaw"
+    ],
+    "overlaps": [
+      "custom-typed-registry"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Lower token scopes (default read, write and delete); link it to Postgres."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release 2026.10.2 dated 2026-11-19; activity is not deployment or quality proof."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://nocodb.com/docs/self-hosting/license",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-docs",
+        "marker": "source-available under fair-code principles",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/nocodb/nocodb/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "2026.10.0 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.nocodb.com/pricing",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "Community (self-hosted)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nocodb/nocodb/releases/tags/2026.10.0",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "2026.10.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nocodb.com/docs/self-hosting/license",
+        "marker": "Commercial License Required",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://nocodb.com/docs/self-hosting/license",
+        "marker": "Commercial License Required",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:30 Pacific"
+      },
+      {
+        "url": "https://nocodb.com/docs/self-hosting",
+        "marker": "NocoDB Community uses the Fair Code Sustainable Use License",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:40 Pacific"
+      },
+      {
+        "url": "https://nocodb.com/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "NocoDB Cloud",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nocodb.com/docs/self-hosting",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Self-Hosting",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nocodb.com/pricing",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-pricing",
+        "marker": "For Personal Applications",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nocodb.com/docs/self-hosting/license",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/nocodb/nocodb/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "2026.10.2 : Bug Fix Release",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nocodb.com/docs/self-hosting/maintenance/backups",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-docs",
+        "marker": "What to back up",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your server, or NocoDB's cloud.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Licence page names another licence or another change date."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Official license page says SUL replaced AGPL-3.0 on January 9, 2026; free internal use regardless of organization size; customer-facing direct access, redistribution as paid offering or external hosting requires commercial license. Full legal terms not reviewed. Vendor documents self-host internal-use entitlement, commercial licensing conditions for third-party hosted/managed service, and paid features. Backup procedure URL returned CRAWL_NOT_FOUND; specific restoration and exact contract remain unverified.\n\nCorrected NocoDB backup lead: Postgres (projects, tables, rows, users, metadata), local uploaded attachments or the configured S3-compatible bucket, and deployment configuration must be separately captured. Local named volume alone is not off-site backup. Cloud recovery terms and fidelity are not verified; configuration may include sensitive settings and requires protected custody. No restore run."
+}

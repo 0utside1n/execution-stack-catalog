@@ -1,0 +1,81 @@
+{
+  "format_version": "0.1",
+  "id": "opensandbox",
+  "name": "OpenSandbox",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "hosting"
+  ],
+  "does": "Self-hosted sandbox platform with lifecycle API, Docker or Kubernetes backends, SDKs, execution daemon and configurable network/security controls.",
+  "pieces": [
+    {
+      "piece": "Lifecycle control plane and Docker runtime",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Kubernetes runtime and optional external FastSandbox integration",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Requires managed-by-user Kubernetes infrastructure; optional FastSandbox runtime is separate."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root repository license; external runtime and dependency licenses not independently checked."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Apache-2.0 grants no-charge software rights; host/cluster, images, storage, external services and operations have separate costs."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current repository architecture and license read; release version/date and activity history not verified."
+  },
+  "links": {
+    "official": "https://github.com/opensandbox-group/OpenSandbox",
+    "docs": "https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/architecture/index.md",
+    "repo": "https://github.com/opensandbox-group/OpenSandbox"
+  },
+  "evidence": {
+    "grade": "repo-read",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/main/docs/architecture/index.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "OpenSandbox Architecture",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/main/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "User-managed Docker host or Kubernetes workload; control-plane metadata stored in SQLite by default or PostgreSQL. Snapshots may reside in local images or OCI registries depending on backend.",
+    "self_hostable": true,
+    "notes": "Network and authentication controls, storage and snapshot support depend on backend/configuration. External model/registry data flows, defaults and retention not fully checked; no proof of isolation or owner approval."
+  },
+  "falsifiers": [
+    "UNRUN: A disposable Docker sandbox cannot restore a file through the documented supported snapshot/restore path.",
+    "UNRUN: A configured supported network policy fails to deny a harmless test endpoint."
+  ],
+  "notes": "Candidate PROPOSED only. Architecture and license fully read; exact latest release, backend-specific requirements, hosted offerings and alias reconciliation remain. No runtime tests.",
+  "checked": "2026-11-24"
+}

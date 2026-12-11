@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "opa",
+  "name": "Open Policy Agent",
+  "kind": "product",
+  "layers": [
+    "trading-rules"
+  ],
+  "does": "Policy-as-code engine (Rego) for allow/deny decisions.",
+  "pieces": [
+    {
+      "piece": "Open Policy Agent",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: official image"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 12406 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/open-policy-agent/opa"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/open-policy-agent/opa",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Mature for permission rules. Trade-off: Rego is not designed for numeric trading logic. Version: 1.21.4 Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

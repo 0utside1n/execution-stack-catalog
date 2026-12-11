@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "apache-jena",
+  "name": "Apache Jena",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "knowledge-rag"
+  ],
+  "does": "Java framework for RDF and linked data: SPARQL engine, SHACL, rule-based inference, TDB2 triple store and the Fuseki SPARQL server.",
+  "pieces": [
+    {
+      "piece": "Jena libraries and Fuseki server",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Needs a Java runtime."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "6.1.0",
+    "released": "2026-05-03",
+    "source": "https://release-catalog.apache.org/jena/6.1.0/index.html"
+  },
+  "links": {
+    "official": "https://jena.apache.org/",
+    "repo": "https://github.com/apache/jena"
+  },
+  "relations": {
+    "overlaps": [
+      "rdflib"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "6.1.0 released 2026-05-03 per the ASF release catalog."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://release-catalog.apache.org/jena/6.1.0/index.html",
+        "accessed": "2026-12-06 03:37 Pacific",
+        "type": "official-release",
+        "marker": "Released 03 May 2026",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Earlier research: JVM, so not native to Cloudflare Workers; a separate service would be needed.",
+  "checked": "2026-12-06"
+}

@@ -1,0 +1,146 @@
+{
+  "format_version": "0.1",
+  "id": "hybrid-provenance-retrieval",
+  "name": "Hybrid retrieval with source provenance",
+  "kind": "pattern",
+  "layers": [
+    "knowledge-rag",
+    "context-delivery"
+  ],
+  "does": "Designed pattern: exact identifier lookup, lexical search and vector retrieval return pointers to retained sources with provenance. Search indexes are derived and rebuildable, not records of authority.",
+  "pieces": [
+    {
+      "piece": "Source archive and session-card record",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Possible local durable storage; not built."
+        },
+        {
+          "mode": "free-service",
+          "notes": "Design proposes Drive cards and private archive; capacity not reverified."
+        }
+      ]
+    },
+    {
+      "piece": "Derived lexical/vector indexes and retrieval logic",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Possible local SQLite/vector retrieval; untested."
+        },
+        {
+          "mode": "vps",
+          "notes": "Possible self-managed retrieval; untested."
+        },
+        {
+          "mode": "free-serverless",
+          "notes": "Design proposes Workers/D1/Vectorize; eligibility/capacity not verified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not applicable to design pattern; implementation licenses not selected",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Costs depend on source storage, search indexes, embeddings and deployment."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Written design only; no implementation or tests established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.sqlite.org/fts5.html",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "SQLite FTS5 Extension",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.w3.org/TR/prov-overview/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "An Overview of the PROV Family of Documents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Some suggestions for retrieval pipeline in RAG",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.w3.org/TR/prov-overview/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "At its core is a conceptual data model (PROV-DM)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/fts5.html",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "FTS5 is an SQLite virtual table module",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Some suggestions for retrieval pipeline in RAG",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/fts5.html",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "External Content Table Pitfalls",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.w3.org/TR/prov-overview/",
+        "accessed": "2026-11-24 09:58 Pacific",
+        "type": "official-docs",
+        "marker": "W3C Working Group Note 30 April 2013",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3/raw/main/README.md",
+        "accessed": "2026-11-24 09:58 Pacific",
+        "type": "official-docs",
+        "marker": "Some suggestions for retrieval pipeline in RAG",
+        "read": "full"
+      },
+      {
+        "url": "https://www.w3.org/TR/prov-dm/",
+        "accessed": "2026-12-10 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Derivation Component Overview (Informative)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Implement source identity, chunk provenance, index rebuild, access filtering and tested recovery; never infer authority from search results. Remaining work includes binding each derived candidate and confirmation record to relevant source identifiers, revisions and locators; maintaining derivation provenance, typed link, status and confirming record separately; and rechecking source binding and scope before reliance. Changed relevant evidence requires reassessment rather than silent confirmation inheritance; stale, missing or conflicting evidence remains unresolved. Similarity proposes links, separate confirmation establishes confirmed derived dependencies under applicable rules, and neither retrieval nor confirmation grants effect permission."
+  },
+  "privacy": {
+    "notes": "Design requires scope checks on every hit at query and response time, private archive and separate project scopes. Data processing varies by phase and selected provider; effective ACL, egress and deletion untested. Owner approval required before treating index removal as allowed."
+  },
+  "notes": "The design defines structured session cards and retained sources as stored knowledge; indexes are derived, rebuildable search aids, never registry authority. It proposes exact-ID/word search, a later D1 catalog/full-text index and vector retrieval, query/response permission checks, a private source archive and export copies. No running implementation established. W3C PROV Overview and BGE-M3 card support component concepts, not design conformance or hosted model features.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proposed check: an exact-ID query returns the wrong source or a chunk cannot be resolved to the retained source/version.",
+    "Proposed check: derived-index rebuild loses required provenance or changes source identity.",
+    "Proposed check: query or response returns content outside requester permissions.",
+    "Proposed check: ranked results are treated as authoritative records rather than source pointers."
+  ]
+}

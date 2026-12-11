@@ -1,0 +1,102 @@
+{
+  "format_version": "0.1",
+  "id": "doorstop",
+  "name": "Doorstop",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "context-delivery"
+  ],
+  "does": "Requirements management and traceability CLI: YAML items form documents and a parent-child document tree; validates links and publishes documents in multiple formats.",
+  "pieces": [
+    {
+      "piece": "Python CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GNU Lesser General Public License v3",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "LGPLv3 project source and Python package; separately hosted version control or infrastructure costs are not checked."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest stable release published 2026-07-10 (within six months)."
+  },
+  "links": {
+    "official": "https://github.com/doorstop-dev/doorstop/blob/develop/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/doorstop-dev/doorstop/blob/develop/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "marker": "Overview",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/doorstop-dev/doorstop/blob/develop/LICENSE.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "marker": "GNU LESSER GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://api.github.com/repos/doorstop-dev/doorstop/branches/develop",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "marker": "b91a93147247",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/doorstop-dev/doorstop/develop/README.md",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "A version control system for requirements storage",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/doorstop-dev/doorstop/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v3.2\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/doorstop-dev/doorstop/develop/LICENSE.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "GNU Lesser General Public License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Traceability validation is not an enforced execution or approval gate.",
+  "falsifiers": [
+    "Proposed check: a broken parent/child traceability link passes the documented integrity check.",
+    "Proposed check: YAML items cannot be maintained and published from a local version-controlled directory."
+  ],
+  "privacy": {
+    "data_location": "YAML requirements in a version-controlled working directory; published reports written to a chosen destination.",
+    "self_hostable": true,
+    "notes": "Remote version control, publishing access, and telemetry behavior not checked."
+  },
+  "version": {
+    "latest": "v3.2",
+    "released": "2026-07-10",
+    "source": "https://api.github.com/repos/doorstop-dev/doorstop/releases/latest"
+  }
+}

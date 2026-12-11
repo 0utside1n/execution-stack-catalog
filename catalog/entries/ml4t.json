@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "ml4t",
+  "name": "ML4T Backtest",
+  "kind": "library",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Event-driven backtester with point-in-time design and presets that reproduce VectorBT, Backtrader, Zipline and LEAN results.",
+  "pieces": [
+    {
+      "piece": "ML4T Backtest",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 37 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/ml4t/backtest"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/ml4t/backtest",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Built for cross-checking results between engines. Trade-off: Young project. Version: 0.2.0 (Oct 2026) Broker: none Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

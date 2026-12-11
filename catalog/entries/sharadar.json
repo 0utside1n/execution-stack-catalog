@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "sharadar",
+  "name": "Sharadar",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "US daily prices and point-in-time fundamentals including delisted companies.",
+  "pieces": [
+    {
+      "piece": "Sharadar",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Commercial",
+    "class": "proprietary-paid",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active. Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://www.quantrocket.com/pricing/data/sharadar"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://www.quantrocket.com/pricing/data/sharadar",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Point-in-time US research Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

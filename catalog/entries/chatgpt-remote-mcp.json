@@ -1,0 +1,149 @@
+{
+  "format_version": "0.1",
+  "id": "chatgpt-remote-mcp",
+  "name": "ChatGPT remote MCP connections",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Hosted ChatGPT custom remote MCP connects by public HTTPS or Secure MCP Tunnel. Current full custom MCP help lists Business/Enterprise/Edu web; historical Pro read/fetch eligibility is unconfirmed.",
+  "pieces": [
+    {
+      "piece": "ChatGPT connector feature",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    },
+    {
+      "piece": "Optional Secure MCP Tunnel client",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Optional client inside the network that reaches private MCP server; outbound HTTPS; public plugin submission excluded."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "subscription"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "links": {
+    "official": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+    "docs": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Availability and requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Availability and requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "accessed": "2026-11-24 09:28 Pacific",
+        "type": "official-docs",
+        "marker": "Do MCP server changes auto-update in my workspace?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-docs",
+        "marker": "What is an MCP tunnel?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "accessed": "2026-11-24 10:45 Pacific",
+        "type": "official-docs",
+        "marker": "Enterprise/Edu admin and owner controls",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Availability and requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Plugin and app controls remain separate",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "Do MCP server changes auto-update in my workspace?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Permissions and access",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Hosting a plugin with ChatGPT Sites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Review plugin permissions",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Separate remote MCP server is an external dependency, not a second vendor-app piece. Its actual deployment and costs depend on the server; no universal hosting assertion.\nExcerpt-only: Business/Enterprise/Edu full custom MCP web; Pro read/fetch was stated in earlier help; current eligibility unconfirmed. Shared reviewed snapshot when dynamic tools are off; per-connection discovery when enabled; Enterprise/Edu RBAC, Business admin controls. No direct localhost; Secure MCP Tunnel private endpoint option. Deep research read/fetch only. Confirmation depends on permission/context, not every write necessarily prompts.\nTunnel docs distinguish permission to create/use a tunnel from permission to add custom MCP in ChatGPT; local tunnel client can reach private stdio or HTTP servers and forwards results to hosted service. Tunnel availability does not establish Plus entitlement. Tool discovery/snapshot configuration and contextual approval prompts are documented, not enforcement tests.\nFor private tunnel, the hosted ChatGPT feature must remain selected and the tunnel client must reach the private server; association and Platform/workspace authorization are separate. For direct HTTPS the optional tunnel may be excluded. Do not select tunnel alone. On eligible workspaces, verify publish/refresh authority, OAuth renewal and action control; agent-level permissions differ from conversation controls. VPS mapping held pending confirmation.\n\n2026-12-10: Plugins supports direct connection creation without prior Developer Mode; workspace risk acknowledgment and create/publish permissions still apply. Plugin installation and provider authorization differ. Tunnel defaults: 600 requests/min per tunnel and calling app (or user fallback), 10 MiB complete envelope, 120s absolute deadline including queue; limits not remaining capacity. Sites-hosted MCP is a separate hosting route: Site owner publishes; plugin creation, install, Site access and external provider authorization remain separate. Personal/Pro direct invitation/link sharing is restricted. Neither Sites availability nor tunnel permission proves Plus external custom MCP entitlement.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure eligible hosted connector, permissions and remote HTTPS endpoint; private route additionally needs tunnel association, client and local reachability. Verify tool refresh/approval and OAuth lifecycle."
+  },
+  "falsifiers": [
+    "Pro supports full custom writes or eligible plans change.",
+    "Approved tool schemas auto-update without admin refresh.",
+    "Direct local endpoint becomes supported or all writes unconditionally prompt."
+  ],
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Hosted ChatGPT sends requests through public HTTPS or an OpenAI-hosted tunnel endpoint. Optional local tunnel client polls outbound and forwards to private MCP server; results returned to OpenAI through same path.",
+    "notes": "No inbound public listener required for private tunnel route. Public plugin submission/distribution excluded. Platform organization tunnel permissions separate from ChatGPT workspace permissions. Private server is not proof of local-only payload handling; retention/training and actual user plan unverified. On eligible Business/Enterprise/Edu workspaces, admin/owner publishing and plan-specific controls apply; Enterprise/Edu can review action changes; settings govern automatic enablement on refresh. Confirmation depends on action context and permissions; Workspace Agents have separate controls. OAuth refresh availability can affect continued connectivity. These are documented controls, not proof of universal per-write confirmation."
+  }
+}

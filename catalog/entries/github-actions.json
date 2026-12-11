@@ -1,0 +1,108 @@
+{
+  "format_version": "0.2",
+  "id": "github-actions",
+  "name": "GitHub Actions",
+  "kind": "service",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Versioned YAML workflows run jobs on GitHub-hosted or self-hosted runners after repository events, external dispatch, schedules or manual invocation.",
+  "pieces": [
+    {
+      "piece": "GitHub-hosted runner",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Standard public-repository use free; private/internal included compute or metered charges."
+        }
+      ]
+    },
+    {
+      "piece": "Self-hosted runner",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "User-managed placement inferred."
+        },
+        {
+          "mode": "vps",
+          "notes": "User-managed placement inferred."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "GitHub Free: USD 12/month shared eligible compute allowance, 500 MB shared artifact/Packages storage, 10 GB cache/repository. Standard hosted public and self-hosted runners have no Actions charge.",
+    "limits": "Monthly compute allowance USD: Pro 18, Free organization 12, Team 18, Enterprise Cloud 300; storage respectively 1 GB, 500 MB, 2 GB, 50 GB. Metered usage not fixed minutes. Valid payment method required for overage and larger runners; otherwise usage blocked when included allowance exhausted."
+  },
+  "links": {
+    "official": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "pricing": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "included"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "accessed": "2026-11-26 13:00 Pacific",
+        "type": "official-docs",
+        "marker": "expressed as a monetary amount",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Included compute usage and storage",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Workflow triggers",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "About the GITHUB_TOKEN",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Set minimum job permissions; verify cron timing, retention, runner isolation and approvals independently.",
+  "checked": "2026-11-24",
+  "plan_required": "free",
+  "quota": {
+    "unit": "USD compute",
+    "scope": "GitHub Free personal; shared eligible Actions/cloud sandbox compute",
+    "amount": 12,
+    "reset": "monthly",
+    "at_limit": "Blocked without payment method; otherwise billed unless an effective stop budget applies."
+  },
+  "stale_after": "P30D",
+  "falsifiers": [
+    "Deferred: token grants out-of-repository access or unexpected event starts privileged workflow."
+  ],
+  "privacy": {
+    "data_location": "GitHub-hosted runner or configured self-hosted runner; artifact/cache storage",
+    "notes": "GITHUB_TOKEN per-job, repository-scoped installation token. Hosted job max 6h, self-hosted job max 5d but token refresh max 24h. Token-generated events generally suppress subsequent runs, with dispatch and documented PR exceptions."
+  }
+}

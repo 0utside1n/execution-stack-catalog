@@ -1,0 +1,91 @@
+{
+  "id": "faster-whisper",
+  "name": "faster-whisper",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Python speech transcription implementation using CTranslate2 and Whisper models; CPU and GPU quantization documented.",
+  "pieces": [
+    {
+      "piece": "Local transcription engine and selected model",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python >=3.9; CPU or compatible NVIDIA GPU; download required model weights."
+        },
+        {
+          "mode": "vps",
+          "notes": "Inferred self-managed suitable compute placement, not a turnkey service."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Runtime code only; check separately selected model weights and dependencies."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No runtime licence fee under MIT; compute, model download, storage and hosting costs separate."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Branch version 1.2.1 and beta classifier, no dated latest-release receipt."
+  },
+  "links": {
+    "official": "https://github.com/SYSTRAN/faster-whisper",
+    "repo": "https://github.com/SYSTRAN/faster-whisper",
+    "docs": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/README.md"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local inference on chosen host; model downloads and integrations may contact external systems",
+    "notes": "Inference from runtime design; network, logging and actual audio retention untested."
+  },
+  "relations": {
+    "overlaps": [
+      "whisper-cpp"
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: Transcribe non-sensitive audio on suitable host with preloaded model and blocked external network; measure memory/latency independently.",
+    "UNRUN: Verify model and dependency rights for selected deployment."
+  ],
+  "notes": "README is excerpt-only; Python metadata and MIT licence read in full. Branch version 1.2.1 is not latest-release proof. Do not generalize benchmark results to owner's hardware. Evidence grade denotes strongest source only; some facts rely on excerpt-only receipts. Check the field-specific evidence before accepting the proposal.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/README.md",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "Faster Whisper transcription with CTranslate2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/LICENSE",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/setup.py",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "Faster Whisper transcription with CTranslate2",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/faster_whisper/version.py",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Version information.",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24"
+}

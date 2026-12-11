@@ -1,0 +1,112 @@
+{
+  "format_version": "0.1",
+  "id": "brave-search-api",
+  "name": "Brave Search API",
+  "kind": "service",
+  "layers": [
+    "web-search",
+    "skills-mcp"
+  ],
+  "does": "Hosted search API returns web and machine-oriented results; optional MCP wrapper exposes search to agents.",
+  "pieces": [
+    {
+      "piece": "Hosted Search API",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Monthly free credits; account plans require payment details."
+        }
+      ]
+    },
+    {
+      "piece": "MCP wrapper",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (MCP wrapper); hosted service terms separate",
+    "class": "mixed",
+    "notes": "Wrapper licence verified, full hosted terms not read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "$5 in monthly credits; payment information required for account plans.",
+    "paid_from": "$5/1,000 Search requests (currency code not stated on pricing doc).",
+    "limits": "Search 50 requests/second; Answers separate pricing."
+  },
+  "links": {
+    "official": "https://api-dashboard.search.brave.com/documentation/pricing",
+    "docs": "https://api-dashboard.search.brave.com/documentation/services/web-search",
+    "repo": "https://github.com/brave/brave-search-mcp-server",
+    "pricing": "https://api-dashboard.search.brave.com/documentation/pricing"
+  },
+  "version": {
+    "latest": "2.2.0 (MCP npm package; not hosted API release)",
+    "source": "https://registry.npmjs.org/@brave/brave-search-mcp-server/latest"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Published current npm package; maintenance trend not checked."
+  },
+  "privacy": {
+    "data_location": "US-based hosted API; queries forwarded to Brave.",
+    "notes": "Privacy notice: maximum 90 days for account query logs, Enterprise zero retention option subject to legal obligations; payment/account data has separate retention. No verified deployment or contract."
+  },
+  "falsifiers": [
+    "Pricing or query log policy changes.",
+    "Published wrapper licence or version changes."
+  ],
+  "checked": "2026-11-24",
+  "notes": "PROPOSED record pending alias/cross-pack check. Hosted terms and API details incomplete; no signup/payment.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/brave/brave-search-mcp-server/main/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/brave/brave-search-mcp-server/main/package.json",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"2.2.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@brave/brave-search-mcp-server/latest",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"2.2.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://api-dashboard.search.brave.com/documentation/pricing",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-pricing",
+        "marker": "Includes free $5 in credits every month.",
+        "read": "full"
+      },
+      {
+        "url": "https://api-dashboard.search.brave.com/documentation/resources/privacy-notice",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Search Query Logs: 90 days.",
+        "read": "full"
+      },
+      {
+        "url": "https://api-dashboard.search.brave.com/documentation/services/web-search",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "Web Search",
+        "read": "excerpt-only"
+      }
+    ]
+  }
+}

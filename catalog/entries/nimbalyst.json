@@ -1,0 +1,129 @@
+{
+  "format_version": "0.1",
+  "id": "nimbalyst",
+  "name": "Nimbalyst (ex-Crystal)",
+  "kind": "product",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Local-first visual workspace for parallel coding-agent sessions, project editors, searchable session history and task tracking. Optional team collaboration and mobile session/file management.",
+  "pieces": [
+    {
+      "piece": "Nimbalyst desktop app",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local workspace and session state; account optional."
+        }
+      ]
+    },
+    {
+      "piece": "Optional team collaboration and device sync",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Cloudflare-backed team sync; Teams beta free at access time; published paid plan."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "MIT confirmed in repository root license. Vendor product page states desktop and iOS MIT (lead; separate component source not read). Hosted collaboration and model/provider terms separate; Android license unknown."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Individual $0, no feature limits/trial and no account or card for local use. Bring own AI subscription, API key or local model.",
+    "paid_from": "Teams $20/user/month or $200/user/year; free during beta at access.",
+    "limits": "Teams account and team creation required; external model/provider fees separate."
+  },
+  "links": {
+    "official": "https://nimbalyst.com/product/",
+    "repo": "https://github.com/Nimbalyst/nimbalyst",
+    "docs": "https://nimbalyst.com/docs/open-safe-private-secure/privacy/",
+    "pricing": "https://nimbalyst.com/pricing/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest release endpoint reports v0.83.0 published 2026-11-10 UTC, within six months."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Nimbalyst/nimbalyst",
+        "accessed": "2026-11-23 13:27 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nimbalyst.com/pricing/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "No account and no credit card required",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nimbalyst.com/docs/open-safe-private-secure/privacy/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Personal device sync",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Nimbalyst/nimbalyst/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "Nimbalyst v0.83.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nimbalyst.com/docs/open-safe-private-secure/permissions-and-safety/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Agent-verified is the default.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Nimbalyst/nimbalyst/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://nimbalyst.com/privacy-policy/",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "You are solely responsible for backing up this locally stored data.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/nimbalyst/nimbalyst/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.83.0\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Vendor docs describe workspace trust and four permission modes; default Agent-verified uses native provider automatic review, not universal owner approval. Worktree separation does not establish OS sandboxing. Product page describes diff review after writes to disk, before commit (lead, untested); do not mistake this for pre-write approval. License/provider costs scoped separately.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: with synthetic local project and online features off, check data remains local except selected model calls and disclosed telemetry; unexpected transmission falsifies local-first claim.",
+    "UNRUN: verify project trust and Ask every time mode with harmless file edit under separately approved test; unprompted write in that mode contradicts documented behavior if no saved approvals apply.",
+    "UNRUN: check whether synthetic tracked edit reaches disk before review; distinguishes diff review from pre-write approval."
+  ],
+  "privacy": {
+    "data_location": "Local files, app state and sessions by default; optional Teams sync via Cloudflare and separate end-to-end encrypted personal device sync. AI providers receive selected prompts and context.",
+    "notes": "Docs say Team data encrypted in transit and at rest, team-scoped access; provider keys encrypted at rest and settings permissions private as of v0.77.2. Analytics on by default with opt-out; local backup is user's responsibility. Sharing opt-in. Hosted retention/mobile/Teams policy not fully read."
+  },
+  "version": {
+    "latest": "v0.83.0 (GitHub latest published non-prerelease)",
+    "released": "2026-11-10 (UTC)",
+    "source": "https://api.github.com/repos/nimbalyst/nimbalyst/releases/latest"
+  }
+}

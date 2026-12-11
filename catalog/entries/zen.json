@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "zen",
+  "name": "GoRules ZEN",
+  "kind": "product",
+  "layers": [
+    "trading-rules"
+  ],
+  "does": "Rust rules engine with Python bindings. Decision tables and graphs stored as JSON files.",
+  "pieces": [
+    {
+      "piece": "GoRules ZEN",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip, or gorules/agent server image"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 2092 stars, last push 2026-10-21 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/gorules/zen"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/gorules/zen",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Readable rule tables you can edit outside code; very fast. Trade-off: A second rule language to learn. Version: zen-engine 2.1.3 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

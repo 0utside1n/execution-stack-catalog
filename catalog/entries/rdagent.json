@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "rdagent",
+  "name": "RD-Agent + Qlib",
+  "kind": "product",
+  "layers": [
+    "trading-research-agents"
+  ],
+  "does": "LLM agents propose and write factor/model code; Microsoft Qlib scores it deterministically.",
+  "pieces": [
+    {
+      "piece": "RD-Agent + Qlib",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: Docker (Linux)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 15063 stars, last push 2026-10-21 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/microsoft/RD-Agent"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/RD-Agent",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Clean split: LLM proposes, deterministic engine judges. Trade-off: Heavy LLM spend; China-centric data defaults. Version: rdagent 1.0.0; pyqlib 0.9.7 Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

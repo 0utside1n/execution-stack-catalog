@@ -1,0 +1,128 @@
+{
+  "format_version": "0.2",
+  "id": "codex-cli",
+  "name": "OpenAI Codex CLI (ChatGPT sign-in)",
+  "kind": "product",
+  "layers": [
+    "coding-agent"
+  ],
+  "does": "OpenAI's coding agent; signs in with a ChatGPT plan or API key; codex exec runs non-interactively.",
+  "pieces": [
+    {
+      "piece": "CLI",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Subscriber's own login; not a general API grant (FACT-helper)."
+        },
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "see repo",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "subscription",
+    "limits": "Plus not eligible for API credits; no credential sharing (FACT-helper)."
+  },
+  "links": {
+    "official": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+        "accessed": "2026-11-26 12:47 Pacific",
+        "type": "official-docs",
+        "marker": "When to use codex exec",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/chatgpt-api-credits",
+        "accessed": "2026-11-26 12:48 Pacific",
+        "type": "official-docs",
+        "marker": "Eligibility",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/main/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "END OF TERMS AND CONDITIONS",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/main/codex-cli/package.json",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "\"license\": \"Apache-2.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/README.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Codex CLI Documentation",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/main/README.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Codex CLI is a coding agent",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openai/codex/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "0.172.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/codex/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "API-key billing:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/codex/customization/memories.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "separate local memory store and controls.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/codex/agent-approvals-security",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Sandbox and approvals",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-26",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Based on official-page excerpts read 2026-11-26. Plan facet describes surveyed native subscription route, not exclusive eligibility or general API access.",
+  "plan_required": "subscription",
+  "stale_after": "P7D",
+  "version": {
+    "latest": "0.172.0",
+    "source": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+  },
+  "privacy": {
+    "notes": "Local client may use an optional local memory store; sandbox/approval policies are separate from model processing and retention. Exact account/provider retention not established."
+  },
+  "falsifiers": [
+    "UNRUN: A separately approved supported local CLI installation with valid access cannot execute its documented coding workflow; check prerequisites first."
+  ]
+}

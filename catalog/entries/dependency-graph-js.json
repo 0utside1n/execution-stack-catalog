@@ -1,0 +1,65 @@
+{
+  "format_version": "0.1",
+  "id": "dependency-graph-js",
+  "name": "dependency-graph (npm)",
+  "kind": "library",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Small JavaScript library for prerequisite ordering: add nodes and dependencies, list dependencies and dependents, detect cycles.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "free-serverless",
+          "notes": "Bundled into a Cloudflare Worker; Workers compatibility not tested (Hub E1 gate UNRUN)."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "1.0.0",
+    "source": "https://registry.npmjs.org/dependency-graph"
+  },
+  "links": {
+    "official": "https://github.com/jriecken/dependency-graph"
+  },
+  "relations": {
+    "overlaps": [
+      "dagrejs-graphlib",
+      "graphology"
+    ]
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "1.0.0; npm metadata last modified 2023-12-06."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/dependency-graph",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "1.0.0",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Earlier research lists it as a narrow utility for simple prerequisites.",
+  "checked": "2026-12-06"
+}

@@ -1,0 +1,112 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-mcp-portals",
+  "name": "Cloudflare MCP server portals",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Managed Access portal proxies multiple upstream MCP servers, controls exposed tools and prompts, and supports per-user or shared administrator upstream authorization. Portal login is separate from upstream authorization.",
+  "pieces": [
+    {
+      "piece": "Cloudflare MCP server portals",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Use an allowlist pattern"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "When a user authorizes an upstream MCP server"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/index.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Session lifecycle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "MCP server portals",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Use an allowlist pattern",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Use an allowlist pattern",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "By default, new tools and prompts are automatically enabled.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-docs",
+        "marker": "The portal retains authentication, server selection, and upstream OAuth state",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "New second-pass source sections confirm all tools/prompts exposed by default; default_disabled allowlist can hide all until explicitly enabled. API servers array replaces entire mapping, omitted mapping fields reset to defaults. Require user auth default enabled; disabled means shared administrator credential. Manual credentials require per-user OAuth; DCR sync uses admin credential roughly every two hours. Independent MFA, purpose justification, temporary authentication and approver request are not enforced for upstream servers authorized through a portal; documented policy selectors still apply. Portal sign-out revokes portal grants and deletes associated upstream OAuth state; upstream token revocation not established. Machine service-token sessions require matching policies and cannot provide per-user upstream OAuth. Upstream calls time out after 60 seconds per excerpt. Earlier protocol claims remain inherited. Portal complete text, pricing, service terms, retention and installed compatibility unverified. Freshly discovered tools/prompts are automatically enabled under default mappings; opted-in default_disabled mappings keep them hidden until enabled. This is a documented change-management hazard, not measured exposure. Legacy session inactivity expiry is 24 hours; stateless authorization grant state persists. Live permission changes, complete audit event coverage and backup/export remain unverified.",
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Default exposure of all upstream tools/prompts must be narrowed when least privilege is required. Per-user upstream authentication is default; disabling it delegates administrator credential. Independent MFA, purpose justification and temporary authentication approval are not enforced for upstream servers authorized through a portal. Use separate app/operation-level owner approval and upstream auth checks; portal policy does not protect direct upstream routes."
+  },
+  "falsifiers": [
+    "Fresh upstream tools are hidden by default without opting into allowlisting.",
+    "A portal-authenticated user whose upstream mapping uses administrator credentials is always forced into per-user OAuth.",
+    "Upstream server authorization through a portal enforces independent MFA and temporary-authentication approver requests contrary to documented limitations.",
+    "Portal sign-out leaves a portal-level OAuth grant active despite documented revocation."
+  ],
+  "privacy": {
+    "data_location": "Cloudflare portal proxies upstream requests and attaches upstream credentials. User grants, upstream OAuth state and server selections may persist; administrator credentials are used for DCR sync. Portal sign-out revokes portal grants and deletes associated upstream OAuth state.",
+    "self_hostable": null,
+    "notes": "Access logs individual tool requests; optional Gateway logging and DLP. Revocation of upstream provider tokens is distinct from deleting portal-held state; full log/token retention and physical location unknown. Service-token route uses admin credential, not per-user upstream OAuth. Stateless protocol requests retain upstream OAuth state and server selection at grant level; earlier 2025 session expires after 24 hours of inactivity. That is session expiry, not complete data retention. Plan configuration recovery and reauthorization; token backup/export not established."
+  }
+}

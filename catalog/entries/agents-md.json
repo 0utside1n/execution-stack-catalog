@@ -1,0 +1,81 @@
+{
+  "format_version": "0.1",
+  "id": "agents-md",
+  "name": "AGENTS.md",
+  "kind": "pattern",
+  "layers": [
+    "context-delivery",
+    "coding-agent"
+  ],
+  "does": "Open Markdown repository instruction format; nearest applicable file guidance and user prompt precedence described, but client behavior is not guaranteed.",
+  "pieces": [
+    {
+      "piece": "Repository guidance file",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "MIT applies to the format repository software and documentation; retain notice on redistribution. User-authored guidance and client terms are separate."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Open file format, not a separately sold runtime; no independent price or version established. Client/model/hosting costs are separate."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Documentation describes format and scope; not a running implementation."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://agents.md/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Are there required fields?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://agents.md/",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Are there required fields?",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agentsmd/agents.md/main/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.openai.com/codex/guides/agents-md",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "How Codex discovers guidance",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://agents.md/",
+    "docs": "https://agents.md/"
+  },
+  "falsifiers": [
+    "An authoritative format revision requires a fixed schema or changes precedence.",
+    "A client fails to discover the nearest applicable file or overrides it differently; this falsifies that client implementation, not the format.",
+    "The format repository license changes."
+  ],
+  "notes": "The format has no mandatory headings. The site describes nearest-file precedence and explicit user prompt precedence; actual client implementation, tool permissions and instruction enforcement are separate. Codex documentation specifically describes global override, then one nonempty instruction file per directory along the root-to-working-directory path, nearer files later in the merged prompt, fallback filenames, and a default 32 KiB total instruction budget. This is a Codex example, not universal or tested.",
+  "privacy": {
+    "notes": "Guidance is a repository Markdown file. Inference: any client reading it may transmit it to its model provider; actual transmission, retention and access depend on client and settings. Do not put secrets in guidance."
+  }
+}

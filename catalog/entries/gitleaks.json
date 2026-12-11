@@ -1,0 +1,137 @@
+{
+  "format_version": "0.1",
+  "id": "gitleaks",
+  "name": "gitleaks",
+  "kind": "product",
+  "layers": [
+    "credentials"
+  ],
+  "does": "Scans Git repos and commits for leaked secrets; can run as a pre-commit or pre-push hook.",
+  "pieces": [
+    {
+      "piece": "gitleaks CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free."
+  },
+  "version": {
+    "latest": "v8.30.1",
+    "released": "2026-03-21",
+    "source": "https://github.com/gitleaks/gitleaks/releases"
+  },
+  "links": {
+    "official": "https://gitleaks.io",
+    "repo": "https://github.com/gitleaks/gitleaks"
+  },
+  "relations": {
+    "connects_to": [
+      "github-free"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Hooks in the build repo."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Last release 2026-03-21 (8 months); commits not checked."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/gitleaks/gitleaks/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v8.30.1 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/master/README.md",
+        "marker": "Gitleaks is feature complete",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/master/LICENSE",
+        "marker": "MIT License",
+        "read": "full",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/master/README.md",
+        "marker": "Gitleaks is feature complete",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://gitleaks.io/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Gitleaks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/master/README.md",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Gitleaks is feature complete.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/gitleaks/gitleaks/blob/master/README.md",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-docs",
+        "marker": "redact secrets from logs and stdout.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/master/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/gitleaks/gitleaks/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v8.30.1",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your own computer or server.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Repo shows no commits in 18 months (dormant)."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Upstream states feature complete, future releases security patches only; maintainer shifts focus to Betterleaks. This is not a dormant/archived finding. Scanner reports can contain matched sensitive values; not a vault. Maintainer states future releases are security patches only and points to Betterleaks. Betterleaks is a lead, not a qualified candidate in this package.\n\nScanner is not credential custody. Redaction option is documented for logs and stdout; do not infer all output/report sinks are sanitized or retained safely. Report handling and disposal policy remain deployment-specific; omit holds_data on CLI, rather than asserting false."
+}

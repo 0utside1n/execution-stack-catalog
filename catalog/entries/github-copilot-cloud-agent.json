@@ -1,0 +1,148 @@
+{
+  "format_version": "0.2",
+  "id": "github-copilot-cloud-agent",
+  "name": "GitHub Copilot cloud agent",
+  "kind": "service",
+  "layers": [
+    "coding-agent"
+  ],
+  "does": "GitHub Copilot cloud agent works on repository changes and pull requests. Actions-based sessions, newer cloud sandboxes and remote custom environments have differing scopes and retention.",
+  "pieces": [
+    {
+      "piece": "GitHub cloud agent execution",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "New cloud experience requires paid Copilot plan. AI credits separate from shared included compute allowance. Cloud compute $0.000024 USD/vCPU-second, memory $0.000003 USD/GiB-second, snapshot $0.005 USD/GiB-month. Valid payment method required beyond included quota; allowances depend on plan. Included AI Credits and additional-usage budget are separate from eligible compute. Verify plan, stop-usage setting and other charges.",
+    "paid_from": "Copilot Pro $10 USD/month (free for some eligible users); metered AI and compute allowances/costs separate."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+    "docs": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes",
+    "pricing": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Comparison of GitHub Actions-based sessions and cloud sandboxes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions",
+        "accessed": "2026-11-26 12:47 Pacific",
+        "type": "official-docs",
+        "marker": "Copilot CLI in GitHub Actions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "accessed": "2026-11-26 12:52 Pacific",
+        "type": "official-docs",
+        "marker": "What happens if I exceed my included AI credits?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/how-tos/set-up-budgets",
+        "accessed": "2026-11-26 12:52 Pacific",
+        "type": "official-docs",
+        "marker": "Managing budgets for your personal account",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Chat data retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Isolation and network access",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Free and billed use",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-docs",
+        "marker": "Requires human review before merging.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/get-started/plans",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-pricing",
+        "marker": "GitHub AI Credits allowance by plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Cloud sessions using sandbox are unshared by default.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Do not carry older single-repository Actions sandbox assumptions over to newer cloud sandboxes. Plan, organization allowlist, repository access, credits, and separate compute allowances need verification. Not an approval gate. Earlier research: Copilot CLI in GitHub Actions is documented. PAT draws seat AI credits; built-in workflow token attribution differs for personal and organization repositories. CLI, chat, cloud agent and third-party coding agents are listed as credit-consuming features, not blanket general API access. Each AI Credit is USD 0.01. Included credits and additional-usage budget are separate; stop-usage availability and actual account settings are unverified. Separate eligible Actions/cloud sandbox compute allowance is not AI Credits. Surveyed paid subscription routes only; exact Free allowance not verified. Existing piece list retained so stack specs do not need a new piece decision. New cloud experience documented from October 28, 2026 for paid plans; Free retains old chat. Actions single repo and maximum 59 minutes; cloud sandbox can span repositories of one owner. One branch/PR per task. Actions supports self-hosted runners; cloud sandbox GitHub-managed. GitHub documents human review/merge for agent-created draft PRs, limited branch pushes and default workflow approval that can be configured otherwise; not a universal ESC approval gate. Exact SaaS version and contract terms remain unverified.",
+  "plan_required": "subscription",
+  "quota": [
+    {
+      "unit": "GitHub AI Credits",
+      "scope": "Copilot Pro",
+      "amount": 1500,
+      "reset": "monthly; first day 00:00 UTC; unused credits expire",
+      "at_limit": "Wait for reset, upgrade or enable additional-usage budget; incurred overage remains payable."
+    },
+    {
+      "unit": "GitHub AI Credits",
+      "scope": "Copilot Pro+",
+      "amount": 7000,
+      "reset": "monthly; first day 00:00 UTC; unused credits expire",
+      "at_limit": "Wait for reset, upgrade or enable additional-usage budget; incurred overage remains payable."
+    },
+    {
+      "unit": "GitHub AI Credits",
+      "scope": "Copilot Max",
+      "amount": 20000,
+      "reset": "monthly; first day 00:00 UTC; unused credits expire",
+      "at_limit": "Wait for reset, upgrade or enable additional-usage budget; incurred overage remains payable."
+    }
+  ],
+  "stale_after": "P30D",
+  "falsifiers": [
+    "UNRUN: compare environment selector and scope on approved disposable repositories against documented distinctions.",
+    "UNRUN: inspect controlled billing and snapshot lifecycle for differences from published units and deletion behavior.",
+    "UNRUN: check benign denied outbound endpoint in new sandbox with separate approval."
+  ],
+  "privacy": {
+    "data_location": "GitHub-hosted cloud sandboxes; Actions runners and remote custom environments differ.",
+    "notes": "Actions sessions are shared by default with repository-access users; cloud sandbox sessions unshared by default. Actions environment destroyed at session end; log remains. Actions chat retention 28 days, cloud sandbox life of account, subject to documented deletion controls; stopped snapshots retained until deleted. Firewall allowlist changes apply to new sessions only. Cloud session data may include prompts, responses, tools and file changes; session-history queries may send relevant data to models. Existing authentication, org policies and repo write access apply; residency and provider/credential retention remain unresolved."
+  }
+}

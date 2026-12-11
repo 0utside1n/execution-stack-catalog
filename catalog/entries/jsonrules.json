@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "jsonrules",
+  "name": "json-rules-engine",
+  "kind": "product",
+  "layers": [
+    "trading-rules"
+  ],
+  "does": "JavaScript rules engine: rules stored as JSON (all/any conditions, facts, events).",
+  "pieces": [
+    {
+      "piece": "json-rules-engine",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: npm (Node container)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "ISC",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Maintained; 3100 stars, last push 2026-02 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/CacheControl/json-rules-engine"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/CacheControl/json-rules-engine",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Rules as data in a Node service. Trade-off: Node only; a Python stack needs a separate service. Version: 7.3.1 (Feb 2025, npm) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

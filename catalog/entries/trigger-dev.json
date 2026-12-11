@@ -1,0 +1,155 @@
+{
+  "format_version": "0.1",
+  "id": "trigger-dev",
+  "name": "Trigger.dev",
+  "kind": "product",
+  "layers": [
+    "workflow-automation",
+    "agent-workspace"
+  ],
+  "does": "Durable TypeScript jobs and agents with retries and queues; managed cloud and independently scalable self-host webapp and worker.",
+  "pieces": [
+    {
+      "piece": "Managed cloud",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    },
+    {
+      "piece": "Self-host webapp, Redis and Postgres",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Self-host worker and runners",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Repository root text; hosted service and component terms separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Cloud $0, $5 monthly compute credits, 20 concurrent, no card; pauses when credits exhausted (excerpt).",
+    "paid_from": "Hobby $10/mo (ISO currency unknown; excerpt)",
+    "limits": "Pro $50/mo; Enterprise custom. $0.000025/run plus compute seconds (Micro $0.0000169/s, Small 1x $0.0000338/s). Dev not charged. Cloud checkpointed waits >5s excluded from runtime billing; not self-host parity. Paid overage; 1,500 API requests/min. Region, ISO currency, card/egress/commitment unknown.",
+    "self_host_cost_note": "Own webapp, database, runners, operations."
+  },
+  "links": {
+    "official": "https://github.com/triggerdotdev/trigger.dev",
+    "repo": "https://github.com/triggerdotdev/trigger.dev",
+    "docs": "https://trigger.dev/docs/self-hosting/overview",
+    "pricing": "https://trigger.dev/pricing"
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Align tagged server and CLI; manage resources, security, persistence and scaling; cloud-only features differ."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official latest release API reported v4.8.10, published 2026-11-23T19:28:22Z (UTC)."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/triggerdotdev/trigger.dev",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "triggerdotdev/trigger.dev",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/triggerdotdev/trigger.dev/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Durability, retries & queues",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/triggerdotdev/trigger.dev/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://trigger.dev/docs/self-hosting/overview",
+        "accessed": "2026-11-23 16:26 Pacific",
+        "type": "official-docs",
+        "marker": "Self-hosting overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://trigger.dev/docs/self-hosting/overview",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Feature comparison",
+        "read": "full"
+      },
+      {
+        "url": "https://trigger.dev/pricing",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/triggerdotdev/trigger.dev/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/triggerdotdev/trigger.dev/releases/tag/v4.8.10",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "trigger.dev v4.8.10",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/triggerdotdev/trigger.dev/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "published_at",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test. Self-host lacks checkpoints, warm starts, autoscaling and dedicated support; 128 KB I/O packet limit. Last v3 support 4.5.0; 4.5.1+ rejects v3 trigger/batch/deploy. Pin server/CLI. Cloud checkpointed waits not self-host parity.",
+  "falsifiers": [
+    "Self-host checkpoint support differs from feature table.",
+    "v3 tasks accepted at 4.5.1+ contrary to documented boundary.",
+    "Credit/rate/concurrency terms differ."
+  ],
+  "privacy": {
+    "data_location": "Self-host chosen webapp/Redis/Postgres and runners; cloud region unverified.",
+    "self_hostable": true,
+    "notes": "Self-host logs never deleted per limits table; plan retention/backup."
+  },
+  "version": {
+    "latest": "v4.8.10",
+    "source": "https://github.com/triggerdotdev/trigger.dev/releases/tag/v4.8.10",
+    "released": "2026-11-23"
+  }
+}

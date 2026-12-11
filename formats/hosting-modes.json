@@ -1,0 +1,16 @@
+{
+  "format": "esc-hosting-modes",
+  "format_version": "0.1",
+  "status": "DRAFT",
+  "note": "How a piece can be run. More modes may be appended; never reuse an id. An entry lists every mode each of its pieces supports.",
+  "modes": [
+    {"id": "vendor-app", "name": "Vendor app", "means": "Use the vendor's own app or subscription; nothing to host."},
+    {"id": "paid-hosted", "name": "Paid hosted service", "means": "A company runs it for you for a fee (may have a free tier)."},
+    {"id": "own-computer", "name": "Self-host on own computer", "means": "Runs on your own desktop or laptop; off when it is off."},
+    {"id": "vps", "name": "VPS or rented server", "means": "A rented always-on machine you manage."},
+    {"id": "free-serverless", "name": "Free serverless", "means": "Free tier of an on-demand platform (e.g. Cloudflare Workers, AWS Lambda) with open-source pieces and your own customisation."},
+    {"id": "free-service", "name": "Free everyday service", "means": "A free account at a common service used as storage or glue (e.g. GitHub, Google Drive)."},
+    {"id": "trial-credit", "name": "Time-limited cloud credit", "means": "Runs on a cloud trial credit that ends; needs a move-off plan."}
+  ]
+}
+

@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "rdflib",
+  "name": "RDFLib",
+  "kind": "library",
+  "layers": [
+    "task-graph",
+    "knowledge-rag"
+  ],
+  "does": "Python library for RDF graphs: parsing and serialising RDF formats, an in-memory store and SPARQL queries.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python; also runs in Colab."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "7.6.0",
+    "released": "2026-02-13",
+    "source": "https://pypi.org/pypi/rdflib/json"
+  },
+  "links": {
+    "official": "https://github.com/RDFLib/rdflib"
+  },
+  "relations": {
+    "connects_to": [
+      "pyshacl"
+    ],
+    "overlaps": [
+      "apache-jena"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "7.6.0 uploaded to PyPI 2026-02-13."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://pypi.org/pypi/rdflib/json",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "7.6.0",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Evaluated as a graph-library comparator. Earlier research keeps it as a semantic comparator; running in Python Workers is not established.",
+  "checked": "2026-12-06"
+}

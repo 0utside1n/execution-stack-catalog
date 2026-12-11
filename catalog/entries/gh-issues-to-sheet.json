@@ -1,0 +1,149 @@
+{
+  "format_version": "0.1",
+  "id": "gh-issues-to-sheet",
+  "name": "gh-issues-to-sheet",
+  "kind": "library",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "GitHub Action exports issues and pull requests to Google Sheets; full export clears then rewrites, delta export updates and appends.",
+  "pieces": [
+    {
+      "piece": "Action execution",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "GitHub-hosted runner; standard public-repository use has no Actions charge, private plan allowance/overage applies; see cost."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Self-hosted runner possibility; action compatibility not tested."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-hosted server runner possibility; compatibility not tested."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Current master-branch MIT license read in full; release-pinned license not separately checked."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Standard hosted runners for public repositories and self-hosted runner use have no GitHub Actions charge; private repositories have plan-specific included compute/storage, overages billed. Self-host infrastructure and external services are separate. Exact quotas, billing settings and account eligibility unverified."
+  },
+  "links": {
+    "official": "https://github.com/serban-petrescu/gh-issues-to-sheet",
+    "repo": "https://github.com/serban-petrescu/gh-issues-to-sheet",
+    "docs": "https://docs.github.com/en/actions/concepts/billing-and-usage?apiVersion=2022-11-28"
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Configure authorization and target; full export is destructive, never run against production spreadsheet without explicit approval."
+  },
+  "maturity": {
+    "project_status": "dormant",
+    "basis": "Latest public release 2023-01-05 (full); upstream repository metadata last push 2023-01-05 (excerpt-only); more than 18 months old as of 2026-11-24. Not proof of broken execution."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/serban-petrescu/gh-issues-to-sheet",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "serban-petrescu/gh-issues-to-sheet",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/serban-petrescu/gh-issues-to-sheet/blob/master/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Sync GitHub issues to a sheet",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/serban-petrescu/gh-issues-to-sheet/blob/master/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners",
+        "accessed": "2026-11-23 16:26 Pacific",
+        "type": "official-docs",
+        "marker": "Overview of GitHub-hosted runners",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/actions/concepts/billing-and-usage?apiVersion=2022-11-28",
+        "accessed": "2026-11-23 16:31 Pacific",
+        "type": "official-docs",
+        "marker": "About billing for GitHub Actions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/serban-petrescu/gh-issues-to-sheet/blob/master/README.md",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-repo",
+        "marker": "Sync GitHub issues to a sheet",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Included compute usage and storage",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/serban-petrescu/gh-issues-to-sheet/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v1.0.1\"",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/serban-petrescu/gh-issues-to-sheet",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "\"pushed_at\": \"2023-01-05T13:37:02Z\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/serban-petrescu/gh-issues-to-sheet/master/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "README documents floating v1 reference and full/delta export; latest GitHub release is v1.0.1 (2023-01-05). Last push also 2023-01-05 per excerpt-only repository metadata. Fine-grained token caveat and actual runner compatibility remain untested.",
+  "relations": {
+    "connects_to": [
+      "github-actions"
+    ]
+  },
+  "requires": [
+    "github-actions",
+    "google-sheets"
+  ],
+  "falsifiers": [
+    "Deferred: full export clears unexpected target or delta overwrites unrelated rows."
+  ],
+  "privacy": {
+    "data_location": "GitHub runner and Google Sheets",
+    "notes": "README requires repository read credential and Google service account with Editor access. Delta updates/appends, skips unmatched rows; full export clears target tab."
+  },
+  "version": {
+    "latest": "v1.0.1",
+    "released": "2023-01-05",
+    "source": "https://api.github.com/repos/serban-petrescu/gh-issues-to-sheet/releases/latest"
+  }
+}

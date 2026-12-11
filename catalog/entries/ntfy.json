@@ -1,0 +1,306 @@
+{
+  "format_version": "0.1",
+  "id": "ntfy",
+  "name": "ntfy",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "HTTP(S) publish/subscribe notifications to phone or desktop; self-hosted or public ntfy.sh service.",
+  "pieces": [
+    {
+      "piece": "ntfy server",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Phone reaches it over the private network."
+        },
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "ntfy.sh",
+      "modes": [
+        {
+          "mode": "free-service"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 OR GPL-2.0-or-later",
+    "class": "osi-open-source",
+    "notes": "Correction: v2.37.1 LICENSE.GPLv2 contains an ntfy-specific notice explicitly permitting GPL version 2 or any later version. Project README/FAQ document dual licensing. GPL running is outside copying/distribution/modification scope; distribution under GPL carries notice/source and applicable derivative-work obligations. Apache alternative and hosted terms separate; no package-wide dependency license audit or legal determination."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Free software and public hosted free tier; paid plans also offered.",
+    "limits": "Hosted free limits previously documented (250 daily messages, 5 emails for verified free users, 2 MB attachment, 20 MB per visitor, 200 MB daily bandwidth). Nimble pricing cards displayed Supporter $5/month: 2,500 daily messages, 3 reserved topics, 3 calls, 50 daily emails, 25 MB/attachment; Pro $10/month: 20,000 daily messages, 10 topics, 20 calls, 250 daily emails, 250 MB/attachment; Business $20/month: 50,000 daily messages, 50 topics, 50 calls, 500 daily emails, 1 GB/attachment. Pricing toggle state, call period, exact monthly vs annual charge and currency not proven; Exa showed paired amounts for Supporter and Business. Do not treat as a binding quote.",
+    "self_host_cost_note": "Own compute, persistent storage and optional external delivery services are separate."
+  },
+  "version": {
+    "latest": "v2.37.1",
+    "released": "2026-11-02",
+    "source": "https://github.com/binwiederhier/ntfy/releases/latest"
+  },
+  "links": {
+    "official": "https://ntfy.sh",
+    "repo": "https://github.com/binwiederhier/ntfy",
+    "docs": "https://docs.ntfy.sh"
+  },
+  "relations": {
+    "connects_to": [
+      "prometheus",
+      "uptime-kuma",
+      "diun",
+      "n8n"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Topics and access; a bridge for Alertmanager."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Public release v2.37.1 dated 2026-11-02."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/main/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License, Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/binwiederhier/ntfy/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v2.28.0 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/config/",
+        "marker": "Example config",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.ntfy.sh/config/",
+        "marker": "Configuration",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://ntfy.sh/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Push notifications made easy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/binwiederhier/ntfy/releases/latest",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "v2.37.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/main/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/config/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Database options",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/faq/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Paid plans? I thought it was open source?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/main/README.md",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "The project is dual licensed",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/subscribe/phone/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Instant delivery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/config/#ios-instant-notifications",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/publish/#limitations",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Publishing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ntfy.sh/docs/faq/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Paid plans? I thought it was open source?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/main/server/server.yml",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "iOS push notifications for self-hosted servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/LICENSE.GPLv2",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-repo",
+        "marker": "GNU GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/docs/config.md",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-repo",
+        "marker": "iOS instant notifications",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/publish/",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "Limitations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ntfy.sh/",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/terms/",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "Service availability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/privacy/",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "Data retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ntfy.sh/",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/server/server_webpush.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "UpsertSubscription",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/server/server_webpush.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "webpush.SendNotification",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/go.mod",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "github.com/SherClockHolmes/webpush-go v1.4.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/server/types.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "type webPushPayload struct {",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/SherClockHolmes/webpush-go/v1.4.0/webpush.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "req.Header.Set(\"Content-Encoding\", \"aes128gcm\")",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ntfy.sh/",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-pricing",
+        "marker": "2,500 daily messages",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ntfy.sh/terms/",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-pricing",
+        "marker": "Billing Cycle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/model/model.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "ForJSON returns a copy of the message suitable for JSON output.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/binwiederhier/ntfy/v2.37.1/LICENSE.GPLv2",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "(at your option) any later version.",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted server or ntfy.sh; SQLite/PostgreSQL cache/auth/subscriptions and optional local or S3 attachment storage (inherited docs); client caches; iOS relay and browser push external endpoints. Browser Web Push sends encrypted JSON payload (subscription ID/base URL/topic plus message object) using subscription keys and VAPID, but endpoint, IP/timing/traffic metadata and server-side plaintext remain exposure surfaces. Hosted privacy policy lists FCM, Twilio, SES and Stripe depending on features.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "License alternatives or hosted pricing change.",
+    "Server caching, access defaults or mobile delivery behavior change."
+  ],
+  "checked": "2026-11-24",
+  "notes": "In-memory cache defaults to 12h, not restart-persistent; cache-duration 0 disables. Attachment default 3h, capped by message retention. Default read-write access; deny-all plus ACLs available. Self-host iOS instant delivery forwards hashed topic URL and original message ID via poll_request, not original body; device fetches body from server. Browser background notifications forward messages through browser-provided push endpoints; tagged code packages the full JSON message object plus subscription identifier; pinned webpush-go v1.4.0 encrypts with AES-128-GCM content coding. This is not end-to-end encryption of all ntfy paths; endpoint and routing metadata remain visible as applicable; network traffic not tested. Hosted service best-effort; policy lists 12h messages, 3h attachments, 60 days inactive web push subscriptions and local client storage. Public topics are not authentication. Alertmanager bridge inherited, not rechecked. Prior v0.1 details retained: SQLite/PostgreSQL options, optional local/S3 attachments and F-Droid direct Android delivery without FCM (prior receipts F-010/F-014/F-019/F-073; not newly read)."
+}

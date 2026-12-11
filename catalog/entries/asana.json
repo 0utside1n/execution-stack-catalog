@@ -1,0 +1,106 @@
+{
+  "format_version": "0.1",
+  "id": "asana",
+  "name": "Asana and AI Studio",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "workflow-automation"
+  ],
+  "does": "Hosted work management with approval tasks and AI Studio no-code workflows.",
+  "pieces": [
+    {
+      "piece": "Asana work management and AI Studio",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Asana User Terms of Service",
+    "class": "service-terms",
+    "notes": "Limited internal-use access rights; subscriber and product-specific terms may apply."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Personal up to two users, unlimited tasks/projects, 100 MB per file. AI Studio Basic included subject to rate limits on Starter and higher; Plus and Pro paid options."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://help.asana.com/s/article/get-started-with-asana-ai",
+    "pricing": "https://asana.com/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://help.asana.com/s/article/get-started-with-asana-ai",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "marker": "AI Studio",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://help.asana.com/s/article/approvals",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "marker": "Some important notes on approvals",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://asana.com/pricing",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "marker": "Free forever",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://asana.com/pricing",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-pricing",
+        "marker": "AI Studio is available on Starter, Advanced, Enterprise, and Enterprise+ plans.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.asana.com/s/article/approvals?language=en_US",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Some important notes on approvals",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://asana.com/terms",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "User Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://asana.com/privacy",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "global data residency options",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Approval status is not an external action gate; by default anyone can complete approvals, and comment-only projects can restrict completion to assignee. Exact credits and paid rates unverified. Pricing card lists approvals and proofing on Advanced. Starter annual/monthly figures shown as $10.99/$13.49 per user per month; currency not identified in extracted text, so paid_from remains absent. AI Studio credits are distinct from AI Teammates/Dash requests; exact tier mapping unverified from flattened table. Approval article re-opened: downgrading from Advanced/legacy Business removes the approval feature; default any-user completion and comment-only restriction confirmed as documented.",
+  "falsifiers": [
+    "Proposed check: the Personal plan allows more than two users or excludes unlimited tasks/projects.",
+    "Proposed check: a supported self-hosted Asana deployment exists."
+  ],
+  "privacy": {
+    "data_location": "Vendor-hosted on AWS. Vendor advertises data residency options in Europe, Australia, Japan and US; plan eligibility not checked.",
+    "self_hostable": false,
+    "notes": "No internally hosted Asana offered per pricing FAQ; AI subprocessor and export details not reviewed."
+  }
+}

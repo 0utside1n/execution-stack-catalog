@@ -1,0 +1,148 @@
+{
+  "format_version": "0.1",
+  "id": "openclaw",
+  "name": "OpenClaw",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "chat-client",
+    "skills-mcp"
+  ],
+  "does": "Open-source personal AI agent you run yourself; you talk to it through messaging apps, and it keeps state, memory and credentials on your own hardware, with swappable models and skills.",
+  "pieces": [
+    {
+      "piece": "OpenClaw gateway/agent",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Installer scripts for macOS, Linux, WSL2 and Windows; npm/pnpm/Bun; Docker and Nix guides."
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker on a VPS or home server; repo ships Dockerfile, docker-compose, fly.toml and render.yaml."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Companion apps",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "macOS, Windows, Linux, iOS and Android apps."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "Model API or subscription costs and any server are separate."
+  },
+  "version": {
+    "latest": "v2026.11.8",
+    "released": "2026-11-24",
+    "source": "https://api.github.com/repos/openclaw/openclaw/releases/latest"
+  },
+  "links": {
+    "official": "https://github.com/openclaw/openclaw",
+    "docs": "https://docs.openclaw.ai/",
+    "repo": "https://github.com/openclaw/openclaw"
+  },
+  "relations": {
+    "connects_to": [
+      "n8n",
+      "hetzner-cloud",
+      "google-cloud-free-trial",
+      "ollama",
+      "litellm",
+      "postgresql",
+      "tailscale",
+      "docker-engine",
+      "searxng",
+      "openclaw-build-guide"
+    ],
+    "overlaps": [
+      "hermes-agent",
+      "open-webui"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choosing a model provider, channels and skills; securing the host (private network, guard rules)."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Non-prerelease v2026.11.8 published 2026-11-24 UTC."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/openclaw/openclaw",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-repo",
+        "marker": "The AI that really does things.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openclaw/openclaw/releases",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-release",
+        "marker": "v2026.10.8",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openclaw.ai/releases/2026.11.8",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "OpenClaw v2026.11.8",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openclaw.ai/gateway/security/secrets-and-storage",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Secrets on disk",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/openclaw/openclaw/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v2026.11.8\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openclaw/openclaw/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.openclaw.ai/gateway/security/secrets-and-storage",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Secrets on disk",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted gateway stores local state and session records; external model and messaging providers may receive data.",
+    "self_hostable": true,
+    "notes": "Docs identify secrets on disk, shared and per-agent SQLite state, transcript/log sensitive content, and disk access as a trust boundary. Separate OS users or hosts are stronger isolation; log redaction is not transcript redaction. External provider retention and channel behavior not established. Shared runtime SQLite contains channel pairing and OAuth state; per-agent SQLite contains session transcripts. Back up sensitive state under a separately designed restore policy; no backup test."
+  },
+  "notes": "A self-hosted assistant stack may need separate storage, backup, networking and automation components. Verify each component and the actual runtime configuration against its documentation.",
+  "falsifiers": [
+    "LICENSE file changes from MIT.",
+    "Releases page shows a newer stable tag.",
+    "UNRUN: In a disposable configuration, inspect whether transcript/log retention and redaction match documented behavior. A synthetic secret remaining in an output claimed redacted falsifies that claim."
+  ],
+  "checked": "2026-11-24"
+}

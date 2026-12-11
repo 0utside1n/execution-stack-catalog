@@ -1,0 +1,136 @@
+{
+  "format_version": "0.1",
+  "id": "victoriametrics",
+  "name": "VictoriaMetrics (open-source metrics database)",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Single-node or clustered time-series metrics database with Prometheus-compatible ingestion and query interfaces.",
+  "pieces": [
+    {
+      "piece": "VictoriaMetrics single-node",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "VictoriaMetrics cluster",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Official FAQ states single-node and cluster OSS are free; commercial support priced by contact; Enterprise and Cloud distinct.",
+    "self_host_cost_note": "Compute, durable storage, backup and maintenance separate; no paid plan price established."
+  },
+  "version": {
+    "latest": "v1.157.0",
+    "released": "2026-11-20 (release notes); 2026-11-23 (GitHub posting shown)",
+    "source": "https://github.com/VictoriaMetrics/VictoriaMetrics/releases"
+  },
+  "links": {
+    "official": "https://victoriametrics.com/",
+    "repo": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+    "docs": "https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/",
+    "pricing": "https://docs.victoriametrics.com/victoriametrics/faq/"
+  },
+  "relations": {
+    "overlaps": [
+      "prometheus"
+    ],
+    "connects_to": [
+      "prometheus",
+      "grafana"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current release list shows ongoing releases; not runtime tested."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "All the data is stored in a single directory",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.victoriametrics.com/victoriametrics/faq/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-pricing",
+        "marker": "What is the pricing for VictoriaMetrics?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/VictoriaMetrics/VictoriaMetrics/master/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Copyright 2019-2026 VictoriaMetrics, Inc.",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/VictoriaMetrics/VictoriaMetrics/master/README.md",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Long-term storage for Prometheus",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/releases",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "Released at 2026-11-20",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://victoriametrics.com/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "VictoriaMetrics Time Series Database",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "How to export time series",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.victoriametrics.com/victoriametrics/faq/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-pricing",
+        "marker": "The following versions are open source and free",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Single-node data stored in configured storageDataPath; cluster custody and external backup destination depend on deployment."
+  },
+  "notes": "OSS scope only; no Enterprise or Cloud entitlement implied. Single-node defaults to 1 month (31 days) retention; JSON lines, CSV and native export endpoints documented. Snapshots plus vmbackup/vmrestore; auth proxy recommended for external access. Actual retention, export/import success, cluster storage layout and deployment permissions remain untested. Alert evaluation/delivery separate; no performance ranking.",
+  "checked": "2026-11-24"
+}

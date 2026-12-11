@@ -1,0 +1,68 @@
+{
+  "format_version": "0.2",
+  "id": "google-adk",
+  "name": "Google Agent Development Kit (ADK, Python reference)",
+  "kind": "library",
+  "layers": [
+    "agent-workspace",
+    "workflow-automation"
+  ],
+  "does": "Open-source framework for building, evaluating and deploying AI agents, including tool and workflow composition.",
+  "pieces": [
+    {
+      "piece": "Python framework",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Execution, model calls and managed hosting are separate."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://adk.dev/",
+    "repo": "https://github.com/google/adk-python"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://adk.dev/",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Build production agents, not prototypes.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/google/adk-python",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-repo",
+        "marker": "Apache-2.0 license",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "a2a-protocol",
+      "google-agents-cli",
+      "google-cloud-run"
+    ]
+  },
+  "notes": "Licence evidence is for the Python repository; other language implementations have their own pins. Framework does not provide a hosting entitlement.",
+  "checked": "2026-12-09"
+}

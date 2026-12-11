@@ -1,0 +1,101 @@
+{
+  "format_version": "0.1",
+  "id": "hostinger-vps",
+  "name": "Hostinger VPS (KVM)",
+  "kind": "provider",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Rented KVM virtual private servers for user-managed workloads, with advertised root access and fixed plan resources.",
+  "pieces": [
+    {
+      "piece": "KVM virtual server and disk",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hostinger Universal Terms of Service Agreement",
+    "class": "service-terms",
+    "notes": "Terms read excerpt-only; agreement version, service-specific terms and local contract not verified."
+  },
+  "cost": {
+    "model": "subscription",
+    "limits": "Black Friday promotion displayed 2026-11-24; each plan paid upfront for 24 months, monthly equivalents and renewal rate: KVM 1 $6.49/$11.99 ($155.76 upfront; 1 vCPU/4 GB RAM/50 GB NVMe/4 TB transfer); KVM 2 $8.79/$14.99 ($210.96; 2/8/100/8); KVM 4 $12.99/$28.99 ($311.76; 4/16/200/16); KVM 8 $25.99/$49.99 ($623.76; 8/32/400/32). Displayed $ currency/locale not verified; excerpt-only marketing page. 30-day refund guarantee advertised, not free trial; terms not verified. At bandwidth limit: 10 Mbps throttle until next month.",
+    "paid_from": "$6.49/mo displayed equivalent, 24 months upfront ($155.76), renews $11.99/mo for same term; 2026-11-24 promotion, currency/locale unverified, excerpt-only.",
+    "free_tier": "No free tier established by pages read; advertised refund is not a free trial."
+  },
+  "provider": {
+    "regions": "France, Germany, Lithuania, UK, India, Indonesia, Malaysia, USA (Phoenix and Boston), Brazil; capacity subject to change.",
+    "sign_up": "Purchase and setup; card/verification unverified.",
+    "move_off": "SFTP download; regional reinstall deletes data/snapshot, automatic backups stay per docs; cross-provider restore unverified."
+  },
+  "privacy": {
+    "data_location": "Chosen available VPS region; fixed after setup; backup location not checked."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://www.hostinger.com/vps-hosting",
+    "docs": "https://www.hostinger.com/support/1583267-where-are-hostinger-servers-located/",
+    "pricing": "https://www.hostinger.com/vps-hosting"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://www.hostinger.com/vps-hosting",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "KVM 1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.hostinger.com/support/8789965-what-happens-if-your-vps-bandwidth-resource-limits-are-exceeded/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "10 Mbps",
+        "read": "full"
+      },
+      {
+        "url": "https://www.hostinger.com/support/1583267-where-are-hostinger-servers-located/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "VPS hosting plans",
+        "read": "full"
+      },
+      {
+        "url": "https://www.hostinger.com/support/10289743-how-to-transfer-your-vps-to-a-different-location-in-hostinger/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Reinstall your VPS in a new location",
+        "read": "full"
+      },
+      {
+        "url": "https://www.hostinger.com/legal/universal-terms-of-service-agreement",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "MONITORING OF CUSTOMER CONTENT AND CONSEQUENCES OF INAPPROPRIATE CONTENT",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.hostinger.com/vps-hosting",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-pricing",
+        "marker": "KVM 1",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "Promotion or renewal terms change.",
+    "VPS regions, throttling or reinstall behavior changes."
+  ],
+  "notes": "Prices and root access excerpt-only; no universal price or availability assertion. Terms excerpt allows suspension/termination for violations and possible destruction of stored files including backup copies. Maintain independent backups; exact refund exclusions and service-specific terms remain unverified.",
+  "checked": "2026-11-24"
+}

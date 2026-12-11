@@ -1,0 +1,130 @@
+{
+  "format_version": "0.1",
+  "id": "wireguard",
+  "name": "WireGuard (tunnel and tools)",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "Encrypted peer-to-peer VPN tunnel and local configuration tools. It is a building block rather than a hosted identity or mesh coordination service.",
+  "pieces": [
+    {
+      "piece": "WireGuard peer and configuration tools",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0 (wireguard-tools)",
+    "class": "osi-open-source",
+    "notes": "Tagged tools README and Linux helper SPDX identify GPLv2; GPL text appendix incomplete in prior extraction. Other OS implementations and wireguard-go have separate licences; no universal license asserted."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source tools; machine, connectivity, support and administration separate. No managed product priced."
+  },
+  "links": {
+    "official": "https://www.wireguard.com/",
+    "docs": "https://www.wireguard.com/quickstart/",
+    "repo": "https://git.zx2c4.com/wireguard-tools/"
+  },
+  "privacy": {
+    "data_location": "Peer hosts hold tunnel configuration, private keys and peer metadata; endpoints decrypt traffic for local delivery/forwarding. No separate hosted control plane established for bare WireGuard.",
+    "self_hostable": true,
+    "notes": "Topology determines who can see plaintext beyond tunnel termination. Key rotation, enrollment, access policy, route management, firewall and any third-party relay are separate choices. Diagnostic output may contain secrets; no collection performed."
+  },
+  "version": {
+    "latest": "v1.0.20260223 (wireguard-tools only)",
+    "source": "https://git.zx2c4.com/wireguard-tools/refs/"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Tagged tooling and official repositories page; exact OS/kernel or userspace version not checked."
+  },
+  "relations": {
+    "connects_to": [
+      "tailscale",
+      "netbird"
+    ],
+    "overlaps": [
+      "tailscale"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Choose implementation/version, peer topology, key custody, least-privilege routing and host access rules; design revocation, backup and recovery without exposing keys."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://www.wireguard.com/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Simple & Easy-to-use",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.wireguard.com/repositories/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Source Code Repositories and Official Projects",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.wireguard.com/quickstart/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Key Generation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://git.zx2c4.com/wireguard-tools/refs/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "v1.0.20260223",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://git.zx2c4.com/wireguard-tools/plain/README.md?h=v1.0.20260223",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "This project is released under the [GPLv2](COPYING).",
+        "read": "full"
+      },
+      {
+        "url": "https://git.zx2c4.com/wireguard-tools/plain/src/systemd/wg-quick@.service?h=v1.0.20260223",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "Description=WireGuard via wg-quick(8) for %I",
+        "read": "full"
+      },
+      {
+        "url": "https://git.zx2c4.com/wireguard-tools/plain/src/wg-quick/linux.bash?h=v1.0.20260223",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "SPDX-License-Identifier: GPL-2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://git.zx2c4.com/wireguard-tools/plain/src/man/wg.8?h=v1.0.20260223",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "Shows current WireGuard configuration and runtime information",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Chosen implementation license, supported versions or peer configuration semantics differ."
+  ],
+  "notes": "Two distinct complete raw tagged sources: tools README and service unit. Underlying protocol and tools are not substitutes for every managed mesh feature. No runtime proof."
+}

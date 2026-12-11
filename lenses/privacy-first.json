@@ -1,0 +1,117 @@
+{
+  "format_version": "0.1",
+  "id": "privacy-first",
+  "name": "Privacy first",
+  "for_whom": "Someone who wants their data on machines they control.",
+  "origin": "Seed lens, v0.1.",
+  "assumptions": [
+    {
+      "id": "P1",
+      "text": "Data on your own computer or your own rented server is preferred over a vendor's service."
+    },
+    {
+      "id": "P2",
+      "text": "Open-source code you can inspect is preferred."
+    },
+    {
+      "id": "P3",
+      "text": "Model calls to a cloud AI provider are outside this lens; it judges where your stored data lives."
+    }
+  ],
+  "grade_scale": [
+    "fits",
+    "partly",
+    "poor",
+    "unknown"
+  ],
+  "grades": [
+    {
+      "entry": "openclaw",
+      "grade": "fits",
+      "rests_on": [
+        "P1",
+        "P2"
+      ],
+      "why": "MIT; state and credentials on your hardware."
+    },
+    {
+      "entry": "hermes-agent",
+      "grade": "fits",
+      "rests_on": [
+        "P1",
+        "P2"
+      ],
+      "why": "MIT; runs where you put it."
+    },
+    {
+      "entry": "n8n",
+      "piece_mode": "n8n app / own-computer",
+      "grade": "partly",
+      "rests_on": [
+        "P1",
+        "P2"
+      ],
+      "why": "Self-hosted data; source-available, not OSI open source."
+    },
+    {
+      "entry": "open-webui",
+      "grade": "partly",
+      "rests_on": [
+        "P1",
+        "P2"
+      ],
+      "why": "Self-hosted; source-available licence."
+    },
+    {
+      "entry": "typingmind",
+      "grade": "unknown",
+      "rests_on": [
+        "P1"
+      ],
+      "why": "Vendor says chats stay local; not verified."
+    },
+    {
+      "entry": "obsidian",
+      "piece_mode": "Obsidian app / own-computer",
+      "grade": "fits",
+      "rests_on": [
+        "P1"
+      ],
+      "why": "Plain files on your device; app is not open source."
+    },
+    {
+      "entry": "beads",
+      "grade": "fits",
+      "rests_on": [
+        "P1",
+        "P2"
+      ],
+      "why": "MIT; local database."
+    },
+    {
+      "entry": "cloudflare-d1",
+      "grade": "partly",
+      "rests_on": [
+        "P1"
+      ],
+      "why": "Vendor-held data."
+    },
+    {
+      "entry": "google-drive",
+      "grade": "partly",
+      "rests_on": [
+        "P1"
+      ],
+      "why": "Vendor-held data."
+    },
+    {
+      "entry": "hetzner-cloud",
+      "grade": "fits",
+      "rests_on": [
+        "P1"
+      ],
+      "why": "Your own rented server."
+    }
+  ],
+  "context_labels": []
+}

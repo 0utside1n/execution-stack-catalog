@@ -1,0 +1,4 @@
+# Private word list for the scrub check (personal names etc.). Never commit it.
+checks/scrub-words.local.txt
+__pycache__/
+*.pyc

@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="esc-data-mode" content="local">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESC stack builder</title>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--mut:#555555;--line:#8a8a8a;--panel:#f4f5f6;--accent:#1d5a85;--on-accent:#ffffff;--warn:#7a4a00;--bad:#a11d1d}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#b4b4b4;--line:#7a7a7a;--panel:#1f2023;--accent:#8cc4ec;--on-accent:#0b1b26;--warn:#f3c470;--bad:#ff9d9d}}
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg);margin:0 auto;padding:18px;max-width:1500px}
+h1{font-size:1.55rem;margin:0 0 .3rem}h2{font-size:1.25rem;margin:.8rem 0 .4rem}h3{font-size:1.05rem;margin:.2rem 0 .3rem}h4{font-size:.98rem;margin:.6rem 0 .2rem}
+p{margin:.3rem 0 .6rem}a{color:var(--accent)}.mut{color:var(--mut)}.small{font-size:.88rem}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:4px;font-weight:600}
+input:not([type=checkbox]),select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px;width:100%;min-width:0}
+textarea{min-height:48px;resize:vertical}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:disabled{opacity:.6;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cols{display:grid;grid-template-columns:minmax(340px,1fr) minmax(360px,1.15fr);gap:18px}
+@media(max-width:920px){.cols{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:10px 12px;margin:10px 0}
+.layer>summary,.entry>details>summary{cursor:pointer;font-weight:600}
+.piece{border:1px solid var(--line);border-radius:6px;padding:8px;margin:8px 0;background:var(--bg)}
+.modes{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}
+.modes label{display:flex;align-items:center;gap:6px;font-weight:400}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+.lens{border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin:8px 0}
+ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Execution Stack Catalog</h1>
+<p class="small mut">An Outside In project · catalog preview</p>
+<p class="mut">Loads catalog data from the local server or a static build. Nothing is ranked or hidden by a lens; only the filters you set narrow the catalog list, and every layer can use every non-retired entry. The stack spec records choices only: nothing is installed, tested, paid for or approved by it.</p>
+<p id="load-status" role="status">Loading repository data…</p>
+</header>
+
+<main class="cols">
+<section aria-labelledby="builder-h">
+<h2 id="builder-h">Your choices</h2>
+<div class="grid">
+<label class="field" for="spec-title">Spec title<input id="spec-title" value="My assistant stack"></label>
+<div class="field"><span id="ref-label">Catalog revision</span><span id="ref-auto" class="small mut"></span><input id="catalog-ref" aria-labelledby="ref-label" placeholder="40-character commit id"></div>
+<label class="field" for="preferred-mode">Preferred hosting modes (optional)<select id="preferred-mode" multiple size="4"></select></label>
+<label class="field" for="agent-level">Default agent level (optional)<select id="agent-level"><option value="">Not specified</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+</div>
+<p class="small mut">For each chosen entry, mark every piece <em>Use</em>, <em>Do not use</em> or <em>Needs decision</em>. A used piece can run in one or several of its listed modes. Record optional build order, environments, copy counts, approval tiers, assets and timing only where you have made those choices. Check prerequisites and actual approval separately.</p>
+<details class="box" id="history-inspection">
+<summary>Inspect a historical stack spec (read-only)</summary>
+<p class="small mut">Select an existing JSON spec to inspect its original text and references against the current catalog. This does not import choices into the builder, change the original file, or authorize any action.</p>
+<label class="field" for="history-file">Historical spec JSON<input id="history-file" type="file" accept=".json,application/json" disabled></label>
+<p id="history-status" class="small" role="status">No historical spec selected.</p>
+<ul id="history-warnings" class="small warn"></ul>
+<pre id="history-text" tabindex="0" aria-label="Historical spec original text" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto"></pre>
+</details>
+<details class="box"><summary>Save or reopen an editable draft</summary>
+<p class="small mut">Files stay on your device. A draft may be incomplete; it is not a final spec. Save before replacing choices. Do not enter credentials or private personal details.</p>
+<button id="save-draft" type="button" disabled>Save editable draft</button>
+<label class="field" for="draft-file">Open editable draft<input id="draft-file" type="file" accept=".json,application/json" disabled></label>
+<p id="draft-status" class="small" role="status">No draft opened or saved.</p><section id="migration-review" aria-label="Catalog migration review"></section></details>
+<p id="choice-message" class="small" role="status"></p>
+<div id="layers"></div>
+<div id="sharing"></div>
+<div id="environments"></div>
+<div id="instance-edits"></div>
+
+<div class="box">
+<h2 id="eval-h">Checks and gaps</h2>
+<p class="small mut">Worked out from catalog facts only. <strong>ok</strong>: the catalog facts support it. <strong>warn</strong>: a fact needs your attention. <strong>fail</strong>: a required part is missing. <strong>unknown</strong>: the catalog has no fact on it. None of these is a test.</p>
+<p id="eval-live" class="sr" role="status" aria-live="polite"></p>
+<div id="checks"></div>
+<div id="gaps"></div>
+<div class="actions">
+<button id="prepare" class="primary" type="button" disabled>Prepare matching downloads</button>
+<button id="save-json" type="button" disabled>Download stack-spec.json</button>
+<button id="save-md" type="button" disabled>Download stack-spec.md</button>
+</div>
+<p id="export-status" class="small" role="status">Prepare a snapshot to enable the downloads. Any change afterwards disables them.</p>
+<ul id="blockers" class="small bad"></ul>
+</div>
+</section>
+
+<section aria-labelledby="catalog-h">
+<h2 id="catalog-h">Catalog</h2>
+<div class="grid">
+<label class="field" for="f-layer">Layer<select id="f-layer"><option value="">All layers</option></select></label>
+<label class="field" for="f-mode">Hosting mode<select id="f-mode"><option value="">All modes</option></select></label>
+<label class="field" for="f-lens">Lens (adds grades; never hides)<select id="f-lens"><option value="">No lens</option></select></label>
+<label class="field" for="f-search">Search every field<input id="f-search" type="search" placeholder="names, sources, relations, prices…"></label>
+</div>
+<p id="catalog-count" role="status" aria-live="polite" class="small"></p>
+<div id="lens-panel"></div>
+<div id="catalog"></div>
+</section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined && text !== null) n.textContent = String(text); if (cls) n.className = cls; return n; };
+const arr = x => Array.isArray(x) ? x : [];
+const str = x => typeof x === 'string' ? x : '';
+const uniq = xs => [...new Set(xs)];
+const dict = () => Object.create(null);
+
+let D = null;                 // repo data
+const S = { choices: dict(), sharing: dict(), prepared: null };
+const layerById = id => D.layers.find(l => l.id === id);
+const entryById = id => D.entries.find(e => e.id === id) || null;
+// Match the stack checker: a string retirement marker excludes the whole entry.
+const retiredEntry = e => typeof (e && e.retired) === 'string';
+const modeName = id => (D.modes.find(m => m.id === id) || {}).name || id;
+const layerName = id => (layerById(id) || {}).name || id;
+const childLayers = id => D.layers.filter(l => l.parent === id).map(l => l.id);
+
+/* ---------- choice state ---------- */
+const pathOf = (layerId, entryId, piece) => `${layerId}/${entryId}/"${String(piece).replace(/"/g, '\\"')}"`;
+function fitOf(entry, layerId) {
+  const tags = arr(entry.layers);
+  if (tags.includes(layerId)) return 'tagged';
+  if (childLayers(layerId).some(c => tags.includes(c))) return 'child';
+  return 'other';
+}
+let nextRowId = 0;
+function newRow(status = 'chosen') {
+  return { rowId: `r${++nextRowId}`, status, entry: '', why: '',
+           stash: dict(), reasons: dict(), hasSelectedEntry: false };
+}
+function newLayerState(L) {
+  return { status: 'undecided', open: L.optional === false,
+           rows: [], openChoice: newRow('undecided') };
+}
+function blankPieces(e) {
+  const p = dict();
+  for (const pc of arr(e && e.pieces)) p[pc.piece] =
+    { decision: 'undecided', modes: [] };
+  return p;
+}
+function piecesOf(c) {
+  if (!c.entry) return dict();
+  if (!c.stash[c.entry]) c.stash[c.entry] = blankPieces(entryById(c.entry));
+  return c.stash[c.entry];
+}
+function choiceRows() {
+  return D.layers.flatMap(L => {
+    const g = S.choices[L.id];
+    return (g.status === 'chosen' ? g.rows : [g.openChoice])
+      .map(c => ({ L, c }));
+  });
+}
+function chosenRows() { return choiceRows().filter(({c}) => c.status === 'chosen'); }
+function activeRowForEntry(lid, eid) {
+  const g = S.choices[lid];
+  return g && g.status === 'chosen'
+    ? g.rows.find(c => c.entry === eid) || null : null;
+}
+function getChosenRow(lid, rid) {
+  const g = S.choices[lid];
+  return g && g.status === 'chosen'
+    ? g.rows.find(c => c.rowId === rid) || null : null;
+}
+function shareKey(id, ls) {
+  return JSON.stringify([id, [...ls].sort().map(lid =>
+    [lid, activeRowForEntry(lid,id)?.rowId || null])]);
+}
+function sharingAnswer(id, ls) {
+  return S.sharing[shareKey(id, ls)] || 'undecided';
+}
+function message(t = '') { $('choice-message').textContent = t; }
+function refreshChoice(focusId, openLid = null) {
+  message('');
+  changed(true, focusId, openLid);
+}
+function rejectChoice(t, focusId) {
+  // No state changed. Rebuild the controls to restore their canonical values.
+  renderLayers();
+  if (focusId && $(focusId)) $(focusId).focus();
+  message(t);
+}
+function setStatus(lid, status) {
+  const g = S.choices[lid];
+  if (!g || !['undecided','chosen','skipped'].includes(status)) return;
+  if (g.status === status) return;
+  if (status === 'chosen' && g.rows.some(c => retiredEntry(entryById(c.entry))))
+    return rejectChoice('A remembered entry is retired. Its earlier draft remains historical; it cannot be restored as a new active choice.', 'status-'+lid);
+  g.status = status;
+  if (status === 'chosen') {
+    if (!g.rows.length) g.rows.push(newRow());
+  } else {
+    g.openChoice.status = status;
+  }
+  refreshChoice(`status-${lid}`);
+}
+function canAdd(g) {
+  return g.status === 'chosen' && !g.rows.some(c => !c.entry) &&
+    D.entries.some(e => !retiredEntry(e) && !g.rows.some(c => c.entry === e.id));
+}
+function addChoice(lid) {
+  const g = S.choices[lid];
+  if (!g || !canAdd(g)) return;
+  const c = newRow();
+  g.rows.push(c);
+  refreshChoice(`select-${c.rowId}`, lid);
+}
+function removeChoice(lid, rid) {
+  const g = S.choices[lid];
+  const c = getChosenRow(lid,rid);
+  if (!c) return;
+  const i = g.rows.indexOf(c);
+  g.rows.splice(i,1);
+  // Row IDs never reused. Old answers containing rid cannot become active.
+  CMeta.delete(rid);
+  for(const key of S.instanceEdits.keys()){
+    const scope=JSON.parse(key)[0];
+    if(scope[0]==='shared'?scope[1].includes(rid):scope[1]===rid||Array.isArray(scope[2])&&scope[2].includes(rid))S.instanceEdits.delete(key);
+  }
+  if (!g.rows.length) {
+    g.status = 'undecided'; g.openChoice.status = 'undecided';
+    refreshChoice(`status-${lid}`);
+  } else {
+    const adjacent = g.rows[Math.min(i,g.rows.length-1)];
+    refreshChoice(`select-${adjacent.rowId}`);
+  }
+}
+function switchEntry(c, eid) {
+  if (c.entry === eid) return;
+  const old = c.entry;
+  const previousWhy = c.why;
+  c.reasons[old] = previousWhy;
+  const firstSelection = !c.hasSelectedEntry && old === '' && eid !== '';
+  c.entry = eid;
+  c.why = c.reasons[eid] ?? (firstSelection ? previousWhy : '');
+  if (firstSelection) {
+    // Consume the initial blank reason once; a later clear starts blank.
+    c.reasons[''] = '';
+  }
+  if (eid) { c.hasSelectedEntry = true; piecesOf(c); }
+  // Metadata stays keyed by row and entry, so switching back restores it;
+  // no environment or count is carried over from a different entry.
+}
+function setEntry(lid, rid, eid) {
+  const c = getChosenRow(lid,rid);
+  if (!c) return;
+  const g = S.choices[lid], focus = `select-${rid}`;
+  if (eid && !entryById(eid)) return rejectChoice('Unknown entry.',focus);
+  if (retiredEntry(entryById(eid))) return rejectChoice('This entry is retired and cannot be selected.',focus);
+  if (g.rows.some(other => other !== c && other.entry === eid))
+    return rejectChoice(eid ? 'Already chosen in this layer.' :
+      'Finish or remove the other blank entry first.',focus);
+  if (c.entry === eid) return;
+  switchEntry(c,eid);
+  refreshChoice(focus);
+}
+function chooseFromCatalog(lid, eid) {
+  const g = S.choices[lid];
+  if (!g || !entryById(eid)) return;
+  if (retiredEntry(entryById(eid))) return rejectChoice('This entry is retired and cannot be selected.', 'status-'+lid);
+  // A card click is an explicit choice of THIS entry, never authorization
+  // to restore every remembered row. Restore a multi-entry set explicitly.
+  if (g.status !== 'chosen' && (g.rows.length > 1 || g.rows.some(r => r.entry && r.entry !== eid))) {
+    renderLayers(lid);
+    $(`status-${lid}`).focus();
+    message('This layer has a remembered choice. Set Decision to Chosen to restore it, then add or replace entries.');
+    $(`layer-${lid}`).scrollIntoView({block:'start'});
+    return;
+  }
+  let c;
+  if (g.status !== 'chosen') {
+    g.status = 'chosen';
+    c = g.rows[0] || newRow();
+    if (!g.rows.length) g.rows.push(c);
+    switchEntry(c,eid);
+  } else {
+    c = activeRowForEntry(lid,eid);
+    if (!c) {
+      c = g.rows.find(r => !r.entry);
+      if (!c) { c = newRow(); g.rows.push(c); }
+      switchEntry(c,eid);
+    }
+  }
+  refreshChoice(`select-${c.rowId}`, lid);
+  $(`layer-${lid}`).scrollIntoView({block:'start'});
+}
+function setPiece(lid, rid, piece, decision) {
+  const c = getChosenRow(lid,rid);
+  if (!c || retiredEntry(entryById(c.entry)) || !['undecided','included','excluded'].includes(decision)) return;
+  const p = piecesOf(c)[piece];
+  if (!p || p.decision === decision) return;
+  p.decision = decision;    // retain old modes in this row's draft
+  refreshChoice();          // changed captures stable focus ID
+}
+function setMode(lid, rid, piece, mode, on) {
+  const c = getChosenRow(lid,rid);
+  if (!c || retiredEntry(entryById(c.entry))) return;
+  const pc = arr(entryById(c.entry)?.pieces).find(p=>p.piece===piece);
+  const p = piecesOf(c)[piece];
+  if (!pc || !p || p.decision !== 'included' ||
+      !arr(pc.modes).some(m=>m.mode===mode)) return;
+  const m = new Set(p.modes);
+  on ? m.add(mode) : m.delete(mode);
+  if (m.size === p.modes.length && p.modes.every(v=>m.has(v))) return;
+  p.modes = [...m]; refreshChoice();
+}
+
+const CMeta = new Map(); // rowKey -> Map(entryId -> metadata)
+let CLevel = ''; // DOM enum string, not serialized until valid
+const CBlank = () => ({ build_after: [], approval_tier: '',
+  when: '', assets: new Map() });
+function metaFor(rowKey, entryId, create = false) {
+  let byEntry = CMeta.get(rowKey);
+  if (!byEntry && create) CMeta.set(rowKey, byEntry = new Map());
+  if (!byEntry) return undefined;
+  if (!byEntry.has(entryId) && create) byEntry.set(entryId, CBlank());
+  return byEntry.get(entryId);
+}
+function setMeta(r, key, value) {
+  if (r.status !== 'chosen' || !r.entry) return;
+  const m = metaFor(r.rowKey, r.entry, true);
+  m[key] = value; // call only with known field and typed UI value
+  changed(false); // invalidate prepared JSON + MD; recalculate blockers
+}
+function setAsset(r, id, value) {
+  if (r.status !== 'chosen' || !r.entry) return;
+  const m = metaFor(r.rowKey, r.entry, true);
+  if (value === '') m.assets.delete(id); else m.assets.set(id, value);
+  changed(false);
+}
+function choiceMetadata(r) {
+  // Called only after aggregate metadata validation has succeeded.
+  if (r.status !== 'chosen' || !r.entry) return {};
+  const m = metaFor(r.rowKey, r.entry);
+  if (!m) return {};
+  const out = {};
+  if (m.build_after.length) out.build_after = [...m.build_after];
+  if (m.approval_tier !== '') out.approval_tier = m.approval_tier;
+  if (m.when !== '') out.when = m.when;
+  if (m.assets.size) out.assets = [...m.assets].map(([asset, enable]) => ({asset, enable}));
+  return out;
+}
+function topMetadata() {
+  if (CLevel === '') return {};
+  if (!['1','2','3','4'].includes(CLevel)) throw Error('Invalid agent level');
+  return {agent_level_default: Number(CLevel)};
+}
+function validateC(rows, assetCatalog) {
+  const blockers = [], notes = [];
+  const ids = new Set(rows.map(r => r.layer));
+  const chosen = new Set(rows.filter(r => r.status === 'chosen' && r.entry).map(r => r.layer));
+  const knownAssets = new Set(assetCatalog.available ? assetCatalog.items.map(a => a.id) : []);
+  const edges = new Map([...ids].map(l => [l, new Set()]));
+  const usedAssets = new Map();
+  const valid = (v, values) => values.includes(v);
+  for (const r of rows) {
+    if (r.status !== 'chosen' || !r.entry) continue;
+    const m = metaFor(r.rowKey, r.entry);
+    if (!m) continue;
+    const label = `${r.layer}/${r.entry}`;
+    if (!valid(m.approval_tier, ['', 'A', 'B', 'C'])) blockers.push(`${label}: invalid approval tier`);
+    if (!valid(m.when, ['', 'core', 'optional', 'later'])) blockers.push(`${label}: invalid timing`);
+    if (!Array.isArray(m.build_after)) blockers.push(`${label}: invalid build_after`);
+    else {
+      if (new Set(m.build_after).size !== m.build_after.length) blockers.push(`${label}: duplicate dependency`);
+      for (const t of m.build_after) {
+        if (typeof t !== 'string' || !ids.has(t)) { blockers.push(`${label}: missing dependency layer; clear or restore it`); continue; }
+        edges.get(r.layer).add(t);
+        if (!chosen.has(t)) notes.push(`BUILD-AFTER: ${label} names ${t}, which has no chosen entry; resolve before building.`);
+      }
+    }
+    if (!(m.assets instanceof Map)) { blockers.push(`${label}: invalid asset selections`); continue; }
+    for (const [id, enable] of m.assets) {
+      if (!assetCatalog.available || !knownAssets.has(id)) blockers.push(`${label}: asset unavailable; clear or restore catalog`);
+      if (!valid(enable, ['now','later','no'])) blockers.push(`${label}: invalid asset timing`);
+      if (!usedAssets.has(id)) usedAssets.set(id, new Set());
+      usedAssets.get(id).add(enable);
+    }
+  }
+  const state = new Map();
+  function cycle(n) {
+    if (state.get(n) === 1) return true;
+    if (state.get(n) === 2) return false;
+    state.set(n, 1);
+    for (const t of edges.get(n)) if (cycle(t)) return true;
+    state.set(n, 2); return false;
+  }
+  if ([...ids].some(cycle)) blockers.push('Build-after dependencies have a cycle (including same-layer dependency). Remove an edge before preparing.');
+  if (!valid(CLevel, ['', '1','2','3','4'])) blockers.push('Agent level must be blank or 1–4.');
+  for (const [id, times] of usedAssets) if (times.size > 1)
+    notes.push(`ASSET: ${id} has different enable choices on different rows; resolve intended scope before enabling.`);
+  return { blockers, notes: [...new Set(notes)] };
+}
+// Environment drafts and copy settings; no persistent storage or network.
+S.envDrafts = []; // [{uid,id,mode,role,orderText,note}] (all strings except uid can be string too)
+S.instanceEdits = new Map(); // stable semantic key -> {envUid:'',countText:''}
+let nextEnv = 0;
+function addEnvironment() {
+  S.envDrafts.push({uid:`e${++nextEnv}`,id:'',mode:'',role:'',orderText:'',note:''});
+}
+const emptyEnv = e => [e.id,e.mode,e.role,e.orderText,e.note].every(v => !v.trim());
+const validId = x => /^[a-z0-9][a-z0-9-]*$/.test(x) && !/[\r\n\u2028\u2029]/.test(x);
+function integerText(raw, min) {
+  if (raw.trim() === '') return undefined;
+  const s = raw.trim();
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isSafeInteger(n) && n >= min ? n : null;
+}
+// Adapter: chosenRows() yields {rowId, layerId, entryId, pieceModes:[{piece,mode}]}.
+// pieceModes includes only used catalog-listed modes; no pending/excluded rows.
+// sharingFor(entryId, sortedRowIds) returns 'shared' | 'separate' | 'undecided'.
+// Retain exact-set answer; one row requires no sharing question.
+function deriveRunningCopies(rows, sharingFor) {
+  const groups = new Map(), copies = new Map(), uses = new Map();
+  // Caller validates known entry/piece/mode tuples, distinct entries within
+  // a layer, no duplicate piece/mode tuple in a row, and non-reused IDs.
+  // Any malformed state is a preparation blocker, not a silent default.
+  const seenRows = new Set();
+  for (const r of rows) {
+    if (typeof r.rowId !== 'string' || !r.rowId || seenRows.has(r.rowId))
+      throw new Error('Invalid or duplicate choice-row identity');
+    seenRows.add(r.rowId);
+  }
+  for (const r of rows) {
+    if (!groups.has(r.entryId)) groups.set(r.entryId, []);
+    groups.get(r.entryId).push(r.rowId);
+  }
+  for (const r of rows) {
+    const members = [...groups.get(r.entryId)].sort();
+    const sharing = members.length > 1 ? sharingFor(r.entryId, members) : 'single';
+    if (members.length > 1 && !['shared','separate','undecided'].includes(sharing))
+      throw new Error('Unexpected sharing state; resolve before preparing');
+    for (const pm of r.pieceModes) {
+      const use = JSON.stringify([r.rowId,r.entryId,pm.piece,pm.mode]);
+      if (sharing === 'undecided') { uses.set(use,null); continue; }
+      const scope = sharing === 'shared' ? ['shared',members] : sharing === 'separate' ? ['separate',r.rowId,members] : ['single',r.rowId];
+      const key = JSON.stringify([scope,r.entryId,pm.piece,pm.mode]);
+      if (!copies.has(key)) copies.set(key,{key,entry:r.entryId,piece:pm.piece,mode:pm.mode,rows:[]});
+      copies.get(key).rows.push({rowId:r.rowId,layerId:r.layerId});
+      uses.set(use,key);
+    }
+  }
+  return {copies,uses};
+}
+// Only called when user actually edits, not on render.
+function editCopy(key, patch) {
+  S.instanceEdits.set(key,{...(S.instanceEdits.get(key)||{envUid:'',countText:''}),...patch});
+}
+function collectG5(drafts, copies, edits, modes) {
+  const errors = [], environments = [], byUid = new Map(), idCounts = new Map();
+  for (const e of drafts) {
+    if (!emptyEnv(e)) idCounts.set(e.id, (idCounts.get(e.id)||0)+1);
+  }
+  const known = new Set(modes.map(m=>m.id));
+  for (const e of drafts) {
+    if (emptyEnv(e)) continue;
+    const problems = [], order = integerText(e.orderText,1);
+    if (!validId(e.id)) problems.push('invalid environment ID');
+    if (idCounts.get(e.id)>1) problems.push('duplicate environment ID');
+    if (!known.has(e.mode)) problems.push('choose a listed hosting mode');
+    if (!['rehearse','live'].includes(e.role)) problems.push('choose a role');
+    if (order == null) problems.push('order must be an integer >= 1');
+    if (problems.length) { errors.push({key:e.uid,text:problems.join('; ')}); continue; }
+    const value = {id:e.id,mode:e.mode,role:e.role,order};
+    if (e.note.trim()) value.note=e.note.trim();
+    environments.push(value); byUid.set(e.uid,value);
+  }
+  const metadata = new Map();
+  for (const [key, copy] of copies) {
+    const draft = edits.get(key) || {envUid:'',countText:''};
+    const value = {};
+    if (draft.envUid) {
+      const env = byUid.get(draft.envUid);
+      if (!env || env.mode !== copy.mode) errors.push({key,text:'Environment missing, invalid, or incompatible: clear or choose a matching environment.'});
+      else value.environment=env.id;
+    }
+    const count=integerText(draft.countText,2);
+    if (count===null) errors.push({key,text:'Count must be an integer >= 2, or blank.'});
+    else if (count!==undefined) value.count=count;
+    metadata.set(key,value);
+  }
+  // No automatic sorting/role assignment; order is the owner's explicit number.
+  return {errors,environments,metadata};
+}
+
+const rowMeta = ({L,c}) => ({rowKey:c.rowId, layer:L.id,status:c.status,entry:c.entry});
+function activePlan() {
+  const rows = chosenRows().filter(({c}) => c.entry && entryById(c.entry) && !retiredEntry(entryById(c.entry))).map(({L,c}) => {
+    const e=entryById(c.entry), ps=piecesOf(c);
+    return {rowId:c.rowId,layerId:L.id,entryId:e.id,pieceModes:arr(e.pieces).flatMap(p=>{
+      const state=ps[p.piece];return state?.decision==='included' ? arr(p.modes).filter(m=>state.modes.includes(m.mode)).map(m=>({piece:p.piece,mode:m.mode})) : [];
+    })};
+  });
+  const rep=new Map(repeated());
+  return deriveRunningCopies(rows,(id,members)=>sharingAnswer(id,rep.get(id)||[]));
+}
+function g5State(plan) { return collectG5(S.envDrafts,plan.copies,S.instanceEdits,D.modes); }
+const copyDomIds=new Map();let nextCopyDom=0;
+function copyDom(key) { if(!copyDomIds.has(key))copyDomIds.set(key,`copy-${++nextCopyDom}`);return copyDomIds.get(key); }
+function labeledSelect(id,label,opts,value,onChange) {
+  const n=control('select',id,label);for(const [v,t] of opts)n.append(option(v,t));n.value=value;
+  n.addEventListener('change',()=>onChange(n.value));return n;
+}
+function fieldInput(id,label,value,onInput,numeric=false) {
+  const n=control('input',id,label);n.type='text';n.value=value;if(numeric)n.inputMode='numeric';
+  n.addEventListener('input',()=>onInput(n.value));return n;
+}
+function renderChoiceMetadata(parent,L,c,label) {
+  const r=rowMeta({L,c});const m=metaFor(c.rowId,c.entry)||CBlank();
+  const fs=el('fieldset',null,'piece');fs.append(el('legend',`Optional build metadata — ${label}`));
+  fs.append(el('p','Only your explicit selections are recorded. An approval tier or asset timing is not approval or activation.','small mut'));
+  const deps=control('select',`after-${c.rowId}`,`${label}: Build after (optional)`);deps.multiple=true;deps.size=Math.min(5,D.layers.length);
+  for(const t of D.layers.filter(t=>t.id!==L.id)) {const o=option(t.id,`${t.name} (${t.id}) — ${S.choices[t.id].status}`);o.selected=m.build_after.includes(t.id);deps.append(o);}
+  deps.addEventListener('change',()=>setMeta(r,'build_after',Array.from(deps.selectedOptions).map(o=>o.value)));
+  fs.append(row('Build after (optional)',deps));
+  fs.append(row('Approval tier',labeledSelect(`tier-${c.rowId}`,`${label}: approval tier`,[['','Not specified'],['A','A'],['B','B'],['C','C']],m.approval_tier,v=>setMeta(r,'approval_tier',v))));
+  fs.append(row('When',labeledSelect(`when-${c.rowId}`,`${label}: when`,[['','Not specified'],['core','Core'],['optional','Optional'],['later','Later']],m.when,v=>setMeta(r,'when',v))));
+  const assets=el('fieldset',null,'piece');assets.append(el('legend','Optional assets'));
+  if(!D.assetCatalog.available)assets.append(el('p','Asset catalog unavailable or invalid. No asset is inferred; reload after checking the catalog.','small warn'));
+  else if(!D.assetCatalog.items.length)assets.append(el('p','No asset records available.','small mut'));
+  for(const [i,asset] of D.assetCatalog.items.entries()) {
+    const id=`asset-${c.rowId}-${i}`, sel=labeledSelect(id,`${label}: ${asset.name} (${asset.id})`,[['','Not specified'],['now','Now (planned)'],['later','Later (planned)'],['no','Do not enable']],m.assets.get(asset.id)||'',v=>setAsset(r,asset.id,v));
+    const info=el('p',`Verification: ${asset.verification_status}; quality verdict: ${asset.quality_verdict||'not recorded'}; personal material: ${asset.personal_material||'not recorded'}; safety role: ${asset.safety_role}; risk if wrong: ${asset.risk_if_wrong}; enable gate: ${asset.enable_gate}. The gate still applies.`,['rework','drop'].includes(asset.quality_verdict)||asset.personal_material==='present'?'small warn':'small mut');info.id=id+'-info';sel.setAttribute('aria-describedby',info.id);
+    assets.append(row(`${asset.name} (${asset.id})`,sel),info);
+  }
+  // A stale choice is never silently dropped. Show a way to clear it.
+  for(const [aid,v] of m.assets)if(!D.assetCatalog.items.some(a=>a.id===aid)) {
+    const clear=el('button',`Clear unavailable asset ${aid}`);clear.type='button';clear.addEventListener('click',()=>{setAsset(r,aid,'');changed(true,`select-${c.rowId}`);});assets.append(clear);
+  }
+  fs.append(assets);parent.append(fs);
+}
+function renderEnvironments() {
+  const out=$('environments');out.replaceChildren();
+  const box=el('div',null,'box');box.append(el('h3','Environments (optional)'),el('p','Name each environment and choose its hosting mode, role and order. A completely blank row is omitted. No phases are assigned automatically.','small mut'));
+  for(const e of S.envDrafts){
+    const envLabel=`Environment ${S.envDrafts.indexOf(e)+1}`;const fs=el('fieldset',null,'piece');fs.append(el('legend',envLabel));
+    const edit=(k,v)=>{e[k]=v;invalidate();renderInstanceEdits();renderEval();};
+    fs.append(row('ID',fieldInput(`env-id-${e.uid}`,`${envLabel}: ID`,e.id,v=>edit('id',v))));
+    fs.append(row('Hosting mode',labeledSelect(`env-mode-${e.uid}`,`${envLabel}: hosting mode`,[['','Choose mode'],...D.modes.map(m=>[m.id,m.name])],e.mode,v=>edit('mode',v))));
+    fs.append(row('Role',labeledSelect(`env-role-${e.uid}`,`${envLabel}: role`,[['','Choose role'],['rehearse','Rehearse'],['live','Live']],e.role,v=>edit('role',v))));
+    fs.append(row('Order',fieldInput(`env-order-${e.uid}`,`${envLabel}: order (integer at least 1)`,e.orderText,v=>edit('orderText',v),true)));
+    fs.append(row('Note',fieldInput(`env-note-${e.uid}`,`${envLabel}: note (optional)`,e.note,v=>edit('note',v))));
+    const remove=el('button','Remove environment');remove.type='button';remove.id=`env-remove-${e.uid}`;remove.setAttribute('aria-label',`Remove ${envLabel}`);
+    remove.addEventListener('click',()=>{S.envDrafts=S.envDrafts.filter(x=>x.uid!==e.uid);changed(true,'env-add');});fs.append(remove);box.append(fs);
+  }
+  const add=el('button','Add environment');add.id='env-add';add.type='button';add.addEventListener('click',()=>{addEnvironment();changed(true,`env-id-${S.envDrafts.at(-1).uid}`);});box.append(add);out.append(box);
+}
+function renderInstanceEdits() {
+  const out=$('instance-edits');out.replaceChildren();const box=el('div',null,'box');box.append(el('h3','Running copies (optional settings)'),el('p','A shared copy has one set of controls. Separate copies are independent. Blank count means no explicit multiplicity; enter 2 or more to record a count. Assignment is optional and must match the copy mode.','small mut'));
+  let plan,g5;try{plan=activePlan();g5=g5State(plan);}catch(err){box.append(el('p','Resolve invalid choice or sharing state before editing copies.','small bad'));out.append(box);return;}
+  const validEnvs=S.envDrafts.filter(e=>g5.environments.some(x=>x.id===e.id)&&!g5.errors.some(x=>x.key===e.uid));
+  const hidden=[...S.instanceEdits].filter(([key,v])=>!plan.copies.has(key)&&(v.envUid||v.countText));
+  if(hidden.length)box.append(el('p','Some earlier copy settings are inactive after a choice or sharing change. They are not exported. Returning to the exact prior scope can restore them; check the visible values.','small warn'));
+  if(!plan.copies.size)box.append(el('p','No resolved running copies yet. Choose pieces and modes and resolve sharing where needed.','small mut'));
+  for(const [key,copy] of plan.copies){
+    const id=copyDom(key),draft=S.instanceEdits.get(key)||{envUid:'',countText:''};
+    const copyLabel=`${copy.entry} / ${copy.piece} / ${copy.mode} — ${copy.rows.map(r=>layerName(r.layerId)).join(', ')}`;const fs=el('fieldset',null,'piece');fs.append(el('legend',copyLabel));
+    const opts=[['','Not specified'],...validEnvs.filter(e=>e.mode===copy.mode).map(e=>[e.uid,e.id])];
+    if(draft.envUid&&!opts.some(x=>x[0]===draft.envUid))opts.push([draft.envUid,'Invalid or removed environment — clear or choose a matching one']);
+    const sel=labeledSelect(id+'-env',`${copyLabel}: environment`,opts,draft.envUid,v=>{editCopy(key,{envUid:v});changed(false);});
+    const count=fieldInput(id+'-count',`${copyLabel}: count (blank or integer at least 2)`,draft.countText,v=>{editCopy(key,{countText:v});changed(false);},true);
+    fs.append(row('Environment',sel),row('Count',count));
+    {const reset=el('button','Clear copy settings');reset.type='button';reset.setAttribute('aria-label',`Clear copy settings: ${copyLabel}`);reset.addEventListener('click',()=>{S.instanceEdits.delete(key);changed(true,id+'-env');});fs.append(reset);}
+    box.append(fs);
+  }
+  out.append(box);
+}
+function metadataState() {return validateC(choiceRows().map(rowMeta),D.assetCatalog);}
+function optionalState(blockers,notes) {
+  let plan=null,g5=null;
+  try{plan=activePlan();g5=g5State(plan);for(const e of g5.errors){const env=S.envDrafts.find(x=>x.uid===e.key),copy=plan.copies.get(e.key);blockers.push(`${env?`Environment ${env.id||S.envDrafts.indexOf(env)+1}`:copy?`${copy.entry}/${copy.piece}/${copy.mode}`:'Environment or copy'}: ${e.text}`);}
+    const orderCounts=new Map();for(const env of g5.environments)orderCounts.set(env.order,(orderCounts.get(env.order)||0)+1);
+    if([...orderCounts.values()].some(n=>n>1))notes.push('ENVIRONMENT: equal order numbers do not specify a unique sequence.');
+    if(g5.environments.length>2||new Set(g5.environments.map(e=>e.role)).size<g5.environments.length)notes.push('ENVIRONMENT: more than two environments or repeated roles may need guide-planning clarification.');
+    if(g5.environments.length){const assigned=new Set([...g5.metadata.values()].map(v=>v.environment).filter(Boolean));for(const env of g5.environments)if(!assigned.has(env.id))notes.push(`ENVIRONMENT: ${env.id} has no assigned copy.`);if([...g5.metadata.values()].some(v=>!v.environment))notes.push('ENVIRONMENT: some copies have no explicit environment assignment; do not infer one.');}
+  }catch(err){blockers.push(`Invalid running-copy state: ${err.message}`);}
+  const cm=metadataState();blockers.push(...cm.blockers);notes.push(...cm.notes);
+  // Preserve explicit conflicting guide inputs; warnings are not checker errors.
+  const rows=choiceRows().map(rowMeta).filter(r=>r.status==='chosen'&&r.entry);
+  for(const r of rows){const m=metaFor(r.rowKey,r.entry);if(!m)continue;
+    for(const t of m.build_after)if(m.when==='core'&&rows.some(q=>q.layer===t&&['optional','later'].includes(metaFor(q.rowKey,q.entry)?.when)))notes.push(`BUILD-AFTER: ${r.layer}/${r.entry} is core but depends on an optional or later choice in ${t}; resolve guide timing.`);
+    for(const [id,when] of m.assets){const aa=D.assetCatalog.items.find(a=>a.id===id);if(aa&&when==='now')notes.push(`ASSET: ${id} requested now; verification ${aa.verification_status}; gate ${aa.enable_gate} still applies.`);
+      if(aa&&when!=='no'&&['rework','drop'].includes(aa.quality_verdict))notes.push(`ASSET: ${id} has quality verdict ${aa.quality_verdict} in the catalog${aa.quality_verdict==='drop'?' (not carried into ESC)':''}; read the asset record before planning to enable it.`);
+      if(aa&&when!=='no'&&aa.personal_material==='present')notes.push(`ASSET: ${id} source holds personal material; scrub before any copy.`);}
+  }
+  return {plan,g5};
+}
+
+/* ---------- rendering: builder ---------- */
+function control(tag, id, label) { const n = el(tag); n.id = id; if (label) n.setAttribute('aria-label', label); return n; }
+function option(v, t) { const o = el('option', t); o.value = v; return o; }
+function row(labelText, ctrl) { const r = el('div', null, 'row'); const l = el('label', labelText); l.htmlFor = ctrl.id; r.append(l, ctrl); return r; }
+
+function renderWhy(parent,L,c,caption) {
+  const why = control('textarea',`why-${c.rowId}`,`${caption}: your reason`);
+  why.value = c.why; why.placeholder = 'Optional reason';
+  why.addEventListener('input', () => {
+    c.why = why.value; changed(false);
+  });
+  parent.append(row('Your reason',why));
+}
+function renderLayers(openLid = null) {
+  const out = $('layers');
+  // The live DOM is authoritative for disclosure, even before toggle fires.
+  // Sample every existing layer BEFORE detaching it; first render has none.
+  for (const L of D.layers) {
+    const g = S.choices[L.id];
+    const prev = $(`layer-${L.id}`);
+    if (prev && out.contains(prev)) g.open = prev.open;
+    if (L.id === openLid) g.open = true;
+  }
+  out.replaceChildren();
+  for (const L of D.layers) {
+    const g = S.choices[L.id];
+    const d = el('details',null,'box layer');
+    d.id = `layer-${L.id}`; d.open = g.open;
+    // Detached old details can fire a queued toggle; ignore them.
+    d.addEventListener('toggle',()=>{if(d.isConnected)g.open=d.open;});
+    const names = g.rows.filter(c=>c.entry)
+      .map(c=>entryById(c.entry)?.name || c.entry);
+    const tail = g.status === 'chosen'
+      ? (names.join(' + ') || 'choose an entry') +
+        (g.rows.some(c=>!c.entry) && names.length ? ' + choose an entry' : '')
+      : g.status;
+    const summary = el('summary',`${L.name} — ${tail}`);
+    summary.id = `summary-${L.id}`;
+    d.append(summary);
+    d.append(el('p',`${L.optional === false ? 'Required' : 'Optional'}${L.parent ? ` · under ${layerName(L.parent)}` : ''} · ${str(L.does)}`,'small mut'));
+    const st = control('select',`status-${L.id}`,`${L.name}: decision`);
+    for (const [v,t] of [['undecided','Undecided'],['chosen','Chosen'],['skipped','Skipped']]) st.append(option(v,t));
+    st.value=g.status;
+    st.addEventListener('change',()=>setStatus(L.id,st.value));
+    d.append(row('Decision',st));
+    if (g.status !== 'chosen') {
+      if (names.length) d.append(el('p',
+        `Earlier set kept for this session: ${names.join(', ')}. Set Decision to Chosen to restore it; none of it is in this open/skipped choice.`,
+        'small mut'));
+      renderWhy(d,L,g.openChoice,L.name);
+      // Open and skipped rows carry no build metadata; hidden chosen metadata is never merged.
+      out.append(d); continue;
+    }
+    d.append(el('p','Chosen entries in this layer form a set: all are choices for the build. For alternatives, leave the layer Undecided and explain them in its reason.','small mut'));
+    for (const [n,c] of g.rows.entries()) {
+      const e = c.entry ? entryById(c.entry) : null;
+      const label = `${L.name}: entry ${n+1}`;
+      const fsRow = el('fieldset',null,'piece');
+      fsRow.append(el('legend',`${label}${e?' — '+e.name:''}`));
+      const sel=control('select',`select-${c.rowId}`,`${label}: entry`);
+      const placeholder=option('','Choose an entry…');
+      placeholder.disabled=g.rows.some(other=>other!==c&&!other.entry);
+      sel.append(placeholder);
+      const groups=[['tagged','Tagged for this layer'],['child','Tagged for a layer under this one'],['other','Other entries (not tagged for this layer)']];
+      for (const [group,heading] of groups) {
+        const og=el('optgroup'); og.label=heading;
+        for (const en of D.entries) if(fitOf(en,L.id)===group) {
+          const duplicate=g.rows.some(other=>other!==c&&other.entry===en.id);
+          const retired=retiredEntry(en);
+          const opt=option(en.id,en.name+(retired?' (retired)':duplicate?' (already chosen here)':''));
+          opt.disabled=duplicate||retired; og.append(opt);
+        }
+        if(og.children.length)sel.append(og);
+      }
+      sel.value=c.entry||'';
+      sel.addEventListener('change',()=>setEntry(L.id,c.rowId,sel.value));
+      fsRow.append(row('Entry',sel));
+      if (retiredEntry(e)) fsRow.append(el('p','Retired entry retained as a historical draft. Choose a non-retired entry or explicitly remove this row before preparing.','small warn'));
+      if (e && !retiredEntry(e)) {
+        if(fitOf(e,L.id)==='other')fsRow.append(el('p',
+          `Note: the catalog does not tag ${e.name} for this layer (its layers: ${arr(e.layers).map(layerName).join(', ')}). It can still be chosen; check that it fits.`,'small warn'));
+        lensNote(fsRow,e);
+        const pcs=piecesOf(c);
+        for(const [i,pc] of arr(e.pieces).entries()) {
+          const ps=pcs[pc.piece]||(pcs[pc.piece]={decision:'undecided',modes:[]});
+          const box=el('div',null,'piece'); box.append(el('h4',pc.piece));
+          const ds=control('select',`piece-${c.rowId}-${i}`,`${label}: ${pc.piece}`);
+          for(const [v,t] of [['undecided','Needs decision'],['included','Use this piece'],['excluded','Do not use']])ds.append(option(v,t));
+          ds.value=ps.decision;
+          ds.addEventListener('change',()=>setPiece(L.id,c.rowId,pc.piece,ds.value));
+          box.append(row('This piece',ds));
+          if(ps.decision==='included'){
+            const fs=el('fieldset');fs.className='modes';fs.style.border='0';fs.style.padding='0';
+            fs.append(el('legend',`${pc.piece}: run it as (one or more)`,'small'));
+            for(const m of arr(pc.modes)){
+              const lab=el('label');
+              const cb=control('input',`mode-${c.rowId}-${i}-${m.mode}`,`${label}: ${pc.piece} runs as ${modeName(m.mode)}`);
+              cb.type='checkbox';cb.checked=ps.modes.includes(m.mode);
+              cb.addEventListener('change',()=>setMode(L.id,c.rowId,pc.piece,m.mode,cb.checked));
+              lab.append(cb,el('span',modeName(m.mode)+(m.notes?` — ${m.notes}`:'')));
+              fs.append(lab);
+            }
+            box.append(fs);
+            if(ps.modes.length>1)box.append(el('p','Several modes: say in your reason whether they run at the same time or one after the other.','small mut'));
+          } else if(ps.decision==='excluded')box.append(el('p','Left out on purpose. The spec tells the implementer not to set it up.','small mut'));
+          fsRow.append(box);
+        }
+      }
+      renderWhy(fsRow,L,c,label);
+      if(e&&!retiredEntry(e))renderChoiceMetadata(fsRow,L,c,label);
+      const remove=el('button','Remove entry');remove.type='button';
+      remove.id=`remove-${c.rowId}`;remove.setAttribute('aria-label',`Remove entry ${n+1} from ${L.name}${e?': '+e.name:''}`);
+      remove.addEventListener('click',()=>removeChoice(L.id,c.rowId));
+      fsRow.append(remove);d.append(fsRow);
+    }
+    const add=el('button','Add another entry to this layer');
+    add.type='button'; add.id=`add-${L.id}`;
+    add.setAttribute('aria-label',`Add another entry to this layer: ${L.name}`);
+    add.disabled=!canAdd(g);
+    add.addEventListener('click',()=>addChoice(L.id));d.append(add);
+    if(g.rows.some(c=>!c.entry))d.append(el('p','Pick or remove the blank chosen entry before adding another.','small mut'));
+    out.append(d);
+  }
+}
+function repeated() {
+  const groups = dict();
+  for (const {L,c} of chosenRows()) {
+    if (!c.entry || !entryById(c.entry)) continue;
+    const ls = groups[c.entry] || (groups[c.entry]=[]);
+    if (!ls.includes(L.id)) ls.push(L.id);
+  }
+  return Object.entries(groups).filter(([,ls])=>ls.length>1);
+}
+function renderSharing() {
+  const out=$('sharing');out.replaceChildren();
+  const rep=repeated();if(!rep.length)return;
+  const box=el('div',null,'box');
+  box.append(el('h3','Entries used in more than one layer'));
+  box.append(el('p','Say whether these layers use the same running copy or account, or separate ones. Shared layers name the same instance only for the same piece and mode.','small mut'));
+  for(const [id,ls] of rep){
+    const e=entryById(id), s=control('select',`share-${id}`);
+    for(const [v,t] of [['undecided','Needs decision'],['shared','Same copy or account across these layers'],['separate','Separate copies per layer']])s.append(option(v,t));
+    const k=shareKey(id,ls);
+    const label=`${e?e.name:id} (${ls.map(layerName).join(', ')})`;
+    s.setAttribute('aria-label',`${label}: same copy or separate copies`);
+    s.value=sharingAnswer(id,ls);
+    s.addEventListener('change',()=>{
+      const group=repeated().find(([eid])=>eid===id);
+      if(!group||shareKey(id,group[1])!==k)return;
+      if(!['undecided','shared','separate'].includes(s.value))return;
+      S.sharing[k]=s.value;invalidate();renderInstanceEdits();renderEval();
+    });
+    box.append(row(label,s));
+  }
+  out.append(box);
+}
+
+/* ---------- lens ---------- */
+function activeLens() { const id = $('f-lens').value; return D.lenses.find(l => l.id === id) || null; }
+function assumptionLines(lens, ids) { const t = dict(); for (const a of arr(lens.assumptions)) t[a.id] = a.text; return arr(ids).map(i => `${i}: ${t[i] || '(not in this lens)'}`); }
+function list(parent, items, cls) { if (!items.length) return; const u = el('ul', null, cls); for (const i of items) u.append(el('li', i)); parent.append(u); }
+function lensBlock(parent, lens, e) {
+  const grades = arr(lens.grades).filter(g => g.entry === e.id), labels = arr(lens.context_labels).filter(x => x.entry === e.id);
+  const b = el('div', null, 'lens'); b.append(el('strong', `Lens: ${lens.name}`));
+  if (!grades.length && !labels.length) b.append(el('p', 'This lens has no grade or label for this entry (not assessed; not a low grade).', 'small mut'));
+  for (const g of grades) { b.append(el('p', `Grade: ${g.grade}${g.piece_mode ? ` (${g.piece_mode})` : ''} — ${str(g.why)}`, 'small')); list(b, assumptionLines(lens, g.rests_on), 'small'); }
+  for (const x of labels) { b.append(el('p', `${x.label} — when ${str(x.context)}`, 'small')); list(b, arr(x.reasons).map(r => `Reason: ${r}`), 'small'); list(b, arr(x.evidence).map(v => `Label evidence: ${v}`), 'small'); list(b, assumptionLines(lens, x.rests_on), 'small'); }
+  parent.append(b);
+}
+function lensNote(parent, e) { const lens = activeLens(); if (lens) lensBlock(parent, lens, e); }
+function renderLensPanel() {
+  const out = $('lens-panel'); out.replaceChildren(); const lens = activeLens(); if (!lens) return;
+  const b = el('div', null, 'box lens'); b.append(el('h3', `Lens: ${lens.name}`));
+  if (lens.for_whom) b.append(el('p', `For: ${lens.for_whom}`, 'small'));
+  if (lens.origin) b.append(el('p', `Where its assumptions come from: ${lens.origin}`, 'small'));
+  b.append(el('p', `Grade words: ${arr(lens.grade_scale).join(', ') || 'not stated'}. Entries keep their catalog order; this lens only adds notes.`, 'small mut'));
+  b.append(el('h4', 'Assumptions')); list(b, arr(lens.assumptions).map(a => `${a.id}: ${a.text}${a.source ? ` (source: ${a.source})` : ''}`), 'small');
+  out.append(b);
+}
+
+/* ---------- rendering: catalog ---------- */
+function incoming(id) { const r = []; for (const e of D.entries) for (const k of ['connects_to', 'replaces', 'overlaps']) if (arr((e.relations || {})[k]).includes(id)) r.push({ from: e, k }); return r; }
+function strings(v, out) { if (typeof v === 'string') out.push(v); else if (typeof v === 'number' || typeof v === 'boolean') out.push(String(v)); else if (Array.isArray(v)) v.forEach(x => strings(x, out)); else if (v && typeof v === 'object') for (const k of Object.keys(v)) { out.push(k.replace(/_/g, ' '), k); strings(v[k], out); } return out; }
+const searchCache = new Map();
+function searchText(e) {
+  if (!searchCache.has(e.id)) {
+    const parts = strings(e, []);
+    for (const l of arr(e.layers)) parts.push(layerName(l));
+    for (const p of arr(e.pieces)) for (const m of arr(p.modes)) parts.push(modeName(m.mode));
+    for (const x of incoming(e.id)) parts.push(x.from.name, x.from.id, x.k);
+    searchCache.set(e.id, parts.join(' \n ').toLowerCase());
+  }
+  return searchCache.get(e.id);
+}
+function safeLink(parent, text, url) {
+  try { const u = new URL(str(url)); if (u.protocol !== 'http:' && u.protocol !== 'https:') return false; const a = el('a', text); a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; parent.append(a); return true; } catch (_) { return false; }
+}
+function fact(parent, label, value) { if (value === undefined || value === null || value === '') return; parent.append(el('p', `${label}: ${typeof value === 'object' ? JSON.stringify(value) : value}`, 'small')); }
+
+// Optional entry-format 0.2 facts are published catalog evidence, not live entitlements.
+function renderFacets(parent, e) {
+  parent.append(el('h4', 'Plan, published quotas, data use and freshness'));
+  fact(parent, 'Plan required (surveyed route)', str(e.plan_required) || 'unknown (not recorded)');
+  parent.append(el('p','Published plan and quota facts are not an account entitlement, remaining balance, authorization or spending cap.','small mut'));
+  const quotas = Array.isArray(e.quota) ? e.quota : e.quota && typeof e.quota === 'object' ? [e.quota] : [];
+  if (!quotas.length) fact(parent, 'Published quota', 'unknown (not recorded)');
+  else for (const q of quotas) {
+    const amount = typeof q?.amount === 'number' && Number.isFinite(q.amount) && q.amount >= 0 ? String(q.amount) : 'unknown';
+    fact(parent, 'Published quota', 'scope: '+(str(q?.scope)||'unknown')+'; unit: '+(str(q?.unit)||'unknown')+'; amount: '+amount+'; reset: '+(str(q?.reset)||'unknown')+'; at limit: '+(str(q?.at_limit)||'unknown'));
+  }
+  fact(parent, 'Data use (not permission to send data)', str(e.data_use) || 'unknown (not recorded)');
+  fact(parent, 'Retirement', retiredEntry(e) ? 'retired '+e.retired+'; historical record only' : 'no retirement date recorded; current availability not confirmed');
+  fact(parent, 'Evidence recheck window', str(e.stale_after) || 'unknown (not recorded)');
+  parent.append(el('p','Last catalog check: '+(str(e.checked)||'unknown')+'. The recheck window is not a live freshness check or automatic refresh.','small mut'));
+}
+
+function inspectHistoryText(text) {
+  const spec=JSON.parse(text);
+  if (!spec || typeof spec!=='object' || Array.isArray(spec) ||
+      (spec.format_version!==undefined && !['0.1','0.2'].includes(spec.format_version)) ||
+      !Array.isArray(spec.choices) || (spec.instances!==undefined && !Array.isArray(spec.instances)))
+    throw Error('Not a supported stack-spec JSON shape (0.1 or 0.2).');
+  const warnings=[];
+  function reference(id, context, active) {
+    if(typeof id!=='string'||!id) return;
+    const e=entryById(id);
+    if(!e) warnings.push(context+': '+id+' is not in the current catalog; original reference preserved.');
+    else if(retiredEntry(e)) warnings.push(context+': '+id+' retired '+e.retired+(active?'; not eligible as a new active choice or instance.':'; historical reference retained.'));
+  }
+  for(const [i,c] of spec.choices.entries()) {
+    if(!c||typeof c!=='object'||Array.isArray(c)) { warnings.push('Choice '+(i+1)+': unrecognized historical row; original text preserved.'); continue; }
+    const context='Choice '+(i+1)+' ('+(str(c.layer)||'unknown layer')+', '+(str(c.status)||'unknown status')+')';
+    reference(c.entry,context,c.status!=='skipped');
+    for(const id of arr(c.entries)) reference(id,context+' alternative',false);
+  }
+  for(const [i,x] of arr(spec.instances).entries()) {
+    if(!x||typeof x!=='object'||Array.isArray(x)) { warnings.push('Instance '+(i+1)+': unrecognized historical row; original text preserved.'); continue; }
+    reference(x.entry,'Instance '+(str(x.id)||String(i+1)),true);
+  }
+  return {version:spec.format_version||'legacy 0.1 (version omitted)', warnings:uniq(warnings)};
+}
+let historyRequest=0;
+async function inspectHistoryFile(file) {
+  const request=++historyRequest;
+  if(!file) return;
+  const status=$('history-status');
+  status.textContent='Reading historical spec locally.';
+  try {
+    if(file.size>2*1024*1024) throw Error('File exceeds the 2 MiB inspection limit.');
+    const text=await file.text();
+    if(request!==historyRequest) return;
+    const result=inspectHistoryText(text);
+    const out=$('history-text'), warnings=$('history-warnings');
+    out.textContent=text; out.hidden=false;
+    warnings.replaceChildren();
+    for(const warning of result.warnings) warnings.append(el('li',warning));
+    status.textContent='Historical spec '+result.version+': '+result.warnings.length+' reference warning(s). Original file and active choices unchanged. This inspection is not full validation.';
+  } catch(err) {
+    if(request!==historyRequest) return;
+    status.textContent='Could not inspect this file: '+err.message+'. Original files, earlier inspection and active choices unchanged.';
+  }
+}
+
+function renderCatalog() {
+  const L = $('f-layer').value, M = $('f-mode').value, q = $('f-search').value.trim().toLowerCase(), lens = activeLens();
+  const inLayer = e => arr(e.layers).includes(L) || childLayers(L).some(c => arr(e.layers).includes(c));
+  const lensText = e => lens ? strings([arr(lens.grades).filter(g => g.entry === e.id), arr(lens.context_labels).filter(x => x.entry === e.id)], []).join(' \n ').toLowerCase() : '';
+  const shown = D.entries.filter(e => (!L || inLayer(e)) && (!M || arr(e.pieces).some(p => arr(p.modes).some(m => m.mode === M))) && (!q || searchText(e).includes(q) || lensText(e).includes(q)));
+  $('catalog-count').textContent = `${shown.length} of ${D.entries.length} entries shown${shown.length < D.entries.length ? ' (your filters; clear them to see all)' : ''}.`;
+  const out = $('catalog'); const frag = document.createDocumentFragment();
+  for (const e of shown) {
+    const card = el('article', null, 'box entry'); card.setAttribute('aria-labelledby', `card-${e.id}`);
+    const h = el('h3', e.name); h.id = `card-${e.id}`; card.append(h, el('p', str(e.does)));
+    card.append(el('p', `Layers: ${arr(e.layers).map(layerName).join(', ')}`, 'small mut'));
+    card.append(el('p', `Pieces: ${arr(e.pieces).map(p => `${p.piece} (${arr(p.modes).map(m => modeName(m.mode)).join(', ')})`).join(' · ')}`, 'small mut'));
+    card.append(el('p', `Licence: ${str((e.license || {}).name) || 'unknown'} · Cost: ${str((e.cost || {}).model) || 'unknown'} · Evidence: ${str((e.evidence || {}).grade) || 'unknown'} · Checked: ${str(e.checked) || 'unknown'}`, 'small mut'));
+    if (retiredEntry(e)) card.append(el('p','Retired '+e.retired+' - historical catalog record; not available for new choices.','small warn'));
+    const acts = el('div', null, 'actions');
+    for (const lid of arr(e.layers).filter(x => layerById(x))) {
+      const b = el('button', `Choose/add ${e.name} for ${layerName(lid)}`); b.type = 'button';
+      b.disabled=retiredEntry(e);
+      b.addEventListener('click', () => chooseFromCatalog(lid, e.id)); acts.append(b);
+    }
+    card.append(acts);
+    if (lens) lensBlock(card, lens, e);
+    const det = el('details'); det.append(el('summary', 'All facts, sources and relations'));
+    const c = e.cost || {}, pr = e.provider || {}, pv = e.privacy || {}, mt = e.maturity || {}, cw = e.custom_work_left || {}, v = e.version || {};
+    renderFacets(det,e);
+    fact(det, 'Kind', e.kind); fact(det, 'Free tier', c.free_tier); fact(det, 'Paid from', c.paid_from); fact(det, 'Trial', c.trial); fact(det, 'Limits', c.limits); fact(det, 'Self-host cost', c.self_host_cost_note);
+    fact(det, 'Regions', pr.regions); fact(det, 'Sign-up needs', pr.sign_up); fact(det, 'Moving off', pr.move_off);
+    fact(det, 'Data location', pv.data_location); fact(det, 'Self-hostable', pv.self_hostable); fact(det, 'Privacy notes', pv.notes);
+    fact(det, 'Maturity', mt.project_status || mt.custom_level); fact(det, 'Maturity basis', mt.basis);
+    fact(det, 'Custom work left', cw.level ? `${cw.level}${cw.what ? ` — ${cw.what}` : ''}` : '');
+    fact(det, 'Licence class', (e.license || {}).class); fact(det, 'Licence notes', (e.license || {}).notes);
+    fact(det, 'Latest version', v.latest ? `${v.latest}${v.released ? ` (${v.released})` : ''}` : ''); fact(det, 'Notes', e.notes);
+    const links = el('p', null, 'small'); let any = false;
+    for (const [k, t] of [['official', 'Official site'], ['docs', 'Docs'], ['repo', 'Repository'], ['pricing', 'Pricing']]) { const u = (e.links || {})[k]; if (u) { if (any) links.append(' · '); any = safeLink(links, t, u) || any; } }
+    if (any) det.append(links);
+    const src = arr((e.evidence || {}).sources); det.append(el('h4', `Sources (${src.length})`));
+    for (const s of src) { const p = el('p', `${str(s.type) || 'source'} · read: ${str(s.read) || 'not stated'} · accessed ${str(s.accessed) || 'not stated'}${s.marker ? ` · marker: ${s.marker}` : ''} · `, 'small'); if (!safeLink(p, 'open', s.url)) p.append(str(s.url)); det.append(p); }
+    if (arr((e.evidence || {}).prior_reports).length) { det.append(el('h4', 'Earlier research (private locators)')); list(det, arr(e.evidence.prior_reports), 'small'); }
+    det.append(el('h4', 'Relations this entry records (one-way)'));
+    let anyRel = false;
+    for (const k of ['connects_to', 'replaces', 'overlaps']) { const ids = arr((e.relations || {})[k]); if (ids.length) { anyRel = true; det.append(el('p', `${k}: ${ids.map(i => (entryById(i) || {}).name || i).join(', ')}`, 'small')); } }
+    if (!anyRel) det.append(el('p', 'None recorded.', 'small mut'));
+    const inc = incoming(e.id); det.append(el('h4', `Also referenced by (${inc.length})`));
+    if (inc.length) list(det, inc.map(x => `${x.from.name} — ${x.k}`), 'small'); else det.append(el('p', 'No other entry names this one. That does not mean there is no relation.', 'small mut'));
+    det.append(el('h4', 'What would show a fact is wrong'));
+    if (arr(e.falsifiers).length) list(det, arr(e.falsifiers), 'small'); else det.append(el('p', 'None recorded.', 'small mut'));
+    card.append(det); frag.append(card);
+  }
+  out.replaceChildren(frag);
+}
+
+/* ---------- evaluation ---------- */
+const PAID_MODES = ['paid-hosted', 'vps', 'trial-credit'];
+const NOT_FREE = ['one-time', 'subscription', 'usage', 'trial-credit', 'mixed'];
+function prerequisiteStatus(entries, layers, choices) {
+  const byId = new Map(arr(entries).filter(e=>e && typeof e.id==='string').map(e => [e.id, e]));
+  const parents = new Map(arr(layers).filter(l=>l && typeof l.id==='string').map(l => [l.id, l.parent]));
+  const active = new Set(), coverage = new Map();
+  for (const c of arr(choices)) {
+    if(!c || typeof c!=='object') continue;
+    const e = byId.get(c.entry);
+    if(c.status !== 'chosen' || !e || typeof e.retired === 'string') continue;
+    const used = arr(c.piece_modes).some(pm => pm && arr(e.pieces).some(p => p &&
+      p.piece === pm.piece && arr(p.modes).some(m => m && m.mode === pm.mode)));
+    if(!used) continue;
+    active.add(e.id);
+    let lid = c.layer; const seen = new Set();
+    while(typeof lid === 'string' && !seen.has(lid)) {
+      seen.add(lid);
+      if(!coverage.has(lid)) coverage.set(lid, new Set());
+      coverage.get(lid).add(e.id); lid = parents.get(lid);
+    }
+  }
+  const missing = [], unresolved = [], edges = [], ids = [...active].sort();
+  for(const id of ids) {
+    const e = byId.get(id);
+    if(!Array.isArray(e.requires) || e.requires.some(t => typeof t !== 'string')) {
+      unresolved.push(id); continue;
+    }
+    for(const target of [...new Set(e.requires)].sort()) {
+      const isEntry = byId.has(target), isLayer = parents.has(target);
+      if(isEntry === isLayer) { unresolved.push(id + ' -> ' + target); continue; }
+      edges.push([id,target]);
+      if(!(isEntry ? active.has(target) : coverage.get(target)?.size)) missing.push([id,target]);
+    }
+  }
+  const unknown = [...new Set(unresolved)].sort();
+  const result = missing.length ? 'fail' : !ids.length || unknown.length ? 'unknown' : 'ok';
+  let detail = missing.length ? 'Known missing: ' + missing.map(x=>x.join(' -> ')).join('; ') + '. ' : '';
+  if(unknown.length) detail += 'Unknown prerequisite facts or targets: ' + unknown.join(', ') + '. ';
+  if(!ids.length) detail += 'No entry has a used catalog-listed piece and mode. ';
+  detail += 'Checks recorded hard prerequisites only; not complete compatibility or a runtime test.';
+  return {result, entries:ids, detail, missing, unknown, edges,
+    coverage:Object.fromEntries([...coverage].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([k,v])=>[k,[...v].sort()]))};
+}
+
+function evaluate() {
+  const gaps = [], checks = [], work = [], excluded = [], undecidedPieces = [], noMode = [], notes = [], blockers = [], covered = [];
+  const active = chosenRows();
+  for (const L of D.layers) {
+    const g=S.choices[L.id];
+    if(g.status==='chosen'){
+      if(!g.rows.length)blockers.push(`${L.name}: no chosen row.`);
+      const keys=g.rows.filter(c=>c.entry).map(c=>c.entry);
+      if(new Set(keys).size!==keys.length)blockers.push(`${L.name}: same entry chosen twice.`);
+      if(g.rows.some(c=>c.status!=='chosen'))blockers.push(`${L.name}: mixed layer decisions.`);
+    } else if(g.openChoice.status!==g.status||g.openChoice.entry) {
+      blockers.push(`${L.name}: invalid open decision state.`);
+    }
+  }
+  const picked = [];
+  for (const { L, c } of active) {
+    const e = c.entry ? entryById(c.entry) : null;
+    if (!e) { blockers.push(`${L.name}: Decision is Chosen but no entry is picked. Pick one or set Decision to Undecided.`); continue; }
+    if (retiredEntry(e)) { blockers.push(L.name+': '+e.name+' is retired; historical choices cannot be exported as active.'); continue; }
+    picked.push({ L, c, e });
+    if (fitOf(e, L.id) === 'other') { gaps.push({ what: `${e.id} is not tagged for layer ${L.id} in the catalog; check that it fits.`, kind: 'unknown-fact', between: [e.id] }); notes.push(`UNTAGGED: ${L.id}/${e.id} — the catalog does not tag this entry for this layer; the user chose it anyway.`); }
+    const names = arr(e.pieces).map(p => p.piece);
+    if (new Set(names).size !== names.length) blockers.push(`${e.name}: the catalog lists two pieces with the same name; fix the entry before exporting.`);
+    const pcs = piecesOf(c); let used = 0, undec = 0;
+    for (const p of arr(e.pieces)) {
+      const ps = pcs[p.piece] || { decision: 'undecided', modes: [] };
+      const path = pathOf(L.id, e.id, p.piece);
+      if(!['included','excluded','undecided'].includes(ps.decision)||!Array.isArray(ps.modes)||new Set(ps.modes).size!==ps.modes.length){blockers.push(`Invalid piece decision or modes: ${path}`);continue;}
+      if (ps.decision === 'excluded') excluded.push({ L, e, piece: p.piece, path });
+      else if (ps.decision === 'undecided') { undec++; undecidedPieces.push(path); gaps.push({ what: `UNDECIDED: ${path} — use this piece or not?`, kind: 'layer-unfilled', between: [e.id] }); }
+      else if (!ps.modes.length) { noMode.push(path); gaps.push({ what: `NO MODE: ${path} is marked Use but no hosting mode is picked.`, kind: 'layer-unfilled', between: [e.id] }); }
+      else {
+        if (ps.modes.some(m=>arr(p.modes).some(v=>v.mode===m))) used++;
+        if (ps.modes.length > 1 && !c.why.trim()) notes.push(`MULTI-MODE: ${path} (${ps.modes.join(', ')}) — the user did not say whether these run at the same time or one after the other; ask.`);
+      }
+    }
+    // A layer is covered only when at least one piece is used with a mode (R3).
+    if (used) covered.push({ L, e, undec, fit: fitOf(e, L.id) });
+    else if (!undec) gaps.push({ what: `${L.id}/${e.id}: no piece is used with a hosting mode, so this entry supplies no used piece with a hosting mode.`, kind: 'layer-unfilled', between: [e.id] });
+  }
+  const ids = uniq(picked.map(x => x.e.id)), ents = ids.map(entryById);
+  const usedModes = picked.flatMap(({ c, e }) => arr(e.pieces).flatMap(p => { const ps = piecesOf(c)[p.piece]; return ps && ps.decision === 'included' ? arr(ps.modes).map(m => ({ e, p, m, listed: arr(p.modes).some(x => x.mode === m) })) : []; }));
+  const bad = usedModes.filter(x => !x.listed);
+  if(bad.length)blockers.push("A picked mode is not listed for its piece; correct it before preparing.");
+  checks.push({ check: 'mode-supported', result: !usedModes.length ? 'unknown' : bad.length ? 'fail' : 'ok', entries: ids, detail: !usedModes.length ? 'No piece has a hosting mode picked yet.' : bad.length ? `Not listed in the catalog: ${bad.map(x => `${x.e.id}/${x.p.piece}/${x.m}`).join('; ')}.` : 'Every picked piece and mode is listed in its catalog entry. Not a test that it runs.' });
+
+  const prerequisiteChoices = picked.map(({L,c,e}) => ({layer:L.id,status:'chosen',entry:e.id,
+    piece_modes:arr(e.pieces).flatMap(p => {const ps=piecesOf(c)[p.piece];return ps?.decision==='included' ? arr(ps.modes).map(mode=>({piece:p.piece,mode})) : []})}));
+  const prerequisite = prerequisiteStatus(D.entries,D.layers,prerequisiteChoices);
+  checks.push({check:'prerequisites',result:prerequisite.result,entries:prerequisite.entries,detail:prerequisite.detail});
+  for(const [id,target] of prerequisite.missing) notes.push(`PREREQUISITE: ${id} requires ${target}; resolve the missing used entry or layer before building.`);
+  for(const id of prerequisite.unknown) notes.push(`PREREQUISITE UNKNOWN: ${id}; catalog prerequisite coverage is not established.`);
+
+  const pairs = [], linked = new Set();
+  for (const e of ents) for (const t of arr((e.relations || {}).connects_to)) if (ids.includes(t) && t !== e.id) { pairs.push(`${e.id} → ${t}`); linked.add(e.id); linked.add(t); }
+  const lone = ids.filter(i => !linked.has(i));
+  checks.push({ check: 'connects', result: ids.length < 2 ? 'unknown' : lone.length ? 'unknown' : 'ok', entries: [...linked], detail: ids.length < 2 ? 'Fewer than two entries chosen.' : `${pairs.length ? `Catalog records: ${uniq(pairs).join('; ')}.` : 'The catalog records no connection between the chosen entries.'}${lone.length ? ` No recorded connection for: ${lone.join(', ')}.` : ''} Not an integration test.` });
+
+  const ov = []; for (const e of ents) for (const t of arr((e.relations || {}).overlaps)) if (ids.includes(t) && t !== e.id) ov.push([e.id, t]);
+  checks.push({ check: 'overlap', result: !ids.length ? 'unknown' : ov.length ? 'warn' : 'ok', entries: uniq(ov.flat()), detail: !ids.length ? 'No entries chosen.' : ov.length ? `Catalog marks overlap: ${uniq(ov.map(x => x.join(' / '))).join('; ')}. Both stay in the spec; decide whether you need both.` : 'The catalog records no overlap between the chosen entries.' });
+
+  const lic = ents.map(e => ({ e, l: e.license || {} }));
+  const licUnknown = lic.filter(x => !x.l.name || x.l.class === 'unknown' || /infer|unknown|unverified/i.test(str(x.l.name)));
+  const licCare = lic.filter(x => ['fair-code', 'source-available', 'proprietary-paid', 'mixed', 'service-terms'].includes(x.l.class) && !licUnknown.includes(x));
+  checks.push({ check: 'license', result: !ids.length ? 'unknown' : licUnknown.length ? 'unknown' : licCare.length ? 'warn' : 'ok', entries: uniq([...licUnknown, ...licCare].map(x => x.e.id)), detail: !ids.length ? 'No entries chosen.' : [licUnknown.length ? `Licence not confirmed in the catalog: ${licUnknown.map(x => `${x.e.id} (${str(x.l.name) || 'no name'}; evidence ${str((x.e.evidence || {}).grade) || 'unknown'})`).join('; ')}.` : '', licCare.length ? `Read the terms: ${licCare.map(x => `${x.e.id} (${x.l.class}: ${str(x.l.name)})`).join('; ')}.` : '', !licUnknown.length && !licCare.length ? 'All chosen entries carry an open-source or free licence class in the catalog.' : '', 'Combined obligations are not reviewed.'].filter(Boolean).join(' ') });
+
+  const costUnknown = ents.filter(e => !e.cost || e.cost.model === 'unknown');
+  const costCare = ents.filter(e => e.cost && NOT_FREE.includes(e.cost.model));
+  const paidPicks = usedModes.filter(x => PAID_MODES.includes(x.m)).map(x => `${x.e.id}/${x.p.piece}/${x.m}`);
+  checks.push({ check: 'cost-known', result: !ids.length ? 'unknown' : costUnknown.length ? 'unknown' : (costCare.length || paidPicks.length) ? 'warn' : 'ok', entries: uniq([...costUnknown, ...costCare].map(e => e.id).concat(usedModes.filter(x => PAID_MODES.includes(x.m)).map(x => x.e.id))), detail: !ids.length ? 'No entries chosen.' : [costUnknown.length ? `No cost facts: ${costUnknown.map(e => e.id).join(', ')}.` : '', costCare.length ? `Not free by catalog cost model: ${costCare.map(e => `${e.id} (${e.cost.model}${e.cost.paid_from ? `; paid from ${e.cost.paid_from}` : ''})`).join('; ')}.` : '', paidPicks.length ? `Picked modes that usually cost money: ${uniq(paidPicks).join('; ')}.` : '', 'Costs are recorded per entry, not per piece and mode; no total is worked out.'].filter(Boolean).join(' ') });
+
+  // Whole-entry trials (cost.model trial-credit) apply to every piece; a trial on a hosted plan applies only when a hosted or trial mode is picked.
+  const hostedPick = id => usedModes.some(x => x.e.id === id && ['paid-hosted', 'trial-credit'].includes(x.m));
+  const trial = ents.filter(e => e.cost && (e.cost.model === 'trial-credit' || (e.cost.trial && hostedPick(e.id))));
+  const trialText = e => `${e.id}: trial ${str((e.cost.trial || {}).amount) || 'amount not recorded'}, ends ${str((e.cost.trial || {}).expires) || 'not recorded'}${e.cost.limits ? `; limits: ${e.cost.limits}` : ''}${(e.provider || {}).sign_up ? `; sign-up: ${e.provider.sign_up}` : ''}${(e.provider || {}).move_off ? `; moving off: ${e.provider.move_off}` : ''}${e.cost.model === 'trial-credit' ? ' (the whole entry runs on the trial, whichever piece you picked)' : ' (applies to the hosted plan you picked)'}`;
+  checks.push({ check: 'trial-expiry', result: !ids.length ? 'unknown' : trial.length ? 'warn' : 'ok', entries: trial.map(e => e.id), detail: !ids.length ? 'No entries chosen.' : trial.length ? trial.map(trialText).join(' | ') : 'No chosen entry runs on a trial for the pieces and modes picked.' });
+
+  const EARLY = ['idea', 'designed', 'prototyped'];
+  for (const [layer, key] of [['backup', 'backup-present'], ['approvals', 'approvals-present'], ['credentials', 'credentials-present']]) {
+    const hit = covered.filter(x => x.L.id === layer || x.L.parent === layer);
+    const c = S.choices[layer];
+    const cautions = hit.flatMap(x => [x.fit === 'other' ? `${x.e.id} is not tagged for this layer` : '', (x.e.kind === 'custom-build' || x.e.kind === 'pattern') && EARLY.includes(str((x.e.maturity || {}).custom_level)) ? `${x.e.id} is a ${x.e.kind} at maturity '${x.e.maturity.custom_level}'` : '', x.undec ? `${x.e.id} still has undecided pieces` : ''].filter(Boolean));
+    checks.push({ check: key, result: !hit.length ? 'fail' : cautions.length ? 'warn' : 'ok', entries: uniq(hit.map(x => x.e.id)), detail: !hit.length ? `Nothing in ${layerName(layer)} is used with a hosting mode (decision: ${c ? c.status : 'missing'}).` : `${hit.map(x => x.e.name).join(', ')} used for ${layerName(layer)}.${cautions.length ? ` Caution: ${cautions.join('; ')}.` : ''} Whether it is enough is not checked.` });
+  }
+
+  for (const L of D.layers) {
+    if (L.optional !== false) continue;
+    const self = covered.some(x => x.L.id === L.id);
+    const viaChild = covered.filter(x => x.L.parent === L.id);
+    if (!self && !viaChild.length) gaps.push({ what: `Required layer ${L.id} (${L.name}) ${S.choices[L.id].status === 'chosen' ? 'has nothing used with a hosting mode' : `is ${S.choices[L.id].status}`}.`, kind: 'layer-unfilled' });
+    else if (!self) notes.push(`PARENT: ${L.id} counts as filled through ${uniq(viaChild.map(x => x.L.id)).join(', ')}.`);
+  }
+  for (const e of ents) {
+    const cw = e.custom_work_left || {};
+    if (e.kind === 'custom-build' || e.kind === 'pattern' || (cw.level && cw.level !== 'none')) {
+      const w = `${e.id}: ${cw.what || 'custom or configuration work; see the entry.'}`; if (!work.includes(w)) work.push(w);
+      if (e.kind === 'custom-build' || cw.level === 'significant') gaps.push({ what: w, kind: 'custom-work', between: [e.id] });
+    }
+  }
+  const sharedUse = dict();   // entry id -> {piece: [layers using it]} for entries marked shared
+  for (const [id, ls] of repeated()) {
+    const s = sharingAnswer(id,ls);
+    if (s === 'shared') { const u = sharedUse[id] = dict(); for (const lid of ls) for (const [pn, ps] of Object.entries(piecesOf(activeRowForEntry(lid,id)))) if (ps.decision === 'included' && ps.modes.length) (u[pn] = u[pn] || []).push(lid); }
+    if (s === 'undecided') gaps.push({ what: `${id} is used in ${ls.join(', ')}: same copy or separate copies?`, kind: 'unknown-fact', between: [id] });
+    else {
+      notes.push(`SHARING: ${id} in ${ls.join(', ')} — ${s === 'shared' ? 'use the same running copy or account' : 'use separate copies per layer'} (see the instance ids in piece_modes).`);
+      if (s === 'shared') {
+        const sig = ls.map(lid => { const c = activeRowForEntry(lid,id); const e = entryById(id); return JSON.stringify(arr(e.pieces).map(p => { const ps = piecesOf(c)[p.piece]; return ps && ps.decision === 'included' ? [p.piece, [...ps.modes].sort()] : null; }).filter(Boolean)); });
+        if (new Set(sig).size > 1) notes.push(`SHARING-CHECK: ${id} is marked shared but its layers use different pieces or modes; the shared copy must provide all of them.`);
+      }
+    }
+  }
+  const ref = refValue();
+  if (!/^[0-9a-f]{40}$/.test(ref)) gaps.push({ what: 'No exact 40-character catalog commit recorded, so the choices cannot be tied to one catalog state.', kind: 'unknown-fact' });
+  const excludedLines = excluded.map(x => { const elsewhere = ((sharedUse[x.e.id] || {})[x.piece] || []).filter(l => l !== x.L.id); return elsewhere.length ? `EXCLUDED: ${x.path} — not used for ${x.L.id}; the shared copy still provides it for ${elsewhere.join(', ')}.` : `EXCLUDED: ${x.path} — the user left this piece out on purpose; do not set it up.`; });
+  const optional=optionalState(blockers,notes);
+  migrationEvidence(blockers,gaps,notes);
+  return { checks, gaps, work, excludedLines, undecidedPieces, noMode, notes: uniq(notes), blockers: uniq(blockers), ids, ...optional };
+}
+
+function refValue() { return D.commit || $('catalog-ref').value.trim().toLowerCase(); }
+function pacificNow() { const t = new Date(Date.now() - 7 * 3600e3).toISOString(); return { date: t.slice(0, 10), stamp: t.slice(0, 16).replace(/[-:T]/g, '') }; }
+
+function slug(x) { return String(x).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'; }
+
+function generate(ev) {
+  if(ev.blockers.length||!ev.plan||!ev.g5||chosenRows().some(({c})=>retiredEntry(entryById(c.entry))))throw Error('Resolve preparation blockers first.');
+  const t=pacificNow(),ref=refValue(),instances=[],taken=new Set(),keyToId=new Map();
+  for(const [key,copy] of ev.plan.copies){
+    const base=slug([copy.entry,copy.piece,copy.mode,JSON.parse(key)[0][0]==='separate'?copy.rows[0].layerId:''].filter(Boolean).join('-'));
+    let id=base,n=2;while(taken.has(id))id=`${base}-${n++}`;taken.add(id);keyToId.set(key,id);
+    instances.push({id,entry:copy.entry,piece:copy.piece,mode:copy.mode,...ev.g5.metadata.get(key)});
+  }
+  const choices=choiceRows().map(({L,c})=>{
+    const r={layer:L.id,status:c.status};
+    if(c.status==='chosen'&&c.entry){
+      const e=entryById(c.entry);r.entry=e.id;const pm=[],ex=[],pend=[];
+      for(const p of arr(e.pieces)){
+        const ps=piecesOf(c)[p.piece];
+        if(ps.decision==='excluded'){ex.push({piece:p.piece});continue;}
+        if(ps.decision==='undecided'){pend.push({piece:p.piece,need:'decision'});continue;}
+        const before=pm.length;
+        for(const m of arr(p.modes))if(ps.modes.includes(m.mode)){
+          const use=JSON.stringify([c.rowId,e.id,p.piece,m.mode]),key=ev.plan.uses.get(use),row={piece:p.piece,mode:m.mode};
+          if(key===undefined)throw Error('Missing copy use mapping');if(key!==null){if(!keyToId.has(key))throw Error('Missing copy ID');row.instance=keyToId.get(key);}pm.push(row);
+        }
+        if(pm.length===before)pend.push({piece:p.piece,need:'mode'});
+      }
+      r.piece_modes=pm;if(ex.length)r.excluded_pieces=ex;if(pend.length)r.pending_pieces=pend;
+      Object.assign(r,choiceMetadata(rowMeta({L,c})));
+    }
+    if(c.why.trim())r.why=c.why.trim();return r;
+  });
+  const fi=['These are choices only. Nothing here is installed, tested, paid for or approved.',
+    'Format 0.2: each piece of every chosen entry is used, excluded or pending. A set of chosen entries in one layer means all are selected; an undecided layer is one open choice. Matching instance IDs denote one shared running copy or account.',
+    ...ev.g5.environments.map(e=>`ENVIRONMENT: ${e.id} — ${e.mode}, ${e.role}, order ${e.order}${e.note?`; note ${e.note}`:''}.`),
+    ...instances.flatMap(i=>i.environment!==undefined||i.count!==undefined?[`INSTANCE: ${i.id}${i.environment!==undefined?`; environment ${i.environment}`:''}${i.count!==undefined?`; count ${i.count}`:''}.`]:[]),
+    ...choices.filter(c=>c.status==='chosen').flatMap(c=>{const values=[c.build_after?`build after ${c.build_after.join(', ')}`:'',c.approval_tier?`approval tier ${c.approval_tier} (choice only)`:'',c.when?`when ${c.when}`:'',c.assets?`assets ${c.assets.map(a=>`${a.asset}: ${a.enable}`).join('; ')} (gates apply)`:''].filter(Boolean);return values.length?[`CHOICE: ${c.layer}/${c.entry} — ${values.join('; ')}.`]:[];}),
+    ...(CLevel?[`AGENT LEVEL DEFAULT: ${CLevel} (choice only).`]:[]),
+    ...ev.excludedLines,...ev.undecidedPieces.map(x=>`UNDECIDED: ${x} — ask before setting it up.`),...ev.noMode.map(x=>`NO MODE: ${x} — the user wants this piece but picked no hosting mode; ask where it runs.`),...ev.notes,
+    D.commit?(dataMode==='static'?`Catalog revision ${D.commit} is stated in the static build.`:`Catalog commit ${D.commit} was read from the local checkout by the viewer server; uncommitted local edits are not detected.`):'No independently verified catalog revision is available; any typed value is user supplied.',
+    'Optional fields record explicit selections only. Missing fields are not specified. Check prerequisites and actual approval, and follow each asset enable gate; the viewer never activates assets.',
+    'One piece/mode can reference one instance in each choice. A count does not specify placement in several environments. No guide ordering or deployment is proven.',
+    'Check costs, vendor facts, compatibility, backups, permissions and modes before relying on them.',
+    "Do not create accounts, spend money, deploy services or handle credentials without the user's yes."];
+  const spec={format_version:'0.2',spec_id:`esc-${t.stamp}-${Math.random().toString(36).slice(2,7)}`,title:$('spec-title').value.trim()||'Assistant stack',catalog_ref:ref||'not recorded',created:t.date,lens:$('f-lens').value||null,preferred_modes:Array.from($('preferred-mode').selectedOptions).map(o=>o.value)};
+  if(ev.g5.environments.length)spec.environments=ev.g5.environments;
+  if(instances.length)spec.instances=instances;
+  Object.assign(spec,topMetadata(),{choices,checks:ev.checks,gaps:ev.gaps,custom_work:ev.work,for_implementer:fi});return spec;
+}
+
+function md(s) {
+  const E=x=>String(x===undefined||x===null?'':x).replace(/[\r\n\u2028\u2029]+/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\\`*_[\]|#!~]/g,ch=>'\\'+ch);
+  const a=[`# ${E(s.title)}`,'',`- Spec id: ${E(s.spec_id)}`,`- Format: ${E(s.format_version)}`,`- Catalog: ${E(s.catalog_ref)}`,`- Created: ${E(s.created)} (Pacific, UTC-7)`,`- Lens shown while choosing: ${E(s.lens||'none')}`,`- Preferred hosting modes: ${E(s.preferred_modes.join(', ')||'none')}`,`- Agent level default: ${E(s.agent_level_default??'not specified')}`,'','Choices only: nothing is installed, tested, paid for or approved.'];
+  if(arr(s.environments).length){a.push('','## Environments (explicit choices)','');for(const e of s.environments)a.push(`- ${E(e.id)}: mode ${E(e.mode)}; role ${E(e.role)}; order ${E(e.order)}${e.note?`; note ${E(e.note)}`:''}`);}
+  a.push('','## Choices','','| Layer | Status | Entry | Pieces and modes used | Reason |','| --- | --- | --- | --- | --- |');
+  for(const c of s.choices)a.push(`| ${E(layerName(c.layer))} (${E(c.layer)}) | ${E(c.status)} | ${E(c.entry||'—')} | ${E(arr(c.piece_modes).map(p=>`${p.piece}: ${p.mode}${p.instance?` (copy ${p.instance})`:''}`).join('; ')||'—')} | ${E(c.why||'—')} |`);
+  a.push('','### Explicit choice details','');
+  for(const c of s.choices.filter(c=>c.status==='chosen')){
+    a.push(`- ${E(c.layer)} / ${E(c.entry)}`);
+    if(arr(c.excluded_pieces).length)a.push(`  - Excluded: ${E(c.excluded_pieces.map(p=>p.piece).join('; '))}`);
+    if(arr(c.pending_pieces).length)a.push(`  - Pending: ${E(c.pending_pieces.map(p=>`${p.piece} (${p.need})`).join('; '))}`);
+    if(c.build_after)a.push(`  - Build after: ${E(c.build_after.join(', '))}`);
+    if(c.approval_tier)a.push(`  - Approval tier: ${E(c.approval_tier)} (recorded choice, not approval)`);
+    if(c.when)a.push(`  - When: ${E(c.when)}`);
+    if(c.assets)a.push(`  - Assets: ${E(c.assets.map(x=>`${x.asset}: ${x.enable}`).join('; '))} (planning only; gates apply)`);
+  }
+  if(arr(s.instances).length){a.push('','## Running copies (instances)','','Layers that name the same copy share one running copy or account.','');for(const i of s.instances)a.push(`- ${E(i.id)}: ${E(i.entry)} / ${E(i.piece)} / ${E(i.mode)}; environment ${E(i.environment??'not specified')}; count ${E(i.count??'not specified')}`);}
+  a.push('', '## Checks (from catalog facts, not tests)', '');
+  for (const c of s.checks) a.push(`- ${E(c.check)}: ${E(c.result)} — ${E(c.detail)}${arr(c.entries).length ? ` (entries: ${E(c.entries.join(', '))})` : ''}`);
+  a.push('', '## Gaps', ''); if (!s.gaps.length) a.push('- None found from catalog facts.');
+  for (const g of s.gaps) a.push(`- ${E(g.kind)}: ${E(g.what)}${arr(g.between).length ? ` (between: ${E(g.between.join(', '))})` : ''}`);
+  a.push('', '## Custom work', ''); if (!s.custom_work.length) a.push('- None named by the chosen entries.');
+  for (const w of s.custom_work) a.push(`- ${E(w)}`);
+  a.push('', '## For the implementer', ''); for (const f of s.for_implementer) a.push(`- ${E(f)}`);
+  return a.join('\n') + '\n';
+}
+
+/* ---------- glue ---------- */
+let evalTimer = null;
+function renderEval() {
+  const ev = evaluate();
+  const ck = $('checks'); ck.replaceChildren(); ck.append(el('h3', 'Checks'));
+  const ul = el('ul', null, 'small'); for (const c of ev.checks) { const li = el('li', `${c.check}: ${c.result} — ${c.detail}`); if (c.result === 'fail') li.className = 'bad'; else if (c.result === 'warn') li.className = 'warn'; ul.append(li); } ck.append(ul);
+  const gp = $('gaps'); gp.replaceChildren(); gp.append(el('h3', `Gaps (${ev.gaps.length})`));
+  if (ev.gaps.length) list(gp, ev.gaps.map(g => `${g.kind}: ${g.what}`), 'small'); else gp.append(el('p', 'No gaps found from catalog facts. That does not mean the stack works.', 'small mut'));
+  if (ev.notes.length) { gp.append(el('h3', 'Notes for the implementer')); list(gp, ev.notes, 'small'); }
+  const bl = $('blockers'); bl.replaceChildren(); for (const b of ev.blockers) bl.append(el('li', b));
+  $('prepare').disabled = ev.blockers.length > 0;
+  clearTimeout(evalTimer);
+  evalTimer = setTimeout(() => { $('eval-live').textContent = `${ev.gaps.length} gaps; ${ev.checks.filter(c => c.result === 'fail').length} failing and ${ev.checks.filter(c => c.result === 'warn').length} warning checks${ev.blockers.length ? `; ${ev.blockers.length} problem(s) block the download` : ''}.`; }, 700);
+}
+let revision=0;
+function invalidate() {
+  revision++;if(!S.prepared)return;S.prepared=null;$('save-json').disabled=true;$('save-md').disabled=true;
+  $('export-status').textContent='Choices changed: prepare a new matching pair to download.';
+}
+function changed(rerender,focusId,openLid=null){
+  const keep=focusId||document.activeElement?.id||'';invalidate();
+  if(rerender){renderLayers(openLid);renderSharing();renderEnvironments();renderInstanceEdits();if(keep&&$(keep))$(keep).focus();}
+  renderEval();
+}
+
+function download(name, text, type) { const u = URL.createObjectURL(new Blob([text], { type })); const a = el('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
+
+/* Portable editable draft v1: file-only, no browser storage or remote sync. */
+const DRAFT_MAX=2*1024*1024;
+let draftIdentity=null,draftRequest=0,draftCatalogDigest=null;
+async function digestCatalog(d){
+  // Canonicalize dictionaries while preserving the catalog's array ordering.
+  const canon=x=>Array.isArray(x)?x.map(canon):dobj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
+  const {commit,...projection}=d;
+  const bytes=new TextEncoder().encode(JSON.stringify(canon(projection)));
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
+function da(ok,message){if(!ok)throw Error(message);}
+function dobj(x){return x!==null&&typeof x==='object'&&!Array.isArray(x);}
+function dkeys(x,keys){da(dobj(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k)),'Unexpected or missing draft field');}
+function dt(x){da(typeof x==='string'&&x.length<=32768,'Invalid draft text');return x;}
+function de(x,vs){da(vs.includes(x),'Invalid draft option');return x;}
+function dl(x){da(Array.isArray(x)&&x.length<=20000,'Invalid draft array');return x;}
+function du(xs){da(new Set(xs).size===xs.length,'Duplicate draft item');return xs;}
+function dpairs(xs,check){const m=new Map();for(const p of dl(xs)){da(Array.isArray(p)&&p.length===2,'Invalid draft map pair');const k=dt(p[0]);da(!m.has(k),'Duplicate draft map key');m.set(k,check(k,p[1]));}return m;}
+function did(prefix,n,max){da(typeof n==='string'&&new RegExp('^'+prefix+'[1-9][0-9]*$').test(n)&&Number.isSafeInteger(Number(n.slice(1)))&&Number(n.slice(1))<=max,'Invalid draft identity/counter');return n;}
+function freshDraftIdentity(){const b=new Uint8Array(16);crypto.getRandomValues(b);return {draft_id:Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),created:new Date().toISOString()};}
+function captureDraft(){
+  if(!draftIdentity)draftIdentity=freshDraftIdentity();
+  for(const L of D.layers){const d=$('layer-'+L.id);if(d)S.choices[L.id].open=d.open;}
+  return {draft_format:1,draft_id:draftIdentity.draft_id,name:$('spec-title').value||'Untitled draft',created:draftIdentity.created,updated:new Date().toISOString(),viewer_version:'0.5-private-draft',catalog_ref:D.commit,catalog_digest:draftCatalogDigest,state:{choices:S.choices,sharing:S.sharing,envDrafts:S.envDrafts,instanceEdits:[...S.instanceEdits],cmeta:[...CMeta].map(([r,es])=>[r,[...es].map(([id,m])=>[id,{build_after:m.build_after,approval_tier:m.approval_tier,when:m.when,assets:[...m.assets]}])]),level:CLevel,counters:{nextRowId,nextEnv},fields:{spec_title:$('spec-title').value,catalog_ref:$('catalog-ref').value,preferred_modes:[...$('preferred-mode').selectedOptions].map(o=>o.value),lens:$('f-lens').value},ui:{filters:{layer:$('f-layer').value,mode:$('f-mode').value,search:$('f-search').value},unmapped:[]}}};
+}
+function parseDraft(raw){
+  da(typeof raw==='string'&&new TextEncoder().encode(raw).length<=DRAFT_MAX,'Draft exceeds 2 MiB');
+  // Bounded JSON scanner rejects duplicate object members before JSON.parse could discard them.
+  let i=0,nodes=0;const ws=()=>{while(i<raw.length&&/[\x20\t\r\n]/.test(raw[i]))i++;};
+  function stringToken(){const start=i++;while(i<raw.length){const ch=raw[i++];if(ch==='\\'){da(i<raw.length,'Bad JSON escape');i++;}else if(ch==='"')return JSON.parse(raw.slice(start,i));}throw Error('Unterminated JSON string');}
+  function value(depth){ws();da(depth<=32&&++nodes<=100000,'Draft nesting/item limit');const c=raw[i];
+    if(c==='{'){i++;ws();const keys=new Set();if(raw[i]==='}'){i++;return;}while(true){ws();da(raw[i]==='"','Object key expected');const k=stringToken();da(!keys.has(k),'Duplicate JSON member');da(!['__proto__','prototype','constructor'].includes(k),'Unsafe draft key');keys.add(k);ws();da(raw[i++]===':','Colon expected');value(depth+1);ws();const t=raw[i++];if(t==='}')return;da(t===',','Object separator expected');}}
+    if(c==='['){i++;ws();if(raw[i]===']'){i++;return;}while(true){value(depth+1);ws();const t=raw[i++];if(t===']')return;da(t===',','Array separator expected');}}
+    if(c==='"'){stringToken();return;}const start=i;while(i<raw.length&&!/[\x20\t\r\n,\]}]/.test(raw[i]))i++;da(i>start,'JSON value expected');JSON.parse(raw.slice(start,i));
+  }
+  value(0);ws();da(i===raw.length,'Unexpected trailing draft text');
+  return JSON.parse(raw,(k,v)=>{if(dobj(v)){const o=dict();for(const key of Object.keys(v))o[key]=v[key];return o;}return v;});
+}
+function decodeDraft(v,d,historical=false){
+  dkeys(v,['draft_format','draft_id','name','created','updated','viewer_version','catalog_ref','catalog_digest','state']);da(v.draft_format===1,'Unsupported draft format');
+  for(const k of ['draft_id','name','created','updated','viewer_version'])dt(v[k]);
+  da(v.catalog_ref===null||typeof v.catalog_ref==='string'&&/^[0-9a-f]{40}$/.test(v.catalog_ref),'Invalid source revision');
+  da(typeof v.catalog_digest==='string'&&/^[0-9a-f]{64}$/.test(v.catalog_digest)&&(historical||v.catalog_digest===draftCatalogDigest),'Catalog contents differ; original file retained');
+  da(historical||v.catalog_ref===d.commit,'Catalog revision differs; open the original file against its original catalog. No choices replaced.');
+  const q=v.state;dkeys(q,['choices','sharing','envDrafts','instanceEdits','cmeta','level','counters','fields','ui']);dkeys(q.counters,['nextRowId','nextEnv']);
+  for(const n of Object.values(q.counters))da(Number.isSafeInteger(n)&&n>=0&&n<=1e9,'Invalid draft counter');
+  const nr=q.counters.nextRowId,ne=q.counters.nextEnv,layers=new Set(d.layers.map(x=>x.id)),modes=new Set(d.modes.map(x=>x.id)),entries=new Map(d.entries.map(x=>[x.id,x])),lenses=new Set(d.lenses.map(x=>x.id)),assets=new Set(d.assetCatalog.items.map(x=>x.id));
+  const known=(s,ids,blank=false)=>{dt(s);da(blank||s!=='','Empty catalog reference');da(historical||(blank&&s==='')||ids.has(s),'Catalog reference unavailable; original file retained');return s;};
+  const rowIds=new Set(),chosenIds=new Set(),rowEntries=new Map(),entryIds=new Set(entries.keys());
+  const pieceModes=(eid,piece)=>{const p=arr(entries.get(eid)?.pieces).find(x=>x.piece===piece);da(historical||!!p,'Catalog piece unavailable; original file retained');return new Set(arr(p?.modes).map(x=>x.mode));};
+  function rowCheck(c,chosen,active){
+    dkeys(c,['rowId','status','entry','why','stash','reasons','hasSelectedEntry']);did('r',c.rowId,nr);da(!rowIds.has(c.rowId),'Duplicate row identity');rowIds.add(c.rowId);if(chosen)chosenIds.add(c.rowId);
+    de(c.status,chosen?['chosen']:['undecided','skipped']);known(c.entry,entryIds,true);dt(c.why);da(chosen||!c.entry,'Open row cannot contain a chosen entry');da(historical||!active||!c.entry||!retiredEntry(entries.get(c.entry)),'Active entry retired; original file retained');
+    da(typeof c.hasSelectedEntry==='boolean'&&dobj(c.stash)&&dobj(c.reasons),'Invalid choice draft');const remembered=new Set();
+    for(const [eid,ps] of Object.entries(c.stash)){known(eid,entryIds);remembered.add(eid);da(dobj(ps),'Invalid piece draft');const names=arr(entries.get(eid)?.pieces).map(p=>p.piece);da(historical||(new Set(names).size===names.length&&Object.keys(ps).length===names.length&&names.every(k=>Object.hasOwn(ps,k))),'Piece set differs; original file retained');
+      for(const [p,x] of Object.entries(ps)){dkeys(x,['decision','modes']);de(x.decision,['included','excluded','undecided']);du(dl(x.modes)).forEach(m=>known(m,pieceModes(eid,p)));}}
+    if(c.entry)da(remembered.has(c.entry)&&c.hasSelectedEntry,'Selected entry has no saved piece state');for(const [eid,why] of Object.entries(c.reasons)){known(eid,entryIds,true);dt(why);}rowEntries.set(c.rowId,remembered);
+  }
+  da(dobj(q.choices)&&(historical||(Object.keys(q.choices).length===layers.size&&[...layers].every(k=>Object.hasOwn(q.choices,k)))),'Catalog layer set differs; original file retained');
+  for(const [lid,g] of Object.entries(q.choices)){dkeys(g,['status','open','rows','openChoice']);de(g.status,['chosen','undecided','skipped']);da(typeof g.open==='boolean','Invalid disclosure state');for(const c of dl(g.rows))rowCheck(c,true,g.status==='chosen');du(g.rows.map(c=>c.entry));rowCheck(g.openChoice,false,false);da(g.status==='chosen'?g.rows.length>0:g.openChoice.status===g.status,'Invalid layer decision');}
+  da(dobj(q.sharing),'Invalid sharing draft');for(const [key,a] of Object.entries(q.sharing)){de(a,['shared','separate','undecided']);const k=JSON.parse(key);da(Array.isArray(k)&&k.length===2&&JSON.stringify(k)===key,'Invalid sharing scope');known(k[0],entryIds);const lids=[];for(const p of dl(k[1])){da(Array.isArray(p)&&p.length===2,'Invalid sharing member');lids.push(known(p[0],layers));did('r',p[1],nr);}du(lids);}
+  const envIds=new Set();for(const e of dl(q.envDrafts)){dkeys(e,['uid','id','mode','role','orderText','note']);did('e',e.uid,ne);da(!envIds.has(e.uid),'Duplicate environment identity');envIds.add(e.uid);for(const k of ['id','orderText','note'])dt(e[k]);known(e.mode,modes,true);de(e.role,['','rehearse','live']);}
+  const instanceEdits=dpairs(q.instanceEdits,(key,m)=>{const k=JSON.parse(key);da(Array.isArray(k)&&k.length===4&&JSON.stringify(k)===key,'Invalid copy scope');const scope=k[0];da(Array.isArray(scope),'Invalid copy scope');known(k[1],entryIds);known(k[3],pieceModes(k[1],dt(k[2])));
+    if(scope[0]==='single'){da(scope.length===2,'Invalid copy scope');did('r',scope[1],nr);}else if(scope[0]==='shared'){da(scope.length===2,'Invalid copy scope');du(dl(scope[1])).forEach(r=>did('r',r,nr));}else if(scope[0]==='separate'){da(scope.length===3,'Invalid copy scope');did('r',scope[1],nr);du(dl(scope[2])).forEach(r=>did('r',r,nr));da(scope[2].includes(scope[1]),'Invalid separate scope');}else throw Error('Invalid copy scope');
+    dkeys(m,['envUid','countText']);if(m.envUid!=='')did('e',m.envUid,ne);dt(m.countText);return m;});
+  const cmeta=dpairs(q.cmeta,(rid,es)=>{da(chosenIds.has(rid),'Unknown metadata row');return dpairs(es,(eid,m)=>{known(eid,entryIds);da(rowEntries.get(rid).has(eid),'Unknown metadata entry');dkeys(m,['build_after','approval_tier','when','assets']);du(dl(m.build_after)).forEach(l=>known(l,layers));de(m.approval_tier,['','A','B','C']);de(m.when,['','core','optional','later']);return {build_after:m.build_after,approval_tier:m.approval_tier,when:m.when,assets:dpairs(m.assets,(id,v)=>{known(id,assets);return de(v,['now','later','no']);})};});});
+  de(q.level,['','1','2','3','4']);dkeys(q.fields,['spec_title','catalog_ref','preferred_modes','lens']);dt(q.fields.spec_title);dt(q.fields.catalog_ref);da(!(historical?v.catalog_ref:d.commit)||q.fields.catalog_ref===(historical?v.catalog_ref:d.commit),'Saved catalog revision field differs');du(dl(q.fields.preferred_modes)).forEach(m=>known(m,modes));known(q.fields.lens,lenses,true);
+  dkeys(q.ui,['filters','unmapped']);da(Array.isArray(q.ui.unmapped)&&q.ui.unmapped.length===0,'Unmapped draft material requires review; original file retained');dkeys(q.ui.filters,['layer','mode','search']);known(q.ui.filters.layer,layers,true);known(q.ui.filters.mode,modes,true);dt(q.ui.filters.search);
+  return {...q,instanceEdits,cmeta};
+}
+function applyDraft(q,identity){
+  invalidate();S.choices=q.choices;S.sharing=q.sharing;S.envDrafts=q.envDrafts;S.instanceEdits=q.instanceEdits;CMeta.clear();for(const [k,v] of q.cmeta)CMeta.set(k,v);CLevel=q.level;nextRowId=q.counters.nextRowId;nextEnv=q.counters.nextEnv;draftIdentity=identity;
+  $('spec-title').value=q.fields.spec_title;$('catalog-ref').value=q.fields.catalog_ref;for(const o of $('preferred-mode').options)o.selected=q.fields.preferred_modes.includes(o.value);$('f-lens').value=q.fields.lens;$('agent-level').value=CLevel;$('f-layer').value=q.ui.filters.layer;$('f-mode').value=q.ui.filters.mode;$('f-search').value=q.ui.filters.search;
+  // Old DOM disclosure values must not overwrite the restored draft.
+  $('layers').replaceChildren();copyDomIds.clear();nextCopyDom=0;renderLayers();renderSharing();renderEnvironments();renderInstanceEdits();renderLensPanel();renderCatalog();renderEval();
+}
+
+/* Cross-catalog migration v2 wrapper. No network, storage or automatic replacement. */
+let migrationSession=null;
+const migrationClone=v=>parseDraft(JSON.stringify(v));
+function migrationSource(raw,d,depth=0){
+  da(depth<=4,'Migration lineage limit reached; original packet retained. Open the last working catalog, review the choices and save a normal editable draft before migrating again.');
+  const v=parseDraft(raw);
+  if(v.draft_format===1){decodeDraft(v,d,true);return {old:v,prior:null};}
+  dkeys(v,['draft_format','current','migration']);da(v.draft_format===2,'Unsupported source draft format');
+  decodeDraft(v.current,d,true);dkeys(v.migration,['source_raw','reviews']);
+  da(typeof v.migration.source_raw==='string','Missing prior draft text');
+  // Old target catalogs are unavailable: validate structure only, never trust historical review as current clearance.
+  const ids=new Set();for(const r of dl(v.migration.reviews)){
+    dkeys(r,['id','kind','decision']);dt(r.id);da(r.id!==''&&!ids.has(r.id),'Duplicate or empty historical review ID');ids.add(r.id);
+    de(r.kind,['retained','quarantined']);de(r.decision,r.kind==='quarantined'?['pending','reviewed-edits','leave-unresolved']:['pending','reviewed']);
+  }
+  migrationSource(v.migration.source_raw,d,depth+1);
+  return {old:v.current,prior:v.migration.reviews};
+}
+function migrationPlan(sourceRaw,d){
+  const {old,prior}=migrationSource(sourceRaw,d);
+  // Validate structure, not historical facts. No old catalog is presumed available.
+  da(old.catalog_ref!==d.commit||old.catalog_digest!==draftCatalogDigest,'No catalog change to migrate');
+  const s=old.state;
+  da(Object.keys(s.choices).length<=256&&d.layers.length<=256,'Migration layer limit; original retained');
+  const fresh=migrationClone(old),q=fresh.state;
+  fresh.catalog_ref=d.commit;fresh.catalog_digest=draftCatalogDigest;fresh.viewer_version='0.5-private-migration';
+  q.choices=dict();q.sharing=dict();q.envDrafts=[];q.instanceEdits=[];q.cmeta=[];
+  q.fields={spec_title:s.fields.spec_title,catalog_ref:d.commit||'',preferred_modes:[],lens:''};
+  q.ui={filters:{layer:'',mode:'',search:s.ui.filters.search},unmapped:[]};
+  const reviews=[],retained=[],quarantined=[];
+  function item(id,label,kind,original){reviews.push({id,label,kind,original});}
+  if(prior)item('prior-migration','Earlier migration packet and archived choices','quarantined',{reviews:prior,notice:'Prior original text and dispositions are retained in the full preserved source packet. Re-review against the new catalog; no prior decision clears this review.'});
+  function blank(L){const id='r'+(++q.counters.nextRowId);da(q.counters.nextRowId<=1e9,'Migration counter exhausted');return {status:'undecided',open:L.optional===false,rows:[],openChoice:{rowId:id,status:'undecided',entry:'',why:'',stash:dict(),reasons:dict(),hasSelectedEntry:false}};}
+  for(const L of d.layers)q.choices[L.id]=blank(L);
+  function valid(v,cat=d){try{decodeDraft(migrationClone(v),cat);return true;}catch(e){return false;}}
+  // Each layer is atomic: if any remembered entry/piece/mode is invalid, retain its entire original group in the review packet.
+  for(const [lid,g] of Object.entries(s.choices)){
+    const L=d.layers.find(x=>x.id===lid);
+    if(!L){quarantined.push(lid);item('layer:'+lid,'Removed layer: '+lid,'quarantined',g);continue;}
+    const t=migrationClone(fresh);t.state.choices=dict();t.state.choices[lid]=g;
+    const retired=[...g.rows,g.openChoice].some(c=>Object.keys(c.stash).some(eid=>retiredEntry(d.entries.find(e=>e.id===eid))));
+    if(retired||!valid(t,{...d,layers:[L]})){quarantined.push(lid);item('layer:'+lid,'Incompatible layer: '+lid,'quarantined',g);continue;}
+    q.choices[lid]=migrationClone(g);retained.push(lid);
+  }
+  if(retained.length)item('retained-layers','Review retained layers: '+retained.join(', '),'retained',Object.fromEntries(retained.map(id=>[id,s.choices[id]])));
+  const added=d.layers.filter(L=>!Object.hasOwn(s.choices,L.id)).map(L=>L.id);
+  if(added.length)item('new-layers','New layers start undecided: '+added.join(', '),'retained',added);
+  // Group environment and linked settings; never reuse shared/separate scope after any layer quarantine.
+  let environmentsRetained=true;
+  if(s.envDrafts.length){const t=migrationClone(fresh);t.state.envDrafts=s.envDrafts;
+    environmentsRetained=valid(t);if(environmentsRetained)q.envDrafts=migrationClone(s.envDrafts);
+    item('environments','Review environment drafts',environmentsRetained?'retained':'quarantined',s.envDrafts);
+  }
+  if(Object.keys(s.sharing).length||s.instanceEdits.length||s.cmeta.length){
+    const t=migrationClone(fresh);t.state.sharing=s.sharing;t.state.instanceEdits=s.instanceEdits;t.state.cmeta=s.cmeta;
+    const keep=!quarantined.length&&environmentsRetained&&valid(t);
+    if(keep){q.sharing=migrationClone(s.sharing);q.instanceEdits=migrationClone(s.instanceEdits);q.cmeta=migrationClone(s.cmeta);}
+    item('linked-settings','Review sharing, running copies and choice metadata',keep?'retained':'quarantined',{sharing:s.sharing,instanceEdits:s.instanceEdits,cmeta:s.cmeta});
+  }
+  const modeSet=new Set(d.modes.map(x=>x.id)),lensSet=new Set(d.lenses.map(x=>x.id)),layerSet=new Set(d.layers.map(x=>x.id));
+  q.fields.preferred_modes=s.fields.preferred_modes.filter(x=>modeSet.has(x));
+  q.fields.lens=lensSet.has(s.fields.lens)?s.fields.lens:'';
+  q.ui.filters.layer=layerSet.has(s.ui.filters.layer)?s.ui.filters.layer:'';
+  q.ui.filters.mode=modeSet.has(s.ui.filters.mode)?s.ui.filters.mode:'';
+  const filtered=q.fields.preferred_modes.length!==s.fields.preferred_modes.length||q.fields.lens!==s.fields.lens||q.ui.filters.layer!==s.ui.filters.layer||q.ui.filters.mode!==s.ui.filters.mode;
+  item('fields','Review catalog revision, hosting preferences, lens and filters',filtered?'quarantined':'retained',{fields:s.fields,filters:s.ui.filters,level:s.level});
+  // All source data remain in sourceRaw. No name-based matching, activation or silent substitution.
+  da(valid(fresh),'Migrated state failed strict destination validation; original retained');
+  const current=migrationClone(fresh),session={source_raw:sourceRaw,reviews:reviews.map(({id,kind})=>({id,kind,decision:'pending'})),items:reviews};
+  const serialized=migrationSerialize(current,session); // Enforce size and lineage bounds before replacing active state.
+  migrationSource(serialized,d); // The new envelope must remain reopenable within the same bounds.
+  return {current,session};
+}
+function migrationSerialize(current,session){
+  const value={draft_format:2,current,migration:{source_raw:session.source_raw,reviews:session.reviews}};
+  const raw=JSON.stringify(value)+'\n';
+  da(new TextEncoder().encode(raw).length<=DRAFT_MAX,'Migration packet exceeds 2 MiB; original retained. Save the original and use a smaller draft.');
+  return raw;
+}
+function migrationPending(s=migrationSession){return !!s&&s.reviews.some(x=>x.decision==='pending');}
+function decodeMigration(v,d){
+  dkeys(v,['draft_format','current','migration']);da(v.draft_format===2,'Unsupported migration packet');
+  dkeys(v.migration,['source_raw','reviews']);da(typeof v.migration.source_raw==='string','Missing original draft text');
+  const plan=migrationPlan(v.migration.source_raw,d),expected=plan.session.reviews,received=dl(v.migration.reviews);
+  da(received.length===expected.length,'Migration review list differs');
+  for(let i=0;i<expected.length;i++){
+    const r=received[i],e=expected[i];dkeys(r,['id','kind','decision']);da(r.id===e.id&&r.kind===e.kind,'Migration review identity differs');
+    de(r.decision,e.kind==='quarantined'?['pending','reviewed-edits','leave-unresolved']:['pending','reviewed']);
+  }
+  const q=decodeDraft(v.current,d);plan.session.reviews=received;
+  return {q,session:plan.session};
+}
+function inspectDraftForOpen(raw,d){
+  const v=parseDraft(raw);
+  if(v.draft_format===2){
+    const same=v.current?.catalog_ref===d.commit&&v.current?.catalog_digest===draftCatalogDigest;
+    if(same)return decodeMigration(v,d);
+    const p=migrationPlan(raw,d);return {q:decodeDraft(p.current,d),session:p.session};
+  }
+  if(v.catalog_ref===d.commit&&v.catalog_digest===draftCatalogDigest)return {q:decodeDraft(v,d),session:null};
+  const p=migrationPlan(raw,d);return {q:decodeDraft(p.current,d),session:p.session};
+}
+function migrationEvidence(blockers,gaps,notes){
+  if(!migrationSession)return;
+  for(const r of migrationSession.reviews){
+    const label=migrationSession.items.find(x=>x.id===r.id)?.label||r.id;
+    if(r.decision==='pending')blockers.push('Review catalog migration: '+label);
+    if(r.decision==='leave-unresolved')gaps.push({kind:'unknown-fact',what:'Catalog migration unresolved: '+label+'; original selection retained separately in the editable migration packet.'});
+    if(r.decision!=='pending')notes.push('CATALOG MIGRATION: '+label+' — '+r.decision+' (user review, not verification or deployment approval).');
+  }
+}
+function decideMigration(session,id,decision){
+  da(session===migrationSession,'Migration session changed');const r=session.reviews.find(x=>x.id===id);da(!!r,'Unknown review item');
+  de(decision,r.kind==='quarantined'?['pending','reviewed-edits','leave-unresolved']:['pending','reviewed']);r.decision=decision;changed(false);renderMigration();
+}
+function renderMigration(){
+  const out=$('migration-review');if(!out)return;out.replaceChildren();const s=migrationSession;if(!s)return;
+  out.append(el('h3','Catalog migration review'),el('p','The original draft text is preserved in this private migration packet. Matching IDs and compatible structure do not prove unchanged facts. Review the current catalog and edit choices where needed. No substitution was inferred.','small warn'));
+  out.append(el('p',migrationPending(s)?'Final exports are blocked until every review item has an explicit disposition.':'Review recorded. Unresolved archived material remains a gap in final exports.','small'));
+  for(const item of s.items){const r=s.reviews.find(x=>x.id===item.id),box=el('div',null,'piece');box.append(el('h4',item.label),el('p',item.kind==='quarantined'?'Original material archived; incompatible choices/settings were not activated. Reconstruct explicitly in the builder or leave unresolved.':'Compatible structure carried forward, or new defaults added. Review current facts and any retained choices.','small'));
+    const details=el('details');details.append(el('summary','Show original material'));const pre=el('pre',JSON.stringify(item.original,null,2));pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.style.maxHeight='240px';pre.style.overflow='auto';details.append(pre);box.append(details);
+    const opts=r.kind==='quarantined'?[['pending','Needs review'],['reviewed-edits','Reviewed; reconstructed/edited choices explicitly'],['leave-unresolved','Leave archived material unresolved']]:[['pending','Needs review'],['reviewed','Reviewed current catalog and choices']];
+    const select=el('select');select.setAttribute('aria-label',item.label);for(const [v,t] of opts)select.append(option(v,t));select.value=r.decision;select.addEventListener('change',()=>{if(s===migrationSession)decideMigration(s,item.id,select.value);});box.append(select);out.append(box);
+  }
+  const original=el('button','Download preserved source draft or migration packet');original.type='button';original.addEventListener('click',()=>download('preserved-source.esc-draft.json',s.source_raw,'application/json'));out.append(original);
+  if(!migrationPending(s)&&!s.reviews.some(r=>r.decision==='leave-unresolved')){
+    const normal=el('button','Save reviewed choices as normal draft');normal.type='button';normal.addEventListener('click',()=>{try{if(s!==migrationSession||migrationPending(s)||s.reviews.some(r=>r.decision==='leave-unresolved'))return;const raw=JSON.stringify(captureDraft(),null,2)+'\n';decodeDraft(parseDraft(raw),D);if(window.confirm('Save a separate normal draft without migration history? Keep the migration packet and original file for provenance.'))download('reviewed.esc-draft.json',raw,'application/json');}catch(e){$('draft-status').textContent='Normal draft not saved: '+e.message;}});out.append(normal);
+  }
+}
+function saveEditableDraft(){try{const current=captureDraft();let raw;if(migrationSession){raw=migrationSerialize(current,migrationSession);decodeMigration(parseDraft(raw),D);}else{raw=JSON.stringify(current,null,2)+'\n';decodeDraft(parseDraft(raw),D);}download('stack.esc-draft.json',raw,'application/json');$('draft-status').textContent='Editable draft downloaded. Keep it private. It is not a final stack specification.';}catch(e){$('draft-status').textContent='Draft not saved: '+e.message;}}
+async function openEditableDraft(file){
+  const request=++draftRequest;if(!file)return;
+  try{da(file.size<=DRAFT_MAX,'Draft exceeds 2 MiB');const raw=await file.text();if(request!==draftRequest)return;const result=inspectDraftForOpen(raw,D);
+    if(!window.confirm(result.session?'Open as a new migration draft? Original file remains unchanged. Review all migration items before final export. Save existing choices first if needed.':'Replace current editable choices with this draft? Save your current draft first if needed. The selected file will not change.'))return;
+    const old=captureDraft(),backup=decodeDraft(parseDraft(JSON.stringify(old)),D),oldMigration=migrationSession;
+    try{migrationSession=result.session;applyDraft(result.q,freshDraftIdentity());renderMigration();}catch(e){migrationSession=oldMigration;applyDraft(backup,{draft_id:old.draft_id,created:old.created});renderMigration();throw e;}
+    $('draft-status').textContent=result.session?'Opened as a new migration draft. Review items before preparing final downloads. Original file unchanged.':'Opened as a new editable draft. Original file unchanged; prepare new final downloads when ready.';
+  }catch(e){$('draft-status').textContent='Draft not opened: '+e.message+' No file was modified.';}
+  finally{if(request===draftRequest)$('draft-file').value='';}
+}
+
+async function start(d) {
+  if (!Array.isArray(d.layers) || !d.layers.length || !Array.isArray(d.modes) || !Array.isArray(d.entries) || !Array.isArray(d.lenses)) throw new Error('data.json is missing layers, modes, entries or lenses');
+  D = { layers: d.layers, modes: d.modes, entries: d.entries, lenses: d.lenses, assetCatalog: d.assetCatalog && Array.isArray(d.assetCatalog.items) ? d.assetCatalog : {available:false,items:[]}, commit: typeof d.commit === 'string' && /^[0-9a-f]{40}$/.test(d.commit) ? d.commit : null };
+  for(const L of D.layers){
+  S.choices[L.id]=newLayerState(L);
+  $('f-layer').append(option(L.id,L.name));
+}
+  for (const m of D.modes) { $('f-mode').append(option(m.id, m.name)); $('preferred-mode').append(option(m.id, m.name)); }
+  for (const l of D.lenses) $('f-lens').append(option(l.id, l.name));
+  if (D.commit) { $('catalog-ref').value = D.commit; $('catalog-ref').readOnly = true; $('ref-auto').textContent = dataMode==='static'?'Built from the stated catalog revision.':'Read from the local checkout by the server (uncommitted edits not detected).'; }
+  else $('ref-auto').textContent = dataMode==='static'?'Static preview: no verified public revision established.':'The server could not read a commit; type it if you know it.';
+  let st = null;
+  $('f-search').addEventListener('input', () => { clearTimeout(st); st = setTimeout(renderCatalog, 200); });
+  for (const id of ['f-layer', 'f-mode']) $(id).addEventListener('change', renderCatalog);
+  $('f-lens').addEventListener('change', () => { renderLensPanel(); renderCatalog(); changed(true, 'f-lens'); });
+  for (const id of ['spec-title', 'catalog-ref']) $(id).addEventListener('input', () => changed(false));
+  $('preferred-mode').addEventListener('change', () => changed(false));
+  $('history-file').disabled=false;
+  $('history-file').addEventListener('change', () => inspectHistoryFile($('history-file').files[0]));
+  try{draftCatalogDigest=await digestCatalog(D);$('save-draft').disabled=false;$('draft-file').disabled=false;}catch(e){$('draft-status').textContent='Editable drafts unavailable: cannot verify catalog content identity in this browser.';}
+  $('save-draft').addEventListener('click',saveEditableDraft);
+  $('draft-file').addEventListener('change',()=>openEditableDraft($('draft-file').files[0]));
+  $('agent-level').addEventListener('change',()=>{CLevel=$('agent-level').value;changed(false);});
+  $('prepare').addEventListener('click',()=>{
+    invalidate();const ev=evaluate();if(ev.blockers.length)return;
+    try{const spec=generate(ev),json=JSON.stringify(spec,null,2)+'\n',brief=md(spec);S.prepared={spec,json,md:brief,revision};$('save-json').disabled=false;$('save-md').disabled=false;
+      $('export-status').textContent=`Ready: ${spec.spec_id} (${spec.gaps.length} gaps). Both files come from this snapshot. Before committing it under stacks/, run the ESC checker and scrub check.`;
+    }catch(err){S.prepared=null;$('save-json').disabled=true;$('save-md').disabled=true;$('export-status').textContent=`Preparation failed: ${err.message}`;}
+  });
+  $('save-json').addEventListener('click',()=>{if(S.prepared?.revision===revision)download('stack-spec.json',S.prepared.json,'application/json');});
+  $('save-md').addEventListener('click',()=>{if(S.prepared?.revision===revision)download('stack-spec.md',S.prepared.md,'text/markdown');});
+
+  $('load-status').textContent = `Loaded ${D.entries.length} entries, ${D.layers.length} layers, ${D.lenses.length} lenses${D.commit ? ` at commit ${D.commit.slice(0, 7)}` : ''}.`;
+  renderLayers(); renderSharing(); renderEnvironments(); renderInstanceEdits(); renderLensPanel(); renderCatalog(); renderEval();
+}
+
+const dataMode=document.querySelector('meta[name="esc-data-mode"]')?.content;
+Promise.resolve().then(()=>{
+  if(dataMode==='static'){
+    if(!window.ESC_DATA)throw Error('Static data.js is missing or invalid');
+    return window.ESC_DATA;
+  }
+  if(dataMode!=='local')throw Error('Unknown catalog loading mode');
+  return fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();});
+}).then(start).catch(err=>{$('load-status').textContent='Could not load catalog data ('+err.message+'). Check the matching static files or local server.';$('load-status').className='bad';});
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "id": "openai-gpt-live",
+  "name": "OpenAI GPT-Live",
+  "kind": "service",
+  "layers": [
+    "voice"
+  ],
+  "does": "Hosted full-duplex spoken-conversation frontend delegating reasoning and tool work to a separate Responses or client-managed backend.",
+  "pieces": [
+    {
+      "piece": "Hosted GPT-Live voice session",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Duration-based session billing; WebRTC, WebSockets or SIP."
+        }
+      ]
+    },
+    {
+      "piece": "Application-managed backend and permissions",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Client-delegated backend may run an existing local agent; no implication that voice model runs locally."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed server placement inferred from application-side architecture."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Responses delegation alternative; backend usage charged separately."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Unknown (API service terms not read)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "usage",
+    "limits": "gpt-live-1.1 model card lists $0.05 per active minute and $0.02 per standby minute for qualifying WebRTC paused inference; backend model and tool costs separate. Currency symbol as published; account entitlement and complete terms not verified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Documented default snapshot gpt-live-1.1, no dated release receipt."
+  },
+  "links": {
+    "official": "https://developers.openai.com/api/docs/guides/live",
+    "docs": "https://developers.openai.com/api/docs/guides/live.md",
+    "pricing": "https://developers.openai.com/api/docs/models/gpt-live-1.1"
+  },
+  "relations": {
+    "connects_to": [
+      "pipecat",
+      "livekit-agents"
+    ],
+    "overlaps": []
+  },
+  "privacy": {
+    "self_hostable": null,
+    "data_location": "Hosted voice frontend, separate application or Responses backend",
+    "notes": "Application owns permissions, confirmations and saved task state; keep server credentials server-side. Voice service retention, region and backend provider terms unverified. No implied self-hostable voice model."
+  },
+  "falsifiers": [
+    "UNRUN: With non-sensitive synthetic task, confirm backend work continues or stops according to application policy when caller interrupts.",
+    "UNRUN: Confirm backend enforces independent approval and verify measured active/standby and backend charges."
+  ],
+  "notes": "Separate Live API endpoint; model page explicitly does not support Realtime endpoint. Default documented gpt-live-1.1 snapshot; not universal latest-version claim. Delegation details S32 excerpt only. Evidence grade denotes strongest source only; some facts rely on excerpt-only receipts. Check the field-specific evidence before accepting the proposal.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/live.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Understand the two parts",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/live-delegation.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Choose a delegation mode",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/models/gpt-live-1.1.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Default snapshot:",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24"
+}

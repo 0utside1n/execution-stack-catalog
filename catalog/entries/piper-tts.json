@@ -1,0 +1,94 @@
+{
+  "id": "piper-tts",
+  "name": "Piper (OHF-Voice)",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Local neural text-to-speech engine with downloadable voice models, CLI and HTTP interfaces.",
+  "pieces": [
+    {
+      "piece": "Local TTS engine and selected voice model",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python package and CLI; ONNX runtime; HTTP server extra."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0-or-later",
+    "class": "osi-open-source",
+    "notes": "Engine only. Project does not grant weights rights; review actual voice model card and training-data ancestry, including lessac restrictions. Dataset license is not weight license."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No engine license fee; compute and model-specific rights/costs separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Provisional: official latest-release metadata excerpt lists publication 2026-09-04; full release page and asset list not read."
+  },
+  "links": {
+    "official": "https://github.com/OHF-Voice/piper1-gpl",
+    "docs": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/docs/LICENSING.md",
+    "repo": "https://github.com/OHF-Voice/piper1-gpl"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/docs/CLI.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Downloading Voices",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/README.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "A fast and local neural text-to-speech engine",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/setup.py",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "GPL-3.0-or-later",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/docs/LICENSING.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Voice licensing",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/OHF-Voice/piper1-gpl/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "v1.8.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local engine and voice files",
+    "notes": "No independent network, retention or telemetry check; HTTP exposure needs review."
+  },
+  "falsifiers": [
+    "UNRUN: Synthesize non-sensitive text with downloaded voice and network blocked.",
+    "UNRUN: Audit selected voice card and ancestors for restrictions before distribution."
+  ],
+  "notes": "Source setup.py declares package 1.8.0, Python >=3.9 and alpha classifier; source classifier is not release activity. No blanket commercial-use permission for voices. Release version and date from excerpt-only official API metadata; full release details not verified. Evidence grade denotes strongest source only; some facts rely on excerpt-only receipts. Check the field-specific evidence before accepting the proposal.",
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v1.8.0",
+    "released": "2026-09-04",
+    "source": "https://api.github.com/repos/OHF-Voice/piper1-gpl/releases/latest"
+  }
+}

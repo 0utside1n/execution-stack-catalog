@@ -1,0 +1,91 @@
+{
+  "format_version": "0.1",
+  "id": "upstash-box",
+  "name": "Upstash Box",
+  "kind": "service",
+  "layers": [
+    "agent-workspace",
+    "hosting"
+  ],
+  "does": "Managed persistent container workspace for AI agents with shell, filesystem, Git, snapshots, and optional coding-agent harnesses.",
+  "pieces": [
+    {
+      "piece": "Managed box runtime",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free tier and usage/always-on paid options documented."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown",
+    "notes": "Managed service terms and SDK license not verified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "10 concurrent boxes, 5 CPU hours/month; own model provider key for agent runs.",
+    "limits": "Small usage rate $0.10 per active CPU-hour, storage $0.10/GB-month; Small always-on $0.0111/hour ($8/month), including CPU/storage. Larger size rates vary; medium disk size inconsistent across official pages (20 GB vs 30 GB). Currency code and account-specific eligibility unverified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Official current pricing and keep-alive documentation; version and release cadence unknown."
+  },
+  "links": {
+    "official": "https://upstash.com/docs/box/overall/how-it-works",
+    "docs": "https://upstash.com/docs/box/overall/keep-alive",
+    "pricing": "https://upstash.com/pricing/box"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://upstash.com/pricing/box.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Upstash Box Pricing",
+        "read": "full"
+      },
+      {
+        "url": "https://upstash.com/docs/box/overall/keep-alive.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Keep Alive",
+        "read": "full"
+      },
+      {
+        "url": "https://upstash.com/docs/box/overall/how-it-works",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Architecture",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://upstash.com/docs/box/overall/how-it-works.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Box Basics",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://upstash.com/docs/box/overall/pricing",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Upstash Box pricing — all plans",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Pricing documentation states AWS us-east-1. Workspace storage and snapshots may persist while standard boxes pause.",
+    "notes": "Model keys supplied by user/account; model-provider costs separate. Container isolation is vendor-documented, not tested. Retention, data export, tenant boundaries and credential exposure remain unverified."
+  },
+  "falsifiers": [
+    "UNRUN: A documented paused box fails to retain a disposable file on resume.",
+    "UNRUN: A free-plan mock configuration accepts keepAlive despite documentation stating that option requires a paid plan."
+  ],
+  "notes": "Candidate PROPOSED only. Full official pricing Markdown and Keep Alive Markdown meet two-read threshold. Architecture details excerpt-only. Medium disk: pricing says 30 GB; Keep Alive and Box Basics say 20 GB; do not resolve by guess. No exact slug/name match in live tree;",
+  "checked": "2026-11-24"
+}

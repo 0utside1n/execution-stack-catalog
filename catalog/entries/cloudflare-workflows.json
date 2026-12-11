@@ -1,0 +1,170 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-workflows",
+  "name": "Cloudflare Workflows",
+  "kind": "service",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Cloudflare durable workflows can pause for external events, including agent approval and rejection flows.",
+  "pieces": [
+    {
+      "piece": "Cloudflare Workflows",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Workers Free column in the limits table: 10 ms CPU per step, 1,024 steps per workflow, 100 concurrent instances per account, completed instance state and logs kept 3 days."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid: higher limits; state kept 7 days by default, up to 30."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "100,000 requests/day shared with Workers, 1 GB-month state storage, 3,000 steps/day. Pricing states 10 ms CPU per invocation; limits table states 10 ms per step. Do not treat these as the same billing unit.",
+    "paid_from": "USD 5/month per account minimum for Workers Paid (Workers pricing source excerpt-only; no account check).",
+    "limits": "Paid includes 10M requests, 30M CPU ms, 1 GB-month storage, 500k steps monthly; additional $0.30/M requests, $0.02/M CPU ms, $0.20/GB-month, $0.80/100k steps. Pricing page updated December 8, 2026 specifies August 10, 2026 as the step/storage billing start; actual account charges and historical application are unverified. Free concurrency 100, Paid 50,000; waiting instances excluded. Completed state/log retention 3 days Free, Paid 7 default/max 30, older Paid default 30. Waiting does not incur CPU time. Pricing defines invocation as creating a new instance, not a step; limits table says per step. Earlier evidence inferred Free availability from the limits table; pricing page dated 2026-12-08 now explicitly includes Free and Paid."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/workflows/get-started/durable-agents/",
+    "docs": "https://developers.cloudflare.com/workflows/reference/limits/",
+    "pricing": "https://developers.cloudflare.com/workflows/reference/pricing/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/workflows/get-started/durable-agents/",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "waitForEvent"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/concepts/workflows/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Human-in-the-loop approval"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/limits/",
+        "accessed": "2026-11-26 13:01 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "retained for 3 days"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/get-started/durable-agents/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Waiting for human approval",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/pricing/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Workflows pricing",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/limits/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Retention limit for completed Workflow instance state",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "minimum charge of $5 USD per month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/pricing/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "What is a Workflow invocation?",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/post/2026-07-07-workflows-billing-updates/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Starting no earlier than August 10th, 2026",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/limits/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Compute time per step",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/pricing/",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-pricing",
+        "marker": "Workflows pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/pricing/",
+        "accessed": "2026-12-10 00:00 Pacific",
+        "type": "official-pricing",
+        "marker": "Workflows is included in both the Free and Paid Workers plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workflows/reference/pricing/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-pricing",
+        "marker": "Workflows pricing",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Checkpoint/retry and external-event wait; cron scheduling documented. Identity, action authorization and effect receipts are separate controls. Free availability corrects paid-only baseline.\n\n2026-12-09 factual update: Pricing page updated 2026-12-08: Free includes 3,000 steps/day, 1 GB-month storage, 100,000 requests/day shared with Workers and 10 ms CPU per invocation; retries and rollback handlers excluded from step count. Published allowance, not account headroom.",
+  "checked": "2026-12-10",
+  "quota": [
+    {
+      "unit": "ms CPU",
+      "scope": "Workers Free limits column",
+      "amount": 10,
+      "reset": "per step"
+    },
+    {
+      "unit": "steps",
+      "scope": "Workers Free limits column",
+      "amount": 1024,
+      "reset": "per workflow"
+    },
+    {
+      "unit": "concurrent instances",
+      "scope": "Workers Free limits column; per account",
+      "amount": 100,
+      "reset": "concurrent cap"
+    }
+  ],
+  "stale_after": "P30D",
+  "falsifiers": [
+    "Deferred: interrupted workflow fails to resume checkpoint or accepts unauthorized approval event."
+  ],
+  "privacy": {
+    "data_location": "Cloudflare-managed durable state; region unverified",
+    "notes": "Completed state/log retention as documented; waiting for an event does not authenticate the approver."
+  }
+}

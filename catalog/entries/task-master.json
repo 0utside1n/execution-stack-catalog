@@ -1,0 +1,95 @@
+{
+  "format_version": "0.1",
+  "id": "task-master",
+  "name": "Task Master",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "skills-mcp"
+  ],
+  "does": "AI-assisted task planning for coding assistants; assigned repository is a fork of Task Master.",
+  "pieces": [
+    {
+      "piece": "Local task planning CLI and MCP",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT with Commons Clause 1.0",
+    "class": "source-available",
+    "notes": "Fork root license restricts selling software, including covered hosting and support services. Not OSI open source; downstream dependency terms not checked."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "AI commands require a provider API key; configuration supports main, research and fallback models. Research model optional; fees depend on selected provider."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Default branch commit 2025-06-15 (246acd1035e7). Other branches/releases unchecked."
+  },
+  "links": {
+    "official": "https://github.com/TriangleLabs/task-master",
+    "repo": "https://github.com/TriangleLabs/task-master"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/TriangleLabs/task-master",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "\"fork\": true",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/TriangleLabs/task-master/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "\"Commons Clause\" License Condition v1.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/TriangleLabs/task-master/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Task Structure",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/TriangleLabs/task-master/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "246acd1035e7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/TriangleLabs/task-master",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "Fork: yes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/TriangleLabs/task-master/main/LICENSE",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "\"Commons Clause\" License Condition v1.0",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Exact fork identity and licence verified; upstream current package/version and hosting terms may differ. No authorization for reuse or sale.",
+  "falsifiers": [
+    "Proposed check: installed package resolves to a different upstream rather than the assigned fork.",
+    "Proposed check: intended commercial use conflicts with Commons Clause."
+  ],
+  "privacy": {
+    "data_location": "Local task-planning CLI/MCP plus selected AI provider for AI commands.",
+    "notes": "Exact data passed to each provider, retention and local state paths not verified."
+  }
+}

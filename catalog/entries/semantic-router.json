@@ -1,0 +1,170 @@
+{
+  "format_version": "0.1",
+  "id": "semantic-router",
+  "name": "Semantic Router (Aurelio AI)",
+  "kind": "library",
+  "layers": [
+    "model-access",
+    "workflow-automation"
+  ],
+  "does": "Python intent and decision routing library: scores example-based or described routes using embeddings or decision models, with configurable thresholds, sequential escalation and parallel combinations. The host application dispatches the selected route.",
+  "pieces": [
+    {
+      "piece": "Routing library (embedded in application)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Persistent route index (optional, separately configured)",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Self-hosted compatible database; optional. In-memory default is not persistent."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-hosted compatible database; optional."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Optional managed index, e.g. Pinecone; exact pricing/entitlement not established."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Tagged v1.2.0 root license; individual model weights, dependencies and external provider terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "MIT library. Local FastEmbed or local decision model paths require host compute, initial downloads and storage; external models/indexes may incur separate usage charges. No savings or hosted entitlement established."
+  },
+  "links": {
+    "official": "https://github.com/aurelio-labs/semantic-router",
+    "docs": "https://docs.aurelio.ai/docs/semantic-router/v1/get-started/introduction",
+    "repo": "https://github.com/aurelio-labs/semantic-router"
+  },
+  "version": {
+    "latest": "v1.2.0",
+    "released": "2026-11-22",
+    "source": "https://api.github.com/repos/aurelio-labs/semantic-router/releases/latest"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Full GitHub latest-release read returned non-draft non-prerelease v1.2.0, published 2026-11-22; tagged pyproject agrees. Activity is not reliability or support; PyPI distribution not independently confirmed."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.aurelio.ai/docs/semantic-router/v1/get-started/introduction",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-docs",
+        "marker": "How it works",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aurelio.ai/docs/semantic-router/v1/get-started/quickstart",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-docs",
+        "marker": "When nothing should match",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aurelio-labs/semantic-router/v1.2.0/pyproject.toml",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-repo",
+        "marker": "version = \"1.2.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aurelio-labs/semantic-router/v1.2.0/LICENSE",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aurelio.ai/docs/semantic-router/v1/user-guide/features/composition",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "Chain: fast first, smart when unsure",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aurelio.ai/docs/semantic-router/v1/user-guide/features/decision-models",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "Run a decision model locally",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.aurelio.ai/docs/semantic-router/v1/user-guide/components/indexes",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "The index is the source of truth",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.aurelio.ai/docs/semantic-router/v1/user-guide/features/calibration",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "Never fit on the stored utterances",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/aurelio-labs/semantic-router/releases/latest",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-release",
+        "marker": "\"v1.2.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.aurelio.ai/docs/semantic-router/v1/user-guide/components/encoders",
+        "accessed": "2026-11-24 09:47 Pacific",
+        "type": "official-docs",
+        "marker": "Using both: hybrid routing",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Application, FastEmbed inference and default in-memory index can run locally; optional local GLiNER2 decision model or remotely hosted encoders, models and indexes change the data path. Remote services may receive queries, examples, descriptions or vectors according to chosen route.",
+    "notes": "Initial FastEmbed download about 70 MB; GLiNER2 first weights about 1.8 GB per docs excerpt, not installed RAM/VRAM. Local directory option documented. No egress audit; external fallback requires separate approval/policy. Shared persistent index stores route utterances/vectors and settings; include it in backup/reconciliation and access controls."
+  },
+  "relations": {
+    "overlaps": [
+      "rule-small-model-router",
+      "routellm"
+    ],
+    "connects_to": [
+      "fastembed",
+      "qdrant",
+      "pinecone",
+      "pgvector"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Application maps route names to permitted handlers/models, implements deterministic rules first, authorization outside classifier, no-match/error/fallback policy, calibration/test datasets, output validation, metrics and optional persisted index/config backup. No turnkey gateway, model executor, spending approval or security boundary established."
+  },
+  "falsifiers": [
+    "Deferred: calibrated routing on separately held-out examples fails accuracy, false-positive or no-match targets; include ambiguous/multi-intent and out-of-scope queries.",
+    "Deferred: Chain with configured thresholds fails to escalate or dispatches an unapproved action; final route and failures must pass independent policy.",
+    "Deferred: local-only path makes unexpected network calls after model artifacts are staged, or measured memory/latency exceeds budget.",
+    "Deferred: shared index retains retired routes, stale settings or incompatible embeddings; restart/restore or route revocation fails.",
+    "Deferred: pinned package/runtime, chosen encoder or decision model is incompatible with documented API; check dependencies and model terms."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Proposed model-access first because ESC layer explicitly covers routers and embedding models; workflow-automation second because the library routes application intents. Not a turnkey model gateway or independent human approval gate. Default closest match even if weak; configure thresholds and explicit no-match handling. Chain stops at confident router; final answer still needs application policy; Merge calls all routers, not a cost-saving escalation. Raw similarity is not probability. v1.2.0 metadata Python >=3.10,<3.14; local extra documented Python 3.10–3.12. Optional DB index and encoder are not universal hard prerequisites. Version 1 is a breaking release; pin dependencies. Docs examples are not measured on owner hardware. Release matched-utterance diagnostics are optional, raw scores, potentially sensitive examples; do not log indiscriminately. Some decision-model, index, calibration and encoder detail is excerpt-only. No PyPI confirmation (response parsing failed). No new risk tier, deployment or approval."
+}

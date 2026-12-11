@@ -1,0 +1,71 @@
+{
+  "format_version": "0.1",
+  "id": "backup-restore-drill",
+  "name": "Add-only backups with restore drills",
+  "kind": "pattern",
+  "layers": [
+    "backup",
+    "approvals"
+  ],
+  "does": "Separate backup-writing and deletion authority where supported, test recovery in a scratch location, and record the result before relying on backups.",
+  "pieces": [
+    {
+      "piece": "Pattern",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "A practice; off-site storage costs extra."
+  },
+  "relations": {
+    "connects_to": [
+      "restic",
+      "postgresql",
+      "openclaw"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Per-service dumps, schedules, the storage's no-delete setting (varies by provider), a monthly drill."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Proposed recovery pattern; no restore drill performed."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://restic.readthedocs.io/en/stable/010_introduction.html",
+        "marker": "Quickstart guide",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://restic.readthedocs.io/en/stable/060_forget.html",
+        "marker": "Removing backup snapshots",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      }
+    ]
+  },
+  "falsifiers": [
+    "The chosen storage cannot refuse deletes from the machine key (the guide flags this for several S3-compatible stores)."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Restic documentation distinguishes snapshot recovery and retention/deletion. Actual storage permissions, database consistency and successful application recovery must be verified. Retain compatible versions and configuration for rollback."
+}

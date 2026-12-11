@@ -1,0 +1,76 @@
+{
+  "format_version": "0.1",
+  "id": "claude-agent-skills",
+  "name": "Claude Agent Skills",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Claude Code skills use SKILL.md and Claude Code extensions for reusable, on-demand instructions and resources.",
+  "pieces": [
+    {
+      "piece": "Claude Code local skill loading",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "links": {
+    "official": "https://code.claude.com/docs/en/skills"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Extend Claude with skills",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Choose where skills load",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/skills.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Extend Claude with skills",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/data-usage.md",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-docs",
+        "marker": "Local Claude Code: Data flow and dependencies",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Current official discovery table or invocation policy contradicts scope notes.",
+    "Provider- or plan-specific retention terms supersede stated defaults."
+  ],
+  "notes": "Claude Code uses SKILL.md folders with automatic discovery or manual invocation; scopes include enterprise, personal, project, nested/additional directories, plugins, and eligible synced account skills. Local personal skills are not automatically cloud skills. Host-specific invocation, dynamic context and subagent execution are not portable guarantees.",
+  "privacy": {
+    "notes": "Local execution sends model prompts and outputs over the network. Claude Code data usage documentation describes consumer training opt-in retention of 5 years, otherwise 30 days; commercial standard 30 days with qualified zero-data-retention options. Local transcripts default to 30 days with exceptions. Cloud execution and provider terms differ; GitHub credentials may remain server-side through a proxy."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "format_version": "0.1",
+  "id": "kilo-code",
+  "name": "Kilo Code",
+  "kind": "product",
+  "layers": [
+    "coding-agent"
+  ],
+  "does": "Coding agent with local CLI and web Cloud Agent; cloud repository integrations, optional automatic commit/push and shared per-user container with separate worktree checkouts.",
+  "pieces": [
+    {
+      "piece": "Local CLI and VS Code extension",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Cloud Agent",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT for current main source; hosted services subject to separate terms",
+    "class": "mixed",
+    "notes": "Kilo terms dated 2026-11-02 cover services and name Anaconda and affiliates; enterprise agreements may control and existing users may remain on earlier terms during transition. License of separate proprietary editions not verified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Individual platform plan free; model usage may cost separately.",
+    "limits": "Teams $15/user/month; enterprise exact price unverified. Cloud Docker/Small $0.60/hour and Standard $1.20/hour per second; $5 credit balance required, not $5 spend. BYOK still pays cloud compute. Local/free models, BYOK, Gateway and Kilo Pass distinct."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub release endpoint reports v7.8.32 on 2026-11-20, within six months; not a reliability or production-support rating."
+  },
+  "links": {
+    "official": "https://github.com/Kilo-Org/kilocode/blob/main/LICENSE",
+    "repo": "https://github.com/Kilo-Org/kilocode",
+    "docs": "https://kilo.ai/docs/code-with-ai/platforms/cloud-agent",
+    "pricing": "https://kilo.ai/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Kilo-Org/kilocode/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Cloud Agent",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Kilo-Org/kilocode/contents/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kilocode.ai/docs/code-with-ai/platforms/cloud-agent",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "All Cloud Agent chats share a single container instance.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kilo.ai/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Understand the three parts of pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Kilo-Org/kilocode/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/Kilo-Org/kilocode/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v7.8.32\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kilo.ai/privacy",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "Applicability of this Privacy Policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kilo.ai/docs",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Install Kilo Code VS Code Extension",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kilo.ai/terms",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Last updated November 2, 2026.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: compare container identity versus checkout separation using benign approved tasks in two worktrees.",
+    "UNRUN: inspect approved sandbox billing by size and BYOK configuration; deviations qualify rates.",
+    "UNRUN: inspect optional auto-push and secret settings in a disposable environment without real credentials."
+  ],
+  "notes": "GitHub/GitLab/Bitbucket documented, Bitbucket organization-only. Auto-push configurable, not owner approval gate. Release tag is repository endpoint, not every edition. MIT applies to main source. November 2 terms distinguish beta offerings (no general portability/return promise except as legally required) and enterprise agreements; actual applicable contract and customer-data clauses not fully read. Beta inactivity language does not establish overall maturity.",
+  "privacy": {
+    "data_location": "Per-user Linux container shared by all Cloud Agent chats; separate worktrees are separate checkouts, not established isolation boundaries.",
+    "notes": "Cloud secrets encrypted at rest and decrypted by agent; environment variables injected. Inactive sessions deleted after seven days during beta, but expired sessions may remain accessible via CLI; no general deletion guarantee. General privacy policy excludes Customer Data governed by separate terms. Local credential storage and provider retention unresolved."
+  },
+  "version": {
+    "latest": "v7.8.32",
+    "released": "2026-11-20",
+    "source": "https://api.github.com/repos/Kilo-Org/kilocode/releases/latest"
+  }
+}

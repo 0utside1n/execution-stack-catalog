@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "inkstone",
+  "name": "Inkstone",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Self-hosted Markdown notebook on Cloudflare Workers with offline editing, device sync, lexical and optional semantic search, backlinks, private MCP and backup/export options.",
+  "pieces": [
+    {
+      "piece": "Inkstone",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "LGPL-3.0-only",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Runs on Cloudflare infrastructure; optional Workers AI and backup storage may add charges. Free plan eligibility and quotas not verified."
+  },
+  "links": {
+    "official": "https://github.com/shuaiplus/inkstone"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/shuaiplus/inkstone",
+        "accessed": "2026-11-23 12:18 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "License / LGPL-3.0-only"
+      },
+      {
+        "url": "https://github.com/shuaiplus/inkstone",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "manual or scheduled WebDAV/S3 backups",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Cloudflare-hosted infrastructure is the documented deployment surface. Account plan, client permission reach and independent restore are unverified.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proposed check: revoking a grant does not prevent the corresponding MCP operation.",
+    "Proposed check: Markdown/ZIP export or backup fails to preserve attachments or records."
+  ],
+  "privacy": {
+    "data_location": "Deployer-controlled Cloudflare database, attachments and runtime; browser cache and optional WebDAV/S3 backup.",
+    "self_hostable": true,
+    "notes": "README describes optional Workers AI search, public sharing, and revocable MCP access. Region, permission enforcement and actual restore not tested."
+  }
+}

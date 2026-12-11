@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "dukascopy",
+  "name": "Dukascopy downloaders",
+  "kind": "library",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "dukascopy-node (CLI, very active) or dukascopy-python.",
+  "pieces": [
+    {
+      "piece": "Dukascopy downloaders",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 941 stars, last push 2026-10-22 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/Leo4815162342/dukascopy-node"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/Leo4815162342/dukascopy-node",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Free FX tick data. Trade-off: Dukascopy's own prices, not a consolidated feed; node tool needs Node. Version: dukascopy-node 1.51.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,113 @@
+{
+  "format_version": "0.1",
+  "id": "healthchecks",
+  "name": "Healthchecks",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Dead-man's-switch monitoring for scheduled jobs: expected pings, grace periods, alerts when a job is late or fails.",
+  "pieces": [
+    {
+      "piece": "Self-hosted Healthchecks service and database",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Production guidance covers a server with reverse proxy, TLS and a systemd alert worker; the word VPS is not used."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Healthchecks.io hosted service",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause (self-hosted software)",
+    "class": "osi-open-source",
+    "notes": "Hosted terms separate and not reviewed."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Hosted free plan monitors 20 cron jobs; paid plans exist and annual billing saves 20%. Per-plan log limits and billing currency not confirmed.",
+    "self_host_cost_note": "Software is free; infrastructure, SMTP and notification integrations are separate costs."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release v5.0.3 is marked Latest, dated 27 Oct (the page shows no year); installed version and operational maturity not verified."
+  },
+  "version": {
+    "latest": "v5.0.3",
+    "source": "https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3"
+  },
+  "links": {
+    "official": "https://healthchecks.io/docs/",
+    "docs": "https://healthchecks.io/docs/self_hosted/",
+    "pricing": "https://healthchecks.io/pricing/",
+    "repo": "https://github.com/healthchecks/healthchecks"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "The self-hosted database or the hosted service holds ping history and configuration; ping URLs are sensitive.",
+    "notes": "Optional S3-compatible storage holds ping bodies over 100 bytes; deleting a check does not clean object storage automatically. Notification transports send alert text to the configured service."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Protect ping URLs, set up alert delivery, keep the sendalerts worker running, back up the database and monitor the instance itself."
+  },
+  "falsifiers": [
+    "Scheduling semantics or the alert-worker requirement change.",
+    "A tagged release changes object storage or notification behavior."
+  ],
+  "notes": "Healthchecks listens for HTTP and email pings from jobs and alerts when one is late (README). It shares the monitoring layer with other entries such as uptime-kuma; no comparison is made. Hosted terms not reviewed.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://healthchecks.io/docs/self_hosted/",
+        "accessed": "2026-12-02 13:27 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Healthchecks is open-source, and is licensed under the BSD 3-clause license."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/healthchecks/healthchecks/master/README.md",
+        "accessed": "2026-12-02 13:27 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "Healthchecks is a cron job monitoring service."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/healthchecks/healthchecks/master/LICENSE",
+        "accessed": "2026-12-02 13:27 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "Redistribution and use in source and binary forms, with or without modification"
+      },
+      {
+        "url": "https://healthchecks.io/pricing/",
+        "accessed": "2026-12-02 13:27 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "Monitor 20 cron jobs for free."
+      },
+      {
+        "url": "https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3",
+        "accessed": "2026-12-02 13:31 Pacific",
+        "type": "official-release",
+        "read": "full",
+        "marker": "Update Docker base image to python:3.14.10-slim-trixie"
+      }
+    ]
+  },
+  "checked": "2026-12-02"
+}

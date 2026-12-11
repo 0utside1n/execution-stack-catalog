@@ -1,0 +1,19 @@
+{
+  "format": "esc-maturity",
+  "format_version": "0.1",
+  "status": "DRAFT",
+  "note": "Two scales. custom_levels apply to work someone builds themselves (kind custom-build or pattern). project_status applies to third-party products. Levels only describe; they never rank.",
+  "custom_levels": [
+    {"id": "idea", "order": 1, "means": "Named and described; no design."},
+    {"id": "designed", "order": 2, "means": "Written design exists; nothing runs."},
+    {"id": "prototyped", "order": 3, "means": "Some of it runs somewhere; not checked against its design."},
+    {"id": "tested", "order": 4, "means": "Runs and has passed stated checks; not yet relied on."},
+    {"id": "stable", "order": 5, "means": "Relied on in daily use; known limits written down."}
+  ],
+  "project_status": [
+    {"id": "active", "means": "Releases or commits in the last 6 months."},
+    {"id": "quiet", "means": "No release or commit in 6 to 18 months."},
+    {"id": "dormant", "means": "Nothing for over 18 months, or archived."},
+    {"id": "unknown", "means": "Not checked."}
+  ]
+}

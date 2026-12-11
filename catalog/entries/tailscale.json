@@ -1,0 +1,352 @@
+{
+  "format_version": "0.1",
+  "id": "tailscale",
+  "name": "Tailscale",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "Mesh VPN: your devices and servers join one private network (a tailnet) with access rules, without opening ports to the internet.",
+  "pieces": [
+    {
+      "piece": "Coordination service",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor-hosted coordination; free Personal plan may apply. Stores user-controlled policy/configuration; plan separate protected recovery."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Tailscale client",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause (client repository); hosted service terms separate",
+    "class": "mixed",
+    "notes": "Main and v1.104.5/v1.104.7 LICENSE texts read in v0.1; hosted terms dated 2026-08-25. Business use incorporates DPA; personal/household use governed by Privacy Policy. No full legal review."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Personal: $0; up to 6 users, unlimited user devices, 3 ACL groups, 50 tagged resources to start and 1,000 ephemeral resource minutes.",
+    "paid_from": "Standard USD 8/user/month unless otherwise specified; actual enrollment, taxes and add-ons depend on account."
+  },
+  "version": {
+    "latest": "v1.104.7",
+    "released": "2026-11-12",
+    "source": "https://api.github.com/repos/tailscale/tailscale/releases/latest"
+  },
+  "links": {
+    "official": "https://tailscale.com",
+    "repo": "https://github.com/tailscale/tailscale",
+    "docs": "https://tailscale.com/kb",
+    "pricing": "https://tailscale.com/pricing"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "nginx",
+      "hetzner-cloud"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Access rules per service, device approval, key expiry, a way back in. Preserve protected policy/configuration independently and verify account recovery; actual restore untested."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Client repo release v1.104.7 published 2026-11-12 UTC."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://tailscale.com/pricing",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "free forever",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/tailscale/tailscale/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v1.104.5 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tailscale/tailscale/main/LICENSE",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 3-Clause License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/tailscale/tailscale/releases/tags/v1.104.5",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v1.104.5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/concepts/what-is-tailscale",
+        "marker": "Technical details",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://tailscale.com/docs/how-to/quickstart",
+        "marker": "Create a tailnet",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://tailscale.com/security",
+        "marker": "Tailscale sees your metadata, not your data",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://tailscale.com/docs/concepts/what-is-tailscale",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Technical details",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/security",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Tailscale sees your metadata, not your data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/pricing",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-pricing",
+        "marker": "Up to 6 users",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tailscale/tailscale/main/LICENSE",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 3-Clause License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/tailscale/tailscale/releases/tags/v1.104.5",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-release",
+        "marker": "v1.104.5",
+        "read": "full"
+      },
+      {
+        "url": "https://tailscale.com/",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Easy, secure, identity-based access to anything",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/how-to/quickstart",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Create a tailnet",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/terms",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-docs",
+        "marker": "Last updated: August 25, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/tailscale/tailscale/releases",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-release",
+        "marker": "v1.104.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tailscale/tailscale/v1.104.5/LICENSE",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 3-Clause License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/tailscale/tailscale/releases/latest",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-release",
+        "marker": "v1.104.7",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/tailscale/tailscale/releases/tags/v1.104.7",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-release",
+        "marker": "v1.104.7",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tailscale/tailscale/v1.104.7/LICENSE",
+        "accessed": "2026-11-24 12:38 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 3-Clause License",
+        "read": "full"
+      },
+      {
+        "url": "https://tailscale.com/privacy-policy",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Effective Date: August 25, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/concepts/control-data-planes",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "State, policies, and configurations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/reference/derp-servers",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Relayed connections using DERP servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/privacy-policy",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "7. RETENTION OF YOUR INFORMATION",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/terms",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "All references to “$” and “dollars” will be deemed to refer to United States",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/dpa",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Data resides at rest in the production environment encrypted with at least AES-256.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/reference/deployment-checklist",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Tailnet policy file management",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/features/tailnet-policy-file",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Tailnet policy file",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/reference/syntax/policy-file",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "autogroup:member",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/features/tailnet-policy-file/manage-tailnet-policies",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Revert changes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/tailscale/tailscale/releases/latest",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-release",
+        "marker": "v1.104.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/terms",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "5.1 Applicable terms.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/dpa",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "9. Retention; Return or Destruction.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/account/delete-tailnet",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "within 60 days",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/docs/features/logging",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "available for the most recent 90 days",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/changelog",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-release",
+        "marker": "Tailscale v1.104.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/dpa",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "Data Processing Addendum",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tailscale.com/privacy-policy",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "10. LOCATION OF PROCESSING",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Encrypted WireGuard payload travels directly or via configured peer relay/DERP; coordination stores device and network metadata, public keys, configuration and policies.",
+    "self_hostable": null,
+    "notes": "Vendor says relay cannot decrypt payload. Privacy Policy lists Canada, Germany, US, UK and potentially other jurisdictions; no tailnet-specific residency guarantee. Purpose-dependent retention; config audit logs available 90 days; tailnet deletion removes coordination node/user data, residual diagnostics/backups generally rotate within 60 days. DPA Schedule D states production data at rest uses at least AES-256; DPA applies to business use under terms, personal use privacy policy. DPA 30-day requested return/destruction after termination is conditional, not all metadata retention. Headscale remains inherited candidate outside pack."
+  },
+  "falsifiers": [
+    "Pricing page changes the Personal plan limits.",
+    "Vendor documentation changes coordination metadata, retention, or encryption-at-rest claims.",
+    "Selected account plan differs from public pricing or cannot recover policy/configuration independently."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Control plane stores configuration and device metadata; agent logs stream centrally; encrypted payload is distinct from metadata. Coordination outage may leave existing cached connections working but prevents new connections, key changes and policy updates. Public-domain account versus custom-domain trial onboarding differs; confirm account-specific plan. Peer relay optional; DERP fallback can carry ciphertext. Policy file can be version controlled, admin console rollback documented when not using GitOps; terms end service access at termination. Plan policy/config recovery independent of vendor; complete account export, local client state and restore remain unproven. Client v1.104.7 independently corroborated by dated changelog; container and Kubernetes operator separate components. No installed tests."
+}

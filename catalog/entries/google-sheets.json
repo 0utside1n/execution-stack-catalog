@@ -1,0 +1,158 @@
+{
+  "format_version": "0.1",
+  "id": "google-sheets",
+  "name": "Google Sheets",
+  "kind": "product",
+  "layers": [
+    "storage-db",
+    "task-graph"
+  ],
+  "does": "Hosted spreadsheet data with a read/write API, per-minute quotas and atomic request application.",
+  "pieces": [
+    {
+      "piece": "Google-hosted spreadsheet and API",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Google Sheets REST API does not charge for requests, including requests exceeding quotas; rate limiting applies. Workspace fees separate. Sheets MCP Standard Tier has a separate daily project quota; the published Scaled per-request billing list covers Gmail, Calendar and Drive MCP, not Sheets MCP."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://developers.google.com/workspace/sheets/api/limits"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.google.com/workspace/sheets/api/limits",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Quota limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/sheets/api/limits",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/sheets/api/limits",
+        "marker": "Quota limits",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://developers.google.com/workspace/sheets/api/limits",
+        "marker": "Quota limits",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://workspace.google.com/products/sheets/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Collaborative, AI-powered spreadsheets",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/sheets/api/limits",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-docs",
+        "marker": "Quota limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://workspace.google.com/pricing.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Try Google Workspace for 14 days",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://workspace.google.com/terms/premier_terms/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Google Cloud Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/sheets/docs/release-notes",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "Google Sheets API release notes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.google.com/docs/answer/49114",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Create, view, or download a file",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/sheets/api/limits",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Rollout roadmap and key dates",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://workspace.google.com/terms/ai-tools/",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Additional Terms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Billing & quota enforcement",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-09",
+  "notes": "Atomic request application is not compare-and-swap or a cross-client claim lock. Workspace subscription, region and actual future quota billing not verified.\n\nRead/write each 300/min/project and 60/min/user/project; 2 MB recommended payload, 180-second timeout. Atomic requests are not a compare-and-swap guarantee. Batch atomicity and per-minute quotas do not constitute a compare-and-swap guarantee. Account-specific pricing and quotas not tested.\n\nWorkspace terms page says updated terms apply on next renewal; account-specific contract and API above-quota billing not independently established. Export availability is not lossless recovery of formulas, permissions, revisions or metadata.\n\n2026-12-04 factual update: Published Workspace AI tools terms and quota rollout distinguish external AI access through MCP/CLI from internal agentic use. The announced external access rollout date is 2027-02-01; applicability, identity/scopes, provider terms, internal-use distinction and actual account entitlements require separate review. No connector change or adoption inferred.\n\n2026-12-09 factual update: Official Workspace milestones distinguish 2027-02-01 covered external-agent official MCP/gwscli requirement from 2027-04-01 billing and quota enforcement. Internal use and eligibility require classification. Scaled Gmail, Calendar and Drive MCP charging does not establish a Sheets tariff.",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Task graph, unique claims, approval gates and audit behavior require a separate design."
+  },
+  "falsifiers": [
+    "API quota or atomicity documentation changes."
+  ],
+  "privacy": {
+    "data_location": "Google-hosted spreadsheet; exact region and retention unverified.",
+    "self_hostable": false
+  },
+  "relations": {
+    "connects_to": [
+      "google-workspace-mcp",
+      "google-workspace-cli"
+    ]
+  }
+}

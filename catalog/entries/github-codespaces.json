@@ -1,0 +1,159 @@
+{
+  "format_version": "0.2",
+  "id": "github-codespaces",
+  "name": "GitHub Codespaces",
+  "kind": "service",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "GitHub-hosted repository or template development environments, with browser/VS Code access, isolated VM/network and persistent cloud workspace until deletion.",
+  "pieces": [
+    {
+      "piece": "GitHub Codespaces",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "GitHub personal included quota or metered compute/storage; repository or template dev container, browser and VS Code."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GitHub Terms for Additional Products and Features — Codespaces, plus applicable main agreement",
+    "class": "service-terms",
+    "notes": "Third-party extensions and devcontainer features have separate terms. Actual Codespaces section read; whole legal agreement not reviewed."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "GitHub Free personal 120 core-hours and 15 GB-month storage/month; Pro personal 180 core-hours and 20 GB-month. Organizations and enterprises have no free Codespaces quota.",
+    "limits": "Compute while active, core-hour multiplier by machine size; storage accrues while workspace or prebuild exists, even when stopped. Beyond quota access restricted unless spending limit/payment method set. Overage compute rates per hour: 4-core $0.36, 8-core $0.72, 16-core $1.44, 32-core $2.88.",
+    "paid_from": "$0.18/hour for 2-core compute; $0.07/GB-month storage (pricing table uses $ without currency code)."
+  },
+  "links": {
+    "official": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+    "docs": "https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle",
+    "pricing": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "GitHub Free for personal accounts"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+        "accessed": "2026-11-26 13:01 Pacific",
+        "type": "official-docs",
+        "marker": "usage is blocked once you use up your quota",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "About Codespaces compute",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/codespaces/reference/security-in-github-codespaces",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Isolated virtual machines",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "120 GitHub Codespaces core hours per month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "About the lifecycle of a codespace",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/codespaces/setting-your-user-preferences/configuring-automatic-deletion-of-your-codespaces",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Automatic deletion happens irrespective of whether a codespace contains unpushed changes.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "How use of GitHub Codespaces is measured",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Codespaces",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/site-policy/privacy-policies/github-codespaces-privacy-statement",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Visual Studio Code (GitHub Codespaces)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/github/docs/main/content/billing/concepts/product-billing/github-codespaces.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Account entitlement remains unverified. Codespaces is a development/testing workspace; additional product terms restrict unrelated activity, production-facing hosting and service resale. Do not treat this as an unrestricted always-on assistant host. Managed version not established.",
+  "checked": "2026-11-24",
+  "plan_required": "free",
+  "quota": [
+    {
+      "unit": "core-hours",
+      "scope": "GitHub Free personal",
+      "amount": 120,
+      "reset": "monthly",
+      "at_limit": "Blocked without payment method."
+    },
+    {
+      "unit": "GB-month storage",
+      "scope": "GitHub Free personal",
+      "amount": 15,
+      "reset": "monthly",
+      "at_limit": "Blocked without payment method."
+    }
+  ],
+  "stale_after": "P30D",
+  "falsifiers": [
+    "UNRUN: A disposable stopped/restarted codespace loses a saved dummy workspace file before its retention expiry.",
+    "UNRUN: Usage export contradicts core-hour or stopped-storage metering for a permitted no-spend scenario.",
+    "UNRUN: Documented token scope is inconsistent with a benign permission inspection in a disposable repository."
+  ],
+  "privacy": {
+    "data_location": "GitHub cloud VM; repository contents and workspace files stored remotely.",
+    "notes": "Each codespace receives separate VM/network; outbound internet allowed. Auth token issued at create/restart; scope reflects repository access and authorized extra repositories; separate credential required to manage account-specific secrets. Default stopped idle retention 30 days; user can choose 0–30, shorter org policy may override. Unpushed changes do not prevent automatic deletion. Exact regions, backup/physical purge not verified. Current Codespaces privacy URL redirects to general statement; web VS Code telemetry collected by default, opt-out preference syncs across future web sessions. Full general privacy statement not read."
+  }
+}

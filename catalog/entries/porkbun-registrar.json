@@ -1,0 +1,181 @@
+{
+  "format_version": "0.1",
+  "id": "porkbun-registrar",
+  "name": "Porkbun Registrar",
+  "kind": "service",
+  "layers": [
+    "domains"
+  ],
+  "does": "Domain registration, renewal and incoming transfers with configurable authoritative nameservers, including external DNS providers.",
+  "pieces": [
+    {
+      "piece": "Managed domain registration and nameserver settings",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Porkbun Domain Name Registration Agreement",
+    "class": "service-terms",
+    "notes": "Registration agreement effective 2025-03-17 and additional registration requirements effective 2026-08-28; registry policies apply; privacy policy revised 2026-09-30; excerpts only."
+  },
+  "cost": {
+    "model": "subscription",
+    "limits": "Public USD example registration/renewal/transfer: .com 11.81/11.81/11.81; .io 20.91/51.80/51.80; .dev 8.75/12.87/12.87. TLD eligibility, terms, premiums and promotions may vary. Renewable registration term; recurring renewal payment is required to keep the registration; optional auto-renew is not a lifetime purchase. Schema subscription is a proposed recurring-term encoding, not a claim about subscription contract form."
+  },
+  "provider": {
+    "sign_up": "Account and billing required for incoming transfer per guide; new registration signup requirements not separately checked.",
+    "move_off": "External nameservers permitted; documented outgoing transfer requires eligibility, unlocking and authorization code; approval can expedite transfer. DNS-dependent bundled services may break after delegation changes."
+  },
+  "links": {
+    "official": "https://porkbun.com/",
+    "docs": "https://kb.porkbun.com/article/22-how-to-change-your-nameservers"
+  },
+  "privacy": {
+    "data_location": "Managed account and registration records; vendor privacy policy reviewed only in excerpt; residency, retention and jurisdiction-specific disclosure not confirmed.",
+    "self_hostable": false
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Check chosen TLD registration, renewal, transfer and expiry, independent recovery channels, transfer lock and DNS continuity; scope any agent account access separately."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Pricing API docs identify component v3.112; no dated registrar product release verified."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://kb.porkbun.com/article/22-how-to-change-your-nameservers",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "How to Change Nameservers",
+        "read": "full"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/27-how-to-transfer-domain-from-porkbun-to-another-registrar",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Preparing to Transfer a Domain From Porkbun",
+        "read": "full"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/37-how-to-transfer-a-domain-to-porkbun",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Timeline of Events for Expired Domains at Porkbun",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/56-how-to-transfer-a-domain-away-from-porkbun",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "How to Transfer a Domain to Porkbun From Any Registrar",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "lead",
+        "marker": "Cloudflare DNS Management",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/products/domains",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-pricing",
+        "marker": "extension registration renewal transfer",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/42-how-to-reset-your-password-at-porkbun-com",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Account Recovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/93-how-to-install-dnssec",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "How to Install DNSSEC",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/legal/agreement/domain_name_registration_agreement",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "DOMAIN NAME REGISTRATION AGREEMENT.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/legal/agreement/privacy_policy",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "The Porkbun Privacy Policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/llms/pricing",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Retrieve domain pricing (public)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/legal/agreement/registry_conditions",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Additional Registration Requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.porkbun.com/api/json/v3/pricing/get?tlds=com,io,dev",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-pricing",
+        "marker": "\"status\":\"SUCCESS\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/mcp",
+        "accessed": "2026-11-24 12:46 Pacific",
+        "type": "lead",
+        "marker": "Official, and first-party",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/303-official-porkbun-mcp-server",
+        "accessed": "2026-11-24 12:46 Pacific",
+        "type": "official-docs",
+        "marker": "Is There an Official Porkbun MCP Server?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://porkbun.com/products/domains",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-pricing",
+        "marker": "Prices shown are for non-premium single year registrations, renewals and transfers.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://kb.porkbun.com/article/27-how-to-transfer-domain-from-porkbun-to-another-registrar",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "Preparing to Transfer a Domain From Porkbun",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Correct expiry guide is the returned article 37 heading; article 56 is incoming transfer despite its slug; outgoing guide is article 27. Typical expiry/auction/redemption varies by TLD; DNSSEC registry delegation supported; account recovery depends on email and configured secondary verification or support. Official MCP can perform consequential account operations; no connector setup or call authorized.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Porkbun stops allowing customer-set nameservers, including external DNS providers.",
+    "Transfer out needs more than the 60-day rule, unlocking and an authorization code.",
+    "Public pricing or the renewal requirement for kept registrations changes."
+  ]
+}

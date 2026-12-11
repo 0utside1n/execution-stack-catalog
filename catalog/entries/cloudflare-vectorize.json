@@ -1,0 +1,239 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-vectorize",
+  "name": "Cloudflare Vectorize",
+  "kind": "service",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Vector index for search by meaning, used from Workers (often with Workers AI embeddings).",
+  "pieces": [
+    {
+      "piece": "Vector indexes",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "UNVERIFIED entitlement, do not depend on Free before clarification."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Documented Workers Free: 30M queried dimensions/month, 5M stored dimensions, 100 indexes, 1,000 namespaces/index. Product intro, pricing, limits and changelog support Free; general Workers pricing still says paid-only. Documented free tier, conflicting docs, actual account entitlement unverified (not independently verified).",
+    "paid_from": "Workers Paid: 50M queried dimensions then USD 0.01 per million; 10M stored then USD 0.05 per 100 million; 50,000 indexes then USD 0.10 per index/month.",
+    "limits": "Queries through Workers, HTTP API or CLI count toward billable usage. Empty indexes count toward index allocation but not stored dimensions. Product pricing says no data-transfer/egress charge. Paid overage rates in paid_from; account access and Workers subscription charge separate. Free eligibility unresolved. V2: 1,536 dimensions, 10 KiB metadata/vector, 20M vectors/index, 1,000 IDs/list page, upsert batches 1,000 (Workers) or 5,000 (HTTP API); dimensions and metric fixed at creation. Workers Paid minimum USD $5/month, separate from usage."
+  },
+  "provider": {
+    "regions": "Not read.",
+    "sign_up": "Cloudflare account.",
+    "move_off": "List IDs with cursor snapshot pagination (1,000/page), retrieve values and metadata via getByIds. New inserts excluded from list snapshot; deleted IDs remain; cursor expiry requires restart. Enumeration snapshot does not prove value/metadata consistency. Retain original sources, index configuration and namespaces; verify export counts and restore. No actual export/restore tested."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/vectorize/",
+    "pricing": "https://developers.cloudflare.com/vectorize/platform/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers"
+    ],
+    "overlaps": []
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Choosing an embedding model, chunking and re-indexing."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official changelog: GA 2024-09-26; v2 public beta and v1 deprecation 2024-08-14; list-vectors added 2025-08-25. Active status inherited; no deployment test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/pricing/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-pricing",
+        "marker": "30 million per month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/best-practices/list-vectors/",
+        "accessed": "2026-11-23 11:40 Pacific",
+        "type": "official-docs",
+        "marker": "List vectors",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/pricing/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "stored vector dimensions"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/get-started/intro/",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Workers Free or Paid"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "only available on the Workers paid plan"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "Vectorize is currently only available on the Workers paid plan."
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/get-started/intro/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Workers Free or Paid plans required"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/get-started/intro/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Workers Free or Paid plans required",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Vectorize is currently only available on the Workers paid plan.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/pricing/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Will Vectorize always have a free tier?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/limits/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Indexes per account",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/changelog/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Vectorize is available on Workers Free plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/get-started/intro/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Introduction to Vectorize",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "Vectorize is currently only available on the Workers paid plan.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/pricing/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "Will Vectorize always have a free tier?",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/changelog/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Vectorize is available on Workers Free plan",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/best-practices/list-vectors/",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "Snapshot consistency",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/best-practices/list-vectors/index.md",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "Snapshot consistency",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/get-started/intro/index.md",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Workers Free or Paid plans required",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/limits/index.md",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Maximum namespaces per index",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/platform/pricing/index.md",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-pricing",
+        "marker": "Will Vectorize always have a free tier?",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/index.md",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-pricing",
+        "marker": "Vectorize is currently only available on the Workers paid plan.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/vectorize/reference/client-api/index.md",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Retrieves the specified vectors by their ID, including values and metadata.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare's network.",
+    "self_hostable": false,
+    "notes": "Stores vector values and optional metadata rather than original documents by design. Namespace is a partition key, not verified access isolation. Residency, retention and deletion behavior unverified."
+  },
+  "falsifiers": [
+    "Free dimension limits change.",
+    "Proposed check (not executed): reconcile official plan pages and establish specific Free account entitlement; inability to create an index would invalidate availability for that account."
+  ],
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "Vectorize v2 storage subsystem (managed generation; no pinned current service release established)",
+    "source": "https://developers.cloudflare.com/vectorize/platform/changelog/"
+  }
+}

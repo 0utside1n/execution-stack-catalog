@@ -1,0 +1,196 @@
+{
+  "format_version": "0.1",
+  "id": "qdrant",
+  "name": "Qdrant",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Open-source vector database with its own server, also offered as a hosted cloud.",
+  "pieces": [
+    {
+      "piece": "Qdrant server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Qdrant Cloud; a free tier exists."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Self-host open-source software; Cloud Free: single node, 0.5 vCPU, 1 GB RAM, 4 GB disk; selected inference models included.",
+    "paid_from": "Usage-based (no number on the page).",
+    "self_host_cost_note": "You pay for the machine it runs on.",
+    "limits": "Free clusters do not have scheduled backups; use documented snapshots instead. Paid cloud schedule entitlement and selected-cluster pricing require confirmation. Free clusters are suspended after 1 week unused and deleted after 4 weeks if not reactivated (read 2026-12-06)."
+  },
+  "version": {
+    "latest": "v1.20.2",
+    "released": "2026-11-16",
+    "source": "https://api.github.com/repos/qdrant/qdrant/releases/latest"
+  },
+  "links": {
+    "official": "https://qdrant.tech",
+    "repo": "https://github.com/qdrant/qdrant",
+    "docs": "https://qdrant.tech/documentation/",
+    "pricing": "https://qdrant.tech/pricing/"
+  },
+  "relations": {
+    "overlaps": [
+      "pgvector",
+      "cloudflare-vectorize",
+      "lancedb",
+      "chroma"
+    ],
+    "connects_to": [
+      "cloudflare-workers",
+      "fastembed",
+      "qwen3-embedding-0-6b"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "One more service to run and back up; an ingest step."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease release v1.20.2 published 2026-11-16, within six months."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/qdrant/qdrant/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v1.20.0 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qdrant.tech/pricing/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "Free forever",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/qdrant/qdrant/releases/tags/v1.20.0",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v1.20.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qdrant.tech/documentation/snapshots/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Snapshots for the whole storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qdrant.tech/documentation/guides/security/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Network Bind",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/qdrant/qdrant/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "v1.20.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qdrant.tech/pricing/",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-pricing",
+        "marker": "Free Tier",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/LICENSE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/LICENSE",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/qdrant/qdrant/releases/latest",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-release",
+        "marker": "v1.20.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qdrant.tech/documentation/cloud/backups/",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "Free clusters do not have scheduled backups.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qdrant.tech/documentation/cloud/create-cluster/",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-docs",
+        "marker": "suspended after 1 week, and deleted after 4 weeks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://qdrant.tech/documentation/embeddings/qdrant-cloud-inference/",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-docs",
+        "marker": "sentence-transformers/all-minilm-l6-v2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/qdrant/qdrant-js",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-repo",
+        "marker": "Cloudflare Workers (OpenAPI only)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your server, or Qdrant's cloud.",
+    "self_hostable": true,
+    "notes": "Collection snapshots include points, payloads and collection configuration but not collection aliases; distributed collections require snapshots per node. Full storage snapshots include aliases. Custom deployments may bind all interfaces by default; configure access, authentication and TLS rather than assuming self-hosting is private. Managed Cloud access and location depend on deployment. Qdrant pricing also describes managed Hybrid Cloud on customer infrastructure and isolated Private Cloud; plan terms and exact data residency must be verified for the selected deployment."
+  },
+  "falsifiers": [
+    "Pricing page drops the free cloud tier.",
+    "Proposed check (not executed): determine whether a collection-level snapshot also restores aliases; verify scope and compatibility for the selected release and deployment."
+  ],
+  "checked": "2026-12-06",
+  "provider": {
+    "regions": "Pricing comparison lists AWS, Azure and GCP for managed cloud; exact selected region not verified.",
+    "move_off": "Collection snapshots include points, payloads and configuration but exclude aliases; distributed collections require per-node snapshots. Full storage snapshots include aliases. Verify selected cloud-plan export and restore compatibility. Free clusters do not have scheduled backups; documentation directs free users to snapshots. Cloud scheduled backups have configurable retention; CLI/API documented 1–365 days, API may retain indefinitely when omitted. Verify actual plan and restore target before relying on them."
+  },
+  "notes": "2026-12-06: Qdrant Cloud Inference lists free models all-minilm-l6-v2, multilingual-e5-small and qdrant/bm25, usable on free clusters; bge-m3 is not offered. The official JS REST client lists Cloudflare Workers support (OpenAPI only). Only these facts and the free-cluster inactivity rule were checked on this date."
+}

@@ -1,0 +1,134 @@
+{
+  "format_version": "0.1",
+  "id": "containerd",
+  "name": "containerd",
+  "kind": "product",
+  "layers": [
+    "container-runtime"
+  ],
+  "does": "Low-level container lifecycle daemon for Linux and Windows, designed for embedding in higher-level systems; handles image transfer/storage, execution and attachments.",
+  "pieces": [
+    {
+      "piece": "containerd daemon",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache License 2.0",
+    "class": "osi-open-source",
+    "notes": "Code Apache-2.0; README and docs CC BY 4.0. Tagged v2.4.2 LICENSE header and ending notice observed excerpt-only; historical full raw main read distinct."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No upstream software subscription identified; host, storage, registry and support costs separate."
+  },
+  "version": {
+    "latest": "2.4.2 (tagged release; download page v0.1 latest label 2.4.0)",
+    "released": "2026-10-13",
+    "source": "https://github.com/containerd/containerd/releases/tag/v2.4.2"
+  },
+  "links": {
+    "official": "https://containerd.io/",
+    "docs": "https://containerd.io/docs/main/",
+    "repo": "https://github.com/containerd/containerd"
+  },
+  "relations": {
+    "overlaps": [
+      "docker-engine"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Select compatible higher-level tooling, OCI runtime and network/storage setup; do not assume Compose equivalence."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "CNCF graduated; tag v2.4.2 published 2026-10-13T22:35:06Z. Official policy: 2.4 Active until 2027-05-16; 2.3 LTS until 2028-04-30; 2.2 EOL 2026-11-06."
+  },
+  "privacy": {
+    "data_location": "Host-managed runtime content, snapshots and metadata; application mounts and remote registry depend on configuration. Telemetry, exact storage paths and privileges not verified.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Official release or support listing changes.",
+    "A chosen higher-level client cannot implement required workload lifecycle or recovery."
+  ],
+  "notes": "Component runtime rather than a full Desktop/Compose substitute. Runtime image content and snapshot metadata are not a complete application backup. No installed version or configured dependencies checked. Supported branches are upstream policy, not evidence of installed/distribution version or deployment compatibility.",
+  "evidence": {
+    "sources": [
+      {
+        "url": "https://containerd.io/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "containerd is graduating within the CNCF!",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://containerd.io/docs/main/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "containerd is designed to be embedded into a larger system",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/containerd/containerd/releases/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "containerd 2.4.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://containerd.io/downloads/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "containerd downloads",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containerd/containerd/main/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containerd/containerd/main/README.md",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "containerd is designed to be embedded into a larger system",
+        "read": "full"
+      },
+      {
+        "url": "https://containerd.io/releases/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Support Horizon",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/containerd/containerd/releases/tag/v2.4.2",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-release",
+        "marker": "Published: 2026-10-13T22:35:06Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containerd/containerd/v2.4.2/LICENSE",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ],
+    "grade": "official-checked"
+  },
+  "checked": "2026-11-24"
+}

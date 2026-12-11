@@ -1,0 +1,89 @@
+{
+  "format_version": "0.1",
+  "id": "linear",
+  "name": "Linear Agent, issues and Loops",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Hosted issue, project and cycle tracking with API access; AI coding sessions and recurring agent Loops use workspace-level usage credits.",
+  "pieces": [
+    {
+      "piece": "Linear Agent, issues and Loops",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        },
+        {
+          "mode": "vendor-app",
+          "notes": "Free and paid vendor workspace plans; additional AI usage requires credits."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Free workspace: unlimited members, 2 teams, 250 issues. Coding sessions and Loops require opt-in AI credits.",
+    "paid_from": "$10 per user/month billed yearly (Basic; currency not explicitly labelled on pricing page).",
+    "limits": "AI credits prepaid in USD; manual top-up minimum USD 10; auto-reload minimum USD 50. Purchased funds expire in 12 months. Coding sessions bill tokens plus sandbox runtime, including runtime with BYOK. Loops usage charged per run."
+  },
+  "links": {
+    "official": "https://linear.app/docs/ai-credits",
+    "pricing": "https://linear.app/pricing"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://linear.app/docs/ai-credits",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "type": "official-docs",
+        "marker": "FAQ",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://linear.app/docs/ai-credits",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "How AI credits work",
+        "read": "full"
+      },
+      {
+        "url": "https://linear.app/pricing",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "250 issues",
+        "read": "full"
+      },
+      {
+        "url": "https://linear.app/docs/security",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Data regions",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Core plan and AI credit terms are distinct; verify current subscription currency, exact license/terms, release scope, sandbox/model data handling and export fidelity before relying on the entry.",
+  "checked": "2026-11-24",
+  "provider": {
+    "regions": "New workspace: United States or European Union; some account, API-key, analytics and other operational data always in US.",
+    "move_off": "Workspace data export available; format and restore fidelity not checked."
+  },
+  "privacy": {
+    "data_location": "Most workspace content in chosen US or EU region; account and operational exceptions remain in the US. Region change is not self-service.",
+    "notes": "Vendor documents encryption in transit and database encryption at rest. Default coding models described as zero-data-retention; not a blanket claim for all models or processing."
+  },
+  "falsifiers": [
+    "Proposed check (not executed): compare current Free issue/team limits and whether coding sessions/Loops start without AI credits.",
+    "Proposed check (not executed): verify actual workspace residency and export completeness against documented exceptions."
+  ]
+}

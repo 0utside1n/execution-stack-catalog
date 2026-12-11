@@ -1,0 +1,112 @@
+{
+  "format_version": "0.1",
+  "id": "vitemcp-typescript",
+  "name": "ViteMCP (TypeScript)",
+  "kind": "library",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "TypeScript framework for stateless MCP servers targeting the 2026-07-28 protocol revision; supports stdio and documents HTTP and edge deployment. Not a tested replacement for legacy handshake-based clients.",
+  "pieces": [
+    {
+      "piece": "ViteMCP server framework",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local stdio documented in README excerpt."
+        },
+        {
+          "mode": "vps",
+          "notes": "Remote HTTP fit inferred; not deployed."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Release-linked source LICENSE and npm manifest agree; preserve copyright and permission notice. Tarball and dependency terms not audited."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "No license fee for covered code; actual compute, provider, APIs and edge hosting costs depend on selected deployment. No particular free-serverless tier assumed."
+  },
+  "links": {
+    "official": "https://github.com/vitemcp/server",
+    "repo": "https://github.com/vitemcp/server",
+    "docs": "https://github.com/vitemcp/server/blob/main/README.md"
+  },
+  "version": {
+    "latest": "1.9.17",
+    "released": "2026-11-18",
+    "source": "https://registry.npmjs.org/@vitemcp%2Fserver/latest"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Non-draft/non-prerelease GitHub v1.9.17 published 2026-11-18T22:44:51Z; npm latest 1.9.17 published 2026-11-18T22:48:59.067Z. Activity only."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/vitemcp/server/d3ab7824f8ab111644445155c6461d002f160b69/README.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "ViteMCP targets MCP revision",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vitemcp/server/main/package.json",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "@vitemcp/server",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vitemcp/server/main/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@vitemcp%2Fserver/latest",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "@vitemcp/server@1.9.17",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/vitemcp/server/releases/tags/v1.9.17",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-release",
+        "marker": "v1.9.17",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vitemcp/server/d3ab7824f8ab111644445155c6461d002f160b69/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@vitemcp%2Fserver",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-release",
+        "marker": "2026-11-18T22:48:59.067Z",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "privacy": {
+    "notes": "Stateless protocol target is not a data-retention promise. Tool handlers, auth, logs, caches and provider routing depend on integrating app and deployment; README excerpt and package interfaces only; observed retention not checked."
+  },
+  "falsifiers": [
+    "npm latest or Node >=24 requirement changes.",
+    "Pinned source no longer targets MCP 2026-07-28, or a legacy client interoperates contrary to stated boundaries.",
+    "Published license or package dependency on @modelcontextprotocol/server ^2.0.0 changes."
+  ],
+  "notes": "npm latest 1.9.17 requires Node >=24, uses @modelcontextprotocol/server ^2.0.0; repository manifest 1.0.0 is not published version. Release fixes browser-bound consent; no tested security guarantee. Distinct package and protocol from FastMCP TS. No exact path collision in pinned 216-entry tree; indexed searches for ViteMCP and vitemcp/server returned no matches."
+}

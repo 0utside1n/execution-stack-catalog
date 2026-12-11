@@ -1,0 +1,246 @@
+{
+  "format_version": "0.1",
+  "id": "netbird",
+  "name": "NetBird",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "WireGuard-based peer networking with management, signal and relay services; vendor cloud or self-hosted deployment, with identity-backed access policy.",
+  "pieces": [
+    {
+      "piece": "Management service and state",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Signal service",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    },
+    {
+      "piece": "Relay service",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    },
+    {
+      "piece": "Client peer",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Optional public reverse proxy (beta)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor cloud feature described; tier entitlement and price unverified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause / AGPL-3.0 / commercial",
+    "class": "mixed",
+    "notes": "Tagged root license BSD-3-Clause except management, signal, relay and combined AGPLv3; each tagged directory heading independently checked as excerpt. Commercial/PoC on-prem EULA B2B-only, separate from community edition and cloud terms; full terms not read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Cloud free plan shown €0; Community Edition self-host free according to official docs.",
+    "paid_from": "Cloud Team €6 per user per month; Business €12 per user per month; current quotas/tax not verified.",
+    "self_host_cost_note": "Self-host infrastructure, operations and optional Enterprise commercial entitlement separate; quote needed."
+  },
+  "links": {
+    "official": "https://netbird.io/",
+    "docs": "https://docs.netbird.io/selfhosted/enterprise",
+    "repo": "https://github.com/netbirdio/netbird",
+    "pricing": "https://netbird.io/pricing"
+  },
+  "privacy": {
+    "data_location": "Cloud vendor or operator hosts management/signaling and relays; peer payload direct or relay, not through Management according to vendor docs.",
+    "self_hostable": true,
+    "notes": "Management holds peer config/state; identity provider may handle identity. Self-host enterprise validates license externally and reports installation identifiers and aggregate counters, vendor says no individual peer/traffic records. Separate anonymous metrics. Relay metadata and cloud retention unverified. Local identity management is documented since v0.62; external IdP optional. Vendor privacy policy general EU/EEA statement has exceptions, not an exact cloud region/retention guarantee. Optional public reverse-proxy beta is a distinct boundary: HTTP terminates TLS at proxy; TLS passthrough forwards encrypted connection."
+  },
+  "version": {
+    "latest": "v0.83.2",
+    "released": "2026-11-20",
+    "source": "https://github.com/netbirdio/netbird/releases/latest"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Dated official release, no installed check."
+  },
+  "relations": {
+    "overlaps": [
+      "tailscale"
+    ],
+    "connects_to": [
+      "traefik"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Select cloud/community/commercial mode, identity provider, route policy, relay placement, persistence, backups and egress/telemetry policy; distinguish control from data-plane availability. Keep optional public ingress separate and disabled/unselected pending owner approval; protect state backups and key custody. Review applicable EULA/cloud contract and DPA."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://github.com/netbirdio/netbird?tab=readme-ov-file",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Connection relay fallback",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://netbird.io/pricing",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Team Plan €6 user / month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/netbirdio/netbird/releases/latest",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "v0.83.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/netbirdio/netbird/v0.83.2/LICENSE",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "except for the directories management/, signal/, relay/ and combined/.",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/netbirdio/netbird/v0.83.2/management/README.md",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "netbird Management Server",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.netbird.io/selfhosted/enterprise",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "What does the server share with the NetBird license service?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.netbird.io/selfhosted/maintenance/backup",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "What to back up",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://netbird.io/privacy",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "Scope and location of data processing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://netbird.io/self-hosted-EULA",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "B2B Scope and Contract Documents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.netbird.io/about-netbird/self-hosted-vs-cloud",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "No External IdP Required",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/netbirdio/netbird/v0.83.2/management/LICENSE",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/netbirdio/netbird/v0.83.2/signal/LICENSE",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/netbirdio/netbird/v0.83.2/relay/LICENSE",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/netbirdio/netbird/v0.83.2/combined/LICENSE",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.netbird.io/manage/reverse-proxy",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "Availability: Reverse Proxy is currently in beta.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.netbird.io/selfhosted/external-reverse-proxy",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "External Reverse Proxy Setup for Self-Hosted NetBird",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Tagged component license or traffic/telemetry architecture changes."
+  ],
+  "notes": "Official enterprise docs say self-host single account; commercial HA differs from combined single server. No privacy guarantee or runtime proof. Backups must preserve config, management database, secrets and encryption keys, including external DB if used. Optional public reverse-proxy beta requires supported Traefik for self-host; ordinary control-plane ingress may use Caddy/nginx. Combined default since v0.65.0. No public exposure approved."
+}

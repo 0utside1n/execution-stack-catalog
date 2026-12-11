@@ -1,0 +1,59 @@
+{
+  "format_version": "0.1",
+  "id": "workerd",
+  "name": "workerd",
+  "kind": "product",
+  "layers": [
+    "serverless",
+    "sandbox"
+  ],
+  "does": "Cloudflare's open-source JavaScript/Wasm runtime that powers Workers; runs Workers locally for development and tests, and can self-host Workers code.",
+  "pieces": [
+    {
+      "piece": "Runtime",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/cloudflare/workerd"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "wrangler",
+      "cloudflare-vitest-pool-workers"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "npm latest version published with metadata modified 2026-12-04 (date-based version numbers)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/workerd",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "Apache-2.0",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Hub records (DG and ABR) name workerd as the local proof venue for Worker code; the Hub DG research notes local runs are not a hardened sandbox and compatibility settings must match deployment.",
+  "checked": "2026-12-06"
+}

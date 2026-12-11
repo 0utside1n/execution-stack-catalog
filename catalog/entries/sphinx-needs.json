@@ -1,0 +1,90 @@
+{
+  "format_version": "0.1",
+  "id": "sphinx-needs",
+  "name": "Sphinx-needs",
+  "kind": "library",
+  "layers": [
+    "task-graph",
+    "context-delivery"
+  ],
+  "does": "Python Sphinx extension to define, link and analyse engineering objects; supports imports/exports, dynamic data functions and diagrams within documentation.",
+  "pieces": [
+    {
+      "piece": "Sphinx documentation build extension",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Source code only; hosted terms and dependencies separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "MIT extension; Sphinx execution and external services are separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-11-23 (371f9fa005c7). Within six months."
+  },
+  "links": {
+    "official": "https://sphinx-needs.readthedocs.io/en/latest/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://sphinx-needs.readthedocs.io/en/latest/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Integration with external sources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/useblocks/sphinx-needs/blob/master/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/useblocks/sphinx-needs/branches/master",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "371f9fa005c7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://sphinx-needs.readthedocs.io/en/latest/",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "Integration with external sources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/useblocks/sphinx-needs/master/LICENSE",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Documentation traceability does not enforce execution approvals or certify safety. Extension compatibility and enterprise variants unverified.",
+  "falsifiers": [
+    "Proposed check: linked engineering objects cannot be imported or exported as documented.",
+    "Proposed check: documented validation misses a broken requirement link."
+  ],
+  "privacy": {
+    "data_location": "Engineering objects in Sphinx documentation; optional imports and exports can exchange data with external systems.",
+    "notes": "Generated output, external credentials, telemetry and access controls not verified."
+  }
+}

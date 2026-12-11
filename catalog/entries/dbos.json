@@ -1,0 +1,103 @@
+{
+  "format_version": "0.1",
+  "id": "dbos",
+  "name": "DBOS Transact",
+  "kind": "library",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Embeds durable workflows and step checkpointing in application code using a database; optional Conductor provides management and distributed recovery coordination.",
+  "pieces": [
+    {
+      "piece": "Application SDK/runtime",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Workflow database",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "SQLite default in Python; Postgres for production."
+        },
+        {
+          "mode": "vps",
+          "notes": "Postgres; TypeScript defaults to Postgres."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Compatible hosted Postgres possible; exact provider not verified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (Python root licence)",
+    "class": "osi-open-source",
+    "notes": "Other SDKs/dependencies and Conductor terms not independently read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Python MIT library has no root licence fee.",
+    "limits": "Conductor paid plans exist; amounts, eligibility and currency not read.",
+    "self_host_cost_note": "Own application and database costs; model provider charges separate."
+  },
+  "links": {
+    "official": "https://www.dbos.dev/dbos-transact",
+    "docs": "https://docs.dbos.dev/ai/ai-quickstart",
+    "repo": "https://github.com/dbos-inc/dbos-transact-py"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity not checked for candidate."
+  },
+  "privacy": {
+    "data_location": "Workflow and step state in app-selected database; Conductor/provider boundary separate and unverified.",
+    "self_hostable": true,
+    "notes": "No guarantee of external side-effect exactly-once or no network egress."
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Annotate workflows and steps; choose persistent database, implement approval and idempotency; distributed recovery/Conductor requirements need checking."
+  },
+  "falsifiers": [
+    "Python root license differs from MIT.",
+    "Documented SQLite/Postgres behavior differs at pinned SDK.",
+    "Recovery without Conductor does not behave as documented."
+  ],
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.dbos.dev/ai/ai-quickstart",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Configure and Launch DBOS",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dbos-inc/dbos-transact-py/main/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://www.dbos.dev/dbos-transact",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Do I need DBOS Conductor to run DBOS Transact applications?",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "DBOS Conductor is separate from library; claims from docs, not installed test."
+}

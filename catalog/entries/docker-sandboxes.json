@@ -1,0 +1,163 @@
+{
+  "format_version": "0.2",
+  "id": "docker-sandboxes",
+  "name": "Docker Sandboxes (sbx)",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "coding-agent",
+    "sandbox"
+  ],
+  "does": "Docker Sandboxes runs AI coding agents in local or Docker-managed isolated environments using the sbx CLI; organization governance is separately paid.",
+  "pieces": [
+    {
+      "piece": "Local sandbox CLI and compute",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Separate local runtime, host workspace mount or private Git clone; local secrets and network policy. Documented platform requirements: macOS 14+ Apple silicon, Windows 11 x64 with Windows Hypervisor Platform, Ubuntu 24.04+ x64/Arm64 with KVM and kvm group. No Docker Desktop/Engine prerequisite for sbx itself."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Cloud sandbox compute",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Separate cloud secrets, lifecycle and network policy; transfer or clone files; optional volumes."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Governance service",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Paid AI Governance: centrally managed local network, filesystem and MCP policies, not cloud policy. Cedar governs registration and use-time gateway requests separately; direct MCP connections require separate network policy. When no organization policy is enforced, the gateway permits MCP activity."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Local CLI and compute free including commercial use; Docker sign-in required.",
+    "paid_from": "$0.07/hour cloud Micro (1 vCPU, 2 GB); pricing page uses $ without currency code.",
+    "limits": "Cloud pay-as-you-go, no recurring subscription fee per pricing; paused compute not charged. Governance separately priced/custom. Model usage separate; promotion terms not verified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recent stable release listed in official release notes."
+  },
+  "links": {
+    "official": "https://docs.docker.com/ai/sandboxes",
+    "docs": "https://docs.docker.com/ai/sandboxes/security/isolation/",
+    "pricing": "https://www.docker.com/pricing/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.docker.com/ai/sandboxes/faq/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Is Docker Sandboxes free? Can I use it commercially?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/sandboxes/faq/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Is Docker Sandboxes free? Can I use it commercially?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/sandboxes/security/isolation/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Hypervisor isolation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/sandboxes/release-notes",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "0.54.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/sandboxes/cloud/local-vs-cloud",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Separate resources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.docker.com/pricing/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Cloud Sandboxes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/sandboxes",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "The two environments have separate credentials, network policies, and lifecycle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/sandboxes/install",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/docker/docs/main/content/manuals/ai/sandboxes/faq.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Why do agents run without approval prompts?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/ai/sandboxes/mcp-gateway/",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "Local stdio server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/governance/organization/policies/mcp/",
+        "accessed": "2026-12-10 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "Where MCP policy applies",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-10",
+  "notes": "Execution confinement, permission limits and governance are not evidence of a human approving a specific consequential action. The local sbx MCP gateway is separate from Docker Desktop MCP Toolkit; their server settings are not shared. Organization policy can require request-specific elicitation, then re-evaluate with an approval digest; the prompt omits raw arguments and a client may answer programmatically. This is not administrator approval or separation of duties. Approval layer remains omitted. Plan facet applies to local CLI and own hardware; cloud and governance costs differ. Do not assume existing host user-level approval hooks are imported or enforced inside the sandbox.",
+  "plan_required": "free",
+  "stale_after": "P30D",
+  "falsifiers": [
+    "UNRUN: In a disposable local workspace, an ordinary guest process can read a harmless file outside explicitly shared paths, contrary to documented filesystem boundary.",
+    "UNRUN: A stopped local sandbox loses its designated persisted workspace/state before removal; or a cloud sandbox inherits local secrets without transfer despite documented separate stores.",
+    "UNRUN: Documented paid/free billing distinction conflicts with a controlled no-spend account check."
+  ],
+  "privacy": {
+    "data_location": "Local VM and explicitly shared host paths; cloud files and volumes on Docker-managed resources.",
+    "self_hostable": true,
+    "notes": "Local microVM with separate kernel/engine; local stdio MCP servers run on host outside VM. Local and cloud secrets/policies separate. Local CLI telemetry includes command, outcome, duration and username when signed in; vendor says excludes code/prompts and allows opt-out. Cloud expiry follows TTL/action. Retention of diagnostics and cloud regions not verified. Local user-level hooks and settings are not imported wholesale; project configuration is visible and shared skills are an exception. Headless Linux without a Secret Service uses file-permission-protected secret storage. Local agent confirmation prompts normally bypassed; can configure agent-specific approval mode."
+  },
+  "version": {
+    "latest": "0.54.0",
+    "released": "2026-11-16",
+    "source": "https://docs.docker.com/ai/sandboxes/release-notes"
+  }
+}

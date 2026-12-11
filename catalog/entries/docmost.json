@@ -1,0 +1,146 @@
+{
+  "format_version": "0.1",
+  "id": "docmost",
+  "name": "Docmost",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Self-hosted wiki and documentation workspace (pages, spaces, real-time editing).",
+  "pieces": [
+    {
+      "piece": "Docmost app and attachment storage",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Docker Compose"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "PostgreSQL database",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Redis service",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0 (main LICENSE); paid features under a separate licence not checked",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Community is free and open source; real-time collaboration, spaces and full-text search.",
+    "paid_from": "$6/seat/month Business, minimum 10 seats; currency not established.",
+    "limits": "Business adds SSO, AI and granular permissions; feature grid loses cells, MCP and enterprise boundaries not inferred."
+  },
+  "version": {
+    "latest": "v0.98.0",
+    "released": "2026-11-20",
+    "source": "https://api.github.com/repos/docmost/docmost/releases/latest"
+  },
+  "links": {
+    "official": "https://docmost.com",
+    "repo": "https://github.com/docmost/docmost",
+    "docs": "https://docmost.com/docs",
+    "pricing": "https://docmost.com/pricing"
+  },
+  "relations": {
+    "overlaps": [
+      "obsidian",
+      "anytype"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Built-in MCP needs a Business or Enterprise licence (per the guide); free edition uses REST or a community MCP."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release API lists 2026-11-20."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/docmost/docmost/main/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/docmost/docmost/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v0.96.0 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docmost.com/pricing",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "Community",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/docmost/docmost/releases/tags/v0.96.0",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v0.96.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docmost.com/pricing",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-pricing",
+        "marker": "Minimum 10 seats",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docmost.com/docs/installation",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "Docker is the recommended mode of installation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/docmost/docmost/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"v0.98.0\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your own computer or server.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Proposed check: documented community deployment cannot run with the listed database and cache.",
+    "Proposed check: restore omits database records or attachments."
+  ],
+  "checked": "2026-11-24"
+}

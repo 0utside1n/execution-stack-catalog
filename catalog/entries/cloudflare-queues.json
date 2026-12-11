@@ -1,0 +1,111 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-queues",
+  "name": "Cloudflare Queues",
+  "kind": "service",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Cloudflare managed message queues document at-least-once delivery and separate plan limits.",
+  "pieces": [
+    {
+      "piece": "Cloudflare Queues",
+      "modes": [
+        {
+          "mode": "free-serverless"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "10,000 operations/day; 10,000 queues; fixed 24-hour retention.",
+    "paid_from": "USD 5/month per account minimum for Workers Paid (Workers pricing source excerpt-only; no account check).",
+    "limits": "Paid allowance 1M operations/month; $0.40/additional million operations; 10,000 queues included, $0.10/additional queue/month. Each 64 KB write, read or delete counts as an operation; retries add operations. Paid retention defaults to 4 days, max 14. No Queues egress or throughput fee. 128 KB message, max batch 100, consumer wall time 15 minutes. Queue-specific price page uses $; base plan source explicitly USD."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/queues/platform/limits/",
+    "pricing": "https://developers.cloudflare.com/queues/platform/pricing/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/queues/platform/limits/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "24 hours"
+      },
+      {
+        "url": "https://developers.cloudflare.com/queues/reference/delivery-guarantees/",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "at least once delivery by default"
+      },
+      {
+        "url": "https://developers.cloudflare.com/queues/platform/limits/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Maximum consumer batch size",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/queues/reference/delivery-guarantees/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Delivery guarantees",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/queues/platform/pricing/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Standard operations",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "minimum charge of $5 USD per month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/queues/configuration/batching-retries/",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Delivery failure",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/queues/configuration/pull-consumers/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Acknowledge messages",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "At-least-once delivery requires idempotent consumers. Distinguish per-operation billing from message count.\n\n2026-12-09 factual update: Delivery failure defaults to three retries; max_retries configurable. Exhausted message deleted or delivered to configured dead-letter queue; retry counts as an additional read. Explicit acknowledgement can avoid whole-batch redelivery.\n\n2026-12-10 factual qualification: External HTTP pull consumers can acknowledge or retry messages using delivery lease IDs. Documentation allows late acknowledgements after visibility timeout and possible redelivery; delivery lease is not a registry claim, effect fence or proof of completion.",
+  "checked": "2026-12-10",
+  "falsifiers": [
+    "Deferred: duplicate delivery causes duplicate external effect; paid queue cannot configure documented retention."
+  ],
+  "privacy": {
+    "data_location": "Cloudflare-managed queue; region unverified",
+    "notes": "Message retention differs by plan; verify deletion and data handling separately."
+  }
+}

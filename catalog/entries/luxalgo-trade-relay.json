@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "luxalgo-trade-relay",
+  "name": "LuxAlgo Trade Relay",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record"
+  ],
+  "does": "Self-hosted relay that receives alert webhooks (e.g. TradingView), applies risk rules, records each signal's path and can execute on a built-in simulator account or supported brokers; includes a dashboard and a local MCP server for agents.",
+  "pieces": [
+    {
+      "piece": "Relay process and dashboard",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "npx package or Docker; one Node process and one SQLite file per the product page."
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker and docker-compose files ship in the repo."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Stated on the product page; licence file not read in full."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Self-hosted; hosting costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release history not checked."
+  },
+  "links": {
+    "official": "https://www.luxalgo.com/trade-relay/",
+    "repo": "https://github.com/LuxAlgo/trade-relay"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/LuxAlgo/trade-relay",
+        "accessed": "2026-12-05 14:45 Pacific",
+        "type": "official-repo",
+        "marker": "Open-source execution relay for trading alerts.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.luxalgo.com/trade-relay.md",
+        "accessed": "2026-12-05 14:45 Pacific",
+        "type": "official-docs",
+        "marker": "Alert to rails to order.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Product page lists execution on its Simulator, Alpaca and Tradier sandbox; Interactive Brokers watch-only. Not checked in a running install.",
+  "checked": "2026-12-05"
+}

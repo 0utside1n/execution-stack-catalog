@@ -1,0 +1,167 @@
+{
+  "format_version": "0.1",
+  "id": "lancedb",
+  "name": "LanceDB",
+  "kind": "library",
+  "layers": [
+    "knowledge-rag",
+    "storage-db"
+  ],
+  "does": "Embedded vector and multimodal retrieval library built on the Lance columnar format, with vector similarity, lexical search and SQL interfaces. Scope is the embedded engine, not the separately offered managed product.",
+  "pieces": [
+    {
+      "piece": "Embedded engine",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Apache-2.0 root LICENSE read in full; tagged v0.41.0 heading/ending agree; Node package declares Apache-2.0. Dependencies and managed terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Embedded software is open source; local compute, optional object storage, inference and operations costs are separate. Managed offerings not priced here."
+  },
+  "links": {
+    "official": "https://github.com/lancedb/lancedb",
+    "docs": "https://docs.lancedb.com/quickstart"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream repository v0.41.0 latest release published 2026-10-29. Repository activity is not component-level adoption or performance."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/lancedb/lancedb/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "LanceDB Embedded (open source)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lancedb/lancedb/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/lancedb/lancedb/releases/latest",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-release",
+        "marker": "v0.41.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lancedb/lancedb/main/README.md",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-repo",
+        "marker": "The Multimodal Lakehouse for AI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.lancedb.com/quickstart",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Local directory",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lancedb/lancedb/releases/tag/v0.41.0",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-release",
+        "marker": "LanceDB v0.41.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.lancedb.com/quickstart",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Local directory",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lancedb/lancedb/main/LICENSE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Comprehensive Search",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/lancedb/lancedb/releases/latest",
+        "accessed": "2026-11-24 09:58 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.41.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pypi.org/project/lancedb/",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "lancedb 0.41.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crates.io/api/v1/crates/lancedb",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "\"max_stable_version\":\"0.41.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/@lancedb/lancedb/latest",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"0.41.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/LICENSE",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "0.41.0 (Python, Rust and Node package listings; repository v0.41.0)",
+    "released": "2026-10-29",
+    "source": "https://pypi.org/project/lancedb/"
+  },
+  "relations": {
+    "overlaps": [
+      "qdrant",
+      "cloudflare-vectorize"
+    ]
+  },
+  "falsifiers": [
+    "Proposed check: embedded local-directory use requires a separate server or vendor account.",
+    "Proposed check: persisted tables cannot be reopened from the chosen location or the documented object-store operation fails."
+  ],
+  "notes": "Tagged v0.41.0 release notes document a trust requirement for restored embedding configurations: unapproved restored model/endpoint configurations are rejected when used. Review approved endpoints on restore; no runtime or restore test performed.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Embedded database uses a configured local directory or supported object-storage URI (S3, GCS, Azure).",
+    "notes": "Local quickstart needs no server, account or API key. Object storage requires provider configuration; inference path depends on the application. Enterprise deployment is separate from this embedded-only entry."
+  }
+}

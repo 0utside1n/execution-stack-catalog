@@ -1,0 +1,149 @@
+{
+  "format_version": "0.1",
+  "id": "gsheet-action",
+  "name": "gsheet.action",
+  "kind": "library",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "GitHub Action performs create, read, update and delete operations through Google Sheets API.",
+  "pieces": [
+    {
+      "piece": "Action execution",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "GitHub-hosted runner; standard public-repository use has no Actions charge, private plan allowance/overage applies; see cost."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Self-hosted runner possibility; action compatibility not tested."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-hosted server runner possibility; compatibility not tested."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Current master-branch MIT license read in full; release-pinned license not separately checked."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Standard hosted runners for public repositories and self-hosted runner use have no GitHub Actions charge; private repositories have plan-specific included compute/storage, overages billed. Self-host infrastructure and external services are separate. Exact quotas, billing settings and account eligibility unverified."
+  },
+  "links": {
+    "official": "https://github.com/jroehl/gsheet.action",
+    "repo": "https://github.com/jroehl/gsheet.action",
+    "docs": "https://docs.github.com/en/actions/concepts/billing-and-usage?apiVersion=2022-11-28"
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Configure auth and scoped workflow, guard writes and deletion; no execution tested."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest public release v3.1.0 published 2026-09-09 UTC."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/jroehl/gsheet.action",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "jroehl/gsheet.action",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/jroehl/gsheet.action/blob/master/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "gsheet.action",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/jroehl/gsheet.action/blob/master/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners",
+        "accessed": "2026-11-23 16:26 Pacific",
+        "type": "official-docs",
+        "marker": "Overview of GitHub-hosted runners",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/actions/concepts/billing-and-usage?apiVersion=2022-11-28",
+        "accessed": "2026-11-23 16:31 Pacific",
+        "type": "official-docs",
+        "marker": "About billing for GitHub Actions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/jroehl/gsheet.action/blob/master/README.md",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-repo",
+        "marker": "Migrating from v2",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Included compute usage and storage",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/jroehl/gsheet.action/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v3.1.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/jroehl/gsheet.action/git/ref/tags/v3",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "\"ref\": \"refs/tags/v3\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jroehl/gsheet.action/master/LICENSE",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "README documents Node24 v3 and optional outputFile. Latest public release is v3.1.0, published 2026-09-09. The floating v3 ref exists and resolves to 3268a9808fdae0f3c22342268343e5fdb746068c at read; it is mutable. The old README warning about a missing v3 tag is no longer applicable to this observed ref. Actual workflow execution not tested.",
+  "relations": {
+    "connects_to": [
+      "github-actions"
+    ]
+  },
+  "requires": [
+    "github-actions",
+    "google-sheets"
+  ],
+  "falsifiers": [
+    "Deferred: read-only principal mutates sheet or output truncation loses data despite configured outputFile."
+  ],
+  "privacy": {
+    "data_location": "GitHub runner and Google Sheets",
+    "notes": "Service-account credentials are secrets; read share permission example does not authorize mutation. Action supports CRUD including removeWorksheet; scope write access deliberately."
+  },
+  "version": {
+    "latest": "v3.1.0",
+    "released": "2026-09-09",
+    "source": "https://api.github.com/repos/jroehl/gsheet.action/releases/latest"
+  }
+}

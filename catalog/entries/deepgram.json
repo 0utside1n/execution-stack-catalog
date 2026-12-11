@@ -1,0 +1,97 @@
+{
+  "id": "deepgram",
+  "name": "Deepgram voice APIs",
+  "kind": "service",
+  "layers": [
+    "voice"
+  ],
+  "does": "Hosted speech recognition, synthesis and voice-agent capabilities; enterprise self-hosted speech infrastructure also documented.",
+  "pieces": [
+    {
+      "piece": "Hosted speech APIs",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Usage-based hosted API and regional endpoints."
+        }
+      ]
+    },
+    {
+      "piece": "Alternative self-hosted API and Engine",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Enterprise contract and suitable GPU; API and Engine independently scalable."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed cloud GPU infrastructure; license/usage communication or optional proxy."
+        }
+      ]
+    },
+    {
+      "piece": "Alternative SageMaker deployment",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "AWS account, marketplace subscription and permissions; documented isolated deployment."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Deepgram product contract (exact agreement not read)",
+    "class": "service-terms",
+    "notes": "Self-host enterprise contract documented; hosted terms and model rights unverified."
+  },
+  "cost": {
+    "model": "usage",
+    "free_tier": "Pricing excerpt advertises $200 free credit then pay-as-you-go; no minimum, expiry or card stated there.",
+    "limits": "Promotional rates visible but applicability, currency and tabs not verified; enterprise/self-host and AWS costs separate."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://deepgram.com",
+    "docs": "https://developers.deepgram.com/docs/self-hosted-introduction.md",
+    "pricing": "https://deepgram.com/pricing"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://deepgram.com/pricing",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-pricing",
+        "marker": "Free $200 credit then pay-as-you-go",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.deepgram.com/trust-security/your-data.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Model improvement and zero data retention",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.deepgram.com/docs/self-hosted-introduction.md",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Licensing and usage",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Hosted global/regional endpoints or customer-controlled deployment",
+    "notes": "Hosted model improvement participation default; opt-out and regional endpoint both needed for in-region guarantee. Usage metadata retained 90 days plus summaries; billing metadata US; third-party LLM separate. Typical self-host sends license/usage metadata, not request content; operator handles tenant isolation/logs. SageMaker isolation documented, not tested."
+  },
+  "falsifiers": [
+    "UNRUN: Verify request opt-out plus regional endpoint; incompatible retention/routing falsifies claimed boundary.",
+    "UNRUN: Inspect self-host license egress, request-data persistence and tenant controls using non-sensitive data."
+  ],
+  "notes": "Pricing S15 excerpt only. Deployment alternatives not simultaneously mandatory. Nova-3, Flux and Aura named, not verified latest. Exact terms and rates unresolved. Evidence grade denotes strongest source only; some facts rely on excerpt-only receipts. Check the field-specific evidence before accepting the proposal.",
+  "checked": "2026-11-24"
+}

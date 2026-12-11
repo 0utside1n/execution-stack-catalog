@@ -1,0 +1,96 @@
+{
+  "format_version": "0.1",
+  "id": "aider",
+  "name": "Aider",
+  "kind": "product",
+  "layers": [
+    "coding-agent"
+  ],
+  "does": "Local terminal pair-programming tool for code edits with cloud or local language models; includes repository mapping, Git integration and optional lint/test workflows.",
+  "pieces": [
+    {
+      "piece": "Aider local client",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python-based installation documented; selected provider and hardware determine inference route."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Direct repository licence file read in full."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Model inference may use external paid/free providers or a local runtime; exact current provider fees and limits not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Latest release title observed, but year and latest commit date not verified; do not infer project recency."
+  },
+  "links": {
+    "official": "https://aider.chat/",
+    "docs": "https://aider.chat/docs/",
+    "repo": "https://github.com/Aider-AI/aider"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/Aider-AI/aider/main/LICENSE.txt",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Aider-AI/aider/main/README.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "AI Pair Programming in Your Terminal",
+        "read": "full"
+      },
+      {
+        "url": "https://aider.chat/docs/more/analytics.html",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Opt-in, anonymous, no personal info",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Aider-AI/aider/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "Aider v0.86.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aider.chat/docs/llms.html",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Local models",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v0.86.0 (release title observed; date year unverified)",
+    "source": "https://github.com/Aider-AI/aider/releases/tag/v0.86.0"
+  },
+  "privacy": {
+    "notes": "Local client connects to selected model service or local runtime. Analytics docs describe opt-in anonymous collection and exclusions for code, prompts, chats and keys; these are analytics claims, not guarantees about model providers or local logs. Exact retention unverified."
+  },
+  "relations": {
+    "connects_to": [
+      "ollama"
+    ]
+  },
+  "notes": "Full raw README and licence source pair; additional model and analytics documents are excerpts. Automatic Git commits are documented; do not mistake them for mandatory owner approval. Final cross-pack alias reconciliation required before import.",
+  "falsifiers": [
+    "UNRUN: In a separately approved disposable repo with a supported local provider, a valid request cannot produce a documented code edit; check model capability and configuration before attributing failure to Aider."
+  ]
+}

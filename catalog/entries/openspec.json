@@ -1,0 +1,132 @@
+{
+  "format_version": "0.1",
+  "id": "openspec",
+  "name": "OpenSpec",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "coding-agent"
+  ],
+  "does": "CLI and agent skills for specification-driven change workflows, including archiving completed change specifications.",
+  "pieces": [
+    {
+      "piece": "CLI and installed agent skills",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Optional beta Git store planning data",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Registered local Git checkout; optional remote Git hosting chosen separately."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root LICENSE grants redistribution subject to retaining notices. Third-party schemas and separate services not covered by this check."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Scoped to MIT-licensed local CLI. Git hosting for Stores and coding-agent/model compute or paid services separately priced; no enterprise service price established."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest published non-prerelease, non-draft release v2.1.1 on 2026-11-19 (UTC); official API selected fields only."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Fission-AI/OpenSpec/blob/main/README.md",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "See it in action",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Fission-AI/OpenSpec",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Fission-AI/OpenSpec/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "We collect only command names and version",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/Fission-AI/OpenSpec/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/v2.1.1/README.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "We collect only command names and version",
+        "read": "full"
+      },
+      {
+        "url": "https://openspec.dev/docs/stores",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Types of setups",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Fission-AI/OpenSpec/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/Fission-AI/OpenSpec",
+    "repo": "https://github.com/Fission-AI/OpenSpec"
+  },
+  "version": {
+    "latest": "v2.1.1",
+    "released": "2026-11-19",
+    "source": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.1.1"
+  },
+  "falsifiers": [
+    "Telemetry records payloads beyond documented command names/version, or opt-out fails.",
+    "A supported change cannot create or archive the described artifacts.",
+    "The current root license changes."
+  ],
+  "notes": "Tagged v2.1.1 confirms change artifacts, default and expanded skill profiles, and beta Stores. Current Stores docs distinguish repo-local, store-only and store-optional setups; Git sharing is manual, and referenced stores are read-only in the described workflow. CLI accepts Node.js 22.20+ for npm or alternate install routes. Workflow review is not proof of a permission boundary.",
+  "privacy": {
+    "data_location": "Project or registered local Git store contains Markdown specifications and change artifacts; shared remote copies use the chosen Git host.",
+    "notes": "Tagged v2.1.1 README documents telemetry limited to command names/version, opt-out and CI disabling. Current Stores docs state no automatic Git clone/pull/push and references use local checkout contents; stale copies are possible. Agent/model and Git-host retention and actual enforcement remain untested."
+  }
+}

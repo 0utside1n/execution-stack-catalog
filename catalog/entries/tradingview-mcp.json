@@ -1,0 +1,53 @@
+{
+  "format_version": "0.1",
+  "id": "tradingview-mcp",
+  "name": "TradingView MCP Server (official)",
+  "kind": "service",
+  "layers": [
+    "trading-charting",
+    "trading-market-data",
+    "skills-mcp"
+  ],
+  "does": "Official remote MCP server linking a user's TradingView account to AI clients: watchlists, quotes, screener, news, filings, calendar, simple price alerts and Pine script creation, runs and backtests.",
+  "pieces": [
+    {
+      "piece": "Remote MCP endpoint",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted by TradingView at https://mcp.tradingview.com/mcp; OAuth sign-in."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "TradingView terms",
+    "class": "service-terms",
+    "notes": "Docs restrict use to personal use; no bulk downloads, databases or feeds; no automated trading; no apps for other people."
+  },
+  "cost": {
+    "model": "subscription",
+    "limits": "Included in Essential and above; daily call caps by plan (docs list Premium at 50/day)."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Public beta per the docs."
+  },
+  "links": {
+    "official": "https://www.tradingview.com/mcp/docs",
+    "docs": "https://www.tradingview.com/mcp/docs"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.tradingview.com/mcp/docs",
+        "accessed": "2026-12-05 14:45 Pacific",
+        "type": "official-docs",
+        "marker": "Connect TradingView to your AI assistant",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "tiingo",
+  "name": "Tiingo (tiingo-python)",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Community client for the Tiingo API.",
+  "pieces": [
+    {
+      "piece": "Tiingo (tiingo-python)",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained; 320 stars, last push 2025-12-14 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/hydrosquall/tiingo-python"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/hydrosquall/tiingo-python",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Cheap clean end-of-day data. Trade-off: Unofficial client; releases slowing. Version: 0.16.1 (Apr 2025) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

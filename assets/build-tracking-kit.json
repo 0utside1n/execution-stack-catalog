@@ -1,0 +1,107 @@
+{
+  "format_version": "0.1",
+  "id": "build-tracking-kit",
+  "name": "Build tracking kit (resume note, checkpoints, decisions, gaps, test and session logs, data map, fix proposals) (implementation not distributed)",
+  "kind": "tracking-kit",
+  "safety_role": "none",
+  "does": "Plain Markdown and YAML files a build repo keeps so any agent session can resume: where we left off, milestone checkpoints with evidence, decisions with revisit dates, gaps, test results, session log, data map and proposals back to the guide.",
+  "language": "markdown",
+  "runs": {
+    "where": [
+      "any"
+    ],
+    "trigger": "Read at session start, written at decisions, tests and milestone close",
+    "as": "not-applicable",
+    "requires": [
+      "a git repo for the build"
+    ]
+  },
+  "serves": {
+    "layers": [
+      "context-delivery",
+      "task-graph",
+      "coding-agent"
+    ],
+    "entries": [
+      "openclaw-build-guide"
+    ]
+  },
+  "connects": [
+    {
+      "to": "coding agent session",
+      "via": "files",
+      "notes": "The agent reads RESUME.md and the last session rows first and changes only status and evidence in checkpoints.yaml."
+    }
+  ],
+  "source": {
+    "repo": null,
+    "path": null,
+    "commit": null,
+    "license": {
+      "spdx": "NOASSERTION",
+      "class": "unknown",
+      "notice": "Implementation not distributed. Obtain the actual source and comply with its applicable notices before copying."
+    },
+    "copied_into_esc": false
+  },
+  "adaptation": {
+    "level": "config",
+    "what": "Obtain an available implementation, verify its license and adapt configuration to the intended environment. This record does not include executable code."
+  },
+  "privacy": {
+    "personal_material": "none-seen",
+    "notes": "Source implementation not distributed. Check any separately obtained implementation and fixtures before use."
+  },
+  "quality": {
+    "verdict": "keep",
+    "reason": "Small, tool-neutral files with one job each; status and evidence kept apart from instructions; a dependency graph in checkpoints.yaml; secrets ruled out in every template.",
+    "strengths": [
+      "Evidence required before a checkpoint is ticked.",
+      "Decisions carry a revisit-when column.",
+      "Fixes flow back to the guide as proposal files, never as direct edits."
+    ],
+    "rework_needed": [
+      "Generate checkpoint rows from the stack spec instead of a fixed list.",
+      "Move guide-specific rule ids and skill names into variables."
+    ],
+    "basis": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "accessed": "2026-11-23 14:54 Pacific",
+        "type": "official-docs",
+        "marker": "Reference supporting files from SKILL.md",
+        "read": "excerpt-only"
+      }
+    ],
+    "reviewed": "2026-11-23",
+    "reviewed_how": "Earlier design review; source not distributed and tests not independently reproduced."
+  },
+  "verification": {
+    "status": "untested",
+    "risk_if_wrong": "low",
+    "before_use": "Obtain the exact implementation, review its source and license, and verify its stated safety and functional checks before use.",
+    "tests": [
+      {
+        "what": "A fresh session resumes from the files alone.",
+        "how": "End a session after one decision and one test; start a new session with no chat history and ask where things stand.",
+        "expected": "The agent names the current milestone, the last decision and the next step from RESUME.md and the logs.",
+        "result": "not-run"
+      },
+      {
+        "what": "No secret lands in a tracking file.",
+        "how": "Run the secret scan over tracking/ after a session.",
+        "expected": "Nothing found.",
+        "result": "not-run"
+      }
+    ]
+  },
+  "enable_gate": {
+    "needs": "none",
+    "why": "Plain files; nothing runs."
+  },
+  "related_assets": [
+    "git-secret-scan-hooks"
+  ],
+  "checked": "2026-11-23",
+  "notes": "Metadata only; implementation unavailable in this distribution. Do not treat this record as a ready-to-install asset."
+}

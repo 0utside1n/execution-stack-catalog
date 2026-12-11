@@ -1,0 +1,188 @@
+{
+  "format_version": "0.1",
+  "id": "theia-ide",
+  "name": "Eclipse Theia IDE",
+  "kind": "product",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Desktop and browser IDE, formerly Theia Blueprint, also a reusable starting point for derived Theia-based products. The underlying Theia framework and generator are distinct.",
+  "pieces": [
+    {
+      "piece": "Theia IDE desktop (Electron)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Browser application and reusable product template",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Browser build documented; Docker image is experimental."
+        },
+        {
+          "mode": "vps",
+          "notes": "Browser Docker deployment is documented as experimental, not production assurance."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (v1.77.0 repository source)",
+    "class": "osi-open-source",
+    "notes": "Dependencies, plugins and Eclipse Foundation trademark rights are separate."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://theia-ide.org/",
+    "repo": "https://github.com/eclipse-theia/theia-ide",
+    "docs": "https://theia-ide.org/docs/composing_applications/"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Tagged source package 1.77.0 verified; GitHub release view shows 1.78.0-next prerelease. Latest stable installer and publication date not verified."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://theia-ide.org/",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "type": "official-docs",
+        "marker": "Download Theia IDE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-theia/theia-ide/master/README.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "Theia IDE vs Theia Blueprint",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-theia/theia-website/master/src/docs/composing_applications.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "Build your own IDE/Tool",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-theia/theia-ide/master/ADOPTER.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "Adopter Guide",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-theia/theia-ide/v1.76.0/LICENSE",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-theia/theia-ide/v1.76.0/package.json",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "1.76.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/eclipse-theia/theia-ide/git/ref/tags/v1.77.0",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "refs/tags/v1.77.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://theia-ide.org/releases/",
+        "accessed": "2026-11-23 16:25 Pacific",
+        "type": "official-docs",
+        "marker": "Theia 1.77.x (2026-11) - planned",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://theia-ide.org/",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Download Theia IDE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://theia-ide.org/docs/data_usage_telemetry",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "No Telemetry in the Theia IDE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://theia-ide.org/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "lead",
+        "marker": "The AI-Native Theia IDE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-theia/theia-ide/v1.77.0/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/eclipse-theia/theia-ide/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "Next Build - Ubuntu AppImage & .deb (1.78.0-next-2026-11-24)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://theia-ide.org/docs/faq/",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Theia Platform vs Theia IDE vs Theia AI vs AI-powered Theia IDE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eclipse-theia/theia-ide/v1.77.0/package.json",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"1.77.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://theia-ide.org/#theiaide",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "lead",
+        "marker": "Download Theia IDE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://theia-ide.org/",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "lead",
+        "marker": "Download Theia IDE",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Desktop downloads previously recorded at 1.76.0; 1.77.0 source tag is not proof of binary publication. Online tryout is limited; hosted production tier not verified. Browser and Electron targets, packaging and experimental Docker are documented; no deployment test. Source package and MIT license at v1.77.0 now read; stable installer remains unknown. Source build manifest declares Node >=24 and Yarn >=1.7.0 <2; not necessarily binary runtime prerequisites. Vendor download page lists Windows, Linux AppImage/Snap, macOS x86/ARM, online tryout limited to 30 minutes, and experimental Docker. Latest download links are unversioned; installer version remains unresolved. Marketing page is a lead, not deployment proof.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: Compare disposable IDE profile with AI/extensions off and on; undisclosed native project telemetry would contradict docs.",
+    "UNRUN: Verify exact installed binary and published stable download against official tagged source; mismatch falsifies installer equivalence."
+  ],
+  "privacy": {
+    "data_location": "IDE runs in desktop/browser deployment; AI features opt in and communicate with chosen provider.",
+    "self_hostable": true,
+    "notes": "Docs state no built-in user/project/code telemetry; extensions have separate telemetry IDE cannot enforce. Update checks send metadata; AI calls go to chosen endpoint, external content and SCANOSS optional. Tool-call approval does not apply to autocomplete; provider retention and credential storage not verified."
+  },
+  "version": {
+    "source": "https://raw.githubusercontent.com/eclipse-theia/theia-ide/v1.77.0/package.json"
+  }
+}

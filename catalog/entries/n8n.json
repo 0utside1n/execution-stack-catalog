@@ -1,0 +1,177 @@
+{
+  "format_version": "0.1",
+  "id": "n8n",
+  "name": "n8n",
+  "kind": "product",
+  "layers": [
+    "workflow-automation",
+    "approvals"
+  ],
+  "does": "Visual workflow automation with many app integrations, schedules and webhooks; can pause AI tool calls for a human Approve/Deny.",
+  "pieces": [
+    {
+      "piece": "n8n app",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "n8n Cloud."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Community Edition in Docker."
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker or Docker Compose; docs list several clouds and VPS hosts."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Sustainable Use License v1.0 (files marked .ee. under the n8n Enterprise License)",
+    "class": "fair-code",
+    "notes": "Not OSI open source. Free for internal, personal or non-commercial use; outside parties editing workflows through editor, API, MCP or an AI agent may need a commercial licence (per n8n FAQ, prior report)."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Self-hosted Community Edition: no licence fee.",
+    "paid_from": "Cloud Starter EUR 20/mo annually (2,500 executions); Pro EUR 50/mo annually; self-host Business EUR 667/mo annually; Enterprise custom. Prior Pro/Business execution caps not re-established.",
+    "trial": {
+      "amount": "Cloud 1,000 executions, 5 concurrent, 180s timeout, 1 project; Business separate",
+      "expires": "Cloud duration not visible; Business 14 days",
+      "card_required": false
+    },
+    "limits": "Whole workflow execution, not each step; Business trial requires card, unlike cloud trial. Overage may apply; history count/storage/time caps.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "n8n@2.49.5",
+    "released": "2026-11-23",
+    "source": "https://github.com/n8n-io/n8n/releases/tag/n8n@2.49.5"
+  },
+  "links": {
+    "official": "https://n8n.io/",
+    "docs": "https://docs.n8n.io/deploy/host-n8n",
+    "repo": "https://github.com/n8n-io/n8n",
+    "pricing": "https://n8n.io/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "cloudflare-workers",
+      "google-drive",
+      "github-free"
+    ],
+    "overlaps": []
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Building the workflows themselves; keeping secrets and backups for a self-hosted instance."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release 2026-11-23 visible in excerpt."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://n8n.io/pricing/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-pricing",
+        "marker": "Build and run your first workflows and agents.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-repo",
+        "marker": "Sustainable Use License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/releases",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-release",
+        "marker": "n8n@2.45.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.n8n.io/hosting/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "free Community edition",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Sustainable Use License"
+      },
+      {
+        "url": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools.md",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "human review"
+      },
+      {
+        "url": "https://docs.n8n.io/deploy/host-n8n",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Community Edition",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "How it works",
+        "read": "full"
+      },
+      {
+        "url": "https://n8n.io/pricing/",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Starter",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.n8n.io/n8n-community-license",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Sustainable Use License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n@2.49.5",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "2.49.5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.n8n.io/n8n-community-license",
+        "accessed": "2026-11-24 11:12 Pacific",
+        "type": "official-docs",
+        "marker": "Sustainable Use License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-host chosen location; cloud hosted Frankfurt, Germany (EU) per pricing FAQ excerpt.",
+    "self_hostable": true,
+    "notes": "Paid self-host licence pings daily with usage; telemetry enabled by default and can be disabled. Connected tools/providers separate."
+  },
+  "falsifiers": [
+    "Licence page no longer names the Sustainable Use License.",
+    "Pricing page shows different plan prices or execution caps.",
+    "A selected approval-gated tool executes despite denial or input differs from proposal.",
+    "Cloud residency/paid licence ping terms differ."
+  ],
+  "checked": "2026-11-24",
+  "notes": "The Community Edition uses the Sustainable Use License. Vendor guidance says outside users configuring workflows require a commercial license. The official guide documents review for selected AI tools; approval identity and execution receipts depend on the implementation. Selected tools pause before execution; reviewer sees parameters, approval runs input and denial cancels. Does not establish independent identity or universal gating. Specific external-use FAQ not re-opened; fair-code terms and .ee. exceptions confirmed."
+}

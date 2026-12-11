@@ -1,0 +1,98 @@
+{
+  "format_version": "0.2",
+  "id": "cloudflare-tunnel",
+  "name": "Cloudflare Tunnel / cloudflared",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "Connects origins to Cloudflare using outbound-only cloudflared connections without a publicly routable origin IP.",
+  "pieces": [
+    {
+      "piece": "cloudflared origin connector",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Cloudflare network service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "cloudflared Apache-2.0; Cloudflare service terms",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Exact pricing and eligibility not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+    "repo": "https://github.com/cloudflare/cloudflared"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Choosing a connector",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/cloudflared",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-repo",
+        "marker": "Apache-2.0 license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-vpc/platform/pricing/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-pricing",
+        "marker": "Free during Open Beta",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "VPC Service configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "VPC Networks",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-access-managed-oauth",
+      "cloudflare-workers"
+    ],
+    "overlaps": [
+      "tailnet-only-access"
+    ]
+  },
+  "notes": "Current documentation distinguishes public HTTP Tunnel, Mesh private-network access and Workers VPC. Outbound transport alone does not establish origin authentication or application authorization.\n\n2026-12-10 factual qualification: Workers VPC Service bindings target a configured private host and port; VPC Network bindings cover a broader reachable network or Tunnel. VPC is free during open beta, but Workers compute and requests are separately metered. Binding and origin permissions, transport security, application authorization and actual topology remain unverified.",
+  "checked": "2026-12-10"
+}

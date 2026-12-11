@@ -1,0 +1,225 @@
+{
+  "format_version": "0.1",
+  "id": "arize-phoenix",
+  "name": "Arize Phoenix",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Self-hostable AI tracing and evaluation platform.",
+  "pieces": [
+    {
+      "piece": "Phoenix",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "SQLite database (alternative to PostgreSQL)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Persist working directory; default may be temporary."
+        },
+        {
+          "mode": "vps",
+          "notes": "Persist working directory; default may be temporary."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "PostgreSQL database (alternative to SQLite)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "External managed custody changes; PostgreSQL >=14."
+        },
+        {
+          "mode": "vps",
+          "notes": "External managed custody changes; PostgreSQL >=14."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "External managed custody changes; PostgreSQL >=14."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Elastic License 2.0",
+    "class": "source-available",
+    "notes": "Root license restricts making substantial functionality available as a third-party hosted/managed service."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No self-host software fees/limits/gates per vendor; compute, database, storage and model costs separate. AX separate managed service."
+  },
+  "links": {
+    "official": "https://github.com/Arize-ai/phoenix"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Server package 22.0.1 appears on PyPI and matching GitHub server release published 2026-11-21; client v3.8.0 on Nov 23 is distinct. Latest observed server package, not installed version or guarantee of fresh uncached source."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Arize-ai/phoenix/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Run Locally",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Arize-ai/phoenix/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Elastic License 2.0 (ELv2)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Arize-ai/phoenix/releases/latest",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-release",
+        "marker": "arize-phoenix-client-v3.8.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Arize-ai/phoenix/main/README.md",
+        "marker": "Run Locally",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.arize.com/phoenix/self-hosting",
+        "marker": "Self-Hosting",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://docs.arize.com/phoenix/self-hosting",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Self-Hosting",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Arize-ai/phoenix/main/LICENSE",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Elastic License 2.0 (ELv2)",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/Arize-ai/phoenix/releases/latest",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "arize-phoenix-client-v3.8.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/phoenix/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Open-source AI observability & evaluation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/pricing/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "AX Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/docs/phoenix/self-hosting/architecture",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "SQLite",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/docs/phoenix/self-hosting/configuration",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "PHOENIX_ALLOW_EXTERNAL_RESOURCES",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/docs/phoenix/settings/data-retention",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Project Retention Policies",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/docs/phoenix/release-notes",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "Python Decision-Model Evaluators and OpenTelemetry JS 3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pypi.org/pypi/arize-phoenix/json",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-release",
+        "marker": "The `arize-phoenix` package includes the entire Phoenix platform.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.0.1",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-release",
+        "marker": "arize-phoenix: v22.0.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pypi.org/project/arize-phoenix/",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-release",
+        "marker": "arize-phoenix v22.0.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/docs/phoenix/release-notes/07-2026/07-28-2026-experiment-charts-span-downloads-and-root-span-filters",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-release",
+        "marker": "Download Spans and Traces",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arize.com/docs/phoenix/tracing/how-to-tracing/cost-tracking",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Keeping built-in prices current",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "License or storage architecture changes.",
+    "Observed network, retention or restore contradicts docs."
+  ],
+  "notes": "ELv2 source-available not OSI despite site wording. SQLite and PostgreSQL alternatives; explicitly persist SQLite. Default trace retention indefinite; version 9+ time/count policies. Vendor documents selected-span and complete selected-trace OTLP JSON/JSONL export (19.6+); this is not proof of full database/application export or restore. Vendor no-data-leaves claim not blanket no-network proof. Price refresh fetches GitHub about daily; both external-resources=false and disable-price-auto-update=true suppress refresh per cost docs. Existing span costs are not recomputed.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Selected self-host database/working directory. Separate AX service and configured model/sandbox destinations.",
+    "notes": "Own public external resources enabled by default; controls separate model price refresh, and do not disable configured model/sandbox endpoints. Default traces retained indefinitely. No runtime privacy guarantee. External-resources false also suppresses automatic price refresh according to cost-tracking docs; actual no-egress not tested."
+  },
+  "version": {
+    "latest": "22.0.1",
+    "released": "2026-11-21",
+    "source": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.0.1"
+  }
+}

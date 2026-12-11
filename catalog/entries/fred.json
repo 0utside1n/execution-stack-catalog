@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "fred",
+  "name": "FRED clients (fedfred / fredapi)",
+  "kind": "library",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "fedfred (async, caching) or fredapi (simple).",
+  "pieces": [
+    {
+      "piece": "FRED clients (fedfred / fredapi)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained; 9 stars, last push 2026-10-24 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/nikhilxsunder/fedfred"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/nikhilxsunder/fedfred",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Macro, rates and yield-curve series for free. Trade-off: Needs a free API key. Version: fedfred 3.0.0 (Nov 2025) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

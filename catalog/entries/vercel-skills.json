@@ -1,0 +1,162 @@
+{
+  "format_version": "0.1",
+  "id": "vercel-skills",
+  "name": "Vercel Skills CLI and skills.sh",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "context-delivery"
+  ],
+  "does": "Local CLI discovers, installs, updates and uses agent skills; skills.sh is a discovery site. Lockfile hashes and Git commit pinning support repeatable installs. Individual skills have their own rights and provenance.",
+  "pieces": [
+    {
+      "piece": "Local CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "skills.sh discovery website",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Documented discovery site; separate site terms and operating cost unverified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Top-level CLI MIT licence read; downloaded skills, npm dependencies and hosted site have separate terms. Preserve copyright and permission notice in substantial copies. The v1.9.0 manifest confirms MIT and lists ThirdPartyNoticeText.txt; the hosted directory terms say individual skills remain under source-repository licenses."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "MIT CLI source available; host-agent and external skill/service costs separate. API docs specify 600 requests/minute per authenticated team/project using Vercel OIDC (excerpt); anonymous quota and pricing not established."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-draft/non-prerelease v1.9.0 published 2026-11-16 UTC; release metadata read in full."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/vercel-labs/skills/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Install a Skill",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/vercel-labs/skills",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/vercel-labs/skills/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vercel-labs/skills/main/LICENSE",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vercel-labs/skills/main/docs/troubleshooting.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Telemetry",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vercel-labs/skills/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "Lock File Content Hash",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/vercel-labs/skills/releases/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "v1.9.0",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vercel-labs/skills/v1.9.0/package.json",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "\"node\": \">=22.20.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://skills.sh",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "The Open Agent Skills Ecosystem",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.skills.sh/privacy",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "Install telemetry",
+        "read": "full"
+      },
+      {
+        "url": "https://www.skills.sh/terms",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "Skill content ownership",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vercel-labs/skills/v1.9.0/src/telemetry.ts",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "function isEnabled(): boolean",
+        "read": "full"
+      },
+      {
+        "url": "https://www.skills.sh/docs/api",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "600 requests / minute",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/vercel-labs/skills",
+    "repo": "https://github.com/vercel-labs/skills",
+    "docs": "https://www.skills.sh/docs"
+  },
+  "version": {
+    "latest": "v1.9.0",
+    "released": "2026-11-16",
+    "source": "https://github.com/vercel-labs/skills/releases/tag/v1.9.0"
+  },
+  "falsifiers": [
+    "Latest release differs from v1.9.0.",
+    "Pinned restore fetches a changed ref instead of the recorded commit, or accepts modified content with frozen lockfile.",
+    "Opt-out still sends telemetry or audit requests.",
+    "A downloaded skill has different rights than the CLI MIT licence (requires separate provenance)."
+  ],
+  "notes": "Main README requires Node.js 22.20+; install paths vary by detected agent. Current lock format v2 hashes installed content and records Git commit; experimental install/sync explicitly preview. Locking integrity is not proof of skill safety, permissions or licence. Optional GitHub credentials documented. Tagged v1.9.0 package engines confirm Node.js >=22.20.0. Directory terms disclaim skill safety and identify automated scans as non-guarantees; public API rate-limited per IP. No download of unreviewed skill or execution authorized. Tagged telemetry module confirms audit lookup is optional/nonblocking; opt-out also removes audit lookup, not core installation. API docs excerpt describes authenticated team/project/environment logging without retaining raw token.",
+  "privacy": {
+    "data_location": "CLI installs project or global skill files locally and contacts sources/discovery services. Telemetry and security-audit requests can send remote source and skill identifiers; optional GitHub authentication.",
+    "self_hostable": true,
+    "notes": "Tagged v1.9.0 telemetry.ts shares isEnabled() between track and fetchAuditData; either nonempty opt-out variable suppresses these requests. Audit lookup failure returns null and is documented as nonblocking for installation; website functionality statement does not mean audit visibility is retained. Code supports install/remove/update/find/sync events, including find query, optional install URL, caller metadata, skill file paths, version, CI flag and detected agent. Actual caller population and traffic not traced. Site policy describes installation event fingerprint disposal after hourly aggregation; broader event retention unknown. GitHub/private-source filtering is documented separately, not audited here. CLI self-hostable only; other network activity not excluded."
+  }
+}

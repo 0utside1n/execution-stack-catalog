@@ -1,0 +1,105 @@
+{
+  "format_version": "0.1",
+  "id": "claude-code",
+  "name": "Claude Code (local coding agent)",
+  "kind": "product",
+  "layers": [
+    "coding-agent"
+  ],
+  "does": "Local terminal and editor coding agent for repository tasks, code explanations and Git workflows. This entry covers the parent local agent, not its sandbox, subagent feature or cloud service.",
+  "pieces": [
+    {
+      "piece": "Local Claude Code client",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Native installations documented for macOS, Linux and Windows; editor use also documented."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Anthropic all rights reserved; repository use subject to Commercial Terms of Service",
+    "class": "service-terms",
+    "notes": "Direct repository licence; service terms not read in full."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Parent API usage is token-billed; subscription plans include bounded usage. Exact current plan prices and eligibility not verified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Parent v2.1.331 release observed November 2026."
+  },
+  "links": {
+    "official": "https://github.com/anthropics/claude-code",
+    "docs": "https://code.claude.com/docs/en/overview",
+    "repo": "https://github.com/anthropics/claude-code"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "All rights reserved.",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/README.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Claude Code is an agentic coding tool",
+        "read": "full"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/data-usage",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Data training policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Claude Code charges by API token consumption.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v2.1.331",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sandboxing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "The sandbox covers shell commands only.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Subagent transcripts persist independently of the main conversation",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v2.1.331",
+    "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331"
+  },
+  "privacy": {
+    "notes": "Local execution is not local-only inference. Vendor documentation differentiates consumer data-training settings and commercial terms; exact retention and provider routes remain unverified."
+  },
+  "notes": "Candidate parent product, distinct from claude-code-sandbox, claude-code-subagents, claude-code-hooks, claude-agent-acp and Opcode. Full-source pair confirms repository purpose and licence; cost, privacy and release receipts remain excerpts. Final cross-pack alias reconciliation required before import.",
+  "falsifiers": [
+    "UNRUN: In a separately approved disposable supported local installation with valid model access, the agent cannot perform a documented repository coding task; check prerequisites before interpreting."
+  ]
+}

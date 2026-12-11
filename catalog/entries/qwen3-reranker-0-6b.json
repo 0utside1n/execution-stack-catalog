@@ -1,0 +1,78 @@
+{
+  "format_version": "0.1",
+  "id": "qwen3-reranker-0-6b",
+  "name": "Qwen3-Reranker-0.6B",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Open-weight 0.6B reranking model from the Qwen3 Embedding family: rescores the top hits from a first-stage search so the most relevant come first.",
+  "pieces": [
+    {
+      "piece": "Open model weights",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "CPU speed not measured."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "You pay for the machine that runs it.",
+    "limits": "A Workers AI hosted copy was not seen on the pages read; Workers AI lists bge-reranker-base instead."
+  },
+  "links": {
+    "official": "https://qwenlm.github.io/blog/qwen3-embedding",
+    "repo": "https://github.com/QwenLM/Qwen3-Embedding"
+  },
+  "relations": {
+    "connects_to": [
+      "qwen3-embedding-0-6b",
+      "qdrant"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "A small service or script that sends the top hits through the reranker before returning them."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release date not checked."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://qwenlm.github.io/blog/qwen3-embedding",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Qwen3-Reranker-0.6B | 0.6B | 65.80",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2506.05176",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Evaluation results for reranking models",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "A hosted Workers AI copy exists (would change the cost and limits fields)."
+  ],
+  "notes": "Vendor-run benchmark on the top 100 hits from Qwen3-Embedding-0.6B: MTEB English v2 retrieval subset 65.80, against 57.03 for BGE-reranker-v2-m3 in the same table.",
+  "checked": "2026-12-06"
+}

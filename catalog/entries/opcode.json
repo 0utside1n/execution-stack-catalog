@@ -1,0 +1,128 @@
+{
+  "format_version": "0.1",
+  "id": "opcode",
+  "name": "opcode (ex-Claudia)",
+  "kind": "product",
+  "layers": [
+    "coding-agent",
+    "agent-workspace"
+  ],
+  "does": "Independent Tauri desktop GUI for Claude Code sessions, custom agents, usage, MCP management and checkpoints; requires Claude Code CLI.",
+  "pieces": [
+    {
+      "piece": "Opcode desktop",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GNU AGPL v3",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "README describes tracking Claude API costs; Opcode pricing and upstream entitlement unverified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest main commit returned by repository commits endpoint is c24004d3bbc910bd30b49d402daec254dac26ab2, 2026-11-06. Release is older (2025-08-31); recent commits, not release cadence, satisfy ESC recency rule."
+  },
+  "links": {
+    "official": "https://github.com/winfunc/opcode",
+    "repo": "https://github.com/winfunc/opcode"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/winfunc/opcode/blob/main/README.md",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/winfunc/opcode/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/getAsterisk/opcode/contents/",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Moved Permanently",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/winfunc/opcode/main/README.md",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "Local Storage",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/winfunc/opcode/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.2.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/winfunc/opcode/main/LICENSE",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "Version 3, 19 November 2007",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/winfunc/opcode",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"winfunc/opcode\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/winfunc/opcode/commits?per_page=1",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "Merge pull request #488",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/getAsterisk/opcode",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"winfunc/opcode\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/winfunc/opcode/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "opcode_v0.2.0_linux_x86_64.AppImage",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Independent desktop GUI requires Claude Code CLI. Overlaps CloudCLI in session management (inherited, not a merge). Old getAsterisk API resolves to winfunc/opcode; intermediate redirect hops not captured. AGPL v3 header independently confirmed. v0.2.0 release lists Linux AppImage/deb and macOS universal app/dmg assets plus source archives; no Windows installer listed in this release asset list, not proof absent elsewhere. README future-executable wording is stale for listed assets. Installed behavior and upstream costs untested.",
+  "falsifiers": [
+    "UNRUN: inspect pinned build for local database and unexpected Opcode-origin telemetry, separating Claude/MCP traffic.",
+    "UNRUN: inspect release assets and CLI prerequisite; inability to discover configured CLI would qualify integration.",
+    "UNRUN: use benign approved tasks to distinguish process separation from enforced isolation."
+  ],
+  "privacy": {
+    "data_location": "README describes local storage, SQLite and Claude Code project data on device.",
+    "notes": "README claims no Opcode telemetry, local storage, configurable permissions and separate agent processes. Not an assertion about Claude Code, Anthropic or MCP providers, or enforced OS sandbox. Credential storage and upstream retention unverified."
+  },
+  "version": {
+    "latest": "v0.2.0",
+    "released": "2025-08-31",
+    "source": "https://api.github.com/repos/winfunc/opcode/releases/latest"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "format_version": "0.1",
+  "id": "uptime-kuma",
+  "name": "Uptime Kuma",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Self-hosted uptime monitor with checks, push monitors, status pages and notifications.",
+  "pieces": [
+    {
+      "piece": "Uptime Kuma",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "2.5.12",
+    "released": "2026-11-17",
+    "source": "https://github.com/louislam/uptime-kuma/releases/latest"
+  },
+  "links": {
+    "official": "https://uptime.kuma.pet",
+    "repo": "https://github.com/louislam/uptime-kuma"
+  },
+  "relations": {
+    "connects_to": [
+      "ntfy"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure monitors, alerts, persistent data and backup; use a separate failure domain for host-outage visibility. Tagged 2.5.12 source shows authenticated Socket.IO add/edit/get/delete monitor handlers; a supported stable public REST configuration contract is not established. Avoid treating internal WebSocket handlers as a stable external API."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Public release 2.5.12 dated 2026-11-17."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/louislam/uptime-kuma/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "2.5.8 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/louislam/uptime-kuma/releases/tags/2.5.8",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "2.5.8",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/README.md",
+        "marker": "Features",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/README.md",
+        "marker": "File Systems like **NFS**",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:40 Pacific"
+      },
+      {
+        "url": "https://uptime.kuma.pet/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "A self-hosted monitoring tool",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/louislam/uptime-kuma/releases/latest",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "2.5.12",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/README.md",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "File Systems like **NFS**",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/louislam/uptime-kuma/wiki/Notification-Methods",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Uptime Kuma supports a wide range of notification services.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/louislam/uptime-kuma/wiki/Environment-Variables",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "MariaDB Environment Variables",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/louislam/uptime-kuma/wiki/Migration-from-v1-to-v2",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Backup your `data` directory.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/server/notification-providers/ntfy.js",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "class Ntfy extends NotificationProvider",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/2.5.12/server/jobs/clear-old-data.js",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-repo",
+        "marker": "const DEFAULT_KEEP_PERIOD = 365;",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/2.5.12/server/database.js",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-repo",
+        "marker": "static async clearHeartbeatData(detailedLog = false)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/louislam/uptime-kuma/wiki/Environment-Variables",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "MariaDB Environment Variables",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/2.5.12/server/server.js",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "socket.on(\"editMonitor\", async (monitor, callback) => {",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://mariadb.com/docs/server/server-usage/backup-and-restore/mariadb-backup",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Full Backup and Restore (mariadb-backup)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/2.5.12/server/routers/api-router.js",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "/api/badge/:id/status",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/2.5.12/server/routers/api-router.js",
+        "accessed": "2026-11-24 13:07 Pacific",
+        "type": "official-repo",
+        "marker": "/api/badge/:id/status",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted app data and SQLite or configured MariaDB; status and monitor details may leave host via notification providers.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "LICENSE changes from MIT."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Local volume, not NFS; polling plus push monitors. Stop and back up data directory per migration guide; legacy JSON restore removed. Tagged 2.5.12 cleanup defaults to 365 days for heartbeat/stat_daily retention; separate non-important heartbeat cleanup removes records older than 24h except most recent 100 per monitor. Configured retention below 1 disables the period-based cleanup, not separate heartbeat cleanup. External MariaDB needs its own consistent backup alongside app data/config; MariaDB documents physical backup, prepare and restore, but Kuma-specific recovery sequence and cross-store consistency remain untested. Wiki documents DB SSL default false and optional CA/file-backed configuration; verify actual settings. Tagged source shows authenticated Socket.IO CRUD; HTTP router includes badge endpoints, not proof of absence of all REST config routes. REST-API wiki URL returned Home. ntfy provider forwards monitor details to configured endpoint. No runtime/restore test."
+}

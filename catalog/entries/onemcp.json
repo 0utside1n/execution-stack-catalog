@@ -1,0 +1,114 @@
+{
+  "format_version": "0.1",
+  "id": "onemcp",
+  "name": "1MCP",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Unified MCP runtime that aggregates servers and offers CLI, proxy and direct attachment paths. Local telemetry opt-out is documented.",
+  "pieces": [
+    {
+      "piece": "Local unified runtime and CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Release v0.40.2 root license read in full. Redistribution requires license copy, notices of modified files, relevant source notices and applicable NOTICE attributions if included. Patent grant has litigation termination clause; dependencies/NOTICE inventory and hosted terms separate."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease GitHub release v0.40.2 published 2026-11-23; repository activity beyond release not fully audited."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/1mcp-app/agent/blob/main/README.md",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Why 1MCP",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/1mcp-app/agent",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/1mcp-app/agent/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/1mcp-app/agent/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "Privacy and Product Usage Telemetry",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/1mcp-app/agent/main/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/1mcp-app/agent/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/1mcp-app/agent/v0.40.2/LICENSE",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "4. Redistribution.",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.1mcp.app",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Unified Runtime",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/1mcp-app/agent",
+    "repo": "https://github.com/1mcp-app/agent",
+    "docs": "https://docs.1mcp.app"
+  },
+  "version": {
+    "latest": "v0.40.2",
+    "released": "2026-11-23",
+    "source": "https://github.com/1mcp-app/agent/releases/tag/v0.40.2"
+  },
+  "falsifiers": [
+    "Matching version emits prompts, tool results, secrets or excluded fields in product telemetry.",
+    "Telemetry remains enabled after effective local opt-out.",
+    "CLI/proxy does not require a running serve runtime as documented."
+  ],
+  "privacy": {
+    "data_location": "Local client/CLI connects to the aggregate serve runtime; upstream MCP servers may themselves be remote.",
+    "self_hostable": true,
+    "notes": "README describes telemetry enabled by default outside CI/tests; sends aggregate usage and coarse platform info with pseudonymous installation ID to first-party collector. It states prompts, arguments/results, credentials, paths and arbitrary server/tool names excluded. Local opt-out and DO_NOT_TRACK documented; remote runtime follows owner setting. Collector retention, auth scopes and installed behavior unverified."
+  }
+}

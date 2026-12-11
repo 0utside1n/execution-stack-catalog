@@ -1,0 +1,103 @@
+{
+  "format_version": "0.2",
+  "id": "google-privileged-access-manager",
+  "name": "Google Cloud Privileged Access Manager",
+  "kind": "service",
+  "layers": [
+    "credentials"
+  ],
+  "does": "Google Cloud IAM service for temporary role grants through configured entitlements, optional approvals and audit records.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "IAM API usage is documented as free. PAM-specific and downstream service, logging and other costs are not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Documentation reviewed; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/iam/docs/pam-overview",
+    "pricing": "https://cloud.google.com/iam/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/pam-overview",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Supported identities",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/pam-overview",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Multi-level and multi-party approvals",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/pam-overview",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Service account and agent identity approvals",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/pam-overview",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Scope customization",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/pam-overview",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Inheritance support",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/pam-overview",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Privileged Access Manager and IAM policy modifications",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/pam-overview",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Grant retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/iam/pricing",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-pricing",
+        "marker": "Identity and Access Management pricing",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Entitlements can cover projects, folders or organizations; granular IAM conditions constrain access. Workload federation and agent identities are supported. Multi-level/multi-party approval, scope customization, service-account/agent-identity approvals and inheritance support are separately documented Preview features. Activation and revocation depend on IAM propagation; grant events do not prove effect-level authorization or immediate stop. Actual eligibility, policy and grant lifecycle UNRUN.",
+  "checked": "2026-12-10",
+  "privacy": {
+    "self_hostable": false,
+    "notes": "Google documents deletion of terminal grant records after 30 days. Grant logs remain in Cloud Audit Logs for the required bucket retention period. Actual export, retention configuration and recovery are unverified."
+  }
+}

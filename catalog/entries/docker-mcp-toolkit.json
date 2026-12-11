@@ -1,0 +1,136 @@
+{
+  "format_version": "0.1",
+  "id": "docker-mcp-toolkit",
+  "name": "Docker MCP Catalog and Toolkit",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Docker Desktop MCP Toolkit manages profiles, local containerized MCP servers, remote servers and OAuth; the Docker Hub catalog supplies server images. The gateway routes client calls.",
+  "pieces": [
+    {
+      "piece": "Docker Desktop Toolkit",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Docker Hub catalog",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Docker Subscription Service Agreement (Desktop); individual catalog/server image licenses separate",
+    "class": "mixed",
+    "notes": "Desktop distribution includes open-source components; MIT gateway is not a Desktop licence."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Docker Desktop free for personal use, education, non-commercial open source and small businesses below both 250 employees and $10m annual revenue.",
+    "limits": "Government entities, larger organizations and commercial use beyond the free limits require paid Docker subscription. Catalog/server usage and individual image terms separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Toolkit fixes documented in Docker Desktop 4.100.0 (2026-11-19); 4.100.1 release notes dated 2026-11-23. Toolkit feature beta per overview; separate standalone Toolkit version not established."
+  },
+  "links": {
+    "official": "https://github.com/docker/mcp-gateway/blob/main/README.md",
+    "docs": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+    "repo": "https://github.com/docker/mcp-gateway"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/docker/mcp-gateway/blob/main/README.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "Docker MCP Plugin and Docker MCP Gateway",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Docker MCP features",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Desktop license agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Docker MCP features",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Desktop license agreement",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "How it works",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway.md",
+        "accessed": "2026-11-24 10:36 Pacific",
+        "type": "official-docs",
+        "marker": "Install the MCP Gateway manually",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-docs",
+        "marker": "Active security",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/release-notes/",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-release",
+        "marker": "4.100.1",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "connects_to": [
+      "docker-mcp-gateway"
+    ]
+  },
+  "notes": "Beta toolkit; separate invite-only governance product is not included.\nProfiles can mix local/remote servers; Toolkit beta; AI Governance separate invite-only offering. Desktop licence eligibility differs from MIT Gateway and image licences.\nDocker Desktop release notes show 4.100.1 (2026-11-23) at top of the excerpt and Toolkit-related fix in 4.100.0 (2026-11-19). The Toolkit UI docs apply to Desktop 4.62 and later. These are host version references, not a standalone Toolkit version or proof of installed version. OAuth revocation UI documented; no revocation test.\nProfile/configuration and OAuth storage/export/recovery are not confirmed; do not set holds_data false. Verify actual local/remote tool path and policy for dynamically added tools. No blanket claim that image isolation enforces effect-specific approval.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Enable Toolkit on eligible Desktop; select profile, servers, client connections and OAuth. Verify mounts, dynamic MCP additions, upstream costs and credential recovery."
+  },
+  "falsifiers": [
+    "Profiles no longer support remote servers.",
+    "Desktop free eligibility or government/commercial conditions change.",
+    "Toolkit beta or Governance invite-only status changes."
+  ],
+  "privacy": {
+    "self_hostable": null,
+    "data_location": "Desktop UI/local containers on user device; Docker Hub catalog and remote MCP servers are separate services.",
+    "notes": "Toolkit docs for Desktop 4.62+ describe default host-filesystem denial with selected mounts, resource limits, OAuth management and revoke control. Profiles carry configurations; persistent storage, restore/export and credential-store implementation not verified. Dynamic MCP can add tools; documentation not proof of policy enforcement. Remote upstream services remain separate."
+  }
+}

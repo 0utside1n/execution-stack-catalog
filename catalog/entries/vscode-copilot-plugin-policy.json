@@ -1,0 +1,134 @@
+{
+  "format_version": "0.1",
+  "id": "vscode-copilot-plugin-policy",
+  "name": "VS Code Copilot plugin and policy surfaces",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "approvals",
+    "coding-agent"
+  ],
+  "does": "VS Code plugins bundle agent customizations; discovery marketplace is preview and availability depends on selected harness and organization policy. Effective enforcement untested.",
+  "pieces": [
+    {
+      "piece": "VS Code editor customization surface",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Copilot Free: 2,000 completions per month; no credit card required.",
+    "paid_from": "US$10 per user/month Copilot Pro",
+    "limits": "Pro includes $15 monthly total credits; Pro+ US$39/user/month. Feature availability and policy/plan entitlement differ.",
+    "self_host_cost_note": "Remote host, model and MCP tool costs separate; no local-only service claim."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Marketplace is preview; no product release/commit evidence."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://code.visualstudio.com/docs/agent-customization/overview",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Marketplace availability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.visualstudio.com/docs/agent-customization/overview",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Marketplace availability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.visualstudio.com/docs/agent-customization/overview.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Verify a customization",
+        "read": "full"
+      },
+      {
+        "url": "https://code.visualstudio.com/docs/agent-customization/hooks.md",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-docs",
+        "marker": "Decisions and failures",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/reference/hooks-reference",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-docs",
+        "marker": "Exit codes for command hooks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/get-started/plans",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-docs",
+        "marker": "GitHub Copilot Pro",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/features/copilot/plans",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-pricing",
+        "marker": "$10USDper user / month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/microsoft/vscode/releases/latest",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"1.147.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.visualstudio.com/docs/agent-customization/agent-plugins.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "Policy-managed plugins",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/features/copilot/plans",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "What personal data does GitHub Copilot process?",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://code.visualstudio.com/docs/agent-customization/overview",
+    "docs": "https://code.visualstudio.com/docs/agent-customization/overview"
+  },
+  "falsifiers": [
+    "A listed customization is never included or invoked in the intended session.",
+    "A remote session lacks a customization assumed to be forwarded.",
+    "The selected harness or organization policy does not offer the claimed surface.",
+    "A command-hook timeout returns to normal permissions despite a claimed universally fail-closed hook."
+  ],
+  "notes": "Marketplace discovery, inclusion/invocation and effective behavior are separate checks. Organization Editor preview features policy can disable Browse/connectors; available sources and installation actions depend on harness and policy. Remote host and connected client customizations differ; standalone hook files are not forwarded. Deep links do not bypass consent, workspace trust or enterprise policy. Documented excerpts: command preToolUse errors deny in the described Copilot hook runtime, but timeouts fall through to normal permission processing, even for admin policy hooks. Interactive ask is not a guarantee of unattended approval; post-action hooks do not undo completed work. Verify the specific harness; HTTP and other event failure contracts differ. Published editor release 1.147.0; not proof of installed harness or plugin version. Documented policy-managed plugin toggles are locked, required plugins cannot be uninstalled through the described editor, and remote Copilot harness loads components and runs hooks in the remote environment. Actual policy and harness must be verified.",
+  "privacy": {
+    "self_hostable": null,
+    "data_location": "Depends on selected session harness, remote host and connected client.",
+    "notes": "Customizations can originate in different locations; tool traffic, credentials, model data and retention not established by this guide. Copilot public plan privacy section describes processing prompt/context, suggestions, engagement metrics and feedback depending on surface. Actual retention and account-specific data controls not verified."
+  },
+  "version": {
+    "latest": "1.147.0 (VS Code editor release; not plugin or harness version)",
+    "released": "2026-11-18",
+    "source": "https://api.github.com/repos/microsoft/vscode/releases/latest"
+  }
+}

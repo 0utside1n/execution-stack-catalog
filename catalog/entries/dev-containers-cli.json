@@ -1,0 +1,102 @@
+{
+  "format_version": "0.1",
+  "id": "dev-containers-cli",
+  "name": "Dev Containers CLI",
+  "kind": "library",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "CLI for creating and configuring development containers from devcontainer.json for local or remote environments.",
+  "pieces": [
+    {
+      "piece": "Dev Container CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "MIT license grants free software rights; container engine, remote host, images or services may incur separate costs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official README states active development; npm latest metadata found. Not installed or tested."
+  },
+  "links": {
+    "official": "https://github.com/devcontainers/cli",
+    "docs": "https://github.com/devcontainers/cli/blob/main/README.md",
+    "repo": "https://github.com/devcontainers/cli"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/devcontainers/cli/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Dev Container CLI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/devcontainers/cli",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "devcontainers/cli",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/devcontainers/cli/main/README.md",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "This CLI is in active development.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/@devcontainers%2fcli/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"0.91.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/devcontainers/cli/main/LICENSE.txt",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/devcontainers/cli/main/package.json",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"0.91.0\"",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: A disposable project with a valid devcontainer.json does not produce a configured running development container using a supported engine and prerequisites.",
+    "UNRUN: A harmless lifecycle command documented in the configuration fails to execute under supported CLI usage."
+  ],
+  "notes": "Published npm package declares Node >=20.0.0. README documents feature lockfile generation and marks standalone stop/down commands unfinished. Development environment provisioning is not itself a verified hostile-code containment boundary or owner-approval mechanism. Engine requirements and platform-specific isolation remain to be checked.",
+  "privacy": {
+    "data_location": "Containers can run locally or remotely, on private or public cloud, according to the CLI README.",
+    "self_hostable": true,
+    "notes": "Host and container configuration determine mounts, network and file access. No claim of credential isolation, telemetry absence or approval enforcement; those checks remain unverified."
+  },
+  "version": {
+    "latest": "0.91.0",
+    "source": "https://registry.npmjs.org/@devcontainers%2fcli/latest"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "format_version": "0.1",
+  "id": "lobehub",
+  "name": "LobeHub / LobeChat",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "agent-workspace"
+  ],
+  "does": "Team chat and agent platform with vendor cloud and self-hosted application; Docker Compose and separate database/object storage documented.",
+  "pieces": [
+    {
+      "piece": "Self-host application",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker Compose route; exact machine capacity not verified."
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker Compose or separately configured services; other hosting documented. Other documented deployment routes include Vercel (external database and S3, plan/time limits); no free-service entitlement inferred."
+        }
+      ]
+    },
+    {
+      "piece": "PostgreSQL database",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Managed PostgreSQL also possible; plan and cost vary."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Redis (optional)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Managed service possible; plan varies."
+        }
+      ]
+    },
+    {
+      "piece": "S3-compatible file and knowledge storage",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "RustFS or MinIO"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "External S3-compatible storage; plan varies."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Cloud edition",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor free and paid tiers; see cost."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "LobeHub Community License",
+    "class": "source-available",
+    "notes": "Apache 2.0-based license with additional restrictions. Unmodified commercial use allowed; commercial derivative development/distribution requires separate license. Verified against the raw LICENSE at v2.3.6; linked Apache base terms not separately re-read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Cloud free plan displayed $0/month, about 50 agent tasks/month, 15 MB files, 100 vector entries.",
+    "paid_from": "Plus displayed $18/month, $216/year (10% off); currency and billing toggle unverified. Enterprise contact sales.",
+    "limits": "Cloud credits and model quotas apply; self-host infrastructure and model/provider usage separate."
+  },
+  "links": {
+    "official": "https://github.com/lobehub/lobehub",
+    "repo": "https://github.com/lobehub/lobehub",
+    "docs": "https://lobehub.com/docs/self-hosting/start",
+    "pricing": "https://lobehub.com/pricing"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure PostgreSQL 14+, S3-compatible storage, optional Redis, provider access, authentication and HTTPS; maintain backups and monitoring. Confirm commercial derivative entitlement for intended use; v2.3.6 LICENSE checked."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v2.3.6 dated November 24, 2026."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/lobehub/lobehub",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "lobehub/lobehub",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lobehub/lobehub/blob/canary/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Self Hosting",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lobehub/lobehub/blob/canary/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "LobeHub Community License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lobehub/lobehub/blob/canary/LICENSE",
+        "accessed": "2026-11-23 16:25 Pacific",
+        "type": "official-repo",
+        "marker": "The commercial usage of LobeChat",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lobehub.com/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "About 50 agent tasks a month",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lobehub.com/docs/self-hosting/start",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "PostgreSQL 14+ is required",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lobehub/lobehub/blob/canary/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "LobeHub Community License, based on Apache License 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lobehub/lobehub/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "Release Date:** November 24, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lobehub.com/privacy",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Retention of Your Personal Data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lobehub/lobehub/v2.3.6/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "LobeHub Community License",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test.",
+  "relations": {
+    "overlaps": [
+      "open-webui"
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: Observe synthetic chat and attachment storage and outbound requests with cloud sync off/on; unexpected destinations contradict scoped storage claims.",
+    "UNRUN: Recheck displayed tier limits and billing cycle.",
+    "UNRUN: A later release changes the license or the proposed distribution exceeds the v2.3.6 grant."
+  ],
+  "privacy": {
+    "data_location": "Policy describes client-side chat logs by default and optional cloud sync; self-host architecture documents PostgreSQL for conversations, agents and user data, S3 storage for files and knowledge. Third-party AI provider requests and cloud sync have distinct paths. Retention is stated in purpose-based terms with legal exceptions; fixed retention not established. Not an offline guarantee.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v2.3.6",
+    "released": "2026-11-24",
+    "source": "https://github.com/lobehub/lobehub/releases/tag/v2.3.6"
+  }
+}

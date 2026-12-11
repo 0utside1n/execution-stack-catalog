@@ -1,0 +1,128 @@
+{
+  "format_version": "0.1",
+  "id": "transformers-js",
+  "name": "transformers.js",
+  "kind": "library",
+  "layers": [
+    "model-access",
+    "knowledge-rag"
+  ],
+  "does": "JavaScript library for compatible pretrained model inference in browsers or Node.js using ONNX Runtime. Browser inference can use WebGPU where supported; local model and runtime assets can be configured.",
+  "pieces": [
+    {
+      "piece": "transformers.js",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Server-side Node.js application; exact package/model/backend fit requires version-specific checks."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root project license; individual model weights and dependencies have separate terms."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Apache-2.0 code; hardware, bandwidth, model downloads and separately licensed models are not necessarily free."
+  },
+  "links": {
+    "official": "https://huggingface.co/docs/transformers.js/index",
+    "docs": "https://huggingface.co/docs/transformers.js/main/en/guides/webgpu",
+    "repo": "https://github.com/huggingface/transformers.js"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest returned upstream release 4.3.2 published 2026-10-28, within six months; release activity only."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://huggingface.co/docs/transformers.js/index",
+        "accessed": "2026-11-23 13:27 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/transformers.js/index",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Whisper (from OpenAI)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/transformers.js/main/en/guides/webgpu",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Running models on WebGPU",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/huggingface/transformers.js/main/LICENSE",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/huggingface/transformers.js/main/package.json",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "\"license\": \"Apache-2.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://huggingface.co/docs/transformers.js/main/en/custom_usage",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Use custom models",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/huggingface/transformers.js/releases/latest",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"4.3.2\"",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@huggingface/transformers/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"4.3.2\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/transformers.js/main/en/tutorials/node",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Server-side Inference in Node.js",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "GitHub latest release and npm latest endpoint both return 4.3.2. Main docs still advertise v3.8.1; version-specific docs and API/hardware compatibility remain unverified. Node tutorial documents Node.js 20+ and npm 10+ for that tutorial, not a universal release requirement. Verify individual model terms.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Deferred: browser cannot execute selected compatible model with declared WebGPU device; compare with WASM path.",
+    "Deferred: offline run with local model and WASM paths makes unexpected remote requests.",
+    "Deferred: selected weight license or ONNX architecture does not permit/support intended use.",
+    "Deferred: release source, installed npm version and docs version do not agree."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Browser/local runtime can use local model and WASM assets. Default docs use hosted pretrained models and CDN WASM binaries.",
+    "notes": "Remote model loading can be disabled and local model/WASM paths configured. This is not a blanket no-network or application-telemetry guarantee. Browser and GPU support vary; model compatibility, memory, and network requests require testing."
+  },
+  "version": {
+    "latest": "4.3.2",
+    "released": "2026-10-28",
+    "source": "https://api.github.com/repos/huggingface/transformers.js/releases/latest"
+  }
+}

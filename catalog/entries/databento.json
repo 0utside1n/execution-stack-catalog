@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "databento",
+  "name": "Databento",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Client for Databento's normalised tick and bar data.",
+  "pieces": [
+    {
+      "piece": "Databento",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 306 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/databento/databento-python"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/databento/databento-python",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Institutional-grade data. Trade-off: The data is paid. Version: 0.88.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

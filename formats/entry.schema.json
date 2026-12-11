@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "esc/formats/entry.schema.json",
+  "title": "ESC catalog entry",
+  "description": "One option in the open, unranked ESC catalog. Facts only: no rank, score or recommendation lives in an entry. Grades live in lenses.",
+  "x-format-version": "0.2",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "layers",
+    "does",
+    "pieces",
+    "license",
+    "cost",
+    "maturity",
+    "evidence",
+    "checked"
+  ],
+  "x-note": "links is required for every kind except custom-build and pattern, which may have no public home yet.",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "plan_required"
+            ]
+          },
+          {
+            "required": [
+              "quota"
+            ]
+          },
+          {
+            "required": [
+              "data_use"
+            ]
+          },
+          {
+            "required": [
+              "retired"
+            ]
+          },
+          {
+            "required": [
+              "stale_after"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "format_version"
+        ],
+        "properties": {
+          "format_version": {
+            "const": "0.2"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "format_version": {
+      "type": "string",
+      "enum": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable slug; never reused."
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "product",
+        "service",
+        "library",
+        "template",
+        "provider",
+        "custom-build",
+        "pattern"
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "Layer ids from formats/layers.json."
+    },
+    "does": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "What it does, one or two plain sentences."
+    },
+    "pieces": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Parts that can be hosted differently (e.g. app, sync service, database). Most entries have one piece.",
+      "items": {
+        "type": "object",
+        "required": [
+          "piece",
+          "modes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "piece": {
+            "type": "string"
+          },
+          "holds_data": {
+            "type": "boolean",
+            "description": "Whether this piece stores user data for which the guide must plan backup and restore. Omit if unknown; false is an explicit sourced fact."
+          },
+          "modes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "mode"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "description": "Id from formats/hosting-modes.json."
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "name",
+        "class"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Exact licence name or SPDX id."
+        },
+        "class": {
+          "enum": [
+            "osi-open-source",
+            "source-available",
+            "fair-code",
+            "proprietary-free",
+            "proprietary-paid",
+            "service-terms",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "model"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "enum": [
+            "free",
+            "free-tier",
+            "one-time",
+            "subscription",
+            "usage",
+            "trial-credit",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "free_tier": {
+          "type": "string"
+        },
+        "paid_from": {
+          "type": "string",
+          "description": "Lowest paid price as stated, with currency and period."
+        },
+        "trial": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "expires": {
+              "type": "string"
+            },
+            "card_required": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "limits": {
+          "type": "string"
+        },
+        "self_host_cost_note": {
+          "type": "string"
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Only for hosting providers and services that hold data.",
+      "properties": {
+        "regions": {
+          "type": "string"
+        },
+        "sign_up": {
+          "type": "string",
+          "description": "What sign-up needs (card, phone, ID)."
+        },
+        "move_off": {
+          "type": "string",
+          "description": "How to get your data and workloads out."
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "latest": {
+          "type": "string"
+        },
+        "released": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "required": [
+        "official"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "official": {
+          "type": "string",
+          "format": "uri"
+        },
+        "docs": {
+          "type": "string",
+          "format": "uri"
+        },
+        "repo": {
+          "type": "string",
+          "format": "uri"
+        },
+        "pricing": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "relations": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Entry ids. Facts about fit, not preferences.",
+      "properties": {
+        "connects_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "replaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overlaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "description": "Hard prerequisites for guide ordering: catalog entry or layer ids that must be available first. Omit if unknown; do not infer from overlap or optional compatibility."
+    },
+    "custom_work_left": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "none",
+            "config",
+            "glue",
+            "significant",
+            "unknown"
+          ]
+        },
+        "what": {
+          "type": "string"
+        }
+      }
+    },
+    "maturity": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "custom_level for kind custom-build or pattern; project_status otherwise. Ids from formats/maturity.json.",
+      "properties": {
+        "custom_level": {
+          "type": "string"
+        },
+        "project_status": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "grade",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "grade": {
+          "enum": [
+            "official-checked",
+            "official-excerpt",
+            "repo-read",
+            "prior-report",
+            "lead-only",
+            "owner-reported",
+            "unchecked"
+          ],
+          "description": "Strongest evidence behind the entry's facts. official-excerpt = official page read through a summarising fetch."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "required": [
+              "url",
+              "accessed",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "accessed": {
+                "type": "string",
+                "description": "YYYY-MM-DD HH:MM Pacific."
+              },
+              "type": {
+                "enum": [
+                  "official-docs",
+                  "official-pricing",
+                  "official-repo",
+                  "official-release",
+                  "prior-report",
+                  "lead"
+                ]
+              },
+              "marker": {
+                "type": "string",
+                "maxLength": 120,
+                "description": "A heading or a short quote (under 15 words) found on the page."
+              },
+              "read": {
+                "enum": [
+                  "full",
+                  "excerpt-only"
+                ]
+              }
+            }
+          }
+        },
+        "prior_reports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Earlier research ids that mention this entry, with locators."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sources": {
+                "maxItems": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "grade": {
+                "const": "unchecked"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data_location": {
+          "type": "string"
+        },
+        "self_hostable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "falsifiers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What, if found, would show an entry fact is wrong."
+    },
+    "notes": {
+      "type": "string"
+    },
+    "plan_required": {
+      "type": "string",
+      "enum": [
+        "free",
+        "billing-account",
+        "paid-plan",
+        "subscription",
+        "trial",
+        "unknown"
+      ],
+      "description": "Minimum plan or prerequisite for the surveyed route, not authorization."
+    },
+    "quota": {
+      "type": [
+        "object",
+        "array"
+      ],
+      "required": [
+        "unit",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reset": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "at_limit": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        }
+      },
+      "description": "Published limit(s), not remaining balance. Each quota row identifies its meter and scope.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "unit",
+          "scope"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "unit": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reset": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          "at_limit": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          }
+        }
+      }
+    },
+    "data_use": {
+      "type": "string",
+      "pattern": "^\\S.*$",
+      "description": "Scoped sourced training, retention or review facts, not permission."
+    },
+    "retired": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Effective retirement date of the entire selectable entry."
+    },
+    "stale_after": {
+      "type": "string",
+      "pattern": "^(P[1-9][0-9]*D|PT[1-9][0-9]*H)$",
+      "description": "Positive whole-day or whole-hour ISO 8601 duration for rechecking evidence."
+    },
+    "checked": {
+      "type": "string",
+      "description": "Date the entry facts were last checked, YYYY-MM-DD."
+    }
+  }
+}

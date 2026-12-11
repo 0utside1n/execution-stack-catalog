@@ -1,0 +1,114 @@
+{
+  "format_version": "0.1",
+  "id": "toolhive-local-egress",
+  "name": "ToolHive local egress controls",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "ToolHive local HTTP(S) proxy isolation is default for CLI/runtime v0.30.1 onward. A restrictive permission profile limits destinations, but the fallback network profile permits all outbound HTTP(S). Remote servers and non-isolated workloads are outside the filter.",
+  "pieces": [
+    {
+      "piece": "ToolHive local egress controls",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Release-tag LICENSE identifies Apache-2.0 for containing repository. Individual image, dependency and NOTICE obligations not audited."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "ToolHive Community software has no subscription charge; infrastructure, container/cluster/database, remote tools and model/API usage may cost extra. Enterprise is separately licensed annually; exact quote unknown.",
+    "limits": "Community support; no enterprise SLA implied."
+  },
+  "links": {
+    "official": "https://docs.stacklok.com/toolhive/guides-ui/network-isolation"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Containing ToolHive runtime has a stable release within six months; feature introduction documented from v0.30.1."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-ui/network-isolation",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "type": "official-docs",
+        "marker": "Network isolation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-ui/network-isolation",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Network isolation",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-cli/network-isolation",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-docs",
+        "marker": "Changed in v0.30.1",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.68.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "\"spdx_id\": \"Apache-2.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/faq",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Is ToolHive free to use?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/platform/",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Product offerings",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/stacklok/toolhive/v0.68.0/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "The bridge-network proxy is not a universal firewall. Default fallback permits general outbound HTTP(S); restrictive profiles and host-access settings are separate. Older CLI versions require explicit opt-in. Actual enforcement is untested.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "An isolated local server can reach a disallowed destination in an approved controlled check.",
+    "The current release defaults to unrestricted access rather than proxy isolation."
+  ],
+  "privacy": {
+    "data_location": "Local server/proxy; allowed destinations can receive traffic; default runtime usage metrics sent externally.",
+    "self_hostable": true,
+    "notes": "FAQ documents default-enabled anonymous usage metrics and opt-out; proxy isolation and telemetry are separate. Egress policy is not a promise about allowed destinations, proxy-log retention or actual firewall enforcement."
+  },
+  "version": {
+    "latest": "v0.68.0",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/stacklok/toolhive/releases/latest"
+  }
+}

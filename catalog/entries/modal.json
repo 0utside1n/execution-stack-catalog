@@ -1,0 +1,158 @@
+{
+  "format_version": "0.2",
+  "id": "modal",
+  "name": "Modal",
+  "kind": "service",
+  "layers": [
+    "serverless",
+    "hosting-provider",
+    "sandbox"
+  ],
+  "does": "Managed execution platform for application compute, including accelerated workloads.",
+  "pieces": [
+    {
+      "piece": "Hosted compute",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Metered compute with plan-specific credits; not an unlimited free tier."
+        }
+      ]
+    },
+    {
+      "piece": "Persistent Volumes (optional)",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Separate storage meter; see pricing, free allotment and daily usage measurement."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Modal Software as a Service Agreement",
+    "class": "service-terms",
+    "notes": "Hosted SaaS terms include no-fee-use limitations (May 2026 version excerpt); separately licensed tools excluded. Full contract/privacy not reviewed."
+  },
+  "cost": {
+    "model": "usage",
+    "free_tier": "Starter $0 plan fee plus compute; $30/month eligible GPU/CPU/memory credit, not unlimited compute or general trial. Model API billed from first request effective Sep 1 2026.",
+    "limits": "Three Starter seats; concurrency limits and regional premiums apply; warm instances may incur charges. Workspace budget caps gross usage; separate net spend limit stops workloads that would add out-of-pocket charges; defaults may allow spending; environment budgets Team/Enterprise compute-only. Starter 100 containers/10 GPU, 5 deployed crons, 1 TiB egress/month, 1-day logs. Team $250/month + compute, $100 credit, 5000 containers/50 GPU, 10 TiB egress, 30-day logs. Broad/narrow region 1.15x/1.75x; account eligibility unverified. Workspace budget and net spend limit are distinct; default net limit is usage limit minus applicable credits. Persistent Volumes measured daily; removed data may remain billable up to four days."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Vendor Python SDK release notes list 1.6.4 (2026-11-11) under Latest, excerpt only. Managed-service version and installed SDK not verified."
+  },
+  "links": {
+    "official": "https://modal.com/pricing",
+    "pricing": "https://modal.com/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://modal.com/pricing",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-pricing",
+        "marker": "Starter",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modal.com/legal/terms",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Software as a Service Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modal.com/docs/guide/budgets",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Spend limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modal.com/docs/guide/volumes",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Downloading a file from a Volume",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modal.com/pricing",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modal.com/docs/guide/billing",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Updating billing information",
+        "read": "full"
+      },
+      {
+        "url": "https://modal.com/docs/guide/region-selection",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Regional routing",
+        "read": "full"
+      },
+      {
+        "url": "https://modal.com/docs/guide/budgets",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Spend limits",
+        "read": "full"
+      },
+      {
+        "url": "https://modal.com/docs/guide/volumes",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Downloading a file from a Volume",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modal.com/docs/sdk/py/releases",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-release",
+        "marker": "1.6.4 (2026-11-11)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://modal.com/legal/terms",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Software as a Service Agreement",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "move_off": "Persistent distributed Volumes; UI download up to 16 MB per file, larger via CLI. Volume v1 default absent version selection; v2 documented. Full workload/data migration and restoration not tested.",
+    "sign_up": "Payment method on file required; monthly and incremental auto-charges; payment type and country eligibility unverified.",
+    "regions": "Execution region separate from routing; default Function traffic routes Virginia, >2MiB payloads still stored us-east."
+  },
+  "plan_required": "free",
+  "quota": {
+    "unit": "USD compute credit",
+    "scope": "Starter workspace",
+    "amount": 30,
+    "reset": "monthly",
+    "at_limit": "Metered beyond credit unless an effective spend limit stops usage."
+  },
+  "stale_after": "P30D",
+  "notes": "Free refers to Starter plan fee only, not all compute or ancillary charges.",
+  "falsifiers": [
+    "Starter credit/coverage changes.",
+    "Payment requirement or billing policy changes.",
+    "Region/routing/storage documentation differs."
+  ],
+  "privacy": {
+    "data_location": "Function routing defaults Virginia; >2MiB payloads use us-east storage; execution region separate.",
+    "notes": "Sandbox routing differs; privacy terms not verified."
+  }
+}

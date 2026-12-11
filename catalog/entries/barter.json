@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "barter",
+  "name": "Barter",
+  "kind": "product",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Rust framework for building live, paper and backtest trading engines, mainly for crypto exchanges.",
+  "pieces": [
+    {
+      "piece": "Barter",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: build from source (Rust)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Slow; 2200 stars, last push 2026-01 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/barter-rs/barter-rs"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/barter-rs/barter-rs",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Low-latency event-driven engines if you write Rust. Trade-off: Rust skills needed; README says education and research only. Version: 0.14.0 (crate) Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

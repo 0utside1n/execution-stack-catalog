@@ -1,0 +1,309 @@
+{
+  "format_version": "0.1",
+  "id": "langsmith",
+  "name": "LangSmith",
+  "kind": "service",
+  "layers": [
+    "monitoring",
+    "workflow-automation"
+  ],
+  "does": "Observability, evaluation and prompt engineering platform; self-hosted Enterprise add-on supports optional capabilities.",
+  "pieces": [
+    {
+      "piece": "LangSmith managed service",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Self-hosted platform services",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Kubernetes; Enterprise entitlement/key."
+        }
+      ]
+    },
+    {
+      "piece": "Primary PostgreSQL",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Redis or Valkey queue/cache",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Platform cache/queue is ephemeral per legacy DR docs; SmithDB unacknowledged writes queue here; outage retry limits apply. Not JuiceFS sandbox metadata."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Platform cache/queue is ephemeral per legacy DR docs; SmithDB unacknowledged writes queue here; outage retry limits apply. Not JuiceFS sandbox metadata."
+        }
+      ]
+    },
+    {
+      "piece": "ClickHouse (legacy trace store alternative)",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Support ends v0.19 per changelog."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Support ends v0.19 per changelog."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "SmithDB trace services (alternative)",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "New deployments v0.17+ may omit ClickHouse."
+        }
+      ]
+    },
+    {
+      "piece": "SmithDB dedicated PostgreSQL metastore (>=18 when selected)",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "SmithDB dedicated object bucket (when selected)",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "General blob storage (required v0.18+)",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Bundled RustFS or external S3/GCS/Azure."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Bundled RustFS or external S3/GCS/Azure."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Insights and Chat (enabled by default chart >=0.15.1)",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Each has own bundled PG/Redis and configured model access."
+        }
+      ]
+    },
+    {
+      "piece": "BYOC vendor control plane (Enterprise alternative)",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "US control plane; identity, configuration and billing metadata."
+        }
+      ]
+    },
+    {
+      "piece": "BYOC customer-cloud data plane (Enterprise alternative)",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor-operated in customer cloud; AWS GA, GCP/Azure beta."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional Sandboxes JuiceFS Redis metadata",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Durable filesystem metadata; backup with associated object storage."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Commercial Enterprise add-on (exact contract license name UNVERIFIED)",
+    "class": "proprietary-paid",
+    "notes": "Self-hosted add-on needs Enterprise entitlement and key; hosted plan and full contract not read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Cloud Developer one $0 seat and 5,000 base traces/month, then metered usage.",
+    "paid_from": "Cloud Plus $39 per seat/month (currency not explicit); usage separate. Enterprise self-host quote required.",
+    "self_host_cost_note": "Enterprise add-on/license, Kubernetes/storage/model costs; trial key via sales, eligibility unverified."
+  },
+  "links": {
+    "official": "https://docs.langchain.com/langsmith/self-hosted"
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Provision Kubernetes, license key and data services; verify pricing, entitlements and release requirements."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recommended self-host chart langsmith-0.18.0 in Nov 20 changelog, listing application build 0.18.2026112100. App release date not separately established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://support.langchain.com/articles/7011309930-how-do-i-obtain-a-self-hosted-langsmith-license-key",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Self-hosted LangSmith is available exclusively through our Enterprise offering.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-hosted",
+        "accessed": "2026-11-23 16:25 Pacific",
+        "type": "official-docs",
+        "marker": "Self-hosted LangSmith",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-hosted",
+        "marker": "Architecture",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-hosted",
+        "marker": "Self-hosted LangSmith",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://www.langchain.com/langsmith",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Keep sensitive data in your environment",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.langchain.com/pricing",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Plans for teams of any size",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-hosted",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Storage services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.langchain.com/articles/7011309930-how-do-i-obtain-a-self-hosted-langsmith-license-key",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Self-hosted LangSmith is available exclusively through our Enterprise offering.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-hosted-changelog",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "langsmith-0.18.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-host-egress",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Egress for billing and operational telemetry",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-host-ttl",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Enable TTL and data retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/data-export",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Bulk export trace data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/usage-and-billing",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Retention periods",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-host-disaster-recovery",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "What you are recovering",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/self-host-smithdb",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Storage requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.langchain.com/langsmith/byoc",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Regions and cloud providers",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Enterprise self-host license. Primary PG, Redis/Valkey, CH or SmithDB (dedicated PG>=18 metastore and bucket); general blob mandatory v0.18, RustFS bundled or external. CH support ends v0.19. Default Insights/Chat add separate PG/Redis and model access. Billing beacon required online; offline license separate. Bulk Parquet project/date export plan gated: new signups after Aug 3 2026 Enterprise only; earlier Plus through Feb 1 2027; 72h timeout. Exact contract and hybrid custody unverified. Official DR guide for ClickHouse deployment requires coordinated durable PG/ClickHouse/blob recovery plus Helm values, secrets/TLS/identity configuration; platform Redis is ephemeral/reprovisioned, unlike durable JuiceFS sandbox Redis metadata. SmithDB stores durable data in metastore/object store; queued writes await acknowledgement in Redis and long outages can exceed retries. Stage dual ingestion, historical backfill and query validation; existing ClickHouse retirement is separate. DR/SmithDB older optional blob language conflicts with v0.18 changelog; v0.18+ mandatory blob rule retained.",
+  "falsifiers": [
+    "Enterprise contract, storage architecture or telemetry changes.",
+    "Synthetic backup/restore or egress contradicts documentation."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Customer Kubernetes/storage or separate managed cloud/BYOC; exact hybrid custody varies.",
+    "notes": "Normal online self-host requires billing/license/usage beacon; operational/usage optional separately. Engine/model features may send content to configured providers. Cloud base/extended 14/180, self/BYOC defaults 14/400 days; some metadata may persist indefinitely. Bulk export not full restore. BYOC is distinct from fully self-hosted: vendor-operated US control plane holds users/roles/billing/org/SSO/API-key metadata; application data plane in customer region holds traces/datasets/workspace secrets. AWS GA (includes Canada Central), GCP/Azure beta; US control plane remains even outside US. Actual contract/region/feature entitlements not verified."
+  },
+  "version": {
+    "latest": "0.18.2026112100",
+    "source": "https://docs.langchain.com/langsmith/self-hosted-changelog"
+  }
+}

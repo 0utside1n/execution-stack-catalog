@@ -1,0 +1,161 @@
+{
+  "format_version": "0.1",
+  "id": "traefik",
+  "name": "Traefik Proxy",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "Reverse proxy, load balancer and ingress controller that discovers services and routes traffic using providers, routers and middleware.",
+  "pieces": [
+    {
+      "piece": "Traefik Proxy and certificate/configuration state",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Tagged v3.8.0 Proxy MIT license; commercial Hub features and third-party plugins have separate terms."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source Proxy; infrastructure and operations separate. Hub/API gateway/management and commercial support separately offered; exact commercial price not verified."
+  },
+  "links": {
+    "official": "https://traefik.io/traefik",
+    "docs": "https://doc.traefik.io/traefik/",
+    "repo": "https://github.com/traefik/traefik",
+    "pricing": "https://traefik.io/pricing"
+  },
+  "privacy": {
+    "data_location": "Self-host proxy receives routed connections, terminates TLS by default on TLS routers; TCP TLS passthrough forwards encrypted payload to backend. Certificate state and logs remain in configured storage/destinations.",
+    "self_hostable": true,
+    "notes": "TLS termination differs from upstream encryption and from VPN peer traffic. Docker provider defaults to discovery/exposure enabled and Docker socket endpoint; actual reachability depends on listener/network/firewall. Verify permission boundary and no accidental routes."
+  },
+  "version": {
+    "latest": "v3.8.0",
+    "released": "2026-11-23",
+    "source": "https://github.com/traefik/traefik/releases/latest"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Tagged release and security policy verified; exact installed version and support matrix not verified."
+  },
+  "relations": {
+    "overlaps": [
+      "nginx",
+      "caddy"
+    ],
+    "connects_to": [
+      "docker-engine",
+      "netbird"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Explicit private listeners, opt-in routes, restricted provider API access, frontend/upstream TLS policy, persistent ACME state, audit log settings, auth boundary and rollback."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://traefik.io/traefik",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Traefik Architecture Overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://doc.traefik.io/traefik/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Core Concepts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://traefik.io/pricing",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Traefik Proxy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/traefik/traefik/releases/latest",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "v3.8.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/traefik/traefik/v3.8.0/LICENSE.md",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/traefik/traefik/v3.8.0/SECURITY.md",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "Supported Versions",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/traefik/traefik/v3.8.0/README.md",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "Continuously updates its configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://doc.traefik.io/traefik/reference/routing-configuration/tcp/tls/",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "By default, a router with a TLS field will terminate the TLS connections",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://doc.traefik.io/traefik/reference/install-configuration/providers/docker/",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "providers.docker.exposedByDefault",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://doc.traefik.io/traefik/reference/install-configuration/tls/certificate-resolvers/acme/",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "storage: acme.json",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.netbird.io/manage/reverse-proxy",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "Availability: Reverse Proxy is currently in beta.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.netbird.io/selfhosted/external-reverse-proxy",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "External Reverse Proxy Setup for Self-Hosted NetBird",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Provider default exposure, TCP TLS behavior, supported editions or license differs for selected version."
+  ],
+  "notes": "Distinct complete tagged MIT LICENSE and SECURITY.md; routing docs excerpts and exact tagged doc paths previously missing. NetBird public proxy support is a feature-specific connection, not an adoption decision."
+}

@@ -1,0 +1,206 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-d1",
+  "name": "Cloudflare D1",
+  "kind": "service",
+  "layers": [
+    "storage-db",
+    "task-graph"
+  ],
+  "does": "Serverless SQLite database used from Workers; supports SQLite full-text search (FTS5).",
+  "pieces": [
+    {
+      "piece": "D1 databases",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Workers Free plan."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "5 million rows read/day; 100,000 rows written/day; 5 GB total storage; 10 databases. Resets 00:00 UTC; queries error once the cap is hit.",
+    "paid_from": "Workers Paid: 25 billion reads and 50 million writes/month included, then USD 0.001 per million reads and USD 1.00 per million writes; storage USD 0.75/GB-month after 5 GB."
+  },
+  "provider": {
+    "regions": "Not read.",
+    "sign_up": "Cloudflare account (see cloudflare-workers).",
+    "move_off": "Standard SQL export blocks other database requests; SQLite portability depends on features and compatibility edits. General guide still says virtual tables are unsupported by standard export; 2026-11-12 changelog documents a special sqlite3_cli_only compatibility mode that includes them, but cannot be imported back into D1. No independent restore test."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/d1/",
+    "pricing": "https://developers.cloudflare.com/d1/platform/pricing/"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers"
+    ],
+    "overlaps": []
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Schema, write rules and backups are yours."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-pricing",
+        "marker": "5 million per day",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
+        "accessed": "2026-11-23 11:40 Pacific",
+        "type": "official-docs",
+        "marker": "wrangler d1 export",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/export/",
+        "accessed": "2026-11-23 11:40 Pacific",
+        "type": "official-docs",
+        "marker": "Export D1 Database as SQL",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "Rows read"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "7 days"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+        "accessed": "2026-11-23 12:07 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Time Travel is D1's approach"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/",
+        "marker": "Cloudflare D1",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+        "marker": "Billing metrics",
+        "read": "excerpt-only",
+        "type": "official-pricing",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+        "marker": "Time Travel and backups",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+        "marker": "Time Travel and backups",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:36 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
+        "marker": "Import and export data",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare D1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Time Travel and backups",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Billing metrics",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Self-Serve Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/product/d1/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "Export D1 databases with virtual tables",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Import and export data",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
+        "accessed": "2026-11-24 13:08 Pacific",
+        "type": "official-docs",
+        "marker": "Export is not supported for virtual tables",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/product/d1/",
+        "accessed": "2026-11-24 13:08 Pacific",
+        "type": "official-docs",
+        "marker": "Export D1 databases with virtual tables",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare's network.",
+    "self_hostable": false
+  },
+  "falsifiers": [
+    "Free daily row limits change."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Official Time Travel documentation lists 7 days on Workers Free and 30 days on Workers Paid. Treat this as in-service recovery. An independent archive remains a separate requirement.\n\nManaged serverless SQLite-semantic database with HTTP and Worker access. Time Travel and independent backup differ; pricing and retention details below are excerpt-only. Pricing excerpt: Free 5m reads and 100k writes/day, 5 GB and 10 databases. Paid 100k included databases then $0.10/month each, separate storage and usage. Time Travel 7 days Free, 30 Paid; restore overwrites current state. Time Travel applies to the production storage subsystem; legacy alpha differs. Restore is destructive in-place and cancels in-flight queries. Independent archival export remains separate.\n\nThe changelog documents a virtual-table export compatibility mode targeting the SQLite CLI only; that dump cannot be imported back into D1. Do not treat every export as a portable D1 restoration artifact. Service changelog, not a discrete installed version."
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "benzinga",
+  "name": "Benzinga",
+  "kind": "product",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "US event calendars (earnings, dividends, ratings, guidance) and news.",
+  "pieces": [
+    {
+      "piece": "Benzinga",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: REST from any container"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Commercial",
+    "class": "proprietary-paid",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Maintained. Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://docs.benzinga.com/"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://docs.benzinga.com/",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Trade-off: Official Python client is stale Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,135 @@
+{
+  "format_version": "0.1",
+  "id": "gemini-embedding",
+  "name": "Gemini Embedding API",
+  "kind": "service",
+  "layers": [
+    "knowledge-rag",
+    "model-access"
+  ],
+  "does": "Hosted Gemini embedding API: gemini-embedding-001 text-only; gemini-embedding-2 multimodal text, images, video, audio and documents, with configurable output dimensions.",
+  "pieces": [
+    {
+      "piece": "Embedding API",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Google APIs Terms of Service and Gemini API Additional Terms of Service",
+    "class": "service-terms",
+    "notes": "Hosted API access under terms, not an open-source model license. Terms effective 2026-03-23; professional/business purposes, not consumer use, as stated in terms."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Current standard pricing lists free input for gemini-embedding-001 and text/image/audio/video inputs for gemini-embedding-2. Free tier requires an active project or free trial; some projects need verification. Account-specific eligibility and quota not verified.",
+    "paid_from": "Standard USD/million input tokens: 001 text $0.15; 2 text $0.20, image $0.45, audio $6.50, video $12. Batch API docs state 50% of equivalent standard interactive price and support embedding batches. Derived, not directly read from model-specific Batch tabs: 001 $0.075; 2 text $0.10, image $0.225, audio $3.25, video $6.00 per million. Free batch entitlement and separate cache/other billing not established.",
+    "limits": "Gemini Embedding 2 stable: input 8,192 tokens; flexible output 128–3072 dimensions (recommended 768/1536/3072). Rate limits apply per project, vary by model and tier, actual capacity not guaranteed. Billing setup required to move to paid tier. Batch target turnaround 24 hours; active quotas shown in AI Studio and actual capacity varies. Account-specific quotas and free batch entitlement unverified."
+  },
+  "links": {
+    "official": "https://ai.google.dev/gemini-api/docs/pricing/",
+    "docs": "https://aistudio.google.com/docs/embeddings",
+    "pricing": "https://aistudio.google.com/docs/pricing"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://aistudio.google.com/docs/pricing",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Gemini Embedding",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/embeddings",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Gemini Embedding 2 produces a single aggregated embedding",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/terms",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Do not submit sensitive, confidential, or personal information to the Unpaid Services.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/pricing",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-pricing",
+        "marker": "Gemini Embedding 2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/models/gemini-embedding-2",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Stable: `gemini-embedding-2`",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/rate-limits",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Specified rate limits are not guaranteed and actual capacity may vary.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/batch-api",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Batch embedding support",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/pricing?hl=en",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-pricing",
+        "marker": "Batch API (50% cost reduction)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/terms",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Unpaid Services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/rate-limits",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Specified rate limits are not guaranteed and actual capacity may vary.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://aistudio.google.com/docs/available-regions",
+        "accessed": "2026-11-24 10:05 Pacific",
+        "type": "official-docs",
+        "marker": "Canada",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proposed check (not executed): verify model ID, modalities, dimensions and pricing in intended account.",
+    "Proposed check (not executed): confirm billing status, applicable regional terms and logging/retention before transmitting confidential data."
+  ],
+  "privacy": {
+    "self_hostable": false,
+    "notes": "Hosted Google API: Unpaid Services may use submitted content and responses for improvement and human review; do not submit sensitive, confidential or personal information. Paid Services do not use prompts/responses for product improvement; limited safety/legal logs may be cached in countries where Google or agents have facilities. EEA, Switzerland and UK have paid-data-terms exception; making API clients available there requires Paid Services. Account/region eligibility, exact log retention and data-location guarantee not verified. Terms reaffirm paid Gemini API status requires active Cloud Billing; AI Studio also recognizes Workspace enterprise. Canada listed as supported region; access availability is not data residency. No exact ordinary embedding retention established."
+  },
+  "version": {
+    "latest": "gemini-embedding-2 (stable model identifier, not API release)",
+    "source": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "format_version": "0.1",
+  "id": "litellm",
+  "name": "LiteLLM proxy",
+  "kind": "product",
+  "layers": [
+    "model-access",
+    "model-routing"
+  ],
+  "does": "Self-hosted proxy giving many model providers one OpenAI-style API with keys, budgets and routing; documentation also describes MCP key/team/tool authorization.",
+  "pieces": [
+    {
+      "piece": "LiteLLM proxy",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Gateway deployment documents persistent PostgreSQL-backed data; storage ownership and topology are configurable."
+        },
+        {
+          "mode": "vps",
+          "notes": "Gateway deployment documents persistent PostgreSQL-backed data; storage ownership and topology are configurable."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT, except litellm/enterprise/ under its own licence",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Open source, free forever, self-hosted.",
+    "paid_from": "Enterprise annual quote, request capacity, architecture and support, not per token.",
+    "self_host_cost_note": "You pay for the machine and the model providers.",
+    "limits": "30-day trial key emailed; card unknown; provider fees separate.",
+    "trial": {
+      "expires": "30 days",
+      "card_required": null
+    }
+  },
+  "version": {
+    "latest": "v1.113.1",
+    "released": "2026-12-09",
+    "source": "https://api.github.com/repos/BerriAI/litellm/releases/latest"
+  },
+  "links": {
+    "official": "https://www.litellm.ai",
+    "repo": "https://github.com/BerriAI/litellm",
+    "docs": "https://docs.litellm.ai",
+    "pricing": "https://www.litellm.ai/pricing"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "n8n",
+      "ollama"
+    ],
+    "overlaps": [
+      "ollama"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Protect provider credentials, virtual keys and durable gateway data; configure budget, routing and telemetry. PostgreSQL deployment documented. Explicit No MCP Servers selection denies; omitted selection inherits team access. Evaluate access-group grants separately. Model cost reservation is bounded; fail-closed flag and authoritative database are not a universal guarantee. The v1.104.0 security assessment differs from rolling budget docs; selected-release source and fault-case qualification required. v1.114.0rc1 reports a cached-spend admission fix during DB outage; stable/backport coverage unverified. Historical default-open and failed permission-lookup paths require explicit deny, direct-path exclusion and independent effect approval. Keep independent assignment-wide holds and prevent paid fallback."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v1.113.1 published 2026-12-09 (official GitHub latest API read 2026-12-10; non-prerelease, non-draft). Earlier v1.111.0 published 2026-11-25 and v1.106.6 listed as Latest 2026-11-23. This is not installed-version evidence."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Portions of this software are licensed as follows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/BerriAI/litellm/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v1.106.6 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.litellm.ai/pricing",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "Free forever · self-hosted",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/BerriAI/litellm/releases/tags/v1.106.6",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v1.106.6",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/BerriAI/litellm/releases/latest",
+        "accessed": "2026-11-26 12:48 Pacific",
+        "type": "official-release",
+        "marker": "v1.111.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/LICENSE",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "Portions of this software are licensed as follows",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.litellm.ai/docs/simple_proxy",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "What the gateway does",
+        "read": "full"
+      },
+      {
+        "url": "https://www.litellm.ai/pricing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing FAQ",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/BerriAI/litellm/releases/latest",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "v1.110.3",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.litellm.ai/docs/proxy/access_management/mcp",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "No MCP Servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/BerriAI/litellm/releases/latest",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v1.113.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.litellm.ai/release_notes/v1.111.0/v1-111-0",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "budget reservation on",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.litellm.ai/docs/proxy/budgets",
+        "accessed": "2026-12-10 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Budget reservation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.litellm.ai/docs/proxy/fail_closed_budgets",
+        "accessed": "2026-12-10 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Hard budget enforcement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Known limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Known limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.litellm.ai/release_notes/v1.114.0rc1/v1-114-0-rc-1",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-release",
+        "marker": "fail_closed_budget_enforcement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10",
+        "accessed": "2026-12-10 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Known limits",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-hosted gateway; requests go upstream and configured telemetry destinations may receive logs.",
+    "self_hostable": true,
+    "notes": "Self-host privacy claim does not establish end-to-end local processing."
+  },
+  "falsifiers": [
+    "The enterprise folder's licence terms reach the proxy features a user needs."
+  ],
+  "checked": "2026-11-24",
+  "notes": "LiteLLM is a routing proxy; Ollama is an inference runtime and optional cloud service. They can be used together; overlap is limited to model API access, not functional equivalence. MCP access is an additional documented surface. Native reservation does not cover all routes: DB-less global budget fails open; unpriced routes use recorded spend; batch submissions cannot reserve complete cost; zero-price configuration bypasses checks. Security guidance describes tag/Redis, access-group, admin and team-key exceptions; reconcile against the exact selected release before relying. Security assessment is explicitly v1.104.0, not a same-version contradiction. The v1.114.0rc1 notes report a fix (PR 55883); do not infer stable release coverage or adopt the RC. Historical MCP/A2A default-open and database lookup failure paths need release-specific checks."
+}

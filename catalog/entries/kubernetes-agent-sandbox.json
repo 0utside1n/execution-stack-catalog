@@ -1,0 +1,54 @@
+{
+  "format_version": "0.1",
+  "id": "kubernetes-agent-sandbox",
+  "name": "Kubernetes SIGs Agent Sandbox",
+  "kind": "library",
+  "layers": [
+    "container-runtime"
+  ],
+  "does": "Kubernetes controller for isolated, stateful singleton agent workloads.",
+  "pieces": [
+    {
+      "piece": "Controller",
+      "modes": [
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Needs a cluster."
+  },
+  "version": {
+    "latest": "v1.0.12",
+    "released": "2026-11-20"
+  },
+  "links": {
+    "official": "https://github.com/kubernetes-sigs/agent-sandbox",
+    "repo": "https://github.com/kubernetes-sigs/agent-sandbox"
+  },
+  "evidence": {
+    "grade": "repo-read",
+    "sources": [
+      {
+        "url": "https://github.com/kubernetes-sigs/agent-sandbox",
+        "accessed": "2026-11-26 12:47 Pacific",
+        "type": "official-repo",
+        "marker": "Agent Sandbox",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-26",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v1.0.12 published 2026-11-20."
+  },
+  "notes": "Based on official-page excerpts read 2026-11-26."
+}

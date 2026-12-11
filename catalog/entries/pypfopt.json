@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "pypfopt",
+  "name": "PyPortfolioOpt",
+  "kind": "product",
+  "layers": [
+    "trading-analytics"
+  ],
+  "does": "Classic portfolio optimisation: mean-variance, Black-Litterman, hierarchical risk parity, covariance shrinkage.",
+  "pieces": [
+    {
+      "piece": "PyPortfolioOpt",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Maintained; 6100 stars, last push 2026-07 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/PyPortfolio/PyPortfolioOpt"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/PyPortfolio/PyPortfolioOpt",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Simple, well-documented portfolio weights from return series. Trade-off: Optimisation only: no data or execution. Version: 1.6.0 (Feb 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

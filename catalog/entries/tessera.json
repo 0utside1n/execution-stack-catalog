@@ -1,0 +1,128 @@
+{
+  "format_version": "0.1",
+  "id": "tessera",
+  "name": "Tessera",
+  "kind": "library",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Go library for building tile-based transparency logs, with distinct storage backends.",
+  "pieces": [
+    {
+      "piece": "Log library and configured backend",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "POSIX-backed deployment option documented."
+        },
+        {
+          "mode": "vps",
+          "notes": "Cloud-backed implementation option; this mapping is a proposed hosting classification, not managed Tessera service."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root main LICENSE; backend dependency rights and release-specific licence unverified."
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Compute and backend storage costs depend on deployment."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release v1.0.4 dated 2026-07-16; activity is not deployment or quality proof."
+  },
+  "links": {
+    "official": "https://github.com/transparency-dev/tessera"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/transparency-dev/tessera",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Status",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/transparency-dev/tessera/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Licensed under the Apache License, Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/sigstore/rekor-tiles",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Rekor v2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/transparency-dev/tessera/main/README.md",
+        "marker": "Status",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/transparency-dev/tessera/main/README.md",
+        "marker": "Tessera is generally available and production ready",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://github.com/transparency-dev/tessera",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Go library for building tile-based transparency logs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/transparency-dev/tessera/main/README.md",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Storage drivers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/transparency-dev/tessera/main/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/transparency-dev/tessera/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v1.0.4",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Select backend, design log deployment and verification; migration not tested."
+  },
+  "notes": "Rekor v2 repository documents Tessera as its backend library. Transparency logs do not replace independent recoverable backups.\n\nUpstream declares production-ready since beta v0.2.0, supports GCP/AWS/POSIX; not proof of every driver feature or latest release. Vendor readiness statement does not certify all drivers or the exact release. Migration capabilities depend on backend.\n\nTessera storage driver choice affects durability and migration. Transparency log verification is not a substitute for backend-specific backup, retention and recovery tests.",
+  "falsifiers": [
+    "Storage drivers or production status change."
+  ],
+  "privacy": {
+    "data_location": "Configured POSIX or cloud transparency-log storage.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v1.0.4",
+    "released": "2026-07-16",
+    "source": "https://github.com/transparency-dev/tessera/releases/latest"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "format_version": "0.1",
+  "id": "spec-kit",
+  "name": "GitHub Spec Kit",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "coding-agent"
+  ],
+  "does": "CLI toolkit with reusable specification-driven development processes, templates and optional bug-fix and idea-assessment extensions.",
+  "pieces": [
+    {
+      "piece": "CLI toolkit, templates and extensions",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Current root LICENSE permits redistribution subject to retaining notices. Extension/preset/catalog licenses may differ and were not checked."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Scoped to MIT-licensed local Specify CLI/core. External catalog components, agents, providers, hosting and model calls can have separate costs; price plans not checked."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest published non-prerelease, non-draft release v1.4.4 on 2026-11-23 (UTC); official API selected fields only."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/github/spec-kit/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Choose your process",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/github/spec-kit",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/github/spec-kit/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/github/spec-kit/main/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Choose your process",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/github/spec-kit/main/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/github/spec-kit/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/github/spec-kit/main/README.md",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "Customize or bring your own process",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/github/spec-kit/v1.4.4/README.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Choose your process",
+        "read": "full"
+      },
+      {
+        "url": "https://github.github.io/spec-kit/install/air-gapped.html",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Component catalogs and sources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.github.io/spec-kit/reference/authentication.html",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "No credentials are sent unless you explicitly configure them.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/github/spec-kit/releases/latest",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/github/spec-kit",
+    "repo": "https://github.com/github/spec-kit"
+  },
+  "version": {
+    "latest": "v1.4.4",
+    "released": "2026-11-23",
+    "source": "https://github.com/github/spec-kit/releases/tag/v1.4.4"
+  },
+  "falsifiers": [
+    "A documented core process requires an optional extension before it can start.",
+    "An installed extension or configured workflow gate does not run when expected.",
+    "Root licensing changes."
+  ],
+  "notes": "Tagged v1.4.4 confirms core SDD and separate bug-fix/idea-assessment extensions, Python 3.11+, uv, agent integration and customizable workflows. Current offline docs describe bundled assets and transferred wheel bundles; external adapters need an install-allowed catalog and archive reachable or prior installation. Offline bundles may still need catalog checks and separate component payloads. No workflow gate proven by runtime test.",
+  "privacy": {
+    "data_location": "Project-local artifacts; optional catalog and component downloads may contact configured endpoints.",
+    "notes": "Current authentication guide documents opt-in host-scoped HTTP credentials, no credentials by default, and in-memory GitHub CLI credential caching. External catalog and agent/model traffic, telemetry and retention are not tested. Offline scaffolding does not prove offline agent execution."
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-kv",
+  "name": "Cloudflare Workers KV",
+  "kind": "service",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Distributed key-value storage with caching for Workers; eventually consistent.",
+  "pieces": [
+    {
+      "piece": "Managed KV namespaces",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Workers Free plan capped daily and by storage."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid usage."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare Self-Serve Subscription Agreement",
+    "class": "service-terms",
+    "notes": "Hosted access governed by agreement plus service-specific terms; not SDK licence."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "100,000 reads/day; 1,000 each writes, deletes, lists/day; 1 GB; 1,000 namespaces.",
+    "limits": "Daily caps reset UTC; eventual consistency; no general atomic transactions."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Recent release/commit date not verified."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+    "pricing": "https://developers.cloudflare.com/kv/platform/pricing/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/kv/platform/pricing/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Workers KV is included in both the Free and Paid",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Consistency",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Overview; Service Terms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/api/list-keys/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "list() method",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+        "marker": "Consistency",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/platform/pricing/",
+        "marker": "How much do additional namespaces cost?",
+        "read": "full",
+        "type": "official-pricing",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+        "marker": "Consistency",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:30 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+        "marker": "Consistency",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:36 Pacific"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Workers KV",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Consistency",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/platform/pricing/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Self-Serve Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/product/kv/",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-release",
+        "marker": "Workers KV namespace jurisdictions are now generally available",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/api/list-keys/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "List keys",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers"
+    ]
+  },
+  "provider": {
+    "move_off": "List keys via paginated API; separately retrieve values, metadata and expiration; complete export/restore and consistency not tested."
+  },
+  "falsifiers": [
+    "Documented consistency or namespace pricing changes."
+  ],
+  "notes": "KV is eventually consistent; stale reads (including negative lookups) can persist 60 seconds or longer. Not a strict immediate-revocation or transactional lock store. Pricing full read: Paid includes 1,000 namespaces then $0.10/month each; operation and storage charges separate. Negative lookup results can also be cached; do not use KV eventual consistency as an atomic transaction or immediate invalidation guarantee.\n\nOctober 2, 2026 jurisdiction update distinguishes durable storage from caching/access. The list operation is not a transactional snapshot; export/restore consistency remains to be demonstrated.",
+  "privacy": {
+    "data_location": "Cloudflare-managed central stores and global caches; optional namespace jurisdiction for durable storage.",
+    "self_hostable": false,
+    "notes": "Jurisdiction set when creating namespace; data can be cached and accessed outside it. No account-specific residency verified."
+  }
+}

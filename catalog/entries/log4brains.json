@@ -1,0 +1,110 @@
+{
+  "format_version": "0.1",
+  "id": "log4brains",
+  "name": "Log4brains",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Architecture decision record authoring, Markdown templates, local preview and static publication.",
+  "pieces": [
+    {
+      "piece": "ADR authoring and build",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Published static site",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "GitHub Pages route documented; eligibility and pricing unverified."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "S3 route documented; charges depend on host."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Repository root text; hosted service and component terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Apache-2.0 project; optional static hosting, CI and infrastructure separate."
+  },
+  "links": {
+    "official": "https://github.com/thomvaill/log4brains",
+    "repo": "https://github.com/thomvaill/log4brains"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose static publication and access controls; verify current release and maintenance."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current release and commit history not independently established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/thomvaill/log4brains",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "thomvaill/log4brains",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/thomvaill/log4brains/blob/develop/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Local preview with Hot Reload",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/thomvaill/log4brains/blob/develop/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/thomvaill/log4brains",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "ADRs are written in markdown",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/thomvaill/log4brains/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"v1.1.0\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test.",
+  "falsifiers": [
+    "Proposed check: ADRs cannot be exported as a static site from Markdown.",
+    "Proposed check: publishing exposes ADRs outside intended access controls."
+  ],
+  "privacy": {
+    "data_location": "Markdown ADRs in project Git repository; static publication copies content to selected host.",
+    "self_hostable": true,
+    "notes": "Local preview and Git-based collaboration documented; access and publication privacy depend on configuration."
+  },
+  "version": {
+    "latest": "v1.1.0",
+    "released": "2024-12-17",
+    "source": "https://api.github.com/repos/thomvaill/log4brains/releases/latest"
+  }
+}

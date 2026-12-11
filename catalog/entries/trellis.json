@@ -1,0 +1,139 @@
+{
+  "format_version": "0.1",
+  "id": "trellis",
+  "name": "Trellis",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "coding-agent"
+  ],
+  "does": "Local repository framework stores scoped specs, task records and session journals. CLI sets up coding-agent context and a plan/implement/check/finish workflow; support and behavior vary by platform.",
+  "pieces": [
+    {
+      "piece": "Local repository framework and CLI",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Specs, task records and workspace journals in project repo; plan backup/restore for user-authored data."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0-only",
+    "class": "osi-open-source",
+    "notes": "Published npm metadata and tagged v0.6.17 CLI manifest identify AGPL-3.0-only. Tagged LICENSE begins with AGPL v3 text (excerpt only); generic example notice is not a project-specific later-version election. Component and dependency rights not audited."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default-branch commit within six months; release endpoint unavailable."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/mindfold-ai/Trellis/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "An out-of-the-box engineering framework for AI coding.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/mindfold-ai/Trellis",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/mindfold-ai/Trellis/commits?per_page=1",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "Merge pull request #629 from zz80900/fix/archive-commit-untracked-task",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mindfold-ai/Trellis/main/package.json",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "\"packageManager\": \"pnpm@10.32.1\"",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@mindfoldhq%2ftrellis/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"0.6.17\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mindfold-ai/Trellis/main/README.md",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-repo",
+        "marker": "Why Trellis?",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mindfold-ai/Trellis/main/packages/cli/package.json",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "\"license\": \"AGPL-3.0-only\"",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.trytrellis.app/start/install-and-first-task",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "Reading Beta docs (0.7 track).",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mindfold-ai/Trellis/v0.6.17/packages/cli/package.json",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "\"license\": \"AGPL-3.0-only\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mindfold-ai/Trellis/v0.6.17/README.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "## How It Works",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mindfold-ai/Trellis/v0.6.17/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/mindfold-ai/Trellis",
+    "repo": "https://github.com/mindfold-ai/Trellis",
+    "docs": "https://docs.trytrellis.app/"
+  },
+  "falsifiers": [
+    "npm latest tag differs from 0.6.17 or package licence metadata differs from distributed licence.",
+    "An installed version writes specs/tasks/journals somewhere other than stated repo paths.",
+    "Ablation recovery does not preserve stated user-authored files or persists after verified restore contrary to docs.",
+    "A workflow gate enforces host tool permission denial independent of model compliance (would change classification)."
+  ],
+  "notes": "Tagged v0.6.17 README confirms scoped specs, task PRDs, personal journals, four-phase plan/implement/verify/finish and recovery transaction with restore refusal on conflicts. Published CLI and tagged manifest require Node >=18.17.0; README Python >=3.9. README claims 22 platforms, individual support untested. Separate host permissions still required; beta quick-start must not be attributed to stable. GitHub latest-release endpoint returned 404; npm latest and matching tag are supported, publish date unknown.",
+  "privacy": {
+    "data_location": "Project specs/tasks/journals in repository; ablation recovery transaction outside project contains exact user-authored files until verified restore.",
+    "self_hostable": true,
+    "notes": "Project-local storage not proof that model data remains local; git remotes, coding agent providers, CLI downloads and telemetry/retention not audited. README says ablation does not remove global CLI, host transcripts or channel logs."
+  },
+  "version": {
+    "latest": "0.6.17",
+    "source": "https://registry.npmjs.org/@mindfoldhq%2ftrellis/latest"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "format_version": "0.1",
+  "id": "openproject",
+  "name": "OpenProject",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Web-based project, task, portfolio and issue management with Gantt planning, boards and collaboration; available self-hosted or hosted.",
+  "pieces": [
+    {
+      "piece": "OpenProject Community/Enterprise on-premises application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Enterprise Cloud service",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GNU General Public License v3 (project README)",
+    "class": "osi-open-source",
+    "notes": "Enterprise add-on terms and third-party licences not fully read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Self-hosted Community edition free of charge; enterprise cloud and on-premises paid editions exist.",
+    "self_host_cost_note": "Infrastructure separate; exact paid price and trial signup requirements unverified."
+  },
+  "links": {
+    "official": "https://www.openproject.org/",
+    "docs": "https://www.openproject.org/docs/",
+    "repo": "https://github.com/opf/openproject",
+    "pricing": "https://www.openproject.org/pricing/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Stable GitHub release v17.8.3 published 2026-11-19 (release API excerpt)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.openproject.org/collaboration-software-features/task-management/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Show dependencies between tasks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/opf/openproject/dev/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "GNU General Public License version 3",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/opf/openproject/dev/SECURITY.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "security.txt",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/opf/openproject/dev/docs/installation-and-operations/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Enterprise cloud edition",
+        "read": "full"
+      },
+      {
+        "url": "https://www.openproject.org/pricing/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-pricing",
+        "marker": "Free Download",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/opf/openproject/releases/latest",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v17.8.3\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Self-managed infrastructure or vendor Enterprise Cloud in EU data center per operations guide.",
+    "self_hostable": true,
+    "notes": "Backup guides linked, restore/export not tested."
+  },
+  "notes": "Two full substantive raw docs plus security file; dependencies shown in task-management excerpt. No exclusive claims or external approvals inferred. Verify aliases, exact enterprise terms, pricing and migration/export before adoption. Exact candidate ID absent from all 216 preflight entries and pinned live entry path returned 404; live name search returned no hits. Alias coverage not exhaustive;",
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v17.8.3",
+    "released": "2026-11-19",
+    "source": "https://api.github.com/repos/opf/openproject/releases/latest"
+  }
+}

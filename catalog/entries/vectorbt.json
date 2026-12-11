@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "vectorbt",
+  "name": "VectorBT",
+  "kind": "library",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Vectorised backtester that tests thousands of parameter combinations at once.",
+  "pieces": [
+    {
+      "piece": "VectorBT",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 + CC",
+    "class": "mixed",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 9549 stars, last push 2026-10-23 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/polakowo/vectorbt"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/polakowo/vectorbt",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Very fast idea screening. Trade-off: Less realistic for complex order logic. Version: 1.2.0 (Oct 2026) Broker: none Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

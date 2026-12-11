@@ -1,0 +1,145 @@
+{
+  "format_version": "0.1",
+  "id": "sops",
+  "name": "SOPS",
+  "kind": "product",
+  "layers": [
+    "credentials"
+  ],
+  "does": "Encrypt structured configuration values and comments while leaving field keys visible; supports offline and cloud-based key identities.",
+  "pieces": [
+    {
+      "piece": "SOPS editor",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Encrypted configuration files",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MPL-2.0",
+    "class": "osi-open-source",
+    "notes": "Upstream main LICENSE heading and opening sections rechecked (excerpt); exact release and dependency licensing not checked."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "External key-management services may cost extra."
+  },
+  "links": {
+    "official": "https://getsops.io/",
+    "docs": "https://getsops.io/docs/"
+  },
+  "privacy": {
+    "data_location": "Encrypted files in chosen storage; keys may be offline or remote.",
+    "self_hostable": true
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Plan key custody/recovery and metadata exposure; verify chosen identity provider."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release v3.13.3 dated 2026-07-23; activity is not deployment or quality proof."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://getsops.io/",
+        "marker": "Encrypt configuration sensibly",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://getsops.io/docs/",
+        "marker": "License",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getsops/sops/main/LICENSE",
+        "accessed": "2026-11-24 09:43 Pacific",
+        "type": "official-repo",
+        "marker": "Mozilla Public License Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getsops/sops/main/LICENSE",
+        "marker": "Mozilla Public License Version 2.0",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://getsops.io/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Encrypt configuration sensibly",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://getsops.io/docs/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "SOPS is an editor of encrypted files",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getsops/sops/main/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "Mozilla Public License Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/getsops/sops/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v3.13.3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://getsops.io/",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "Encrypt configuration sensibly",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://getsops.io/docs/",
+        "accessed": "2026-11-24 13:04 Pacific",
+        "type": "official-docs",
+        "marker": "License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Supported key stores, formats or encryption behavior change."
+  ],
+  "version": {
+    "latest": "v3.13.3",
+    "released": "2026-07-23",
+    "source": "https://github.com/getsops/sops/releases/latest"
+  },
+  "notes": "SOPS is encrypted configuration, not a central secrets-serving vault. Key names/structure remain visible; recovery requires the encrypted files and separately recoverable authorized decrypt identities. Do not store private key material in the catalog or evidence."
+}

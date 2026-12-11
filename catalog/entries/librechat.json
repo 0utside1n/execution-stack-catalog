@@ -1,0 +1,213 @@
+{
+  "format_version": "0.1",
+  "id": "librechat",
+  "name": "LibreChat",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "skills-mcp",
+    "knowledge-rag"
+  ],
+  "does": "Self-hosted chat application supporting local and remote model providers, MCP and background responses; some agent features are experimental or beta.",
+  "pieces": [
+    {
+      "piece": "Self-host chat application",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Default Docker Compose includes app, bind-mounted uploads/images/logs/skill/config and named app data volume. No GPU needed for app alone."
+        },
+        {
+          "mode": "vps",
+          "notes": "Existing self-host server mode; deployment prerequisites and edition-specific topology still require review."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "MongoDB core database",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Tagged v0.8.9 default mongo:8.0.20 with host data directory and noauth command; keep network exposure and authentication under review."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Meilisearch conversation search",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Tagged default v1.35.1 with persistent index and master-key setting."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "RAG API",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Tagged default depends on vector database; dev-lite:latest image; separate data persistence not established."
+        }
+      ]
+    },
+    {
+      "piece": "PostgreSQL/pgvector file-search database",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Tagged pgvector:0.8.0-pg15-trixie; named persistent volume."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional admin panel",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Tagged panel requires session secret, publishes separate port by default; review production exposure and secure cookie settings."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Repository root text; hosted service and component terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "MIT app advertised free, no subscription; hosting, storage, model/provider and optional service costs separate; no account-specific eligibility established."
+  },
+  "links": {
+    "official": "https://github.com/LibreChat-AI/LibreChat",
+    "repo": "https://github.com/LibreChat-AI/LibreChat",
+    "docs": "https://www.librechat.ai/docs/local/docker"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure auth and provider endpoints; review default database/search/vector/app data volumes, backup encryption credentials, separate optional admin panel, network exposure and noauth MongoDB. Docker docs specify 1 GiB/1 vCPU minimum and at least 2 GB Docker memory for full default stack; model runtime sizing separate. Pin actual image versions; tagged pre-release Compose references rolling tags."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Newest visible tag v0.8.9 is marked Pre-release (as are the next nine visible tags); releases/latest API fetch 404 does not establish absence of stable release. v0.8.9 is not represented as latest stable. Agent Channels beta, SDK-backed agents experimental. Exact dated release activity not independently established in this pass."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/LibreChat-AI/LibreChat",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "LibreChat-AI/LibreChat",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/LibreChat-AI/LibreChat/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Local & Remote AI Providers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://librechat.ai/docs/local/docker",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "System Requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://librechat.ai/docs/user_guides/mongodb.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Efficient Storage of Conversation Histories",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://librechat.ai/docs/configuration/upgrade",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Preparing for v0.8.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://librechat.ai/changelog/v0.8.9",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "🚀 LibreChat v0.8.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.librechat.ai/about",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "lead",
+        "marker": "Open Source & Free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/LibreChat-AI/LibreChat/releases/latest",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-release",
+        "marker": "Pre-release",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/LibreChat-AI/LibreChat/releases",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "Pre-release",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/v0.8.9/docker-compose.yml",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "services:",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test. version.latest denotes newest visible release tag, not latest stable; v0.8.9 is explicitly a pre-release. Compose file at tag still references some rolling dev/latest images; pin/validate actual deployable release separately.",
+  "relations": {
+    "overlaps": [
+      "open-webui"
+    ],
+    "connects_to": [
+      "postgresql",
+      "pgvector"
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: Authorized disposable local Compose should include core DB/search/RAG and conditional admin panel.",
+    "UNRUN: In approved disposable unscoped single-tenant install, first registration should become admin; scoped tenant requires separate check.",
+    "UNRUN: With dummy data and approved keys verify MongoDB chat history and remote provider request destinations; contrary observations falsify documented storage/flow.",
+    "UNRUN: In a disposable approved deployment, verify persistence and restoration of app uploads, MongoDB, search index and vector volume; inspect service exposure and DB authentication without assuming defaults are hardened. Verify actual image digests for the selected release."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "MongoDB stores histories, profiles, presets and API keys; default Compose includes search and file-search database.",
+    "notes": "App sends requests to configured model providers. Upgrade guide calls for backing up MongoDB, configuration and encryption credentials; v3 writes random IVs, mixed-version compatibility matters. DB encryption capability not proof enabled; retention, isolation and provider data terms unknown. Tagged v0.8.9 Compose has app uploads/images/logs/config/skill mounts, MongoDB data directory, persistent search index, PostgreSQL vector volume and app data volume. Default MongoDB command disables authentication; this is not a production security assurance. Separate data, secrets and backup review required."
+  },
+  "version": {
+    "latest": "v0.8.9",
+    "source": "https://github.com/LibreChat-AI/LibreChat/releases"
+  }
+}

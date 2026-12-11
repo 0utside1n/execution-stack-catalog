@@ -1,0 +1,167 @@
+{
+  "format_version": "0.1",
+  "id": "mcp-typescript-sdk",
+  "name": "MCP TypeScript SDK v2",
+  "kind": "library",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Official MCP TypeScript SDK v2 for tool/resource/prompt clients and servers, split into server and client packages. Implements MCP 2026-07-28; legacy v1.x is a separate maintenance line.",
+  "pieces": [
+    {
+      "piece": "MCP TypeScript SDK v2",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 / MIT (code); CC-BY-4.0 (non-specification docs)",
+    "class": "mixed",
+    "notes": "Main LICENSE documents transition: new code/specification contributions Apache-2.0, earlier MIT contributions lacking relicensing consent remain MIT; non-specification docs CC-BY-4.0. Per-file relicensing consent not established. CC BY 4.0 legal code read: preserve supplied attribution and license/disclaimer notices, identify modifications, link license, impose no downstream restrictions; patents and trademarks excluded. Version-specific published LICENSE text served by npm CDN mirror was fully read via Exa; metadata also identifies /LICENSE. No archive hash verification, transitive dependency or binary notice audit."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Covered downloadable open-source software has no license fee; not a free hosted service or model entitlement. Runtime, integration, tool/API and infrastructure charges depend on deployment. No particular cloud free tier or vendor-hosted service price inferred."
+  },
+  "links": {
+    "official": "https://github.com/modelcontextprotocol/typescript-sdk"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Exact GitHub tag v2.4.0 non-draft/non-prerelease, published 2026-10-23T18:32:25Z; npm latest publication timestamp(s) 2026-10-23T18:20:13.773Z, 2026-10-23T18:21:05.614Z. Activity within six months; not production maturity."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+        "accessed": "2026-11-23 13:27 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MCP TypeScript SDK",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2Fserver/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "@modelcontextprotocol/server@2.4.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2Fclient/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "@modelcontextprotocol/client@2.4.0",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/LICENSE",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-repo",
+        "marker": "licensing transition from the MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/typescript-sdk/releases/latest",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-release",
+        "marker": "v2.4.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/typescript-sdk/releases/tags/v2.4.0",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-release",
+        "marker": "v2.4.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2Fserver",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "2026-10-23T18:20:13.773Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2Fclient",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "2026-10-23T18:21:05.614Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/server@2.4.0/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "lead",
+        "marker": "licensing transition from the MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/client@2.4.0/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "lead",
+        "marker": "licensing transition from the MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/server@2.4.0/?meta",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "lead",
+        "marker": "/LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/client@2.4.0/?meta",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "lead",
+        "marker": "/LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/server@2.4.0/LICENSE",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "lead",
+        "marker": "licensing transition from the MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/client@2.4.0/LICENSE",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "lead",
+        "marker": "licensing transition from the MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Section 3 -- License Conditions.",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Both @modelcontextprotocol/server and @modelcontextprotocol/client npm latest tags are 2.4.0, Node >=20. Optional runtime middleware is not a hard requirement. v1.x @modelcontextprotocol/sdk receives security/bug fixes for at least six months after 2026-07-27 v2 release; actual end date and installed interoperability unchecked. Exact release record: Adds experimental skills-over-MCP (SEP-2640) on 2025-11-25 and 2026-07-28; core/server-legacy/codemod also 2.4.0; node adapter 2.1.2. Includes schema compatibility changes. Npm published UTC: 2026-10-23T18:20:13.773Z, 2026-10-23T18:21:05.614Z. Server and client 2.4.0 have distinct npm timestamps; the version.released date is their common UTC date.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Published client/server tags diverge, v1 maintenance policy changes, or supported protocol changes.",
+    "Release tarball notices contradict licence metadata.",
+    "Exact tagged release, registry publication metadata or mirrored package license differs; rerun source verification."
+  ],
+  "privacy": {
+    "notes": "Client and server libraries run in integrating applications; stdio and Streamable HTTP support. OAuth helpers are not an end-to-end privacy or authorization guarantee. Storage, logs, tool results and credential routing depend on host implementation."
+  },
+  "version": {
+    "latest": "2.4.0",
+    "source": "https://registry.npmjs.org/@modelcontextprotocol%2Fserver",
+    "released": "2026-10-23"
+  }
+}

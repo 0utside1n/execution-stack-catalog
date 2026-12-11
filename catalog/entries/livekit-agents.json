@@ -1,0 +1,117 @@
+{
+  "id": "livekit-agents",
+  "name": "LiveKit Agents (Python framework)",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Builds realtime conversational voice and multimodal agents using selectable STT, model and TTS providers, room transport and agent dispatch.",
+  "pieces": [
+    {
+      "piece": "Agent framework and worker",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python >=3.10,<3.16 per branch package metadata; self-managed development."
+        },
+        {
+          "mode": "vps",
+          "notes": "Server workers and suitable LiveKit media transport; self-managed placement inferred from upstream README."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Framework package metadata and licence header; media server, hosted service and models are separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No framework licence fee under Apache; server infrastructure, hosted transport and external inference costs may apply."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Branch version 1.8.13; current dated release history not read."
+  },
+  "links": {
+    "official": "https://github.com/livekit/agents",
+    "repo": "https://github.com/livekit/agents",
+    "docs": "https://docs.livekit.io/agents/"
+  },
+  "relations": {
+    "connects_to": [
+      "deepgram",
+      "elevenlabs-tts",
+      "openai-gpt-live"
+    ],
+    "overlaps": [
+      "pipecat"
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Self-managed worker with configured media transport and model providers",
+    "notes": "External providers may receive audio/text. Dependencies include telemetry libraries, but presence is not proof of active export; actual retention, room isolation, server configuration and telemetry unverified."
+  },
+  "falsifiers": [
+    "UNRUN: Inspect actual worker/media/model routing with non-sensitive audio; verify configured boundaries and authentication.",
+    "UNRUN: Verify plugin and transport compatibility at pinned versions."
+  ],
+  "notes": "Framework only, not LiveKit media server or LiveKit Cloud. README features excerpt-only; package docs and metadata full. Branch version 1.8.13 not latest-release receipt. Connections are documented integration candidates, not validated deployments. Evidence grade denotes strongest source only; some facts rely on excerpt-only receipts. Check the field-specific evidence before accepting the proposal.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/livekit/agents/main/README.md",
+        "accessed": "2026-11-24 09:39 Pacific",
+        "type": "official-repo",
+        "marker": "What is Agents?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/livekit/agents/main/livekit-agents/pyproject.toml",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "A powerful framework for building realtime voice AI agents",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/livekit/agents/main/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/livekit/agents/main/livekit-agents/README.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "LiveKit Agents for Python",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/livekit/agents/main/livekit-agents/livekit/agents/version.py",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "1.8.13",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/live.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Understand the two parts",
+        "read": "full"
+      },
+      {
+        "url": "https://ai.google.dev/gemini-api/docs/live",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Gemini Live API overview",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24"
+}

@@ -1,0 +1,53 @@
+{
+  "format_version": "0.1",
+  "id": "zeus-options-terminal",
+  "name": "ZEUS Options Terminal",
+  "kind": "product",
+  "layers": [
+    "trading-options-analytics",
+    "trading-journal"
+  ],
+  "does": "Self-hosted options terminal for US stocks and options: positions, Greeks, P/L and risk, simulated option trades on the live chain, screener, news, filings and a journal; works without a broker using delayed public data; has a local MCP server.",
+  "pieces": [
+    {
+      "piece": "Terminal server and browser app",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Start script, pipx or Docker per the README."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "PolyForm Noncommercial 1.0.0",
+    "class": "source-available",
+    "notes": "Personal and hobby use allowed; commercial use prohibited, per the README."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Free mode uses delayed Cboe option quotes and Yahoo Finance prices per the README."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "README describes an early-stage 0.6.0 release."
+  },
+  "links": {
+    "official": "https://github.com/jackson-cmd/zeus-options-terminal",
+    "repo": "https://github.com/jackson-cmd/zeus-options-terminal"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/jackson-cmd/zeus-options-terminal",
+        "accessed": "2026-12-05 14:45 Pacific",
+        "type": "official-repo",
+        "marker": "Self-hosted, all-in-one options trading terminal",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-05"
+}

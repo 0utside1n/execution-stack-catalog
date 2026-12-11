@@ -1,0 +1,145 @@
+{
+  "format_version": "0.1",
+  "id": "langgraph",
+  "name": "LangGraph",
+  "kind": "library",
+  "layers": [
+    "workflow-automation",
+    "agent-workspace"
+  ],
+  "does": "Low-level orchestration library for stateful agents, durable execution, human review and memory.",
+  "pieces": [
+    {
+      "piece": "Library inside application",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "User application's runtime; hosting choice inferred."
+        },
+        {
+          "mode": "vps",
+          "notes": "User application's runtime; not managed platform."
+        }
+      ]
+    },
+    {
+      "piece": "Configured persistent checkpointer/store",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "SQLite development."
+        },
+        {
+          "mode": "vps",
+          "notes": "Postgres production option; hosting inferred."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Repository root text; hosted service and component terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "MIT library no root licence fee; model, storage, hosting and LangSmith costs separate."
+  },
+  "links": {
+    "official": "https://github.com/langchain-ai/langgraph",
+    "repo": "https://github.com/langchain-ai/langgraph",
+    "docs": "https://docs.langchain.com/oss/python/langgraph/persistence"
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Implement state/checkpointing, persistence, approval and application deployment."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official latest release API reported 1.2.24, published 2026-11-20T01:10:26Z (UTC)."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/langchain-ai/langgraph",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "langchain-ai/langgraph",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langchain-ai/langgraph/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Durable execution",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/langchain-ai/langgraph/blob/main/README.md",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "LangGraph",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/langchain-ai/langgraph/main/LICENSE",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Checkpointer vs. store",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "langgraph==1.2.24",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/langchain-ai/langgraph/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "published_at",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test. LangSmith separately catalogued; relation not written to uncommitted entry ID. LangSmith now present by exact catalog ID; integration optional. Agent Server persistence distinct from library.",
+  "falsifiers": [
+    "Pinned library licence not MIT.",
+    "Persistent checkpoint fails controlled restart/resume.",
+    "Optional LangSmith integration absent in pinned version."
+  ],
+  "privacy": {
+    "data_location": "Application-selected storage: thread checkpoint state and cross-thread store.",
+    "self_hostable": true,
+    "notes": "In-memory checkpoint loses state on restart; optional LangSmith and external LLMs separate data boundaries."
+  },
+  "relations": {
+    "connects_to": [
+      "langsmith"
+    ]
+  },
+  "version": {
+    "latest": "langgraph==1.2.24",
+    "source": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+    "released": "2026-11-20"
+  }
+}

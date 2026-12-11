@@ -1,0 +1,79 @@
+{
+  "format_version": "0.1",
+  "id": "chatgpt-skills",
+  "name": "ChatGPT skills",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Reusable ChatGPT skills package instructions, examples and code; eligible Business, Enterprise, Healthcare and Edu workspaces subject to settings.",
+  "pieces": [
+    {
+      "piece": "ChatGPT skills feature",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "subscription",
+    "paid_from": "USD 25/user/month monthly or USD 20/user/month billed annually (Business Standard parent seat; most countries).",
+    "limits": "Eligible workspace and settings required; skill-specific fee or entitlement per seat not separately established. Business Premium and usage credits separately priced."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "links": {
+    "official": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Skills in ChatGPT",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt",
+        "accessed": "2026-11-24 09:29 Pacific",
+        "type": "official-docs",
+        "marker": "Admin controls for Enterprise and Edu",
+        "read": "full"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Admin controls for Enterprise and Edu",
+        "read": "full"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-pricing",
+        "marker": "Standard ChatGPT seats",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Official eligibility or admin controls differ by plan from the documented list.",
+    "A separately published skill fee or different Business seat price supersedes the stated parent cost.",
+    "Official terms contradict default business training or external-resource caveats."
+  ],
+  "notes": "Eligible Business, Enterprise, Healthcare and Edu workspaces subject to controls; admins can control enable/upload/share/publish/install. Uploaded skill scanning can return Needs Review or Blocked; scanning is not a safety guarantee. External resources can have separate storage/processing terms. Enterprise/Edu controls and compliance availability depend on workspace; do not infer Codex skill availability.",
+  "privacy": {
+    "notes": "Workspace skill events and related conversation records may be available through eligible compliance surfaces; supported in-scope data residency applies subject to availability. Business plans do not use data for model improvement by default. External resources may have separate storage and processing terms; exact retention and execution location unverified."
+  }
+}

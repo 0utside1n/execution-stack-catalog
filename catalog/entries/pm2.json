@@ -1,0 +1,161 @@
+{
+  "format_version": "0.1",
+  "id": "pm2",
+  "name": "PM2",
+  "kind": "product",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Node.js/TypeScript/Bun process supervisor that can also run scripts and binaries; optional separate commercial monitoring.",
+  "pieces": [
+    {
+      "piece": "Process manager",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Optional PM2 Plus monitoring",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Separate commercial web monitoring; local Runtime remains free."
+        }
+      ]
+    },
+    {
+      "piece": "Optional PM2 Enterprise monitoring",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor lists shared cloud; custom pricing."
+        },
+        {
+          "mode": "vps",
+          "notes": "Vendor lists on-premise install; VPS mapping is an inference, actual deployment prerequisites unverified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GNU AGPL v3",
+    "class": "osi-open-source",
+    "notes": "AGPL applies to Runtime source; commercial Plus/Enterprise terms and distribution rights are separate and unverified."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "PM2 Runtime free; PM2 Plus has no free plan.",
+    "limits": "Plus pricing page shows both $39/month and $79/month; exact starting price and currency code unresolved. Plus charged by processes, not servers; vendor lists annual 20% discount and trial by contacting sales. Enterprise pricing unverified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Non-prerelease v7.1.2 published 2026-11-03 UTC."
+  },
+  "links": {
+    "official": "https://github.com/Unitech/pm2",
+    "docs": "https://pm2.io/docs/runtime/guide/process-management/",
+    "pricing": "https://pm2.io/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Unitech/pm2/blob/master/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Installing PM2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Unitech/pm2/contents/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "GNU-AGPL-3.0.txt",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Unitech/pm2/blob/master/GNU-AGPL-3.0.txt",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pm2.io/docs/runtime/guide/process-management",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Save your process list",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pm2.io/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "PM2 Plus doesn't offer any free plan.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Unitech/pm2/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v7.1.2\"",
+        "read": "full"
+      },
+      {
+        "url": "https://pm2.io/docs/plus/faq",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Security & Data Transfer",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Unitech/pm2/master/LICENSE",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "GNU-AGPL-3.0.txt",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Unitech/pm2/master/GNU-AGPL-3.0.txt",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pm2.io/docs/runtime/guide/process-management/",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Local Monitoring",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pm2.io/pricing",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Cloud Shared or On-Premise Install",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: Start a harmless dummy process in isolated environment and check saved state and local metrics against docs.",
+    "UNRUN: Compare current Plus plan matrix with authoritative written price, without signing up or paying."
+  ],
+  "privacy": {
+    "data_location": "Runtime saves local process list in $HOME/.pm2/dump.pm2; Plus transmits selected process/server metadata to hosted service.",
+    "self_hostable": true,
+    "notes": "Plus FAQ lists process identifiers, names, metrics, hostname/internal IP and username. Vendor describes encrypted transit and separate database per bucket. Retention, regions and credential storage not established. Self-hostable refers to Runtime, not hosted Plus. Pricing page advertises Enterprise retention up to one year; this does not establish Plus retention or contractual guarantees."
+  },
+  "version": {
+    "latest": "v7.1.2",
+    "released": "2026-11-03",
+    "source": "https://api.github.com/repos/Unitech/pm2/releases/latest"
+  }
+}

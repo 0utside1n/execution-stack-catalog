@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "massive",
+  "name": "Massive (formerly Polygon) client",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "REST and websocket market data.",
+  "pieces": [
+    {
+      "piece": "Massive (formerly Polygon) client",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 1524 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/massive-com/client-python"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/massive-com/client-python",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "One paid source for US stocks and options with history. Trade-off: Free tier is limited; package renamed from polygon-api-client to massive. Version: massive 2.9.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "polymarket",
+  "name": "Polymarket client",
+  "kind": "product",
+  "layers": [
+    "trading-broker-gateway"
+  ],
+  "does": "py-clob-client: market data and orders.",
+  "pieces": [
+    {
+      "piece": "Polymarket client",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "dormant",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Unmaintained; 1223 stars, last push 2026-05-25 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/Polymarket/py-clob-client"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/Polymarket/py-clob-client",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Prediction-market data and trading. Trade-off: Needs a crypto wallet; access depends on country. Version: 0.34.6 (Feb 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

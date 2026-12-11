@@ -1,0 +1,86 @@
+{
+  "format_version": "0.2",
+  "id": "google-bigquery-mcp",
+  "name": "Google BigQuery remote MCP",
+  "kind": "service",
+  "layers": [
+    "skills-mcp",
+    "storage-db"
+  ],
+  "does": "Managed MCP endpoint for BigQuery data and SQL, with distinct read-only and read-write SQL tools.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Exact pricing and eligibility not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Deny access to read-write tools",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Optional: Enable billing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/execute_sql_readonly",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Input Schema",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Tool Annotations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/reference/mcp",
+        "accessed": "2026-12-10 08:57 Pacific",
+        "type": "official-docs",
+        "marker": "job_complete: false",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-cloud-remote-mcp"
+    ],
+    "overlaps": [
+      "google-bigquery-sandbox"
+    ]
+  },
+  "notes": "execute_sql_readonly excludes DML, DDL and Python UDFs; execute_sql permits writes. IAM deny policy can restrict write tools. Google documents using the MCP guide with the BigQuery sandbox without enabling billing; sandbox restrictions apply. Actual project eligibility, effective permissions, query headroom and MCP-specific charges remain unverified; read-only SQL is not zero-cost on a billed project. The published read-only input exposes dry-run but not a maximum-bytes-billed field; a job timeout is described as an attempt to stop the job. Submission, polling and completion are distinct. The guide labels only execute_sql as non-read-only, while the detailed cancel_job annotation marks cancellation destructive and not read-only. Actual cancellation and enforcement behavior are untested.",
+  "checked": "2026-12-10"
+}

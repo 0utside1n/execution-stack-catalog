@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "dashtvlwc",
+  "name": "Dash chart wrapper",
+  "kind": "product",
+  "layers": [
+    "trading-interface"
+  ],
+  "does": "dash-tvlwc component.",
+  "pieces": [
+    {
+      "piece": "Dash chart wrapper",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 181 stars, last push 2026-08-24 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/tysonwu/dash-tradingview"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/tysonwu/dash-tradingview",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "No chart code to write in Dash. Trade-off: Small project; keep TradingView attribution. Version: 0.2.1 (Aug 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

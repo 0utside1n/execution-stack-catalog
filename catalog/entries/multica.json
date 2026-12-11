@@ -1,0 +1,166 @@
+{
+  "format_version": "0.1",
+  "id": "multica",
+  "name": "Multica",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "task-graph",
+    "coding-agent"
+  ],
+  "does": "Coordinates human and agent work through a web/API service with a separate daemon running coding tools on connected computers.",
+  "pieces": [
+    {
+      "piece": "Self-hosted web/API/PostgreSQL service",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker Compose service on a separate machine documented; VPS is a proposed mapping."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Daemon and coding tools",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Multica Cloud coordination service",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Hosted workspace content; current fees/free allowances not established; mode is a proposed catalog mapping."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Multica License (Apache 2.0 plus additional conditions); EE directories separately licensed",
+    "class": "mixed",
+    "notes": "Base license is source-available, not unmodified Apache 2.0. Third-party hosted service or commercially distributed embedding needs commercial license; internal single-organization use permitted; branding and attribution conditions apply. Both server/ee/LICENSE and packages/ee/LICENSE on main are commercial-license placeholders explicitly granting no rights to use, copy, modify or distribute the covered files until replaced; obtain separate commercial terms. Do not infer rights for published container images or older tags."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Internal self-host use permitted without commercial license for base code; infrastructure, model and EE fees not established. EE files on main grant no license while placeholders remain. Hosted price not established (pricing URL 404); no free-cloud allowance inferred."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest release endpoint reports v0.12.1 published 2026-11-23 UTC; website changelog lists v0.12.2. Both indicate recent activity."
+  },
+  "links": {
+    "official": "https://multica.ai/docs/self-host-quickstart",
+    "repo": "https://github.com/multica-ai/multica"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://multica.ai/docs/self-host-quickstart",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Self-host quickstart",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/multica-ai/multica/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Part I — Additional Conditions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.multica.ai/docs/self-host-quickstart",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Self-hosting replaces only the Multica Cloud part.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/multica-ai/multica/blob/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Part I — Additional Conditions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.multica.ai/changelog",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v0.12.2November 24, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.multica.ai/docs/security-model",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Multica makes no filesystem-sandbox guarantee.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.multica.ai/privacy",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "Setting DO_NOT_TRACK=1 turns off this snapshot.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/multica-ai/multica/main/server/ee/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Multica Commercial License — placeholder",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/multica-ai/multica/main/packages/ee/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Multica Commercial License — placeholder",
+        "read": "full"
+      },
+      {
+        "url": "https://multica.ai/docs/environment-variables",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Minimum production configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/multica-ai/multica/releases/latest",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v0.12.1\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Self-hosting replaces cloud coordination service, not coding tools or model providers. Daemon runs with OS user's permissions; approvals automatically handled and no default filesystem sandbox guarantee. Per-run workdir/state/API token are not OS isolation. Vendor marketing advertises managed cloud sandbox; pricing and boundaries held. Source-available base conditions remain in license field.",
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure Docker Compose v2, web/API/PostgreSQL, coding tool sign-in, daemon connection, scoped OS/container/VM isolation and backup/restore; no native per-action owner approval established. Production docs require a non-placeholder JWT secret and configured public URLs; without email service verification codes/invitations go to logs. Verify backup includes uploads as well as database and validate restore separately."
+  },
+  "falsifiers": [
+    "UNRUN: in approved disposable environment check synthetic workspace item persistence and restore from backup; missing data falsifies persistence/restore assumptions.",
+    "UNRUN: confirm daemon effective OS scope and permissions with synthetic files; access outside intended scoped environment falsifies isolation configuration.",
+    "UNRUN: inspect network metadata in a separately approved sandbox to verify documented snapshot opt-out; unexpected snapshot transmission falsifies claim."
+  ],
+  "privacy": {
+    "data_location": "Self-host service PostgreSQL/uploads on chosen infrastructure; Cloud stores workspace content on AWS/Vercel and may process in US or other countries. Coding tools send prompts/code/files/results to selected model providers.",
+    "self_hostable": true,
+    "notes": "Privacy policy states self-host daily usage snapshot (deployment ID, server version and aggregate counts, no content), disable via DO_NOT_TRACK=1. Cloud title/suggestion features send selected messages to third-party LLM; policy says no content training. Cloud retention partly reviewed, backups may persist after deletion. Daemon runs with OS-user permissions; no default filesystem sandbox guarantee."
+  },
+  "version": {
+    "latest": "v0.12.1 (GitHub latest published non-prerelease); vendor changelog lists v0.12.2 on 2026-11-24, publication mismatch unresolved.",
+    "released": "2026-11-23 (UTC, GitHub release)",
+    "source": "https://api.github.com/repos/multica-ai/multica/releases/latest"
+  }
+}

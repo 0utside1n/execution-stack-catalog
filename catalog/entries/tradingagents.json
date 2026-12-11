@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "tradingagents",
+  "name": "TradingAgents",
+  "kind": "product",
+  "layers": [
+    "trading-research-agents"
+  ],
+  "does": "Simulated trading firm of LLM agents (analysts, bull/bear researchers, trader, risk team) producing a rating.",
+  "pieces": [
+    {
+      "piece": "TradingAgents",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: none official"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 115933 stars, last push 2026-10-16 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/TauricResearch/TradingAgents"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/TauricResearch/TradingAgents",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Most-cited multi-agent trading design. Trade-off: Research only; no broker. Version: 0.7.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

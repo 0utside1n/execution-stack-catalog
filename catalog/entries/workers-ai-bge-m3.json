@@ -1,0 +1,166 @@
+{
+  "format_version": "0.2",
+  "id": "workers-ai-bge-m3",
+  "name": "Workers AI BGE-M3",
+  "kind": "service",
+  "layers": [
+    "knowledge-rag",
+    "model-access"
+  ],
+  "does": "Cloudflare-hosted BAAI BGE-M3 text embedding endpoint @cf/baai/bge-m3; model page lists 60,000-token context window and synchronous/batch interfaces.",
+  "pieces": [
+    {
+      "piece": "Workers AI hosted embedding endpoint",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Platform allowance; endpoint/account untested."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Usage above allocation on Workers Paid."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare Self-Serve Subscription Agreement or Enterprise Subscription Agreement; upstream BAAI/bge-m3 model card MIT",
+    "class": "service-terms",
+    "notes": "Hosted terms and upstream model licence separate; exact hosted model revision and service-specific terms not checked."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Workers AI shared 10,000 Neurons/day at no charge; resets 00:00 UTC. BGE-M3 not listed in paid-method exceptions in the pricing section inspected; selected-account eligibility untested.",
+    "paid_from": "Model page $0.0118 per million input tokens; platform pricing table $0.012 per million input tokens / 1,075 Neurons per million input tokens. Platform overage $0.011/1,000 Neurons. Precision differs; verify current billed rate and currency.",
+    "limits": "Workers Free stops at allocation; paid plan required for overage. Allocation shared across models. Separate Vectorize/storage charges and eligibility."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/workers-ai/models/bge-m3/",
+    "pricing": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/models/bge-m3/",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Model Info",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "License: mit",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/models/bge-m3/index.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Model Info",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/index.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Our commitments for Customer Content",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-pricing",
+        "marker": "Embeddings model pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3/raw/main/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "license: mit",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Self-Serve Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/BAAI/bge-m3",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "BGE-M3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/models/bge-m3/sync-input.json",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "Input Query and Contexts",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/models/bge-m3/index.md",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "Usage",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/models/bge-m3/sync-output.json",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "Async response",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/models/bge-m3/sync-input.json",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "Input Query and Contexts",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/index.md",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-docs",
+        "marker": "Chat Completions and embeddings",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers"
+    ]
+  },
+  "stale_after": "P7D",
+  "notes": "Hosted model uses the shared Workers AI pool, not a separate quota. Exact model entitlement is not established. Hosted model page lists 60,000 tokens; upstream card describes up to 8192 tokens. These are separate claims; exact deployment limits, revision and output behavior require verification. Pricing figures differ in precision. No inference or account test. Integration discrepancy: the model page usage examples send a text field; the linked synchronous JSON input schema requires contexts (array of objects with text) and offers optional query/truncate_inputs. Do not assume both interfaces work. Resolve the exact API route and response contract before implementation. Rechecked official model page: both Worker binding and REST examples use text, while its synchronous parameter list and raw input schema require contexts. Raw synchronous output schema is titled Async response and exposes request_id, not embedding dimensions or an embedding array. OpenAI-compatible embeddings documentation gives a different BGE model example, so it does not resolve BGE-M3 route compatibility. Do not hard-code shape, dimension or synchronous semantics before an authorized route-specific check.",
+  "falsifiers": [
+    "Proposed check: compare actual selected account entitlement and billed Neurons with current model pricing and platform table; verify input/output schema for intended workload.",
+    "Proposed check: confirm retention lifecycle for any selected async, storage or logging features and exact hosted model revision.",
+    "Proposed check: establish whether the intended route accepts text or contexts (or both) and verify output shape and vector dimensions; the published examples and linked sync schema disagree.",
+    "Proposed check (not executed): separately verify Worker binding, native REST and any selected OpenAI-compatible route; confirm synchronous versus async request ID behavior, embedding array shape, dimensionality and truncation policy using non-sensitive synthetic data under approved budget."
+  ],
+  "privacy": {
+    "data_location": "Cloudflare-hosted inference; exact processing region not verified.",
+    "self_hostable": false,
+    "notes": "Cloudflare states standard non-stateful inference does not retain customer content after processing/delivery and does not use Workers AI customer content for model training. Stateful features (batch/async, user-directed storage, logging/caching) and legal/safety exceptions may involve retention; operational metadata may be retained. Third-party services have separate terms."
+  }
+}

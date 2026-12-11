@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1",
+  "id": "sqlite-vec",
+  "name": "sqlite-vec",
+  "kind": "library",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "SQLite extension for vector similarity search; supports float, int8 and binary vectors plus metadata, auxiliary and partition-key columns. Supports native SQLite deployments and WASM.",
+  "pieces": [
+    {
+      "piece": "sqlite-vec",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Project site explicitly lists servers; an SQLite extension in the application's SQLite process."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT License; Apache License 2.0",
+    "class": "osi-open-source",
+    "notes": "Upstream root has LICENSE-MIT and LICENSE-APACHE; PyPI 0.1.9 lists both. Rust crate registry metadata for 0.1.9 explicitly lists MIT/Apache-2.0. Preserve exact registry label; do not generalize its connective to other language distributions. Root/package manifest paths attempted returned 404."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source extension; selected host and storage costs separate. Specific distribution/package terms should be checked."
+  },
+  "links": {
+    "official": "https://github.com/asg017/sqlite-vec",
+    "docs": "https://alexgarcia.xyz/sqlite-vec/",
+    "repo": "https://github.com/asg017/sqlite-vec"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Latest stable release inspected v0.1.9 (2026-03-31); latest default-branch commit inspected 2026-05-18 (v0.1.10-alpha.4). Other branches and prerelease activity not exhaustively checked, so no project-wide six-month inactivity claim."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/asg017/sqlite-vec",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "marker": "SQLite extension",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/asg017/sqlite-vec",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "Store and query float, int8, and binary vectors",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://alexgarcia.xyz/sqlite-vec/",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Runs everywhere",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/asg017/sqlite-vec/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "v0.1.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pypi.org/project/sqlite-vec/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "sqlite-vec 0.1.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/main/LICENSE-MIT",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/main/LICENSE-APACHE",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/asg017/sqlite-vec/contents",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "LICENSE-MIT",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/asg017/sqlite-vec",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/asg017/sqlite-vec/commits?per_page=1",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "v0.1.10-alpha.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/main/README.md",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "Store and query float, int8, and binary vectors",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/asg017/sqlite-vec/releases/latest",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-release",
+        "marker": "v0.1.9 Bug fix for DELETE operations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crates.io/api/v1/crates/sqlite-vec/0.1.9",
+        "accessed": "2026-11-24 10:09 Pacific",
+        "type": "official-repo",
+        "marker": "MIT/Apache-2.0",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Upstream README identifies sqlite-vec as pre-v1 and warns of breaking changes. Verify the exact package release, compatibility, query limits, licence and database migration behavior before use. Latest stable v0.1.9 differs from inspected default-branch alpha v0.1.10-alpha.4; pin selected distribution. Raw README documents non-vector metadata, auxiliary and partition-key columns, and browser WASM support. SQLite is required at runtime; no catalog entry/layer prerequisite ID asserted because an embedded SQLite dependency is not necessarily a separate deployable catalog component.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proposed check (not executed): confirm that the chosen package supports target SQLite build and vector types; compare schema and migration compatibility with the exact release."
+  ],
+  "privacy": {
+    "data_location": "Vectors are stored in the selected SQLite database through virtual tables; exact application database location depends on deployment.",
+    "notes": "Extension can run on own device/server; embedding generation and any remote API calls are separate from SQLite vector storage. No runtime privacy test performed.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v0.1.9",
+    "released": "2026-03-31",
+    "source": "https://api.github.com/repos/asg017/sqlite-vec/releases/latest"
+  }
+}

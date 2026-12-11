@@ -1,0 +1,109 @@
+{
+  "format_version": "0.1",
+  "id": "embeddinggemma-300m",
+  "name": "EmbeddingGemma-300M",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "model-access"
+  ],
+  "does": "Google's open-weight 300M text embedding model built from Gemma 3: 768 dimensions (512, 256 or 128 by truncation), 2,048-token input. Also hosted on Workers AI.",
+  "pieces": [
+    {
+      "piece": "Open model weights",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Hugging Face download requires accepting the Gemma terms."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Workers AI hosted endpoint (@cf/google/embeddinggemma-300m)",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Shared Workers AI daily allowance; account eligibility untested."
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Gemma Terms of Use",
+    "class": "source-available",
+    "notes": "Custom terms with use restrictions that must be passed on with any distribution; not an OSI licence."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Open weights: no fee. Workers AI: shared daily allowance.",
+    "limits": "Workers AI lists 768 dimensions and 512 input tokens for this model, shorter than the 2,048 tokens of the open model card."
+  },
+  "links": {
+    "official": "https://ai.google.dev/gemma/docs/embeddinggemma/model_card",
+    "repo": "https://huggingface.co/google/embeddinggemma-300m",
+    "docs": "https://developers.cloudflare.com/workers-ai/models/embeddinggemma-300m/"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "ollama",
+      "sentence-transformers"
+    ],
+    "overlaps": [
+      "qwen3-embedding-0-6b",
+      "bge-m3",
+      "workers-ai-bge-m3"
+    ]
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release dates not checked."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://huggingface.co/google/embeddinggemma-300m",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Access EmbeddingGemma on Hugging Face",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ai.google.dev/gemma/docs/embeddinggemma/model_card",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Maximum input context length of 2K",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2509.20354",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-docs",
+        "marker": "EmbeddingGemma pushes the limit for quality across several benchmarks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/post/2026-04-09-new-workers-ai-models/",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-docs",
+        "marker": "@cf/google/embeddinggemma-300m 768 512 cosine",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Workers AI raises the hosted token limit above 512."
+  ],
+  "notes": "The paper reports first place on MTEB multilingual, English and code among models under 500M parameters (vendor claim).",
+  "checked": "2026-12-06"
+}

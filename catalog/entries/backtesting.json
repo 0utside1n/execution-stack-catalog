@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "backtesting",
+  "name": "backtesting.py",
+  "kind": "library",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Event-driven backtests on one OHLC series, with an optimiser and Bokeh HTML charts.",
+  "pieces": [
+    {
+      "piece": "backtesting.py",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 9146 stars, last push 2026-08-05 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/kernc/backtesting.py"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/kernc/backtesting.py",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Quick single-instrument rule tests. Trade-off: Single asset only; AGPL. Version: 0.6.6 (Jul 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

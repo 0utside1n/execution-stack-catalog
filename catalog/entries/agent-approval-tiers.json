@@ -1,0 +1,52 @@
+{
+  "format_version": "0.1",
+  "id": "agent-approval-tiers",
+  "name": "Approval tiers and control levels for an agent",
+  "kind": "pattern",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Separate read-only work from approved changes and actions reserved for the user. Apply permissions and explicit approvals before consequential effects.",
+  "pieces": [
+    {
+      "piece": "Pattern",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw-build-guide"
+    ],
+    "overlaps": [
+      "custom-typed-registry"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Verify tool permissions, approval gates and host enforcement for the chosen environment."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Planning pattern, not a verified enforcement mechanism."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-11-23",
+  "notes": "A conceptual approval model; no claim of an implemented or tested guard."
+}

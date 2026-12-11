@@ -1,0 +1,137 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-dns",
+  "name": "Cloudflare DNS",
+  "kind": "service",
+  "layers": [
+    "domains"
+  ],
+  "does": "Authoritative DNS with global anycast, DNSSEC and CNAME flattening; distinct from registration and recursive resolver.",
+  "pieces": [
+    {
+      "piece": "Managed authoritative DNS zones and records",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms",
+    "notes": "Self-Serve Subscription Agreement updated 2025-09-12; service-specific terms incorporated; excerpts only."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free authoritative DNS; Free/Pro/Business DNS queries not charged, Enterprise pricing by quote; Free and Pro full primary setup only.",
+    "limits": "Partial CNAME Business/Enterprise; zone transfers and separate subdomain setup Enterprise."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/dns/",
+    "docs": "https://developers.cloudflare.com/dns/zone-setups/"
+  },
+  "privacy": {
+    "data_location": "Provider-hosted authoritative records; public records queryable.",
+    "self_hostable": false
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Review export, DNSSEC and delegation; DNS does not itself make private services public-safe."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "DNS changelog 2026-11-23 describes settings API change with staged rollout; product/installed version not established."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/dns/index.md",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare DNS",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dns/zone-setups/index.md",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Common use cases and availability",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dns/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare DNS",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dns/zone-setups/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Common use cases and availability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Export records",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/plans/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-pricing",
+        "marker": "Scale predictably",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/dns/faq/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Is Cloudflare a free DNS (domain nameserver) provider?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/changelog/product/dns/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "DNS settings endpoints remove deprecated Foundation DNS boolean",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Account recovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Self-Serve Subscription Agreement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/privacypolicy/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Cloudflare Privacy Policy",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Plan-specific setup modes or DNS features change."
+  ],
+  "provider": {
+    "move_off": "Dashboard/API bulk export zone records; BIND import limit 256 KiB, three import requests per minute per user; Cloudflare-specific tags may not reproduce behavior elsewhere."
+  },
+  "notes": "Authoritative DNS separate from registration and recursive resolver. Primary, partial proxy and enterprise secondary/zone transfer setups have different plan eligibility. DNSSEC supported. Keep external copy of zone data, check delegation and separately preserve platform configuration."
+}

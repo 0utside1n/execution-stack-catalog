@@ -1,0 +1,185 @@
+{
+  "format_version": "0.1",
+  "id": "portainer-ce",
+  "name": "Portainer Community Edition",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Web UI to see and manage containers and Compose stacks.",
+  "pieces": [
+    {
+      "piece": "Portainer CE",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local Docker socket in documented Docker install; authority may be root-equivalent on rootful host."
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "zlib (license text; vendor names it zlib)",
+    "class": "osi-open-source",
+    "notes": "Tagged 2.45.4 license grants use including commercial use; CE source only, not BE licensing."
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Official docs identify CE as free and open source; separate BE license key, three-node free offer. Do not attach BE prices to CE.",
+    "self_host_cost_note": "Host and operations separate. BE Starter 1,045/year shown previously; currency not established. Three-node BE offer is distinct."
+  },
+  "version": {
+    "latest": "2.45.4 LTS",
+    "released": "2026-11-18",
+    "source": "https://api.github.com/repos/portainer/portainer/releases/tags/2.45.4"
+  },
+  "links": {
+    "official": "https://www.portainer.io",
+    "repo": "https://github.com/portainer/portainer",
+    "docs": "https://docs.portainer.io",
+    "pricing": "https://www.portainer.io/pricing"
+  },
+  "relations": {
+    "connects_to": [
+      "docker-engine"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Keep Compose as source of truth; isolate UI and management authority. CE basic access versus BE fine-grained role system; verify actual user/endpoint permissions. Plan local management backup and separate workload restore."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "LTS release 2.45.4 published 2026-11-18."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/portainer/portainer/develop/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Copyright (c) 2018 Portainer.io",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/portainer/portainer/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "no longer trusts eMudhra (emSign) TLS certificates",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portainer.io/start/install-ce/server/docker/linux",
+        "marker": "Deployment",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://docs.portainer.io/start/install-ce/server/docker/linux",
+        "marker": "store its database",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/portainer/portainer/develop/LICENSE",
+        "marker": "This notice may not be removed or altered",
+        "read": "full",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/portainer/portainer/develop/LICENSE",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-repo",
+        "marker": "This notice may not be removed or altered",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/portainer/portainer/releases",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-release",
+        "marker": "Release 2.45.4 LTS",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portainer.io/start/install-ce/server/docker/linux",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-docs",
+        "marker": "store its database",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.portainer.io/",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-docs",
+        "marker": "One platform, the whole lifecycle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.portainer.io/pricing",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-pricing",
+        "marker": "Every plan includes all Business Edition features from day one.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/portainer/portainer/releases/tags/2.45.4",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "\"published_at\":\"2026-11-18T20:13:36Z\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portainer.io/",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-pricing",
+        "marker": "Portainer Community Edition (CE) is our free, open source option",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.portainer.io/blog/portainer-community-edition-ce-vs-portainer-business-edition-be-which-should-you-install",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "lead",
+        "marker": "Role-based access control",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portainer.io/faqs/getting-started/what-does-portainers-backup-include",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "What does Portainer's backup include?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.portainer.io/admin/settings/general",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Restoring from a local file",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/portainer/portainer/2.45.4/LICENSE",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-repo",
+        "marker": "This notice may not be removed or altered",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your own computer or server.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "LICENSE file names a licence other than zlib."
+  ],
+  "checked": "2026-11-24",
+  "notes": "CE management DB in /data, optional agent, rootful socket authority, HTTPS UI and optional edge tunnel. Official docs distinguish free CE from licensed BE. Vendor blog describes limited CE LDAP/OAuth versus BE advanced SSO and roles; confirm tag-specific entitlements, audit controls, effective permissions. Admin local backup can be password-protected; restores require fresh instance and empty volume. Scheduled local and S3 backup documented BE-only. Backup includes management DB and Portainer-deployed stack definitions, not workload volumes/images/data; treat backup as sensitive. No actual restore or runtime permissions tested."
+}

@@ -1,0 +1,91 @@
+{
+  "format_version": "0.1",
+  "id": "tavily",
+  "name": "Tavily",
+  "kind": "service",
+  "layers": [
+    "web-search",
+    "skills-mcp"
+  ],
+  "does": "Hosted web search and extraction API for agents; sends search queries to Tavily and returns results.",
+  "pieces": [
+    {
+      "piece": "Hosted API",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free monthly credits also available."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Tavily Platform Terms of Service (2026-05-04)",
+    "class": "service-terms",
+    "notes": "Terms apply to API and agent access; excerpt-only, complete restrictions and contract exceptions not read."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "1,000 API credits/month; no card required. Basic search 1 credit; advanced 2.",
+    "paid_from": "$0.008/credit pay-as-you-go; Project $30/month for 4,000 credits (currency code not stated on read page).",
+    "limits": "Free allowance monthly; endpoint-specific credit rates."
+  },
+  "links": {
+    "official": "https://docs.tavily.com/",
+    "docs": "https://docs.tavily.com/documentation/api-headers.md",
+    "pricing": "https://docs.tavily.com/documentation/api-credits.md"
+  },
+  "privacy": {
+    "data_location": "Hosted API receives search queries; project/session/human identifiers documented.",
+    "notes": "Privacy policy excerpt permits use of portions of query data to improve responses unless contract says otherwise; limited forwarding to external search-index providers. Section 3 highlights describe retention based on account, deletion request, operational need and legal obligations; no universal fixed retention period established. Full policy and API-specific contract not checked."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.tavily.com/documentation/api-credits.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-pricing",
+        "marker": "Free API Credits",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.tavily.com/documentation/api-headers.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Headers & Authentication",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.tavily.com/documentation/api-reference/endpoint/search.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Tavily Search",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tavily.com/privacy",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "Use the Platform.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tavily.com/terms",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-docs",
+        "marker": "Tavily Platform Terms of Service",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Pricing credits or API auth requirements change.",
+    "Service terms contradict the documented data flow."
+  ],
+  "notes": "Hosted terms and privacy policy located; only excerpt reads. No installed integration or hosted service version. Currency code not verified; no claim of zero retention."
+}

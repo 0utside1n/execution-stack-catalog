@@ -1,0 +1,99 @@
+{
+  "format_version": "0.1",
+  "id": "claude-remote-mcp",
+  "name": "Claude remote MCP connectors",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Claude custom remote MCP connectors are brokered from Anthropic cloud over internet-reachable HTTPS port 443, including desktop and Cowork. Free allows one custom connector; organization controls differ by plan.",
+  "pieces": [
+    {
+      "piece": "Claude remote connector feature",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Free plan permits one custom connector; other plan terms not verified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "links": {
+    "official": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+    "docs": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Custom connectors",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Custom connectors",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-docs",
+        "marker": "Network requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Network requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Claude's OAuth client (CIMD)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        "accessed": "2026-12-10 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Restrict actions within connected services",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Separate remote MCP server is an external dependency, not a second vendor-app piece. Its actual deployment and costs depend on the server; no universal hosting assertion.\nExcerpt-only: Free/Pro/Max/Ultra/Team/Enterprise custom connectors; Free one. OAuth choices or fixed headers; Team/Enterprise org-wide Always allow, Always ask (previously Needs approval) or Blocked per tool. Enterprise-managed auth beta; remote connector distinct from local desktop MCP.\nNetwork help requires public reachability from Anthropic IP ranges and HTTPS port 443. Local Desktop MCP is separate, with different availability in local/cloud Cowork. Team/Enterprise setup supports scoped individual credentials or shared fixed credentials. Disconnect/removal is documented; revocation timing and fail-closed behavior not verified.\nUse a network path reachable from Anthropic's cloud for remote connectors; private allowlisting is not an outbound-only private tunnel. Separate local Desktop MCP route is outside this entry. Verify user versus shared credentials, role-specific action permissions and actual revocation before relying on the connector.\n\n2026-12-10: CIMD identifies the client via hosted metadata, DCR registers it automatically, or configure a separately registered OAuth client when required. Team Owners/Primary Owners and authorized Enterprise custom-role members add organization connectors; individual members connect unless the selected shared-credential or auto-connect route applies. Shared credentials confer their own scope. Enterprise custom-role and organization action rules use the stricter setting; organization rules only narrow upstream permissions. Actual identity, role and revocation UNRUN.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure compatible remote HTTPS connector and account/org permission; verify endpoint reachability from Anthropic cloud, OAuth or scoped fixed credentials and action controls. Local Desktop MCP is a different route."
+  },
+  "falsifiers": [
+    "Free limit or eligible plans change.",
+    "Remote connector calls originate from local device.",
+    "Team/Enterprise action restrictions or credential behavior change."
+  ],
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Remote connections originate in Anthropic cloud. MCP server must be internet-reachable from Anthropic IP ranges on HTTPS 443; local Desktop MCP configuration is a distinct mechanism.",
+    "notes": "Private networks need an appropriate reachable/allowlisted route; this is not an outbound-only tunnel claim. Shared fixed credentials are encrypted per documentation and convey their scope to authorized users. Third-party processing terms, region and retention remain separate; actual revocation propagation not tested."
+  }
+}

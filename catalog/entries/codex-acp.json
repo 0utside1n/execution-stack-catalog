@@ -1,0 +1,148 @@
+{
+  "format_version": "0.1",
+  "id": "codex-acp",
+  "name": "codex-acp (ACP adapter for Codex CLI)",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Stdio ACP adapter that starts Codex App Server, translates client requests and returns Codex events; npm package includes compatible Codex dependency.",
+  "pieces": [
+    {
+      "piece": "Local ACP adapter",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Release-linked source LICENSE confirms Apache-2.0: redistribution requires license copy, modification notices, applicable attribution and NOTICE handling; patent grant has litigation termination. No trademark permission beyond stated exception. Dependency and bundled binary rights separate. Version-specific published LICENSE text served by npm CDN mirror was fully read via Exa; metadata also identifies /LICENSE. No archive hash verification, transitive dependency or binary notice audit."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Adapter source is Apache-2.0; Codex use via eligible ChatGPT plan allowance or separate API-key billing. Official plan excerpt: Plus $20/month; Pro $100/$200/$500 USD/month; Free and Go descriptions mention desktop app rollout only, not proof of ACP access. Credits/usage and API rates vary; no plan entitlement or gateway price tested."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Exact GitHub tag v2.11.0 non-draft/non-prerelease, published 2026-11-24T12:23:54Z; npm latest publication timestamp(s) 2026-11-24T12:34:53.330Z. Activity within six months; not production maturity."
+  },
+  "links": {
+    "official": "https://github.com/agentclientprotocol/codex-acp/blob/main/README.md",
+    "pricing": "https://learn.chatgpt.com/docs/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/agentclientprotocol/codex-acp/blob/main/README.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "ACP adapter for Codex CLI"
+      },
+      {
+        "url": "https://github.com/agentclientprotocol/codex-acp/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "Apache License"
+      },
+      {
+        "url": "https://github.com/agentclientprotocol/codex-acp/commit/47f9a0788da6be5d7d3c4fd7b170d75f83e8bbd6",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "47f9a0788da6be5d7d3c4fd7b170d75f83e8bbd6"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agentclientprotocol/codex-acp/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "Authentication",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@agentclientprotocol%2Fcodex-acp/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "@agentclientprotocol/codex-acp@2.11.0",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agentclientprotocol/codex-acp/33f613c9e113933253a9f4b28b0fc571007a75d8/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/agentclientprotocol/codex-acp/releases/latest",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-release",
+        "marker": "v2.11.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/agentclientprotocol/codex-acp/releases/tags/v2.11.0",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-release",
+        "marker": "v2.11.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@agentclientprotocol%2Fcodex-acp",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "2026-11-24T12:34:53.330Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@agentclientprotocol/codex-acp@2.11.0/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "lead",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@agentclientprotocol/codex-acp@2.11.0/?meta",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "lead",
+        "marker": "/LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@agentclientprotocol/codex-acp@2.11.0/LICENSE",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "lead",
+        "marker": "Apache License",
+        "read": "full"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/pricing",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-pricing",
+        "marker": "API-key billing",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Agent Client Protocol adapter for Codex, not evidence of OpenAI ownership. Model service terms separate. npm @agentclientprotocol/codex-acp 2.11.0 declares @openai/codex ^0.171.0. Actual Codex resolution and permission/sandbox enforcement untested. Exact release record: Adds experimental session options and ACP v2 support fixes. Changelog heading date is 2026-11-23; GitHub published_at is 2026-11-24 UTC; preserve distinction. Npm published UTC: 2026-11-24T12:34:53.330Z.",
+  "falsifiers": [
+    "Adapter no longer starts Codex App Server or changes auth paths.",
+    "Published package or dependency metadata changes.",
+    "Exact tagged release, registry publication metadata or mirrored package license differs; rerun source verification."
+  ],
+  "privacy": {
+    "notes": "Local stdio ACP adapter relays client prompts and Codex events; authentication supports ChatGPT, API key and opt-in custom gateway. MCP servers may be supplied over stdio, HTTP or ACP; model/gateway and tool retention unknown. Local adapter log directory configurable."
+  },
+  "version": {
+    "latest": "2.11.0",
+    "source": "https://registry.npmjs.org/@agentclientprotocol%2Fcodex-acp",
+    "released": "2026-11-24"
+  }
+}

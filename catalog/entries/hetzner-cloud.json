@@ -1,0 +1,176 @@
+{
+  "format_version": "0.1",
+  "id": "hetzner-cloud",
+  "name": "Hetzner Cloud",
+  "kind": "provider",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Low-cost rented virtual servers (VPS) in Europe, the US and Singapore.",
+  "pieces": [
+    {
+      "piece": "Cloud server",
+      "modes": [
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hetzner terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "usage",
+    "free_tier": "None found on the pages read.",
+    "paid_from": "CPX02 (1 vCPU, 1 GB RAM, 20 GB NVMe): EUR 5.49/month Helsinki, 6.49 Falkenstein/Nuremberg, 7.99 Singapore excl. VAT; from EUR 0.0088/hour. US CPX11 (2 vCPU, 2GB RAM, 40GB) EUR 17.99/month, 0.0288/hour. Pricing excerpt showed unavailable labels; not account stock. Prior page label includes IPv4; billing FAQ lists IPv4 separately, IPv6 free. Locations FAQ says same EU-zone prices, conflicting with plan page. Verify quote. Server overview explicitly excludes public IPs from base server prices; its separate IPv4 charge is EUR 0.50/month excl. VAT (2022 documentation; do not add again to an IPv4-inclusive quote).",
+    "trial": {
+      "amount": "none found",
+      "expires": "n/a",
+      "card_required": null
+    },
+    "limits": "CPX02 EU 20 TB, Singapore 0.5 TB; CPX11 US 1 TB. Hourly rounded up with monthly cap; power-off still billed. Outbound overage 100 MB blocks, same-zone internal free, alerts not caps. Pricing excerpt uses inconsistent hourly unit for additional TB; exact rate unresolved. Backups 20% of server cost/month, seven slots; snapshots compressed GB/month. Server overview (last changed 2022-06-28) lists Primary IPv4 at EUR 0.50/month excl. VAT and IPv6 at no charge. Current checkout rate, volume rates and bundle basis unverified."
+  },
+  "provider": {
+    "regions": "Four zones, six locations: Falkenstein/Nuremberg/Helsinki, Ashburn/Hillsboro, Singapore. DE/FI Hetzner-operated; US/SG colocation. Plan availability varies. Account currency EUR or USD.",
+    "sign_up": "Verified email, personal/business contact and billing address; optional phone for advanced verification. Fraud review may require government ID or own credit-card prepayment; not universal. Top-up does not change availability. Account eligibility unverified.",
+    "move_off": "Snapshots and backups can only be used to rebuild or create a server inside Hetzner; no download path found in the docs read. Moving off means copying your data out from the running server yourself. Backup FAQ excerpt: seven rotating slots, backups deleted with server, snapshots retained separately, attached volumes excluded; architecture must match. Independent data export and restore untested. The server overview confirms snapshots restore into cloud servers; an external export path is still not established."
+  },
+  "links": {
+    "official": "https://www.hetzner.com/cloud/",
+    "docs": "https://docs.hetzner.com/cloud/servers/overview/",
+    "pricing": "https://www.hetzner.com/cloud/regular-performance/"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "n8n"
+    ],
+    "overlaps": [
+      "google-cloud-free-trial"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Server setup, hardening, updates and backups."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current service documentation exists; dated release or commit within six months not established under ESC formats/maturity.json."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://www.hetzner.com/cloud/regular-performance/",
+        "accessed": "2026-11-23 11:39 Pacific",
+        "type": "official-pricing",
+        "marker": "Price incl. IPv4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.hetzner.com/cloud/servers/overview/",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "Servers overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/faq/",
+        "accessed": "2026-11-23 11:40 Pacific",
+        "type": "official-docs",
+        "marker": "How can I access my Backup or Snapshot?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.hetzner.com/general/billing-and-account-management/account-getting-started/",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-pricing",
+        "marker": "optionally",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.hetzner.com/general/billing-and-account-management/account-getting-started/",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-docs",
+        "marker": "Requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.hetzner.com/general/security-and-identify/fraud-prevention-faq/",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-docs",
+        "marker": "How can I verify my account?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.hetzner.com/cloud/regular-performance/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "This product is currently unavailable",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.hetzner.com/cloud/general/locations/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "What locations are there?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.hetzner.com/cloud/billing/faq/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "How do you bill your servers?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.hetzner.com/general/billing-and-account-management/account-getting-started/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Requirements",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.hetzner.com/general/security-and-identify/fraud-prevention-faq/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "How can I verify my account?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/faq/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "What are Backups and Snapshots?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.hetzner.com/cloud/servers/overview/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Network options",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.hetzner.com/cloud/billing/faq/",
+        "accessed": "2026-11-24 11:12 Pacific",
+        "type": "official-docs",
+        "marker": "How do you bill your servers?",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Selected compute location; backup/snapshot location rules differ. US/SG colocation, DE/FI Hetzner-operated. Metadata and subprocessors not assessed.",
+    "self_hostable": false
+  },
+  "falsifiers": [
+    "Plan prices or availability change.",
+    "Official quotation contradicts monthly cap, rounding, regional price or IPv4 treatment.",
+    "Backup docs include attached volumes or different retention."
+  ],
+  "checked": "2026-11-24",
+  "notes": "General registration documentation lists verified email, contact and billing information and an optional phone for advanced verification. Account-specific card and ID requirements remain UNVERIFIED. only cited fields rechecked. Earlier receipts and unrelated facts inherited; grade reflects strongest evidence, not blanket verification. No runtime or account test."
+}

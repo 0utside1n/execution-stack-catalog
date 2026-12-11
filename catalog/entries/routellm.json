@@ -1,0 +1,172 @@
+{
+  "format_version": "0.1",
+  "id": "routellm",
+  "name": "RouteLLM",
+  "kind": "library",
+  "layers": [
+    "model-access",
+    "model-routing"
+  ],
+  "does": "Python routing framework and OpenAI-compatible server that select a strong or weak model for each request using a configured router and calibrated cost-quality threshold; includes evaluation.",
+  "pieces": [
+    {
+      "piece": "Routing framework/server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root code license; models/providers separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Apache-2.0 code license; compute, any embedding calls and selected model-provider charges are separate. No cost savings guaranteed."
+  },
+  "links": {
+    "official": "https://github.com/lm-sys/RouteLLM",
+    "docs": "https://github.com/lm-sys/RouteLLM/blob/main/examples/routing_to_local_models.md"
+  },
+  "maturity": {
+    "project_status": "dormant",
+    "basis": "Default branch head 2024-08-10; other returned branch heads demo and optimize_mf 2024-07-14; repository pushed_at 2024-08-10, archived=false. Published PyPI version 0.2.0 dates to 2024-07-08. Observed upstream activity older than 18 months; other distributions/forks not checked."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://github.com/lm-sys/RouteLLM/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "RouteLLM"
+      },
+      {
+        "url": "https://github.com/lm-sys/RouteLLM/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "Version 2.0, January 2004"
+      },
+      {
+        "url": "https://api.github.com/repos/lm-sys/RouteLLM/commits?per_page=1",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "0b64fdafe049"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lm-sys/RouteLLM/main/README.md",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "Model Support",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lm-sys/RouteLLM/main/examples/routing_to_local_models.md",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "Routing to Local Models with RouteLLM and Ollama",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lm-sys/RouteLLM/main/pyproject.toml",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "version = \"0.2.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lm-sys/RouteLLM/main/LICENSE",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://pypi.org/pypi/routellm/json",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"0.2.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pypi.org/project/routellm/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "Threshold Calibration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/lm-sys/RouteLLM/commits?per_page=1",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "0b64fdafe049e596a3f5657c219329f24af24198",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/lm-sys/RouteLLM",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "2024-08-10T19:10:15Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/lm-sys/RouteLLM/branches?per_page=100",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "optimize_mf",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/lm-sys/RouteLLM/commits/demo",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-repo",
+        "marker": "2024-07-14T06:40:11Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/lm-sys/RouteLLM/commits/optimize_mf",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-repo",
+        "marker": "2024-07-14T05:30:48Z",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "overlaps": [
+      "rule-small-model-router",
+      "litellm"
+    ],
+    "connects_to": [
+      "ollama",
+      "litellm"
+    ]
+  },
+  "falsifiers": [
+    "Deferred: on representative prompts the calibrated strong-model share differs materially from the target.",
+    "Deferred: configured local/remote model pair cannot serve the documented endpoint.",
+    "Deferred: inspecting routing traffic contradicts the documented external embedding dependency or privacy assumptions.",
+    "Deferred: provider failure behavior differs from explicit policy; automatic failover not established."
+  ],
+  "notes": "LiteLLM is a Python package dependency (not proof of a separately deployed LiteLLM gateway prerequisite). The named upstream appears dormant under ESC maturity rules; dependency compatibility and current maintained forks remain unverified.",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Router/server may run on own host, but selected upstream models may be remote.",
+    "notes": "README Model Support (excerpt-only) says mf and sw_ranking routers still require OpenAI embeddings regardless of the model pair; official local example combines local Ollama with hosted GPT and an OpenAI key. Local model selection is not an offline/privacy guarantee."
+  },
+  "version": {
+    "latest": "0.2.0",
+    "released": "2024-07-08",
+    "source": "https://pypi.org/pypi/routellm/json"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "format_version": "0.1",
+  "id": "diun",
+  "name": "Diun",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Watches container image registries and sends a notice when a newer image exists; it never updates anything itself.",
+  "pieces": [
+    {
+      "piece": "Diun",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "v4.34.0",
+    "released": "2026-11-19",
+    "source": "https://github.com/crazy-max/diun/releases/latest"
+  },
+  "links": {
+    "official": "https://crazymax.dev/diun/",
+    "repo": "https://github.com/crazy-max/diun"
+  },
+  "relations": {
+    "connects_to": [
+      "ntfy",
+      "docker-engine"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The update itself stays a manual step."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Public release v4.34.0 dated 2026-11-19."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/crazy-max/diun/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/crazy-max/diun/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v4.33.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crazymax.dev/diun/",
+        "marker": "What is Diun?",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://crazymax.dev/diun/",
+        "marker": "Diun checks your images on a schedule",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://crazymax.dev/diun/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "What is Diun?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/crazy-max/diun/master/LICENSE",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/crazy-max/diun/releases/latest",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "v4.34.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crazymax.dev/diun/config/db/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Path to Bolt database file where images manifests are stored.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crazymax.dev/diun/notif/ntfy/",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-docs",
+        "marker": "Notifications can be sent using a ntfy instance.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crazymax.dev/diun/config/watch/",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "Watch configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crazymax.dev/diun/providers/docker/",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "Docker provider",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crazymax.dev/diun/config/regopts/",
+        "accessed": "2026-11-24 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "Registry options configuration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/crazy-max/diun/v4.34.0/internal/db/client.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "bucketManifestPlatformState",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/crazy-max/diun/v4.34.0/internal/db/manifest.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "ListManifest returns the latest observation for each stored image reference.",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/crazy-max/diun/v4.34.0/cmd/image.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "Remove all manifests from the database.",
+        "read": "full"
+      },
+      {
+        "url": "https://crazymax.dev/diun/providers/docker/",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Server address to connect to. Local if empty.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://crazymax.dev/diun/providers/file/",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "The file provider lets you define Docker images",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/engine/security/",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Docker daemon attack surface",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pkg.go.dev/go.etcd.io/bbolt#Tx.WriteTo",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-docs",
+        "marker": "Database backups",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/crazy-max/diun/v4.34.0/internal/provider/docker/docker.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "ListJob returns job list to process",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/crazy-max/diun/v4.34.0/internal/provider/docker/localdigest.go",
+        "accessed": "2026-11-24 12:45 Pacific",
+        "type": "official-repo",
+        "marker": "cli.ImageInspect(ctn.ImageID)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Local Bolt tracking database; registry queries and configured notification payloads cross host boundaries.",
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "Project archived or renamed."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Tracks tags/digests and notifies, not an automatic updater. Persist diun.db if tracking history is needed; external ntfy endpoint can receive image/registry/host metadata. No runtime check. Registry authentication can use username/password files; ntfy token file and Healthchecks UUID file supported. Notification payloads may include image/registry/host metadata. Keep state and configuration separate from application backups; Tagged v4.34.0 bbolt stores latest observation by exact image reference and platform, not a full event history. Explicit image remove/prune removes tracking records; CLI prune is all-manifest and prompts unless forced. File-list provider avoids Docker discovery if only declared images are needed (inference). Docker local digest path lists containers and inspects images; Docker daemon is a privileged trust boundary even with a read-only socket mount. bbolt library documents transaction-consistent copies; Diun-specific online backup/export and tested restore remain unproven. Preserve state and config via proposed quiesced copy/restore, not an approved procedure. Keep management gRPC on a trusted boundary; client code defaults to localhost and insecure transport."
+}

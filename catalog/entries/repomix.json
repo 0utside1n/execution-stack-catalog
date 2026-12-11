@@ -1,0 +1,179 @@
+{
+  "format_version": "0.1",
+  "id": "repomix",
+  "name": "Repomix",
+  "kind": "product",
+  "layers": [
+    "context-delivery"
+  ],
+  "does": "Packs repository files into AI-oriented XML, Markdown, JSON or plain text, with token counts, ignore patterns and secret scanning. Also exposes an experimental MCP server.",
+  "pieces": [
+    {
+      "piece": "Local repository packer / optional MCP server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local CLI, Node.js or Docker; experimental MCP mode, optional workspace confinement."
+        }
+      ]
+    },
+    {
+      "piece": "Website repository packing form",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Separate hosted upload path; cost and limits unverified."
+        }
+      ]
+    },
+    {
+      "piece": "Browser extension",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Current docs describe Chrome and Firefox extension; external processing and terms not independently verified."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root LICENSE; hosted service and browser extension terms are separate."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "MIT-licensed CLI use/copy has no license fee; hosted website and extension prices/quotas not established. Model and host costs separate."
+  },
+  "links": {
+    "official": "https://repomix.com/guide/",
+    "docs": "https://repomix.com/guide/",
+    "repo": "https://github.com/yamadashy/repomix"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest published non-prerelease, non-draft release v1.19.0 on 2026-11-08 (UTC); official API selected fields only."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://repomix.com/guide/",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Core Features",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yamadashy/repomix/main/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Permission is hereby granted",
+        "read": "full"
+      },
+      {
+        "url": "https://repomix.com/guide/security",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Security checks are enabled by default.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://repomix.com/guide/privacy",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Repomix CLI Tool",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/yamadashy/repomix/releases/latest",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/yamadashy/repomix",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://repomix.com/guide/security",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "Scope of the pin",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yamadashy/repomix/v1.19.0/website/client/src/en/guide/security.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Scope of the pin",
+        "read": "full"
+      },
+      {
+        "url": "https://repomix.com/guide/faq",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Can I use Repomix with Hermes Agent, OpenClaw, or other MCP-compatible agents?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://repomix.com/guide/installation",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Docker Installation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://repomix.com/guide/mcp-server",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Sandbox Mode",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://repomix.com/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Using the CLI Tool",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yamadashy/repomix/v1.19.0/website/client/src/en/guide/mcp-server.md",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "Sandbox Mode",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local CLI output file; website uploads temporarily stored on vendor servers for processing.",
+    "notes": "Vendor privacy policy states CLI does not collect telemetry or repo data; network exceptions include install, remote repos, manual updates. Website analytics and Turnstile; vendor states uploaded files and processed data deleted immediately after processing. Output onward sharing and scanner limits remain user/client dependent. Experimental MCP server can expose repository data to the connected client; documented workspace confinement is optional and not an OS sandbox. Current extension processing not independently verified."
+  },
+  "falsifiers": [
+    "CLI sends repository contents or telemetry contrary to documented privacy behavior.",
+    "Website retains uploads after processing despite policy.",
+    "Remote configuration is loaded by default without opt-in contrary to docs.",
+    "Default secret scanner is absent or disabled contrary to docs.",
+    "Root license changes.",
+    "MCP workspace confinement allows an out-of-root file or config to be read when the documented sandbox mode is enabled."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Candidate only. Tagged v1.19.0 security docs confirm remote config ignored by default; opt-in can execute code and non-interactive trust may skip confirmation. Stored trust pins entry file only, not imported scripts. Tagged MCP source excerpt documents optional workspace confinement: default server can read host-accessible paths; sandbox restricts exposed tools and ignores configs, but is application-level, not OS isolation. Prior full privacy/security receipts retained. Filename scan of 216 entries plus selected nearby entry summaries found no obvious duplicate; code search returned zero with incomplete_results=true; no exhaustive body audit.",
+  "version": {
+    "latest": "v1.19.0",
+    "released": "2026-11-08",
+    "source": "https://github.com/yamadashy/repomix/releases/tag/v1.19.0"
+  },
+  "relations": {
+    "connects_to": [
+      "hermes-agent",
+      "openclaw"
+    ]
+  }
+}

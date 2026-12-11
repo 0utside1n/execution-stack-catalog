@@ -1,0 +1,64 @@
+{
+  "format_version": "0.2",
+  "id": "google-workload-identity-federation",
+  "name": "Google Cloud Workload Identity Federation",
+  "kind": "service",
+  "layers": [
+    "credentials"
+  ],
+  "does": "Federates external workload identities into short-lived Google Cloud credentials for direct resource IAM access or service account impersonation.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Google documents IAM API usage as free; exact complete federation route, related resource/service charges and account eligibility are not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Documentation reviewed; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/iam/docs/workload-identity-federation",
+    "pricing": "https://cloud.google.com/iam/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Direct resource access",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-docs",
+        "marker": "Principal scopes and security",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/iam/pricing",
+        "accessed": "2026-12-10 10:00 Pacific",
+        "type": "official-pricing",
+        "marker": "Identity and Access Management pricing",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Trust configuration and scoped principal attributes/conditions constrain access. Some APIs have federation limitations; impersonation is an alternative. Issued credentials and resource IAM are not task-specific effect approval. Actual configured trust, token lifetime, effective permissions and account eligibility remain unverified.",
+  "checked": "2026-12-10"
+}

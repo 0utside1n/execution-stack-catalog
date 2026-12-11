@@ -1,0 +1,65 @@
+{
+  "format_version": "0.2",
+  "id": "openclaw-build-guide",
+  "name": "Self-hosted assistant guide (not distributed)",
+  "kind": "custom-build",
+  "layers": [
+    "agent-workspace",
+    "hosting",
+    "approvals",
+    "backup",
+    "credentials"
+  ],
+  "does": "Historical catalog record for a guide not distributed with this catalog. Use the general planning templates for a new design.",
+  "pieces": [
+    {
+      "piece": "Stack built from the guide",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not distributed; no license grant for the guide",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "n8n",
+      "postgresql",
+      "pgvector",
+      "ollama",
+      "nocodb",
+      "restic",
+      "tailscale",
+      "docker-engine"
+    ],
+    "overlaps": [
+      "hermes-agent"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Select and verify a separately available guide or create a new plan."
+  },
+  "maturity": {
+    "custom_level": "idea",
+    "basis": "Unavailable historical record; no implementation claim in this distribution."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "notes": "Historical ID retained for reference compatibility; excluded from new choices in this distribution. No underlying guide code or worked example is included.",
+  "checked": "2026-11-24",
+  "retired": "2026-12-11"
+}

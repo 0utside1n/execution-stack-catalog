@@ -1,0 +1,122 @@
+{
+  "format_version": "0.1",
+  "id": "better-sqlite3",
+  "name": "better-sqlite3",
+  "kind": "library",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Synchronous SQLite interface for Node.js applications.",
+  "pieces": [
+    {
+      "piece": "SQLite database file through Node library (disk-backed configuration)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root code license."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://github.com/WiseLibs/better-sqlite3",
+    "docs": "https://github.com/WiseLibs/better-sqlite3/blob/master/docs/api.md"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream repository release v13.2.0 published 2026-11-14; component-specific where noted. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/WiseLibs/better-sqlite3/blob/master/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Installation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/WiseLibs/better-sqlite3/blob/master/LICENSE",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/WiseLibs/better-sqlite3/releases/latest",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-release",
+        "marker": "v13.2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/WiseLibs/better-sqlite3/master/README.md",
+        "marker": "Installation",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/WiseLibs/better-sqlite3/master/LICENSE",
+        "marker": "The MIT License (MIT)",
+        "read": "full",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://github.com/WiseLibs/better-sqlite3",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Full transaction support",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/WiseLibs/better-sqlite3/blob/master/docs/api.md",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "new Database(*path*, [*options*])",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/WiseLibs/better-sqlite3/master/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/WiseLibs/better-sqlite3/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v13.2.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "v13.2.0",
+    "released": "2026-11-14",
+    "source": "https://github.com/WiseLibs/better-sqlite3/releases/tag/v13.2.0"
+  },
+  "falsifiers": [
+    "Supported Node.js versions or transaction/worker support changes."
+  ],
+  "notes": "Local Node.js SQLite library with synchronous API, transactions and worker thread support; WAL recommendation is not a substitute for backups.\n\nThe API supports disk, in-memory and temporary database connections; backup planning applies to persistent application data, not all library instances. The API lists a backup method; an application-specific recovery test remains unrun.",
+  "privacy": {
+    "data_location": "SQLite database file chosen by application.",
+    "self_hostable": true
+  }
+}

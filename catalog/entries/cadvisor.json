@@ -1,0 +1,149 @@
+{
+  "format_version": "0.1",
+  "id": "cadvisor",
+  "name": "cAdvisor",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Collects per-container CPU, memory, network and disk use and exposes it for Prometheus.",
+  "pieces": [
+    {
+      "piece": "cAdvisor",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Less host detail in WSL2."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "v0.61.1",
+    "released": "2026-11-18",
+    "source": "https://api.github.com/repos/google/cadvisor/releases/tags/v0.61.1"
+  },
+  "links": {
+    "official": "https://github.com/google/cadvisor",
+    "repo": "https://github.com/google/cadvisor",
+    "docs": "https://raw.githubusercontent.com/google/cadvisor/v0.61.1/docs/runtime_options.md"
+  },
+  "relations": {
+    "connects_to": [
+      "prometheus",
+      "docker-engine"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose and verify minimal host visibility, socket access and capabilities; restrict the metrics endpoint. Read-only mounts do not prove least privilege."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Non-prerelease v0.61.1 published 2026-11-18."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/google/cadvisor/master/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "Copyright 2014 The cAdvisor Authors",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/google/cadvisor/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v0.60.5 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/google/cadvisor/releases/tags/v0.60.5",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v0.60.5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google/cadvisor/master/README.md",
+        "marker": "Quick Start: Running cAdvisor in a Docker Container",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google/cadvisor/master/README.md",
+        "marker": "Quick Start: Running cAdvisor in a Docker Container",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google/cadvisor/master/README.md",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-repo",
+        "marker": "Quick Start: Running cAdvisor in a Docker Container",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google/cadvisor/master/LICENSE",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-repo",
+        "marker": "Copyright 2014 The cAdvisor Authors",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/google/cadvisor/releases",
+        "accessed": "2026-11-24 12:37 Pacific",
+        "type": "official-release",
+        "marker": "v0.61.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/google/cadvisor",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-repo",
+        "marker": "Analyzes resource usage and performance characteristics of running containers.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/google/cadvisor/releases/tags/v0.61.1",
+        "accessed": "2026-11-24 12:39 Pacific",
+        "type": "official-release",
+        "marker": "\"published_at\":\"2026-11-18T20:46:56Z\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google/cadvisor/v0.61.1/docs/runtime_options.md",
+        "accessed": "2026-11-24 12:43 Pacific",
+        "type": "official-docs",
+        "marker": "Local Storage Duration",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Collector runs on selected host; metrics can be exported to a separate store.",
+    "self_hostable": true,
+    "notes": "Host and container metadata may be sensitive; actual destinations and permissions depend on deployment."
+  },
+  "falsifiers": [
+    "Repo is archived."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Official example uses privileged mode, broad read-only host mounts and /dev/kmsg; exposes port 8080. Exported metrics need a separately chosen store, retention and backup. WSL2 host-detail limitation is inherited, not tested. Tagged runtime docs describe a two-minute default in-memory metric cache; external storage drivers optional, with durable custody outside this cache. Configuration and external storage destinations still need deployment review; do not set holds_data false as a blanket assertion."
+}

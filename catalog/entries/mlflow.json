@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "mlflow",
+  "name": "MLflow",
+  "kind": "product",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Experiment tracking server.",
+  "pieces": [
+    {
+      "piece": "MLflow",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: official image"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 28544 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/mlflow/mlflow"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/mlflow/mlflow",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Keeps a record of every run, including failed ones. Trade-off: Another server; a SQLite run log may be enough. Version: 3.17.2 Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

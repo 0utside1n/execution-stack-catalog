@@ -1,0 +1,129 @@
+{
+  "format_version": "0.1",
+  "id": "lightning-ai-studio",
+  "name": "Lightning AI Studio",
+  "kind": "service",
+  "layers": [
+    "agent-workspace",
+    "hosting"
+  ],
+  "does": "Managed persistent GPU/CPU development workspace with browser IDEs, SSH access and shared teamspace storage; supports model development and agent workloads.",
+  "pieces": [
+    {
+      "piece": "Managed Studio",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free CPU Studio available; paid accelerator/compute usage."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Lightning Drive / teamspace storage",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Managed shared filesystem; first 10 GB free according to Drive billing docs."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Enterprise BYOC Studio and workloads",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Vendor-managed platform in customer cloud account; enterprise-only; not evidence of independent self-hosting."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "One free CPU Studio, restart every 4 hours; 5 credits on registration, 25 additional with card according to pricing FAQ. Up to 50 GPU hours is conditional, not guaranteed; Studio docs say up to 80, unresolved. First 10 GB storage free; Free total limit conflicts (pricing 50 GB, Drive docs 200 GB).",
+    "limits": "Phone verification and account required. Additional managed storage $0.10/GB/month per Drive docs. Purchased and unused free credits expire after 12 months per pricing FAQ; GPU rates and paid plan variants vary."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "No verified release or commit history establishing status."
+  },
+  "links": {
+    "official": "https://lightning.ai/pricing",
+    "docs": "https://lightning.ai/docs/platform/build/ai-studio",
+    "pricing": "https://lightning.ai/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://lightning.ai/pricing",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Get up to 50 free GPU hours.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lightning.ai/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Add a card for 25 more.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lightning.ai/docs/platform/data/drive",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "All Studios in a teamspace share the same drive.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lightning.ai/docs/platform/security/security-features/disk-encryption",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "customer data is automatically encrypted at rest using AES-256",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lightning.ai/docs/platform/build/ai-studio",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "You need a Lightning AI account to use Studios",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lightning.ai/docs/platform/security/privacy",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Read the in-depth guide for data backups",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://lightning.ai/docs/platform/data/overview",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "BYOC is only supported for enterprise customers.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: compare actual billing entitlement with documented initial credits, card requirement and storage ceiling before purchase; differing entitlement falsifies pricing claim.",
+    "UNRUN: use synthetic files in Studios in same and different test teamspaces; cross-team leakage falsifies isolation boundary.",
+    "UNRUN: check persistence of synthetic files after normal stop/restart; lost files falsify persistence claim."
+  ],
+  "privacy": {
+    "data_location": "Cloud-hosted Studio and Drive; one shared Drive per teamspace, accessible to its Studios. Enterprise own-VPC option advertised.",
+    "notes": "Disk docs state AES-256 at rest with cloud-provider-managed keys and TLS in transit. Teamspace isolation is not per-Studio isolation. Retention, regions, BYOC contractual details and agent permissions not verified. Data overview identifies enterprise-only BYOC, claims data stays in customer cloud account, and distinguishes shared Drive, cloud folders and automatically saved artifacts. Exact retention duration and complete export remain unresolved."
+  },
+  "provider": {
+    "sign_up": "Lightning AI account and phone verification; no card required for initial use; 25 additional credits require card per pricing FAQ.",
+    "move_off": "Drive docs describe downloads via UI, SDK or CLI; complete environment export/restore not verified."
+  }
+}

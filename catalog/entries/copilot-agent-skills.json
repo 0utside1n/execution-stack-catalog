@@ -1,0 +1,88 @@
+{
+  "format_version": "0.1",
+  "id": "copilot-agent-skills",
+  "name": "GitHub Copilot agent skills",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "GitHub Copilot supports Agent Skills SKILL.md packages on documented cloud agent, review, CLI/app and VS Code agent surfaces; availability varies by surface.",
+  "pieces": [
+    {
+      "piece": "Local client skill use",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Copilot cloud skill use",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Parent Copilot Free and Student plans exist; IDE Chat skills excluded from Copilot Free; paid cloud experience not included in Copilot Free.",
+    "paid_from": "USD 10/month Copilot Pro (parent plan; eligibility varies by surface).",
+    "limits": "Credits and organization/enterprise policies apply; exact skill entitlement by surface remains unverified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "links": {
+    "official": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Adding agent skills for GitHub Copilot",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/get-started/plans",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-pricing",
+        "marker": "Copilot plans overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Adding agent skills for GitHub Copilot",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.github.com/en/copilot/get-started/plans",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-pricing",
+        "marker": "Copilot plans overview",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Current supported surface list, folder paths, or required metadata differ.",
+    "Official plan matrix changes IDE skill exclusion or cloud entitlement.",
+    "An installed supported host requires approval despite allowed-tools under documented conditions."
+  ],
+  "notes": "Project skill folders include .github/skills, .claude/skills and .agents/skills; personal folders include ~/.copilot/skills and ~/.agents/skills. SKILL.md metadata requires name and description; license optional. Resources and scripts may be included. allowed-tools can suppress approval prompts on supported surfaces; do not infer identical enforcement elsewhere.",
+  "privacy": {
+    "notes": "Skills may inject instructions and resources into agent context. Tools declared in allowed-tools can remove approval prompts, including shell; untrusted skill instructions/scripts remain a risk. Exact prompt transmission, credential routing and retention per Copilot surface unverified."
+  }
+}

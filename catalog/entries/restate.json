@@ -1,0 +1,125 @@
+{
+  "format_version": "0.1",
+  "id": "restate",
+  "name": "Restate",
+  "kind": "product",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Coordinates durable service invocations, workflows, recovery and state in a Restate environment with application services deployed separately.",
+  "pieces": [
+    {
+      "piece": "Restate environment",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Cloud or BYOC managed in customer's VPC."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Local self-host."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed VM or cluster; persistent volume for single node (excerpt)."
+        }
+      ]
+    },
+    {
+      "piece": "Application services and SDK",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local service; cloud requires reachable endpoint."
+        },
+        {
+          "mode": "vps",
+          "notes": "Container/VM or Kubernetes; also serverless options separately."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Server BSL; SDK MIT (docs excerpt)",
+    "class": "mixed",
+    "notes": "Exact BSL terms, change date and version-specific rights unknown. Pricing FAQ calls it open source/permissive and free for production; exact BSL text/change date not read. Do not resolve classification from marketing copy."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "100,000 durable actions/month, community support, no card; pricing excerpt.",
+    "limits": "Usage-based durable actions; payload-bearing actions count per started 64 KiB; plan-dependent rate limits/overages. Paid table amounts, ISO currency and free-tier exhaustion policy not extracted.",
+    "self_host_cost_note": "Own infrastructure/operations; BYOC own cloud."
+  },
+  "links": {
+    "official": "https://docs.restate.dev/hosting/overview",
+    "docs": "https://docs.restate.dev/cloud/getting-started",
+    "pricing": "https://restate.dev/pricing"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "privacy": {
+    "data_location": "Cloud us/eu region codes; BYOC user cloud/VPC; self-host chosen location.",
+    "self_hostable": true,
+    "notes": "Exact residency/retention policy not verified."
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Implement SDK services, choose persistence, secure connectivity, recovery and side-effect idempotency."
+  },
+  "falsifiers": [
+    "Hosting or free signup terms differ.",
+    "Pinned server licence differs from BSL docs.",
+    "Single-node state/recovery differs from docs."
+  ],
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.restate.dev/hosting/overview",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Compare the options",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.restate.dev/cloud/getting-started",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Get started with the free tier",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.restate.dev/server/overview",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Persistent volumes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.restate.dev/get-restate",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Restate Server for self hosting",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.restate.dev/tour/workflows",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Durable Execution",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://restate.dev/pricing",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "What is an action?",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Two full official docs R1/R2; R3-R5 excerpt-only. Exact licence, price, version and aliases unresolved. Pricing FAQ read as excerpt only; quota established, paid table missing."
+}

@@ -1,0 +1,115 @@
+{
+  "format_version": "0.1",
+  "id": "notion",
+  "name": "Notion",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "notes"
+  ],
+  "does": "Hosted workspace with databases, subtasks, dependencies, relations and rollups.",
+  "pieces": [
+    {
+      "piece": "Hosted workspace",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free includes databases with subtasks and dependencies, a limited AI trial, 5 MB per file and 7-day page history. Blocks limited for workspaces with 2+ members.",
+    "limits": "Custom Agents are a separate credit-metered feature; the pricing page displays $10 per 1,000 monthly credits after trial. Paid plan currency/billing cadence not established by returned text."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://www.notion.com/help/tasks-and-dependencies",
+    "pricing": "https://www.notion.com/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.notion.com/help/tasks-and-dependencies",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Add a dependency",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.notion.com/pricing",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-pricing",
+        "marker": "Databases including subtasks, dependencies, custom properties and more",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.notion.com/help/export-your-content",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Export as Markdown & CSV",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.notion.com/help/sharing-and-permissions",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Can edit content",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.notion.com/help/relations-and-rollups",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Relations & rollups",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.notion.com/help/tasks-and-dependencies",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Add a dependency",
+        "read": "full"
+      },
+      {
+        "url": "https://www.notion.com/pricing",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-pricing",
+        "marker": "Limited for 2+ members",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.notion.com/help/export-your-content",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Export as Markdown & CSV",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Configurable date shifts; database record editing distinct from structural editing; exports cannot include all views at once. No atomic claim or one-use approval proof.",
+  "falsifiers": [
+    "Proposed check (not executed): check automatic date shifting with overlapping tasks, maintained spacing and disabled shifting.",
+    "Proposed check (not executed): export a database with multiple views and restricted pages; compare against documented omissions and test restoration separately."
+  ],
+  "privacy": {
+    "data_location": "Workspace data backed up in vendor cloud; precise hosting region not verified.",
+    "notes": "Vendor says AI subprocessors receive information to provide AI features and are contractually restricted from model training on customer data. Pricing describes zero retention with LLM providers for Enterprise; not general workspace retention. Offline page availability is not self-hosting."
+  },
+  "provider": {
+    "move_off": "Export pages as HTML, Markdown or database CSV with attachments; inaccessible pages and some teamspace content can be omitted. Cannot instantly rebuild workspace from exports."
+  }
+}

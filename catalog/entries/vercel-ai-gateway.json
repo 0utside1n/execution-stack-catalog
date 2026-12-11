@@ -1,0 +1,85 @@
+{
+  "format_version": "0.1",
+  "id": "vercel-ai-gateway",
+  "name": "Vercel AI Gateway",
+  "kind": "service",
+  "layers": [
+    "model-access"
+  ],
+  "does": "Hosted multi-provider model API for applications and coding agents, with provider and model fallback, usage logs, budgets and optional provider keys. No Vercel application deployment is required.",
+  "pieces": [
+    {
+      "piece": "Managed AI Gateway",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Includes free tier for a subset of models."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Vercel AI Product Terms and provider terms",
+    "class": "service-terms",
+    "notes": "Terms referenced by overview; legal text not read in full."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "$5 monthly free credits, eligible model subset and lower per-model limits; no BYOK; credits start on first request and cease on purchase.",
+    "limits": "Provider list token rates, no token markup. Paid tier requires credits; BYOK direct provider charges, fallback to Vercel keys on by default. Disabling fallback costs $0.20/1,000 served BYOK requests; other surcharges and payment fees may apply."
+  },
+  "links": {
+    "official": "https://vercel.com/docs/ai-gateway",
+    "pricing": "https://vercel.com/docs/ai-gateway/pricing",
+    "docs": "https://vercel.com/docs/ai-gateway"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current hosted service documentation; dated release/commit not established."
+  },
+  "privacy": {
+    "data_location": "Vercel-hosted gateway and selected inference providers; optional regional gateway endpoints EU/US, separate from regional inference.",
+    "self_hostable": false,
+    "notes": "Request routing metadata logged; ZDR and regional features have plan/fee constraints; prompt retention details and third-party terms not fully read."
+  },
+  "provider": {
+    "regions": "EU/US regional gateway endpoints (beta, Pro/Enterprise, 5% inference-cost surcharge); not a blanket inference residency guarantee.",
+    "sign_up": "Vercel account and key; OIDC for Vercel deployments. Free signup card requirement not verified."
+  },
+  "relations": {
+    "overlaps": [
+      "cloudflare-ai-gateway",
+      "litellm",
+      "bifrost",
+      "portkey"
+    ],
+    "connects_to": [
+      "litellm"
+    ]
+  },
+  "falsifiers": [
+    "Published free-credit or surcharge policy changes.",
+    "BYOK-only fallback setting permits use of Vercel provider keys.",
+    "A regional gateway endpoint accepts a plan documented as ineligible."
+  ],
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://vercel.com/docs/ai-gateway",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Call AI models across providers with Vercel AI Gateway",
+        "read": "full"
+      },
+      {
+        "url": "https://vercel.com/docs/ai-gateway/pricing",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "Free and paid tiers",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24"
+}

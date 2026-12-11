@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "orats",
+  "name": "ORATS (commercial)",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Paid options data and analytics API.",
+  "pieces": [
+    {
+      "piece": "ORATS (commercial)",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Proprietary",
+    "class": "proprietary-paid",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not established in ESC; see the provider."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Unverified. Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://orats.com"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://orats.com",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "High-quality IV surfaces. Trade-off: Paid; no open client. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

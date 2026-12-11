@@ -1,0 +1,107 @@
+{
+  "format_version": "0.1",
+  "id": "backlog-md",
+  "name": "Backlog.md",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "skills-mcp"
+  ],
+  "does": "Local Markdown task manager with CLI, Kanban, dependency views, and MCP integration.",
+  "pieces": [
+    {
+      "piece": "CLI, local web board and project Markdown files",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source CLI; compute and any external services are separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest stable release published 2026-11-22 (within six months)."
+  },
+  "links": {
+    "official": "https://github.com/MrLesk/Backlog.md/blob/main/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/MrLesk/Backlog.md/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "marker": "Milestones & dependencies",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/MrLesk/Backlog.md/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "marker": "MIT License",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://api.github.com/repos/MrLesk/Backlog.md/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "marker": "416cdffe595f",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/MrLesk/Backlog.md/main/LICENSE",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/MrLesk/Backlog.md/main/README.md",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "Local-first",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/MrLesk/Backlog.md/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v1.57.4\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/MrLesk/Backlog.md/main/README.md",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "the server listens on `127.0.0.1`",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Review checkpoints are documented practices, not proof of an enforced approval boundary. Server deployment not checked. README documents loopback default for web server and MCP project selection via client roots, with BACKLOG_CWD pinning. Shared user-scope server can follow the workspace; authorization and remote access are not established. Archive retains task ID and dependency links; export retains archived dependency ID/status.",
+  "falsifiers": [
+    "Proposed check: task files cannot be read or edited offline without an account.",
+    "Proposed check: dependency and acceptance-criteria records are lost when exporting or moving the project folder."
+  ],
+  "privacy": {
+    "data_location": "Project-local Markdown files; remote Git operations optional.",
+    "self_hostable": true,
+    "notes": "README describes no required server/account and no telemetry; integrations and remotes have separate data paths, not checked."
+  },
+  "version": {
+    "latest": "v1.57.4",
+    "released": "2026-11-22",
+    "source": "https://api.github.com/repos/MrLesk/Backlog.md/releases/latest"
+  }
+}

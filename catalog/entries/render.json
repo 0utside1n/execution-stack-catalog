@@ -1,0 +1,129 @@
+{
+  "format_version": "0.1",
+  "id": "render",
+  "name": "Render web services",
+  "kind": "service",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Managed web-service hosting with a limited free instance option.",
+  "pieces": [
+    {
+      "piece": "Hosted web service",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Free instance with idle sleep, ephemeral disk and workspace allowance."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Paid compute plans per instance; workspace and metered fees separate."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Render Terms of Service",
+    "class": "service-terms",
+    "notes": "Classification supported by Limited License excerpt only; full agreement not reviewed."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "750 free instance-hours per workspace per calendar month. Free web service sleeps after 15 minutes without inbound traffic, wakes about one minute later; ephemeral disk and no persistent disk.",
+    "limits": "15-minute idle spin-down; about one-minute restart; no persistent disk for free services; bandwidth/build charges or suspension may apply. Instance-hour exhaustion suspends free web services; bandwidth/build overages with payment method may bill; without payment method, free services suspend or new builds disable respectively. High outbound traffic may suspend free service; no SSH or inbound private-network traffic for free web services. Workspace subscription, metered features, and compute billed separately; compute prorated per second. Workspace upgrade alone does not remove free compute restrictions. Outbound monthly allowance: Hobby 5 GB, Pro 25 GB, Scale 1 TB, Enterprise custom. Documented overage $0.15/GB public internet and $0.03/GB private link; no rollover. With linked payment method overage billed; otherwise services spin down until next month. Currency code, build-minute and other metered rates remain unverified.",
+    "paid_from": "Web service plans (2026-11-24): free (0.1 CPU/512 MB) $0/month; 0.5c-512mb (legacy Starter) $7/month; 1c-2g (Standard) $25/month; 2c-4g (Pro) $85/month; 2c-8g $135/month. Plan IDs/specs verified from compute-plans docs; price amounts from pricing excerpt, currency code not explicit. Verify full quote and workspace charges."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Recent release/commit date not verified."
+  },
+  "links": {
+    "official": "https://render.com/docs/free",
+    "pricing": "https://render.com/pricing"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://render.com/docs/free",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Spinning down on idle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://render.com/docs/free",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Bandwidth and build pipeline",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://render.com/docs/postgresql-backups",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Perform a recovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://render.com/docs/free",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Spinning down on idle",
+        "read": "full"
+      },
+      {
+        "url": "https://render.com/pricing",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "512 MB RAM",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://render.com/docs/regions",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Choosing a region",
+        "read": "full"
+      },
+      {
+        "url": "https://render.com/terms",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Limited License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://render.com/docs/compute-plans",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Web service plans",
+        "read": "full"
+      },
+      {
+        "url": "https://render.com/docs/outbound-bandwidth",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Monthly included bandwidth",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "provider": {
+    "move_off": "Free web-service disk ephemeral. Managed Postgres paid PITR has 3-day Hobby or 7-day Pro+ workspace window; Free compute no managed recovery; logical backup documented for paid database. Separate app data export/restore untested. Region migration requires creating a new service and migrating data. Prior Postgres backup statements inherited, not reverified.",
+    "sign_up": "Free docs describe behavior without payment method, not universal no-card signup. Pricing FAQ describes refunded $1 USD card authorization. Signup/identity checks unverified.",
+    "regions": "Oregon, Ohio, Virginia, Frankfurt, Singapore. Static sites global CDN/no region choice. Existing region cannot be changed; create new service and migrate. Private network region-scoped."
+  },
+  "falsifiers": [
+    "Free docs change hours, sleep, persistence or network restrictions.",
+    "Complete pricing table contradicts displayed rates or charge categories.",
+    "Regions documentation changes migration/network boundaries."
+  ],
+  "notes": "only cited fields rechecked. Earlier receipts and unrelated facts inherited; grade reflects strongest evidence, not blanket verification. No runtime or account test.",
+  "privacy": {
+    "data_location": "Selected service region; static global CDN. Account metadata/subprocessors not assessed.",
+    "self_hostable": false,
+    "notes": "Free web services cannot receive private network traffic; no direct cross-region private networking."
+  }
+}

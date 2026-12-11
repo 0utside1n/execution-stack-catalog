@@ -1,0 +1,131 @@
+{
+  "format_version": "0.1",
+  "id": "opa-wasm",
+  "name": "OPA WASM (npm)",
+  "kind": "library",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Embedded evaluation of compiled OPA Rego policies using a Wasm runtime such as the JavaScript SDK.",
+  "pieces": [
+    {
+      "piece": "Compiled policy and runtime in host application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Source licence permits no-charge copyright and patent rights subject to terms; preserve licence, change notices and applicable attribution on redistribution; patent termination, trademark limits and no warranty apply. NOTICE path returned 404; do not infer absence of other notices. Exact npm tarball contents unverified."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No licence charge for the identified open-source code under its terms. Compute, storage, integration, support and managed services separate; actual costs unknown."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-07-10 (5384b676f441). Within six months."
+  },
+  "links": {
+    "official": "https://www.openpolicyagent.org/docs/wasm"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.openpolicyagent.org/docs/wasm",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-docs",
+        "marker": "Using Compiled Policies",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/open-policy-agent/npm-opa-wasm/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/open-policy-agent/npm-opa-wasm/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "5384b676f441",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/open-policy-agent/npm-opa-wasm/main/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Evaluate the Policy",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/open-policy-agent/npm-opa-wasm/main/package.json",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"1.10.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@open-policy-agent%2fopa-wasm/latest",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"1.10.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://www.openpolicyagent.org/docs/wasm",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-docs",
+        "marker": "Current Status",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/open-policy-agent/npm-opa-wasm/main/LICENSE",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/open-policy-agent/npm-opa-wasm/main/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "END OF TERMS AND CONDITIONS",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@open-policy-agent%2fopa-wasm",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-release",
+        "marker": "1.10.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Caller must enforce result and handle undefined decisions, supported builtins, and compatibility. npm latest tag is 1.10.0; installed version unverified. An empty result may mean undefined, not allow. Branch manifest and published package metadata differ despite same version label. Documented excerpt: Wasm compilation needs at least one entrypoint; not every built-in is natively supported. Host implementations can supply unsupported built-ins. Undefined result and runtime/host error handling must be distinguished from authorization. Registry publication date now recorded; published metadata labels Apache-2.0. Source licence read in full; package content and operating costs remain unverified. Latest SDK publication was in 2024, despite more recent inherited branch activity. Do not confuse project activity and SDK release recency.",
+  "falsifiers": [
+    "Published SDK tag differs from stated tag.",
+    "An empty or undefined decision is accepted as allow by the integration.",
+    "Compiled policy or required builtins are incompatible with runtime or data leaves intended host."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Compiled policy, input and data passed to Wasm SDK in caller runtime.",
+    "notes": "Local or remote module loading is possible; outbound traffic, caller storage, credentials and retention depend on integration. No no-egress claim. Host-provided built-ins may add data flows (inference); inspect actual host implementation."
+  },
+  "version": {
+    "latest": "1.10.0 (@open-policy-agent/opa-wasm npm latest tag)",
+    "source": "https://registry.npmjs.org/@open-policy-agent%2fopa-wasm",
+    "released": "2024-11-08"
+  }
+}

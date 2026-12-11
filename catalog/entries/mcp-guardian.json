@@ -1,0 +1,200 @@
+{
+  "format_version": "0.1",
+  "id": "mcp-guardian",
+  "name": "MCP Guardian",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "approvals"
+  ],
+  "does": "Local MCP application and proxy manage server collections and guard profiles, log messages and support individual request/response approval when routed through the configured profile. Automated scans are listed as forthcoming in v0.6.0 README; enforcement not tested.",
+  "pieces": [
+    {
+      "piece": "Local application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Local MCP proxy",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Local CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Release-tag LICENSE identifies Apache-2.0. MCP Guardian v0.6.0. Redistribution conditions and relevant notices apply; dependency/binary license audit remains open."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Latest stable release v0.6.0 (2025-04-08); returned branch heads main (2025-04-10), 98-update-pyfunc-action-interface (2025-04-11) and update/UX (2025-08-07), six tags through v0.6.0; repo not archived. Most recent checked branch head within 6–18 months of 2026-11-24. Quiet is supported for checked public branches and stable releases; all release pages/prereleases and tag commit histories not fully verified, so retain unknown conservatively."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/eqtylab/mcp-guardian/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "MCP Guardian",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/commits?per_page=1",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-repo",
+        "marker": "add message interceptor return action (#97)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eqtylab/mcp-guardian/main/README.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Message Approvals",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eqtylab/mcp-guardian/main/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/releases/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "v0.6.0",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "\"archived\": false",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/commits?per_page=1",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-repo",
+        "marker": "add message interceptor return action (#97)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eqtylab/mcp-guardian/v0.6.0/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eqtylab/mcp-guardian/v0.6.0/README.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-repo",
+        "marker": "Message Approvals",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/branches?per_page=100",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "update/UX",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eqtylab/mcp-guardian/v0.6.0/mcp-guardian-core/src/dirs.rs",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "MessageApprovalsPending",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eqtylab/mcp-guardian/v0.6.0/mcp-guardian-core/src/guard_profile/message_log.rs",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "MessageLogGuardConfig",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eqtylab/mcp-guardian/v0.6.0/docs/src/tutorial/create_server_collection.md",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "Create Server Collection",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/commits/6b9d8bc4d4fb9a93b75cc35609e523e188537801",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "update pyfunc action interface",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/commits/095fa7a0398ac9859128882cc115a822640197a5",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "Remove shield logo from header navigation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/eqtylab/mcp-guardian/tags?per_page=100",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "v0.6.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/eqtylab/mcp-guardian",
+    "repo": "https://github.com/eqtylab/mcp-guardian"
+  },
+  "version": {
+    "latest": "v0.6.0",
+    "released": "2025-04-08",
+    "source": "https://github.com/eqtylab/mcp-guardian/releases/tag/v0.6.0"
+  },
+  "falsifiers": [
+    "A later non-prerelease published GitHub release exists.",
+    "Current installed proxy does not enforce deny for a scoped intercepted dummy request.",
+    "Automated safety/privacy scans are actually shipped rather than only planned."
+  ],
+  "privacy": {
+    "data_location": "Local home-directory application subdirectories for logs, guard profiles, server definitions/collections and pending, approved and denied messages; proxied MCP message content may be visible in UI.",
+    "self_hostable": true,
+    "notes": "v0.6.0 source defines those directories and configurable message logging level; tutorial describes exported Claude configuration routing through Guardian Proxy and pending request/response approval. Approval coverage depends on selected guard profile and client route. Log retention duration, file protections, redaction, remote telemetry and actual message persistence/enforcement not established."
+  }
+}

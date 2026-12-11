@@ -1,0 +1,137 @@
+{
+  "format_version": "0.1",
+  "id": "google-cloud-free-trial",
+  "name": "Google Cloud Free Trial and Always Free (Compute Engine)",
+  "kind": "provider",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Time-limited credit for eligible Google Cloud services, plus ongoing limited Free Tier usage including a small Compute Engine VM in three US regions.",
+  "pieces": [
+    {
+      "piece": "Trial credit",
+      "modes": [
+        {
+          "mode": "trial-credit",
+          "notes": "USD 300 for 90 days."
+        }
+      ]
+    },
+    {
+      "piece": "Always Free e2-micro VM",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Eligible non-preemptible e2-micro hours pooled across three US regions up to hours in current month."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Google Cloud terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "No fixed end date; 30 days notice for changes. Eligible e2-micro hours equal to one month in us-west1/us-central1/us-east1, 30 GB-month standard persistent disk, 1 GB outbound North America excluding China/Australia per month; active billing account needed.",
+    "trial": {
+      "amount": "USD 300",
+      "expires": "90 days or exhaustion",
+      "card_required": null
+    },
+    "limits": "Only eligible products. Trial excludes GPU, quota increase, Windows Server images, Marketplace, VMware, partner managed model APIs and Gemini API in AI Studio; Gemini platform excluded for signup/upgrade on or after 2026-11-16. Nonbillable trial stops resources on exhaustion/expiry unless upgraded; 30-day recovery grace, no recovery guarantee. Paid upgrade bills uncovered usage; remaining eligible credit retains original expiry. No pause or extension established. External IPv4 is separately metered: published standard-VM in-use rate $0.005/hour, one free hour/month/account; unused reserved static IP can cost more. Internal IP and assigned external IPv6 no charge. Network pricing excerpt-only, checked 2026-11-24; not a guaranteed zero-cost public VM."
+  },
+  "provider": {
+    "regions": "Always Free VM: us-west1, us-central1, us-east1.",
+    "sign_up": "First trial; never paid Google Cloud, Maps Platform or Firebase and never had Free Trial. Credit card OR other valid payment method; possible bank verification by country, identity/payment verification, USD 0–1 temporary hold.",
+    "move_off": "Custom boot disk images can be exported to Cloud Storage as tar.gz; public Google images cannot be exported. Cloud Build export has a 24-hour session limit and failed exports can leave billable resources. Separate app/data-disk backup and off-provider restore untested. Export details excerpt-only; plan before credit expiry. Other image formats in v0.1 were inherited, not reverified in this pass."
+  },
+  "links": {
+    "official": "https://cloud.google.com/free",
+    "docs": "https://docs.cloud.google.com/free/docs/free-cloud-features"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "n8n"
+    ],
+    "overlaps": [
+      "hetzner-cloud"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Server setup, hardening, backups and a move-off plan."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current service documentation exists; dated release or commit within six months not established under ESC formats/maturity.json."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-docs",
+        "marker": "$300 Welcome credit, valid for 90 days",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/compute/docs/images/export-image",
+        "accessed": "2026-11-23 11:40 Pacific",
+        "type": "official-docs",
+        "marker": "Export a custom image to Cloud Storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "$300"
+      },
+      {
+        "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "30-day grace period for recovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/compute/docs/images/export-image",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Limitations and restrictions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/vpc/network-pricing",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "External IP address pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-docs",
+        "marker": "$300 Welcome credit",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Google Cloud region you pick.",
+    "self_hostable": false
+  },
+  "falsifiers": [
+    "Trial amount or length changes.",
+    "Always Free VM regions change.",
+    "Payment alternatives or trial eligibility change.",
+    "Trial exclusions or recovery grace change."
+  ],
+  "checked": "2026-11-24",
+  "notes": "According to the documented Free Trial conditions, welcome credit excludes AI Studio Gemini API costs and has additional exclusions for the separate Gemini platform. Recheck eligibility for any selected product. Paid overage billed; no automatic billing during nonbillable trial. Export details inherited, not reverified. Free Tier is not a blanket zero-dollar hosting guarantee; external IPv4 and other separately metered resources may cost money."
+}

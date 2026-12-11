@@ -1,0 +1,142 @@
+{
+  "format_version": "0.1",
+  "id": "beads",
+  "name": "Beads (bd)",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Issue tracker and dependency graph for AI coding agents: ready-work lists, typed blocking links and claims; stores data in Dolt, with documented sync via Dolt remotes.",
+  "pieces": [
+    {
+      "piece": "bd CLI and database",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Homebrew, npm, install script or go install; embedded Dolt by default."
+        },
+        {
+          "mode": "vps",
+          "notes": "Dolt server mode."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Sync remote",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Main-branch docs describe Dolt sync via Git-protocol remotes (GitHub/GitLab examples) and refs/dolt/data. Free-service eligibility depends on remote account/plan; stable-release parity and cross-replica claims unverified."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Free."
+  },
+  "version": {
+    "latest": "v1.3.4",
+    "released": "2026-11-04",
+    "source": "https://api.github.com/repos/gastownhall/beads/releases/latest"
+  },
+  "links": {
+    "official": "https://github.com/gastownhall/beads",
+    "repo": "https://github.com/gastownhall/beads"
+  },
+  "relations": {
+    "connects_to": [
+      "github-free"
+    ],
+    "overlaps": [
+      "custom-typed-registry"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Identity is caller-asserted; reach from ordinary chat apps is unknown (prior report)."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "GitHub latest stable release published 2026-11-04 (within six months)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/steveyegge/beads",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "marker": "A memory upgrade for your coding agent",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/steveyegge/beads/releases",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "marker": "v1.3.2",
+        "read": "excerpt-only",
+        "type": "official-release"
+      },
+      {
+        "url": "https://github.com/gastownhall/beads",
+        "accessed": "2026-11-23 11:39 Pacific",
+        "marker": "gastownhall/beads",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gastownhall/beads/main/LICENSE",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gastownhall/beads/main/README.md",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "built-in sync via Dolt remotes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/gastownhall/beads/releases/latest",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v1.3.4\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gastownhall/beads/main/README.md",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "`refs/dolt/data` on your git remote",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gastownhall/beads/main/docs/architecture/dolt.md",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "Push to GitHub with `bd dolt push`",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Embedded .beads/embeddeddolt/ or Dolt server .beads/dolt/; optional Git-protocol/Dolt remotes and configured backups receive database data.",
+    "self_hostable": true,
+    "notes": "Main-branch docs distinguish a full backup from issues.jsonl export. Remote credentials, actual access, plan cost and restore fidelity not tested."
+  },
+  "notes": "The old URL github.com/steveyegge/beads now serves gastownhall/beads (seen 2026-11-23; no move notice on the page). Install paths still use github.com/steveyegge/beads. An earlier comparison warns of a one-way migration in v1.4.0-rc.4; no 1.4.0 release was listed on 2026-11-23. Current README excerpt describes Dolt remotes and an atomic claim command; cross-replica claim exclusivity and remote plan eligibility need verification. Main-branch README and Dolt guide confirm Git-protocol remote support, including GitHub examples and refs/dolt/data. A full database backup is distinct from the issues.jsonl export; local commit alone is not off-machine backup. Main-branch migration and backup guidance is not proven against installed stable v1.3.4.",
+  "falsifiers": [
+    "Repo moves or licence changes.",
+    "Proposed check: two replicas can each claim the same open item before syncing.",
+    "Proposed check: the documented sync backend cannot use the proposed free remote."
+  ],
+  "checked": "2026-11-24"
+}

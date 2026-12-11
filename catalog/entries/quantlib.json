@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "quantlib",
+  "name": "QuantLib",
+  "kind": "library",
+  "layers": [
+    "trading-analytics"
+  ],
+  "does": "C++ library with Python bindings (QuantLib-Python).",
+  "pieces": [
+    {
+      "piece": "QuantLib",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 7704 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/lballabio/QuantLib"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/lballabio/QuantLib",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Accurate option pricing and Greeks for any engine. Trade-off: Large API; steep learning curve. Version: 1.44 (13 Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

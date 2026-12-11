@@ -1,0 +1,166 @@
+{
+  "format_version": "0.1",
+  "id": "caddy",
+  "name": "Caddy",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "Web server and reverse proxy with hostname-based automatic HTTPS and dynamic, exportable configuration.",
+  "pieces": [
+    {
+      "piece": "Caddy reverse proxy",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Tagged v2.11.9 core license read in full; third-party modules and dependencies require independent license review. Illustrative caddy-dns/cloudflare master license heading Apache-2.0, excerpt only; no plugin selected or pinned."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Core software has no paywalled functionality per sponsor page; host, domain, operations and optional sponsorship/support separate; managed host pricing not established."
+  },
+  "links": {
+    "official": "https://caddyserver.com/",
+    "docs": "https://caddyserver.com/docs/",
+    "repo": "https://github.com/caddyserver/caddy",
+    "pricing": "https://caddyserver.com/sponsor"
+  },
+  "privacy": {
+    "data_location": "Self-run proxy receives requests and forwards them to selected backends; TLS terminates at proxy in HTTPS reverse proxy mode. Persistent certificate/CA data resides in configured storage.",
+    "self_hostable": true,
+    "notes": "Client TLS and upstream TLS are separate; default examples do not establish private binding. DNS challenge gives DNS-provider credential access; public CA sees validation. Logging and third-party hosting details unverified. The bind directive documents wildcard default; access logging, when enabled, defaults to redacting four named credential headers, not all sensitive fields. Audit all listeners, log destinations and filters."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose private listener, auth boundary, upstream transport/trust, ACME method, persistent CA/cert storage and backup, review plugin licensing before selecting modules. Verify redirect listeners, IPv4/IPv6 binding, trusted proxy headers, log retention and selected DNS module credentials."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Dated official v2.11.9 release located; installed version and status taxonomy not independently verified."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://caddyserver.com/docs/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Introduction",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://caddyserver.com/docs/quick-starts/reverse-proxy",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "HTTPS from client to proxy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://caddyserver.com/docs/quick-starts/https",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/caddyserver/caddy/releases/latest",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "v2.11.9",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://caddyserver.com/sponsor",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-pricing",
+        "marker": "Caddy has no paywalled features",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://caddyserver.com/docs/install",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Our official packages come only with the standard modules.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://caddyserver.com/docs/modules",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Non-standard modules may be developed by the community",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/caddyserver/caddy/v2.11.9/LICENSE",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "END OF TERMS AND CONDITIONS",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/caddyserver/website/master/src/docs/markdown/caddyfile/directives/redir.md",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Caddy uses `308` as the status code in its automatic HTTP to HTTPS redirects.",
+        "read": "full"
+      },
+      {
+        "url": "https://caddyserver.com/docs/automatic-https",
+        "accessed": "2026-11-24 12:41 Pacific",
+        "type": "official-docs",
+        "marker": "This challenge does not require any open ports",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://caddyserver.com/docs/caddyfile/directives/log",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "Enables and configures HTTP request logging",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://caddyserver.com/docs/caddyfile/directives/bind",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "Normally, the listener binds to the empty (wildcard) interface.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/caddy-dns/cloudflare/master/LICENSE",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proxy or automatic HTTPS behavior changes."
+  ],
+  "notes": "Default HTTP/TLS-ALPN ACME requires respective public ports; DNS challenge can avoid open ports, with DNS credentials. Internal CA requires trust on clients. .ts.net integration depends on local Tailscale permissions/HTTPS. Automatic 308 redirect is not access control.",
+  "version": {
+    "latest": "v2.11.9",
+    "released": "2026-11-05",
+    "source": "https://github.com/caddyserver/caddy/releases/latest"
+  },
+  "relations": {
+    "overlaps": [
+      "nginx"
+    ],
+    "connects_to": [
+      "tailscale"
+    ]
+  }
+}

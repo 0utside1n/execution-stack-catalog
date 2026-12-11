@@ -1,0 +1,159 @@
+{
+  "format_version": "0.1",
+  "id": "fastmcp-typescript",
+  "name": "FastMCP (TS)",
+  "kind": "library",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "TypeScript framework for MCP server development. Upstream documents support for handshake-based revisions through 2025-11-25, not MCP 2026-07-28.",
+  "pieces": [
+    {
+      "piece": "TypeScript MCP server framework",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Remote HTTP server documented in visible README sections; VPS fit inferred, deployment not tested."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Release-linked source MIT LICENSE permits use/modification/distribution subject to preserving copyright and permission notice. Dependency rights separate. Version-specific published LICENSE text served by npm CDN mirror was fully read via Exa; metadata also identifies /LICENSE. No archive hash verification, transitive dependency or binary notice audit."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Covered downloadable open-source software has no license fee; not a free hosted service or model entitlement. Runtime, integration, tool/API and infrastructure charges depend on deployment. No particular cloud free tier or vendor-hosted service price inferred."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Exact GitHub tag v4.28.4 non-draft/non-prerelease, published 2026-11-18T23:15:18Z; npm latest publication timestamp(s) 2026-11-18T23:16:53.781Z. Activity within six months; not production maturity."
+  },
+  "links": {
+    "official": "https://github.com/punkpeye/fastmcp/blob/main/package.json",
+    "repo": "https://github.com/punkpeye/fastmcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/punkpeye/fastmcp/blob/main/package.json",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "A TypeScript framework for building MCP servers."
+      },
+      {
+        "url": "https://github.com/punkpeye/fastmcp/blob/main/README.md",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "FastMCP implements the legacy, handshake-based MCP revisions"
+      },
+      {
+        "url": "https://github.com/punkpeye/fastmcp/commit/dc4e08552860e2b86d5280818992efbb20d28634",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "dc4e08552860e2b86d5280818992efbb20d28634"
+      },
+      {
+        "url": "https://github.com/vitemcp/server/blob/main/README.md",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "Migrating from the session-based API"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/punkpeye/fastmcp/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "FastMCP implements the legacy, handshake-based MCP revisions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://registry.npmjs.org/fastmcp/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "fastmcp@4.28.4",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/punkpeye/fastmcp/dc4e08552860e2b86d5280818992efbb20d28634/LICENSE",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/punkpeye/fastmcp/releases/latest",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-release",
+        "marker": "v4.28.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/punkpeye/fastmcp/releases/tags/v4.28.4",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-release",
+        "marker": "v4.28.4",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/fastmcp",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "2026-11-18T23:16:53.781Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/fastmcp@4.28.4/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "lead",
+        "marker": "The MIT License (MIT)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/fastmcp@4.28.4/?meta",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "lead",
+        "marker": "/LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/fastmcp@4.28.4/LICENSE",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "lead",
+        "marker": "The MIT License (MIT)",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/punkpeye/fastmcp/dc4e08552860e2b86d5280818992efbb20d28634/README.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "Remote Server Options",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Pinned upstream README excerpt disclaims MCP 2026-07-28 support and points to ViteMCP, not a tested replacement. Prior manifest 1.0.0 is not latest release evidence. npm fastmcp latest 4.28.4 declares legacy @modelcontextprotocol/sdk ^1.24.3, not v2 split packages. Remote and edge deployments need independent checks. Exact release record: Fixes OAuth redirect URI fragment rejection and omits incompatible tool schema root types from list results. Npm published UTC: 2026-11-18T23:16:53.781Z. Remote HTTP, SSE compatibility, edge runtime and legacy stateless-mode are documented in pinned README excerpts; legacy stateless-mode does not mean 2026-07-28 support.",
+  "falsifiers": [
+    "Upstream documents support for MCP 2026-07-28 or npm dependency changes to v2.",
+    "npm latest tag changes.",
+    "Exact tagged release, registry publication metadata or mirrored package license differs; rerun source verification."
+  ],
+  "privacy": {
+    "notes": "Visible README sections describe stdio and remote HTTP/SSE, CORS/HTTPS options, and EdgeFastMCP middleware authentication. App handlers and remote tools may receive credentials/data; retention and access isolation not established. README read incomplete."
+  },
+  "version": {
+    "latest": "4.28.4",
+    "source": "https://registry.npmjs.org/fastmcp",
+    "released": "2026-11-18"
+  }
+}

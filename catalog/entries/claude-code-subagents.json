@@ -1,0 +1,107 @@
+{
+  "format_version": "0.1",
+  "id": "claude-code-subagents",
+  "name": "Claude Code subagents (.claude/agents)",
+  "kind": "product",
+  "layers": [
+    "coding-agent",
+    "agent-workspace"
+  ],
+  "does": "Claude Code delegates focused tasks to configurable agents with separate contexts and tool permissions. Forked agents instead inherit parent conversation context; delegation is not itself an approval gate.",
+  "pieces": [
+    {
+      "piece": "Claude Code custom subagents",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local transcript files persist separately from main conversation; retention and backup handling must be planned."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Anthropic all rights reserved; repository use subject to Commercial Terms of Service",
+    "class": "service-terms",
+    "notes": "Direct raw parent LICENSE read in full. No independent subagent licence established."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Parent Claude Code API usage is token-billed; Pro, Max and Ultra subscription usage is included within plan limits. Separate feature fee and exact plan limits not verified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recent v2.1.331 release observed November 2026, within six months of check per ESC maturity definition; parent Claude Code release stream; feature-specific release cadence not independently checked. Not a runtime reliability or adoption claim."
+  },
+  "links": {
+    "official": "https://code.claude.com/docs/en/sub-agents"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Create custom subagents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Subagent transcripts persist independently of the main conversation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/data-usage",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Data training policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Claude Code charges by API token consumption.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v2.1.331",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/blob/main/LICENSE.md",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Use is subject to Anthropic's",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "All rights reserved.",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: A disposable custom agent given only non-writing file tools and no shell or external tools should not be able to edit a synthetic file through a prohibited tool. If it can, the effective tool boundary is not as claimed.",
+    "UNRUN: A delegated agent message alone resolving a pending human permission prompt would contradict the documented approval separation."
+  ],
+  "notes": "Fresh-context custom agents and inherited-context forks differ. Delegated messages are not human approval; configured tools and effective permission policy determine what can run. No claim of isolation for every tool.",
+  "privacy": {
+    "data_location": "Subagent transcripts are separate local JSONL files under Claude Code project/session state.",
+    "notes": "Docs say transcript retention defaults to 30 days; parent compaction does not remove these transcripts. Agent messages do not constitute human permission approval. Remote model handling depends on account/provider; consumer opt-in and commercial terms differ. Full deletion/retention scope unverified."
+  },
+  "version": {
+    "latest": "Claude Code v2.1.331 (parent release; separate subagent version not established)",
+    "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331"
+  }
+}

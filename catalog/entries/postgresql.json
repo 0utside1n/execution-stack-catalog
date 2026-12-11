@@ -1,0 +1,133 @@
+{
+  "format_version": "0.1",
+  "id": "postgresql",
+  "name": "PostgreSQL",
+  "kind": "product",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Open-source relational database; one server can hold a separate database and user per app.",
+  "pieces": [
+    {
+      "piece": "PostgreSQL server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Official container image or packages."
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "PostgreSQL License",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "version": {
+    "latest": "19.0",
+    "released": "2026-11-19",
+    "source": "https://www.postgresql.org/"
+  },
+  "links": {
+    "official": "https://www.postgresql.org/",
+    "docs": "https://www.postgresql.org/docs/"
+  },
+  "relations": {
+    "connects_to": [
+      "pgvector",
+      "nocodb",
+      "n8n",
+      "openclaw"
+    ],
+    "overlaps": [
+      "cloudflare-d1"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Per-app databases and users, dumps and restore checks."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release 19.0 on 2026-11-19; minor releases 2026-11-12."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.postgresql.org/about/licence/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-docs",
+        "marker": "released under the PostgreSQL License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.postgresql.org/",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "PostgreSQL 19 Released!",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.postgresql.org/about/licence/",
+        "marker": "PostgreSQL: License",
+        "read": "full",
+        "type": "official-docs",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "marker": "Backup and Restore",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://www.postgresql.org/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "release of PostgreSQL 19",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Chapter 25. Backup and Restore",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.postgresql.org/about/licence/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "PostgreSQL License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.postgresql.org/docs/current/app-pgdump.html",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "pg_dump",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Your own computer or server.",
+    "self_hostable": true
+  },
+  "notes": "The guide pins the pgvector image (Postgres plus pgvector) rather than plain Postgres.\n\nOfficial license permits use, copy, modification and distribution without fee subject to retaining notices; release evidence remains inherited. Current documentation indexes logical backup, filesystem backup and continuous archiving; choose and verify the applicable procedure, not just the existence of a backup.\n\npg_dump makes a consistent export of one database; cluster-global objects need separate handling. PostgreSQL 19 docs caution that regular production backups may need another method. Recovery procedure and measured restore remain deployment-specific.",
+  "falsifiers": [
+    "Licence page names another licence.",
+    "A newer major release is listed."
+  ],
+  "checked": "2026-11-24"
+}

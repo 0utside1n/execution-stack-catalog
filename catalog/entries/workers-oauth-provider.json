@@ -1,0 +1,211 @@
+{
+  "format_version": "0.1",
+  "id": "workers-oauth-provider",
+  "name": "Workers OAuth Provider",
+  "kind": "library",
+  "layers": [
+    "skills-mcp",
+    "credentials"
+  ],
+  "does": "OAuth provider library for Workers HTTP APIs and remote MCP. Supports separate authorization/resource Workers or combined Worker; application must implement sign-in, consent and scope checks.",
+  "pieces": [
+    {
+      "piece": "OAuth provider development library",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Original catalog piece label retained for reference compatibility; denotes library deployed to Workers. Local development is not production self-hosting. Complete free deployment unverified."
+        }
+      ]
+    },
+    {
+      "piece": "Required OAUTH_KV authorization data",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "KV Free component eligibility; deployment and revocation behavior unverified."
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Main manifest and npm latest identify MIT; exact licence notice file not located (two 404s). Hosted service and dependency terms separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Workers Free and KV Free component eligibility documented; KV: 100,000 reads/day, 1,000 writes/deletes/lists per day each, 1 GB stored, 1,000 namespaces; complete OAuth deployment untested.",
+    "paid_from": "USD 5/month per Workers Paid account plus applicable overages.",
+    "limits": "Paid KV monthly included: 10M reads, 1M writes/deletes/lists each, 1 GB, first 1,000 namespaces; documented overages $0.50/M reads, $5/M writes/deletes/lists, $0.50/GB-month, $0.10/additional namespace/month. Daily free operation cap failure possible; runtime behavior not tested."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Recent release."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/cloudflare/workers-oauth-provider/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "OAuth 2.1 Provider Framework for Cloudflare Workers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/cloudflare/workers-oauth-provider",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/cloudflare/workers-oauth-provider/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/workers-oauth-provider/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "OAuth 2.1 Provider Framework for Cloudflare Workers",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/workers-oauth-provider/main/package.json",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "1.3.0",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/cloudflare/workers-oauth-provider/releases/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "v1.3.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@cloudflare%2fworkers-oauth-provider/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "1.3.0",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-pricing",
+        "marker": "Workers Paid plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-docs",
+        "marker": "Consistency",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/workers-oauth-provider",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "official-repo",
+        "marker": "License: MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/workers-oauth-provider/security",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "Reporting a Vulnerability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cloudflare/workers-oauth-provider",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "The handler owns authorization beyond that: scopes, ownership, tenancy.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/workers-oauth-provider/main/docs/authorization-server.md",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "PKCE and token lifecycle",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/workers-oauth-provider/main/storage-schema.md",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "OAuth KV Storage Schema",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/workers-oauth-provider/main/docs/authorization-server.md",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "The immediately previous token remains valid",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/workers-oauth-provider/main/docs/authorization-server.md",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "Every authorization grant and access token is bound to exactly one registered resource.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/workers-oauth-provider/main/docs/authorization-server.md",
+        "accessed": "2026-11-24 10:41 Pacific",
+        "type": "official-repo",
+        "marker": "Replay markers are kept in",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/cloudflare/workers-oauth-provider",
+    "repo": "https://github.com/cloudflare/workers-oauth-provider",
+    "pricing": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "version": {
+    "latest": "v1.3.0",
+    "released": "2026-11-23",
+    "source": "https://github.com/cloudflare/workers-oauth-provider/releases/tag/v1.3.0"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers",
+      "cloudflare-kv"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Application supplies sign-in and consent, enforces scopes, ownership and tenancy, protects secrets, and must design owner-bound per-action approval separately. Review KV consistency, revocation, rotation, audit and recovery against actual provider implementation; do not assume immediate globally consistent revoke. Verify refresh concurrency and revocation across locations, correct audience binding for legacy grants, key rotation, application scope enforcement and applicable advisories against the exact selected release. Do not turn retryable refresh or replay-marker behavior into a one-use operation approval guarantee."
+  },
+  "falsifiers": [
+    "The authorization-server deployment operates without required OAUTH_KV.",
+    "Application handler automatically enforces every advertised required scope without application checks.",
+    "The KV substrate guarantees immediate global visibility of every change contrary to documented eventual consistency.",
+    "A separately approved revoke test establishes a different effective delay or enforcement behavior than assumed; measure rather than infer from KV."
+  ],
+  "notes": "v1.3.0 latest non-prerelease GitHub release 2026-11-23; npm latest 1.3.0 agrees. OAuth KV required. Library advertises scopes but application must enforce scope/ownership/tenancy and consent; an OAuth grant is not one-use owner approval. Workers and KV component pricing is documented in cost; total deployment cost and complete Free eligibility remain unverified. Local production hosting is not proven. Licence notice path unresolved. Second pass: Workers and KV free components documented, not proof of complete deployment fit. OAUTH_KV is a structured required data-holding piece. KV eventual consistency is a design concern for revocation and single-use authorization; exact provider behavior requires separate verification. MIT repo metadata/manifest/npm agree, exact notice file still unresolved. Current main docs: public clients require S256 PKCE; refresh tokens rotate, with immediately previous token valid until replacement is first used; default grant lifetime 30 days, optional idle lifetime changes behavior. Each grant/access token is tied to one registered resource; token exchange cannot change it. Client signing-key JWKS memory cache described as five minutes; actual key-rotation propagation and concurrent refresh behavior untested. Main docs are not pinned to installed v1.3.0. Security reporting and an advisory listing located, but affected versions not assessed.",
+  "privacy": {
+    "data_location": "Authorization-server KV stores OAuth records; README describes hashed tokens, codes and secrets and encrypted props; v1.3.0 caches last validated client metadata in KV.",
+    "self_hostable": null,
+    "notes": "Authorization-server KV stores OAuth records, hashed tokens/codes/secrets and encrypted props per README. Release 1.3.0 client metadata fallback default 24 hours per inherited S21. KV is eventually consistent: other locations may see changes after 60 seconds or more, and KV is not ideal for atomic transactions. This is substrate behavior, not a measured OAuth revocation delay. Exact credential schema, immediate revocation behavior, key rotation, data regions, backup/export and recovery remain unverified. Current upstream authorization server docs describe hashed tokens and encrypted props; userId and grant metadata storage visibility needs review (prior source not fully re-read for this line; do not assume entire record encrypted). Client-assertion replay markers reside in KV; exact concurrency and global replay enforcement unverified. Resource audience migration for legacy records is server-controlled per storage schema."
+  },
+  "requires": [
+    "cloudflare-workers",
+    "cloudflare-kv"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "format_version": "0.1",
+  "id": "obsidian-tasks",
+  "name": "Obsidian Tasks",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "notes"
+  ],
+  "does": "Obsidian plugin for querying and updating Markdown tasks across a vault, including due dates, recurrence, completion dates and filters; toggles in queries update source files.",
+  "pieces": [
+    {
+      "piece": "Obsidian Tasks plugin inside local Obsidian app",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Plugin is free to use; Obsidian and optional sync are separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-11-22 (58f9960cd1d4). Within six months."
+  },
+  "links": {
+    "official": "https://github.com/obsidian-tasks-group/obsidian-tasks/blob/main/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/obsidian-tasks-group/obsidian-tasks/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Track tasks across your entire vault.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/obsidian-tasks-group/obsidian-tasks/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/obsidian-tasks-group/obsidian-tasks/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "58f9960cd1d4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obsidian-tasks-group/obsidian-tasks/main/README.md",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "it will update the source file",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obsidian-tasks-group/obsidian-tasks/main/LICENSE",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/obsidian-tasks-group/obsidian-tasks/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"8.6.0\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Plugin license is not the host application license. Host terms, sync charges and dependencies not checked.",
+  "relations": {
+    "connects_to": [
+      "obsidian"
+    ]
+  },
+  "requires": [
+    "obsidian"
+  ],
+  "falsifiers": [
+    "Proposed check: toggling a query result does not update the original Markdown task.",
+    "Proposed check: installed Obsidian version does not meet the release requirement."
+  ],
+  "privacy": {
+    "data_location": "Markdown task records in the Obsidian vault; query changes update source files.",
+    "notes": "Actual sync, plugin permissions and telemetry not tested."
+  },
+  "version": {
+    "latest": "8.6.0",
+    "released": "2026-10-16",
+    "source": "https://api.github.com/repos/obsidian-tasks-group/obsidian-tasks/releases/latest"
+  }
+}

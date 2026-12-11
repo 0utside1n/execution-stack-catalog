@@ -1,0 +1,265 @@
+{
+  "format": "esc-layers",
+  "format_version": "0.1",
+  "status": "DRAFT",
+  "note": "Seed list, not closed. Add a layer by appending an object; never renumber or reuse an id. A layer may have parent to nest it under another.",
+  "layers": [
+    {
+      "id": "chat-client",
+      "name": "Chat and assistant clients",
+      "does": "Where a person talks to a model: vendor apps and alternative front ends.",
+      "optional": false
+    },
+    {
+      "id": "agent-workspace",
+      "name": "Agent workspaces and runtimes",
+      "does": "Long-running agents that use tools, keep sessions and act on the person's behalf.",
+      "optional": true,
+      "optional_note": "A user may only use a vendor chat app."
+    },
+    {
+      "id": "workflow-automation",
+      "name": "Workflow automation",
+      "does": "Triggers, schedules and glue between services without (or with little) code.",
+      "optional": true
+    },
+    {
+      "id": "task-graph",
+      "name": "Tasks and dependency graphs",
+      "does": "Records of work items, their state and what blocks what.",
+      "optional": true
+    },
+    {
+      "id": "notes",
+      "name": "Notes and second brain",
+      "does": "Human-readable notes, linked pages, personal knowledge.",
+      "optional": true
+    },
+    {
+      "id": "knowledge-rag",
+      "name": "Knowledge, vector and RAG",
+      "does": "Search by meaning, embeddings, retrieval for assistants.",
+      "optional": true
+    },
+    {
+      "id": "context-delivery",
+      "name": "Context delivery",
+      "does": "Getting the right rules, files and facts into each session (project files, packets, indexes).",
+      "optional": false
+    },
+    {
+      "id": "skills-mcp",
+      "name": "Skills, MCP and gateways",
+      "does": "Tool connections for assistants: MCP servers, connector gateways, skill packs.",
+      "optional": true
+    },
+    {
+      "id": "approvals",
+      "name": "Approvals and safe writes",
+      "does": "Gates that stop an agent writing, deleting or spending without a human yes; audit trails.",
+      "optional": false
+    },
+    {
+      "id": "hosting",
+      "name": "Hosting and infrastructure",
+      "does": "Where things run and are kept.",
+      "optional": false
+    },
+    {
+      "id": "hosting-provider",
+      "parent": "hosting",
+      "name": "Hosting providers and VPS",
+      "does": "Rented servers and cloud credits.",
+      "optional": true
+    },
+    {
+      "id": "serverless",
+      "parent": "hosting",
+      "name": "Serverless platforms",
+      "does": "Run code on demand without managing a server (e.g. Workers, Lambda).",
+      "optional": true
+    },
+    {
+      "id": "free-service",
+      "parent": "hosting",
+      "name": "Free everyday services",
+      "does": "Free accounts used as storage or glue (e.g. code hosting, cloud drives).",
+      "optional": true
+    },
+    {
+      "id": "storage-db",
+      "parent": "hosting",
+      "name": "Databases and object storage",
+      "does": "Where structured data and files live.",
+      "optional": true
+    },
+    {
+      "id": "backup",
+      "parent": "hosting",
+      "name": "Backups and recovery",
+      "does": "Copies kept somewhere else and the way back.",
+      "optional": false
+    },
+    {
+      "id": "domains",
+      "parent": "hosting",
+      "name": "Domains and DNS",
+      "does": "Names and routing for anything public.",
+      "optional": true
+    },
+    {
+      "id": "credentials",
+      "parent": "hosting",
+      "name": "Credentials and secrets",
+      "does": "Where keys and tokens live and how they are rotated.",
+      "optional": false
+    },
+    {
+      "id": "model-access",
+      "name": "Models and model access",
+      "does": "Hosted model providers, routers and proxies, local model runtimes and embedding models.",
+      "optional": false,
+      "added": "2026-11-23 (PROPOSED, not approved)"
+    },
+    {
+      "id": "voice",
+      "name": "Voice",
+      "does": "Speech to text, text to speech and realtime voice for assistants.",
+      "optional": true,
+      "added": "2026-11-23 (PROPOSED, not approved)"
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding agents",
+      "does": "Agents that write and run code in a repo or terminal for the user.",
+      "optional": true,
+      "added": "2026-11-23 (PROPOSED, not approved)"
+    },
+    {
+      "id": "private-network",
+      "parent": "hosting",
+      "name": "Private network and access",
+      "does": "How devices reach self-hosted services without exposing them: mesh VPNs, reverse proxies, tunnels.",
+      "optional": true,
+      "added": "2026-11-23 (PROPOSED, not approved)"
+    },
+    {
+      "id": "monitoring",
+      "parent": "hosting",
+      "name": "Monitoring and alerts",
+      "does": "Uptime checks, metrics, logs, dashboards, update notices and phone alerts.",
+      "optional": true,
+      "added": "2026-11-23 (PROPOSED, not approved)"
+    },
+    {
+      "id": "container-runtime",
+      "parent": "hosting",
+      "name": "Container runtime",
+      "does": "Engines that run containers on a computer or server.",
+      "optional": true,
+      "added": "2026-11-23 (PROPOSED, not approved)"
+    },
+    {
+      "id": "model-routing",
+      "name": "Model routing and gateways",
+      "does": "Choose and enforce which model or provider serves a request: allowed routes, budgets, quotas and fallbacks.",
+      "optional": true
+    },
+    {
+      "id": "sandbox",
+      "parent": "hosting",
+      "name": "Sandboxes and remote runners",
+      "does": "Isolated environments for running agent or untrusted code on demand, including local execution confinement and remote runner lifecycle controls.",
+      "optional": true
+    },
+    {
+      "id": "web-search",
+      "name": "Web search",
+      "does": "Finding public web pages for an assistant: self-hosted metasearch or hosted search APIs. Fetching a page and searching private knowledge are other layers.",
+      "optional": true
+    },
+    {
+      "id": "trading",
+      "name": "Trading research and decision support",
+      "does": "Parts of a personal trading desk: charts, rules, signal records, journals, options analytics, backtests. Facts only; no part here is trading advice.",
+      "optional": true
+    },
+    {
+      "id": "trading-charting",
+      "name": "Charts, scripts and alerts",
+      "does": "Charting platforms and their scripting and alert features (e.g. Pine Script on TradingView).",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-rules",
+      "name": "Trading rules and strategy libraries",
+      "does": "Where trading rules are written down and versioned (strategy cards, rule files, Pine libraries).",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-signal-record",
+      "name": "Signal receivers and records",
+      "does": "Receive alert webhooks, record every signal and its outcome, optionally simulate fills.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-journal",
+      "name": "Trade journals",
+      "does": "Record real trades, import broker statements, analyse results.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-options-analytics",
+      "name": "Options analytics",
+      "does": "Option chains, Greeks, P/L and risk views, simulated option trades.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-backtest",
+      "name": "Backtest engines",
+      "does": "Run trading rules over historical data, including running chart scripts outside their platform.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-market-data",
+      "name": "Market data access",
+      "does": "Price, option-chain and news data for personal research.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-broker-gateway",
+      "name": "Broker gateways",
+      "does": "Software that connects to a broker account (read-only or orders). Listed for completeness.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-interface",
+      "name": "Trading screens and app frameworks",
+      "does": "Frameworks, chart components and templates for screens that show charts, strategies and results.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-analytics",
+      "name": "Indicators and analytics",
+      "does": "Indicator, factor, pricing and performance-analytics libraries.",
+      "optional": true,
+      "parent": "trading"
+    },
+    {
+      "id": "trading-research-agents",
+      "name": "Trading research agents",
+      "does": "AI agent apps and frameworks used to research trading ideas; best used to feed rules, not to decide trades.",
+      "optional": true,
+      "parent": "trading"
+    }
+  ]
+}

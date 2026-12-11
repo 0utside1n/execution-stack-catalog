@@ -1,0 +1,176 @@
+{
+  "format_version": "0.1",
+  "id": "ollama",
+  "name": "Ollama",
+  "kind": "product",
+  "layers": [
+    "model-access",
+    "knowledge-rag"
+  ],
+  "does": "Runs chat and embedding models locally via API; hosted cloud-model inference via direct API or signed-in local client also available.",
+  "pieces": [
+    {
+      "piece": "Ollama runtime",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Image ollama/ollama; no authentication, so never publish its port."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Ollama cloud models",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Pay-as-you-go and paid plans on the pricing page."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "MIT runtime repository only, not blanket model weights or cloud licence."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Local use free; PAYG $0 subscription base, cloud inference billable.",
+    "paid_from": "Pro $20/month or $200/year (USD inherited; current page shows $).",
+    "self_host_cost_note": "CPU or GPU you own.",
+    "limits": "Pro $60 monthly credits; Max $100/month with $300 credits; Team early access $500/month with $1000 shared credits; Enterprise custom. Monthly reset, no rollover. PAYG/Pro 3 concurrent, Max/Team 10; queue full rejects. Per million input/cached input/output tokens."
+  },
+  "version": {
+    "latest": "v0.40.18",
+    "released": "2026-11-24",
+    "source": "https://api.github.com/repos/ollama/ollama/releases/latest"
+  },
+  "links": {
+    "official": "https://ollama.com",
+    "repo": "https://github.com/ollama/ollama",
+    "pricing": "https://ollama.com/pricing"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "n8n",
+      "pgvector"
+    ],
+    "overlaps": [
+      "litellm"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Keep local API private; distinguish cloud/local routing; protect/revoke cloud keys, select suitable models and compatible GPU/driver versions. Documented local-only configuration disables cloud models and cloud web search; restart and verify the local log marker before relying on it."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v0.40.18 published 2026-11-24 (GitHub releases API, read 2026-11-26). Earlier: v0.40.17 on 2026-11-23."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/ollama/ollama/main/LICENSE",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/ollama/ollama/releases",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-release",
+        "marker": "v0.40.17 Latest",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://ollama.com/pricing",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-pricing",
+        "marker": "Pay as you go $0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/ollama/ollama/releases/latest",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v0.40.17",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/ollama/ollama/releases?per_page=8",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-release",
+        "marker": "v0.40.17",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/ollama/ollama/releases/latest",
+        "accessed": "2026-11-26 12:48 Pacific",
+        "type": "official-release",
+        "marker": "v0.40.18",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ollama/ollama/main/LICENSE",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://ollama.com/pricing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Model pricing",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.ollama.com/cloud/faq",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Does Ollama send my prompts and answers back to ollama.com?",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.ollama.com/api/authentication",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "The local API",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/ollama/ollama/releases/latest",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-release",
+        "marker": "v0.40.18",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ollama.com/faq",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Ollama cloud disabled: true",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Local inference on user hardware; cloud primarily US, Europe overflow.",
+    "self_hostable": true,
+    "notes": "Vendor claims transient cloud content processing, no content retention/training, limited metadata. Local API unauthenticated; cloud sign-in/direct key. Local-only mode is documented; no egress or runtime test performed."
+  },
+  "falsifiers": [
+    "Releases page and /releases/latest agree on a version other than v0.40.17.",
+    "The GitHub releases API names a latest release other than v0.40.18 for 2026-11-24.",
+    "A later official release displaces the recorded version.",
+    "Cloud models remain callable after documented local-only mode is enabled and restarted.",
+    "Cloud content retention differs from documented policy."
+  ],
+  "checked": "2026-11-24"
+}

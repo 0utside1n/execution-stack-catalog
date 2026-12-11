@@ -1,0 +1,131 @@
+{
+  "format_version": "0.1",
+  "id": "superpowers",
+  "name": "Superpowers",
+  "kind": "template",
+  "layers": [
+    "skills-mcp",
+    "coding-agent"
+  ],
+  "does": "Reusable skills and bootstrap instructions guide coding agents through design approval, planning, implementation, testing and review. Installation and behavior differ by agent; commercial support is separate.",
+  "pieces": [
+    {
+      "piece": "Composable skills and instruction set",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Top-level MIT text read; preserve copyright and permission notice when distributing substantial copies. Bundled component licences and commercial services not audited. Tagged v7.0.2 LICENSE and Claude plugin manifest also identify MIT."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "MIT software licence does not charge for exercise of rights. Tagged README commercial section invites sales inquiries for enterprise support, tooling and managed spending; no price disclosed in inspected section. No quote or terms obtained; host agent costs separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest non-prerelease v7.0.2 published 2026-11-03 UTC (release metadata excerpt)."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/obra/superpowers/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "How it works",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/obra/superpowers",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "full_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/obra/superpowers/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "marker": "tag_name",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obra/superpowers/main/LICENSE",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/obra/superpowers/releases/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "v7.0.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obra/superpowers/main/README.md",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-repo",
+        "marker": "Visual companion telemetry",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obra/superpowers/v7.0.2/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obra/superpowers/v7.0.2/.claude-plugin/plugin.json",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"7.0.2\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obra/superpowers/v7.0.2/skills/brainstorming/SKILL.md",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "First: What Do You Actually Know?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/obra/superpowers/v7.0.2/README.md",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "## Commercial Services",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/obra/superpowers",
+    "repo": "https://github.com/obra/superpowers"
+  },
+  "version": {
+    "latest": "v7.0.2",
+    "released": "2026-11-03",
+    "source": "https://github.com/obra/superpowers/releases/tag/v7.0.2"
+  },
+  "falsifiers": [
+    "Latest non-prerelease tag differs from v7.0.2.",
+    "Bundled skill has a licence overriding MIT.",
+    "Disabled telemetry still fetches the logo, or the request includes project or prompt data.",
+    "Installed harness can enforce the approval step independently of model compliance (would change guidance classification)."
+  ],
+  "notes": "Workflow instructions may tell agents to create worktrees, commit, delete premature code and choose merge/PR/keep/discard; no project permission is granted by installing skills. Treat approval steps as guidance, not proven write denial. Harness bootstrap differs; README warns Hermes lacks post-compaction hook. Tagged brainstorming skill explicitly permits direct action on clear quick tasks and distinguishes consented exploratory work and opting out of questions from the full design workflow. Its design-approval wording is therefore not a universal pre-write gate.",
+  "privacy": {
+    "data_location": "Skills installed per agent; session transcripts may be read by diagnostics. Optional visual companion logo loads from vendor website by default and includes version.",
+    "self_hostable": true,
+    "notes": "README says logo request excludes project/prompt/agent details and offers telemetry opt-outs. Optional scrubbed diagnostic bundle export; vendor retention, actual request payload and host-model data flow not verified."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format_version": "0.1",
+  "id": "networkx",
+  "name": "NetworkX",
+  "kind": "library",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Python library for building and analysing graphs: reachability, ancestors and descendants, strongly connected components, cycles, topological sort, shortest paths and many more algorithms.",
+  "pieces": [
+    {
+      "piece": "Library",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python; also runs in Colab."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "3.7",
+    "released": "2026-09-21",
+    "source": "https://pypi.org/pypi/networkx/json"
+  },
+  "links": {
+    "official": "https://networkx.org/"
+  },
+  "relations": {
+    "overlaps": [
+      "dagrejs-graphlib",
+      "graphology"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "3.7 uploaded to PyPI 2026-09-21."
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://pypi.org/pypi/networkx/json",
+        "accessed": "2026-12-06 03:33 Pacific",
+        "type": "official-release",
+        "marker": "3.7",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "PyPI 2026-12-06: requires Python 3.12 or newer (excluding 3.14.1). Earlier research names it an independent structural check, not an evidence engine; running it inside Python Workers (Pyodide) is not established.",
+  "checked": "2026-12-06"
+}

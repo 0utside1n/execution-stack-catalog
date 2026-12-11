@@ -1,0 +1,178 @@
+{
+  "format_version": "0.1",
+  "id": "activepieces",
+  "name": "Activepieces",
+  "kind": "product",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Workflow automation with schedule, webhook and service-event triggers; self-hosted app/worker architecture and separately managed cloud service.",
+  "pieces": [
+    {
+      "piece": "App API/UI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Server placement inferred."
+        }
+      ]
+    },
+    {
+      "piece": "Worker",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "PostgreSQL",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Redis job queue",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Managed cloud service",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free and paid plans; managed implementation not assumed to expose self-hosted pieces individually."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT Expat with enterprise-directory and third-party exceptions",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Self-hosted Community Edition (automation core; paid features separate); Cloud Free $0/no card, advertised 1,000 credits/month, unlimited flows, up to five users. Daily/monthly reset conflict; excerpt-only.",
+    "paid_from": "Plus $20/month, Team $200/month (ISO currency not explicit); excerpt.",
+    "limits": "Plus 10k credits; Team 50k; paid overage $0.007/credit; one run = one credit, AI extra. Free reset descriptions disagree: daily vs monthly; do not assume when quota renews. Agent/chat CE availability not established. Docker Compose v2; documented self-host minimum 2 vCPU and 4 GB RAM.",
+    "self_host_cost_note": "Own app, workers, Postgres and Redis costs; edition/paid entitlements separate."
+  },
+  "links": {
+    "official": "https://www.activepieces.com/docs/flows/building-flows",
+    "docs": "https://www.activepieces.com/docs/install/options/docker-compose",
+    "repo": "https://github.com/activepieces/activepieces",
+    "pricing": "https://www.activepieces.com/pricing"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release metadata excerpt-only: 0.93.0, 2026-11-08 UTC. Full release body not read."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://www.activepieces.com/docs/flows/building-flows",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "Trigger",
+        "read": "full"
+      },
+      {
+        "url": "https://activepieces.com/docs/install/options/docker-compose",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-docs",
+        "marker": "What you’ve just set up",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/activepieces/activepieces/blob/main/LICENSE",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "Portions of this software are licensed as follows",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/activepieces/activepieces/releases/latest",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"0.93.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.activepieces.com/docs/install/overview",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "All options",
+        "read": "full"
+      },
+      {
+        "url": "https://www.activepieces.com/docs/install/architecture/overview",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Components",
+        "read": "full"
+      },
+      {
+        "url": "https://www.activepieces.com/pricing",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing questions.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.activepieces.com/docs/flows/building-flows",
+        "accessed": "2026-11-24 11:12 Pacific",
+        "type": "official-docs",
+        "marker": "Trigger",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.activepieces.com/pricing",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-pricing",
+        "marker": "Credit reset",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Self-hosted PostgreSQL, Redis, application and connected services",
+    "notes": "Back up database and encryption key separately; first account administrator; cloud-specific privacy not assessed. Cloud residency described in pricing FAQ (Frankfurt, other region on request); terms unverified."
+  },
+  "falsifiers": [
+    "Deferred: backup without encryption key restores encrypted connection credentials, or documented self-host trigger is unavailable.",
+    "Pinned architecture differs from documented components.",
+    "Free quota/reset or CE feature boundaries differ.",
+    "Sandbox does not provide claimed isolation under selected execution mode."
+  ],
+  "notes": "Combined C self-host/license/release and D cloud architecture/pricing. Pricing R10 excerpt-only, conflicting free-credit reset wording preserved. No tests or adoption.",
+  "version": {
+    "latest": "0.93.0",
+    "released": "2026-11-08",
+    "source": "https://api.github.com/repos/activepieces/activepieces/releases/latest"
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Configure flows, connections, execution modes, queue/database, backup, credential access and independent approvals; verify sandbox isolation and edition boundary."
+  }
+}

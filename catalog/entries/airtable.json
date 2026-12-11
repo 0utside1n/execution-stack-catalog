@@ -1,0 +1,102 @@
+{
+  "format_version": "0.1",
+  "id": "airtable",
+  "name": "Airtable and Omni",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Hosted table and interface workspace with a built-in AI assistant that builds and edits records, fields and automations; user permissions constrain Omni.",
+  "pieces": [
+    {
+      "piece": "Airtable and Omni",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Airtable Terms of Service",
+    "class": "service-terms",
+    "notes": "Hosted service/software subject to limited contractual usage rights; separate AI Terms also apply. Full terms not reviewed."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free: 1,000 records/base, 1 GB attachments/base, 1,000 API calls/workspace/month, 100 automation runs/workspace/month, 75 unique automations/base, 2 weeks revision/snapshot history, and 500 AI credits/editor or above/month.",
+    "limits": "Free workspace: up to 5 Editor/Creator and 50 Commenter collaborators; unlimited read-only collaborators. Initial workspace receives 14-day Team trial. Paid plan charges and exact currency not rechecked."
+  },
+  "links": {
+    "official": "https://support.airtable.com/articles/1744327578-using-omni-ai-in-airtable",
+    "pricing": "https://airtable.com/pricing"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://support.airtable.com/articles/1744327578-using-omni-ai-in-airtable",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "marker": "Adjusting Omni AI settings",
+        "read": "excerpt-only",
+        "type": "official-docs"
+      },
+      {
+        "url": "https://airtable.com/pricing",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-pricing",
+        "marker": "Is Airtable free to use?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.airtable.com/articles/1744327578-using-omni-ai-in-airtable",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-docs",
+        "marker": "Understanding Omni’s permission access",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.airtable.com/company/privacy",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-docs",
+        "marker": "Privacy Policy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.airtable.com/company/tos",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "non-exclusive, non-transferable, non-sublicensable right and license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.airtable.com/company/ai-terms",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "to train generative artificial intelligence models",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-docs",
+        "marker": "1000 records per base",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Verify edition, use restrictions and automation behavior separately. Omni documentation says deletion of records/tables/pages is confirmed; new automations are left off and interface publishing is left to the user. This is not evidence of a universal per-effect approval gate.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proposed check: an interface-only collaborator can still create, edit or delete through Omni after the corresponding control is disabled.",
+    "Proposed check: Omni can act beyond the caller’s table/field permissions."
+  ],
+  "privacy": {
+    "data_location": "Vendor-hosted; privacy policy allows personal information processing outside the user jurisdiction. Exact residency for records and AI subprocessors not checked.",
+    "notes": "AI Terms state customer data, inputs and outputs are not used to train generative AI models; scope and exceptions not fully reviewed."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "format_version": "0.1",
+  "id": "s-s-s-f",
+  "name": "Super Simple Software Factory",
+  "kind": "product",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Reusable Python workflow factory with typed envelopes, gates and bounded coding-agent phases; v1 uses Pi for execution and a Claude Code skill as installation interface.",
+  "pieces": [
+    {
+      "piece": "Python factory and Pi runtime",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Local SQLite trace and artifact files",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Current main root licence; dependencies/provider terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "No root licence fee; provider and machine costs separate."
+  },
+  "links": {
+    "official": "https://github.com/disler/super-simple-software-factory"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest main commit de31374882e7a4e3e5b7bb9bd09e69dc2f779356, committed 2026-08-02T17:57:38Z; not a release or stability claim."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/disler/super-simple-software-factory",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "marker": "Claude Code",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/disler/super-simple-software-factory",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "The skill is the product",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/disler/super-simple-software-factory/main/LICENSE",
+        "accessed": "2026-11-24 09:31 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/disler/super-simple-software-factory/commits/main",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "committer.date",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Current root MIT licence read; v1 is README description, no release tag verified. Project describes itself as starting point. Diff rollback after phase is not preventive sandbox; placeholder checks exit successfully without actual tests. No cloud, sandbox, branch-per-run, merge or HITL approval documented. Dependencies not tested.",
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Configure Pi, uv, SQLite and model provider; replace placeholder tests; add approval, isolation and branch/merge controls as needed. Bun optional visualizer."
+  },
+  "falsifiers": [
+    "Pinned version has functional Claude Code execution backend instead of Pi-only.",
+    "Root licence differs.",
+    "Gate/trace behavior differs from README; placeholder pass does not prove verification."
+  ],
+  "privacy": {
+    "data_location": "Local SQLite traces, envelopes and artifacts; model requests go to configured provider.",
+    "self_hostable": true,
+    "notes": "No sandbox, per-run branch or approval gate documented; no offline guarantee."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-containers",
+  "name": "Cloudflare Containers",
+  "kind": "service",
+  "layers": [
+    "serverless",
+    "hosting-provider"
+  ],
+  "does": "Runs container workloads associated with Workers on Cloudflare-managed infrastructure.",
+  "pieces": [
+    {
+      "piece": "Container compute",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Workers Paid; usage billed separately above included quantities."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare Self-Serve Subscription Agreement",
+    "class": "service-terms",
+    "notes": "Hosted access governed by agreement and applicable service-specific terms; SDK/runtime licences distinct. Opening terms excerpt rechecked; full data and beta terms not established."
+  },
+  "cost": {
+    "model": "usage",
+    "free_tier": "Containers not included in Workers Free.",
+    "paid_from": "USD 5/month Workers Paid minimum, not a total workload estimate.",
+    "limits": "Included monthly 25 GiB-hours memory, 375 vCPU-min, 200 GB-hours disk; running provisioned memory/disk and active CPU billed in 10ms increments. Overages $0.0000025/GiB-s memory, $0.000020/vCPU-s, $0.07 per million GB-s disk. Egress by region; Worker/DO charges separate. Snapshots free in beta; future price unknown. Per instance: max 4 vCPU, 12 GiB RAM, 20 GB disk. Snapshot max 20 GB; retention 30 days from creation or latest restore. Default outbound HTTP body 100 MiB through outbound handler."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Recent release/commit date not verified."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/containers/platform/pricing/",
+    "pricing": "https://developers.cloudflare.com/containers/platform/pricing/",
+    "docs": "https://developers.cloudflare.com/containers/concepts/architecture/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/containers/platform/pricing/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "vCPU, Memory and Disk",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Vectorize is currently only available on the Workers paid plan.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Overview; Service Terms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/containers/platform/pricing/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-pricing",
+        "marker": "vCPU, Memory and Disk",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/containers/concepts/architecture/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "All disk is ephemeral by default",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/fundamentals/account/create-account/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Create account",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/billing/understand/billing-policy/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Approved payment methods",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/containers/platform/limits/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Snapshot limits",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/containers/concepts/placement/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Placement constraints for the default policy",
+        "read": "full"
+      },
+      {
+        "url": "https://www.cloudflare.com/terms/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Overview; Service Terms",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers"
+    ]
+  },
+  "requires": [
+    "cloudflare-workers"
+  ],
+  "falsifiers": [
+    "Containers offered on Workers Free or price/quotas change.",
+    "Default disk survives sleep or placement becomes fixed.",
+    "Documented snapshot retention or size limits change.",
+    "Placement/jurisdiction behavior differs for the selected scheduling policy."
+  ],
+  "privacy": {
+    "data_location": "Cloudflare container microVM placement may change; DO namespace jurisdiction or default-policy placement constraints apply as documented.",
+    "notes": "Default disk ephemeral; snapshot retention 30 days. Do not infer whole-system residency or contractual guarantees from container placement."
+  },
+  "provider": {
+    "regions": "Placement depends on routing/capacity. Durable-object policy uses DO namespace jurisdiction, not app regional constraint. Default policy supports explicit region/jurisdiction constraints; ME/OC/AFR have limited capacity and cannot be sole regions without dedicated access.",
+    "sign_up": "Cloudflare account and Workers Paid; designated payment method (card or alternative).",
+    "move_off": "Default disk ephemeral; eligible immutable snapshots max 20 GB, expire after 30 days from creation/latest restore; external storage possible. Keep independently exportable data; restore and migration untested."
+  }
+}

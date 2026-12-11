@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "riskfolio",
+  "name": "Riskfolio-Lib",
+  "kind": "product",
+  "layers": [
+    "trading-analytics"
+  ],
+  "does": "Advanced portfolio optimisation with many risk measures (CVaR, drawdown-based and others), risk parity and factor models.",
+  "pieces": [
+    {
+      "piece": "Riskfolio-Lib",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 27 Oct 2026): Active; 4400 stars, last push 2026-10-22 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/dcajasn/Riskfolio-Lib"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/dcajasn/Riskfolio-Lib",
+        "accessed": "2026-10-27 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Risk-measure choice beyond variance; strong plotting. Trade-off: Heavier maths and dependencies (CVXPY). Version: 7.4.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,118 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-ai-gateway",
+  "name": "Cloudflare AI Gateway",
+  "kind": "service",
+  "layers": [
+    "model-access",
+    "monitoring",
+    "model-routing"
+  ],
+  "does": "Proxy for model API calls with caching, rate limits, routing and fallback, spend limits, logs and analytics.",
+  "pieces": [
+    {
+      "piece": "Gateway",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Managed hosted gateway with free core features; paid inference and add-ons may apply. Not a user-hosted serverless runtime."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cloudflare service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Core features (analytics, caching, rate limiting) free; DLP scanning free on all plans.",
+    "limits": "Core features free; Unified Billing 5% fee on credit purchases, provider rates passed through; guardrails billed as Workers AI inference; Logpush billed by volume. First gateway on/after 2026-09-24 uses Workers Logs pricing; legacy free 100,000 logs across gateways, paid 10 million per gateway. Credit/debit card payment documented in Unified Billing; provider key precedence and optional managed fallback can change who bills."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/ai-gateway/",
+    "pricing": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+    "docs": "https://developers.cloudflare.com/ai-gateway/observability/logging/"
+  },
+  "relations": {
+    "overlaps": [
+      "litellm",
+      "rule-small-model-router"
+    ],
+    "connects_to": [
+      "cloudflare-workers"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "New gateways require auth. Logs on by default; cf-aig-collect-log-payload:false omits payload only; cf-aig-collect-log:false controls entire log, not Logpush exports. Upstream controls separate; gateway does not control tool effects. Provider credentials precede stored default BYOK, then Cloudflare-managed billing if allowed; configure Require provider credentials for third-party requests to prevent paid managed fallback."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current service documentation exists; dated release or commit within six months not established under ESC formats/maturity.json."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-pricing",
+        "marker": "core features available today are offered for free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-docs",
+        "marker": "Logs are enabled by default for each gateway",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Unified Billing",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Logs are enabled by default for each gateway",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-gateway/features/unified-billing/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Credential precedence",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Workers Logs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+        "accessed": "2026-11-24 11:12 Pacific",
+        "type": "official-pricing",
+        "marker": "Unified Billing",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare logs, configured upstream providers, and Logpush exports if enabled.",
+    "self_hostable": false,
+    "notes": "Payload suppression is not zero retention. Unified Billing ZDR applies only to Cloudflare-managed credentials; BYOK is excluded. ZDR does not disable AI Gateway logs; configure logging/export separately."
+  },
+  "falsifiers": [
+    "Payload logging continues with the header set.",
+    "Core features become paid."
+  ],
+  "checked": "2026-11-24"
+}

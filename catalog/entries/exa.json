@@ -1,0 +1,83 @@
+{
+  "format_version": "0.1",
+  "id": "exa",
+  "name": "Exa",
+  "kind": "service",
+  "layers": [
+    "web-search",
+    "skills-mcp"
+  ],
+  "does": "Hosted web search API optionally retrieves page content; separate Contents endpoint reads known URLs.",
+  "pieces": [
+    {
+      "piece": "Hosted search and Contents API",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Free monthly credits available."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hosted service terms not reviewed",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "$10 monthly credit reset, one-time $10 onboarding bonus; no payment method required.",
+    "paid_from": "$4/1,000 Lite searches; $7/1,000 Auto searches; Contents $1/1,000 pages per content type (currency code not stated).",
+    "limits": "Base search includes up to 10 results; extra results and summaries billed separately."
+  },
+  "links": {
+    "official": "https://exa.ai/docs/admin/pricing.md",
+    "docs": "https://exa.ai/docs/search/quickstart.md",
+    "pricing": "https://exa.ai/docs/admin/pricing.md"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "privacy": {
+    "data_location": "Hosted API receives query and/or URL for retrieval.",
+    "notes": "Zero Data Retention documented for Growth/Enterprise Search, Contents, Agent and Answer; Websets not supported. General retention duration and full legal terms unknown."
+  },
+  "falsifiers": [
+    "Pricing or ZDR eligibility changes.",
+    "Search or Contents endpoint removed."
+  ],
+  "checked": "2026-11-24",
+  "notes": "PROPOSED record pending alias/cross-pack check; full search API reference still excerpt-only; no signup or integration test.",
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://exa.ai/docs/reference/pricing.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-pricing",
+        "marker": "Search, Contents, Answer, and Monitors",
+        "read": "full"
+      },
+      {
+        "url": "https://exa.ai/docs/admin/security/zero-data-retention.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Availability by product",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.exa.ai/reference/search.md",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "The search endpoint lets you search the web and extract contents from the results.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://exa.ai/docs/search/quickstart.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Pricing",
+        "read": "excerpt-only"
+      }
+    ]
+  }
+}

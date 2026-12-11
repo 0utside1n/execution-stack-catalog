@@ -1,0 +1,100 @@
+{
+  "format_version": "0.1",
+  "id": "strictdoc",
+  "name": "StrictDoc",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "context-delivery"
+  ],
+  "does": "Requirements and technical documentation management using SDoc text files, traceability, static HTML export and local web editing; guide lists ReqIF, JSON and Excel export.",
+  "pieces": [
+    {
+      "piece": "StrictDoc local build and web UI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Source code only; hosted terms and dependencies separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Project describes Apache-2.0 open-source software; infrastructure and dependencies separate."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-11-23 (e7ef919c2223). Within six months."
+  },
+  "links": {
+    "official": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-docs",
+        "marker": "1. Introduction",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/strictdoc-project/strictdoc/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "Licensed under the Apache License, Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/strictdoc-project/strictdoc/branches/main",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "e7ef919c2223",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-docs",
+        "marker": "8 Export formats",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/strictdoc-project/strictdoc",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "StrictDoc starts the server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/strictdoc-project/strictdoc/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"0.32.1\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Markdown and source-code traceability explicitly experimental in the current guide. Hosted/enterprise rights and deployment security unverified.",
+  "falsifiers": [
+    "Proposed check: local project cannot be exported to HTML.",
+    "Proposed check: web editor default listener differs from documented loopback address."
+  ],
+  "privacy": {
+    "data_location": "Local SDoc project files and generated exports.",
+    "self_hostable": true,
+    "notes": "README states local server defaults to 127.0.0.1:5111. Remote access controls and security guide not fully checked."
+  },
+  "version": {
+    "latest": "0.32.1",
+    "released": "2026-11-22",
+    "source": "https://api.github.com/repos/strictdoc-project/strictdoc/releases/latest"
+  }
+}

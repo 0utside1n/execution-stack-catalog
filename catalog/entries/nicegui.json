@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "nicegui",
+  "name": "NiceGUI",
+  "kind": "library",
+  "layers": [
+    "trading-interface"
+  ],
+  "does": "Python UI framework (Vue/Quasar) that pushes live updates over websockets.",
+  "pieces": [
+    {
+      "piece": "NiceGUI",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip into your app container"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 16318 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/zauberzeug/nicegui"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/zauberzeug/nicegui",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Good for live updates; can embed TradingView Lightweight Charts. Trade-off: Smaller ecosystem than Streamlit or Dash. Version: 3.18.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

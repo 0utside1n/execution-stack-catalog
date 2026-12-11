@@ -1,0 +1,189 @@
+{
+  "format_version": "0.2",
+  "id": "e2b",
+  "name": "E2B",
+  "kind": "service",
+  "layers": [
+    "agent-workspace",
+    "sandbox"
+  ],
+  "does": "Execution sandboxes for AI-generated code, controlled through JavaScript and Python SDKs; managed cloud, documented self-host deployment and enterprise BYOC options.",
+  "pieces": [
+    {
+      "piece": "E2B managed sandbox",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Metered running compute; pause/resume persistence."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "E2B runtime self-host",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Repository describes Terraform deployment to AWS, GCP and Azure; Embed on a general Linux machine. Exact requirements and feature parity not checked."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "E2B Enterprise BYOC",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Commercial BYOC option in customer cloud; management split not checked."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 (public e2b-dev/E2B repository); hosted and enterprise service terms not checked",
+    "class": "mixed",
+    "notes": "Repository Apache licence does not establish hosted service, all SDK extensions or BYOC commercial terms."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Hobby $0/month plus usage; $100 one-time credit, 10 concurrent sandboxes, one-hour continuous runtime. Some accounts require $5 non-refundable card verification credited to project.",
+    "paid_from": "$150/month Pro plus metered usage; Enterprise custom (pricing page uses $ without currency code).",
+    "limits": "Per-second running compute; Pro 24h continuous runtime, 100 concurrent expandable to 1100 per pricing page. Pause resets runtime cap on resume; paused compute not billed. Without payment method projects blocked shortly after credits exhausted. No owner-specific eligibility or credit expiry checked. Hobby max 8 vCPU, 8 GiB RAM, 10 GiB disk; Pro 8+ vCPU, 8+ GiB RAM, 20+ GiB disk (support for increases); 500 concurrency slots cost $500/month per add-on, max 1100 Pro per direct billing doc.",
+    "trial": {
+      "amount": "$100 one-time usage credit",
+      "expires": "Not checked",
+      "card_required": null
+    },
+    "self_host_cost_note": "Self-hosted infrastructure and operation costs separate; deployment pricing not checked."
+  },
+  "links": {
+    "official": "https://e2b.dev/pricing",
+    "pricing": "https://e2b.dev/pricing",
+    "docs": "https://docs.e2b.dev/billing",
+    "repo": "https://github.com/e2b-dev/e2b"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Public JavaScript and Python SDK 2.64.0 releases listed; managed runtime version not established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://e2b.dev/pricing",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "Hobby"
+      },
+      {
+        "url": "https://e2b.dev/pricing",
+        "accessed": "2026-11-26 12:47 Pacific",
+        "type": "official-pricing",
+        "marker": "Hobby plan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.e2b.dev/billing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Paused sandbox retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.e2b.dev/sandbox/persistence",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Sandbox state transitions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://e2b.dev/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Hobby",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://e2b.dev/security",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Security and compliance",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/e2b-dev/E2B/blob/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/e2b-dev/e2b",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Self-hosting",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/e2b-dev/e2b/releases",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "e2b@2.64.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.e2b.dev/faq/egress-ip-ranges.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Option 1: Allowlist the cloud provider's published ranges",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.e2b.dev/billing.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Billing & limits",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Usage credits, plan limits and pause documented; owner eligibility and exact inactivity settings remain unverified. No security test against E2B authorized. SDK and hosted-runtime versions distinct. Earlier research reports a free Hobby plan with one-time credit, not recurring free compute. Eligibility, expiry and charges past credit remain unverified.",
+  "checked": "2026-11-24",
+  "plan_required": "trial",
+  "quota": [
+    {
+      "unit": "USD credit",
+      "scope": "Hobby hosted route",
+      "amount": 100,
+      "reset": "one-time"
+    },
+    {
+      "unit": "hours",
+      "scope": "Hobby hosted route",
+      "amount": 1,
+      "reset": "per session"
+    },
+    {
+      "unit": "concurrent sandboxes",
+      "scope": "Hobby hosted route",
+      "amount": 10,
+      "reset": "concurrent cap"
+    }
+  ],
+  "stale_after": "P30D",
+  "falsifiers": [
+    "UNRUN (only with separate approval and written vendor consent if required): benign dummy file and memory state fail to survive a default pause/resume in a disposable sandbox.",
+    "UNRUN: billing export shows running compute charged while a sandbox is paused, contrary to documented billing distinction."
+  ],
+  "privacy": {
+    "data_location": "Managed service: current region FAQ lists Google Cloud (US default, EU, APAC) and AWS US West/East; AWS regions require support activation, EU/APAC require verified payment method plus support activation. Earlier security page describes Google Cloud only. Self-host/BYOC separate.",
+    "self_hostable": true,
+    "notes": "Vendor describes one Firecracker microVM per sandbox, Google Cloud encryption at rest and TLS for the deployment described by the security page (AWS equivalent not verified). Pause saves filesystem and memory by default, retained indefinitely until explicitly killed; filesystem-only pause available. Account-specific region, backups, deletion lag, credential controls and independent audit evidence not verified. Egress FAQ documents rotating IPs with no fixed service-owned CIDR, per-sandbox destination filtering and internet-disable controls. Actual control behavior untested."
+  },
+  "version": {
+    "latest": "JavaScript e2b@2.64.0 and Python SDK @e2b/python-sdk@2.64.0 (SDK releases, not managed infrastructure)",
+    "released": "13 Nov (year not shown; 2026 inferred)",
+    "source": "https://github.com/e2b-dev/e2b/releases"
+  }
+}

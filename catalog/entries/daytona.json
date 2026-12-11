@@ -1,0 +1,124 @@
+{
+  "format_version": "0.2",
+  "id": "daytona",
+  "name": "Daytona",
+  "kind": "service",
+  "layers": [
+    "agent-workspace",
+    "hosting",
+    "sandbox"
+  ],
+  "does": "Managed on-demand sandbox compute billed by reserved resources and lifecycle. Documentation describes Linux container, Linux/Windows VM, GPU and macOS sandbox variants.",
+  "pieces": [
+    {
+      "piece": "Managed sandbox compute",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "usage",
+    "free_tier": "Advertised $200 compute credit offer, not verified recurring allowance; billing docs exclude GPU sandboxes from free credits.",
+    "limits": "Advertised vCPU $0.0504/hour, RAM $0.0162/GiB-hour, storage $0.000108/GiB-hour after first 5 free; per-second billing. Started and transition states bill reserved resources; stopped/paused bill reserved disk, archived containers not billed, deleted sandbox snapshots may still incur storage. Windows/macOS and GPUs have additional listed rates. Credit expiry, currency code and eligibility not independently established.",
+    "trial": {
+      "amount": "Advertised $200 free compute credit; exact eligibility and expiry unknown",
+      "card_required": false
+    }
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Legacy daytonaio/daytona repository archived Oct 3 2026; README says core development moved private in June 2026. Current hosted service version and release maturity remain unknown."
+  },
+  "links": {
+    "official": "https://www.daytona.io/pricing",
+    "docs": "https://www.daytona.io/docs/en/sandboxes/",
+    "pricing": "https://www.daytona.io/pricing"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.daytona.io/pricing",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-pricing",
+        "marker": "Instant Sandboxes. Pay-as-You-Go.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.daytona.io/docs/billing",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "Balances",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.daytona.io/pricing",
+        "accessed": "2026-11-26 12:47 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing / free trial",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.daytona.io/docs/en/sandboxes/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Sandboxes run as",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.daytona.io/docs/billing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Free credit balance",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.daytona.io/pricing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "All billing is calculated per second.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.daytona.io/privacy-policy",
+        "accessed": "2026-11-24 09:36 Pacific",
+        "type": "official-docs",
+        "marker": "If our fraud and abuse checks flag a sign-up for the Services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/daytonaio/daytona",
+        "accessed": "2026-11-24 09:36 Pacific",
+        "type": "official-repo",
+        "marker": "As of June 2026, Daytona's core development has moved to a private codebase.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "plan_required": "trial",
+  "quota": {
+    "unit": "USD credit",
+    "scope": "Hosted trial",
+    "amount": 200,
+    "reset": "one-time",
+    "at_limit": "Then metered; exact eligibility and expiry unverified."
+  },
+  "stale_after": "P30D",
+  "notes": "Trial-credit route only; public repo archive does not establish whole-service retirement. Legacy public repository is not the current hosted core. Its README claims legacy source remains available under LICENSE; license file not verified (404), current managed service license unknown. Do not infer active hosted service is discontinued.",
+  "falsifiers": [
+    "UNRUN: A disposable sandbox billed as stopped still accrues reserved vCPU or RAM charges after transition completes, contrary to documented lifecycle billing.",
+    "UNRUN: Two separately authorized disposable sandboxes expose each other’s private test fixtures contrary to the documented isolation boundary."
+  ],
+  "privacy": {
+    "data_location": "Managed Daytona sandbox filesystem and network/runtime resources; docs describe isolation and reserved resources.",
+    "notes": "No independently verified guarantee of dedicated kernel across all container/VM variants; location, retention, tenant separation, credential handling and BYOC scope remain unresolved. Website/account privacy policy (last updated Aug 22 2025) describes collection of contact, payment and site-use data; flagged sign-ups may require SMS phone verification, with phone stored by WorkOS. This is not a sandbox workload retention guarantee."
+  }
+}

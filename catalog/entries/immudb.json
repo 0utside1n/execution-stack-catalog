@@ -1,0 +1,130 @@
+{
+  "format_version": "0.1",
+  "id": "immudb",
+  "name": "immudb server",
+  "kind": "product",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Self-operated database with verifiable change history; distinct from the alpha-labelled Node client.",
+  "pieces": [
+    {
+      "piece": "Database server and storage",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Executable or Docker deployment documented."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-operated server and Kubernetes deployments; infrastructure costs separate."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Business Source License 1.1",
+    "class": "source-available",
+    "notes": "Current upstream license excerpt, not OSI-approved merely because change license is Apache 2.0; version-specific additional-use grant."
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Infrastructure and support costs not verified."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release v1.11.2 dated 2026-09-03; activity is not deployment or quality proof."
+  },
+  "links": {
+    "official": "https://github.com/codenotary/immudb",
+    "docs": "https://immudb.io/docs/production/backup/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/codenotary/immudb",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Getting immudb running: executable",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/codenotary/immudb/blob/master/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Business Source License 1.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/codenotary/immudb/master/LICENSE",
+        "marker": "Additional Use Grant",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/codenotary/immudb/master/LICENSE",
+        "marker": "Additional Use Grant",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://github.com/codenotary/immudb",
+        "marker": "immudb is a database with built-in cryptographic proof and verification",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:37 Pacific"
+      },
+      {
+        "url": "https://immudb.io/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "The open-source immutable database.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.immudb.io/master/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Welcome",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/codenotary/immudb/master/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "Business Source License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/codenotary/immudb/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "immudb version 1.11.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://immudb.io/docs/production/backup/",
+        "accessed": "2026-11-24 12:32 Pacific",
+        "type": "official-docs",
+        "marker": "Hot backup/restore feature",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Server-only draft; root licence does not establish rights for all versions, SDKs or dependencies. Tamper evidence is not an independent recoverable backup.\n\nBusiness Source License 1.1 grant permits internal use, restricts competitive paid hosted/embedded use; changes to Apache 2.0 four years per version. Verify exact chosen release license. Vendor describes client-verifiable history; this does not establish independent recovery, storage encryption or deployment security.\n\nOfficial hot backup/restore docs describe full and incremental backup to streams or files, including transaction overlap/gap checks. This is a separate recovery path from cryptographic history. Root BSL and homepage marketing differ; do not reclassify as OSI based on the homepage.",
+  "privacy": {
+    "data_location": "Configured database server storage; exact physical path, region and encryption-at-rest properties not verified. Hot backup can write to a stream or file.",
+    "self_hostable": null,
+    "notes": "Scoped server entry; deployment-specific location and storage controls remain unknown. No recovery test."
+  },
+  "version": {
+    "latest": "v1.11.2",
+    "released": "2026-09-03",
+    "source": "https://github.com/codenotary/immudb/releases/latest"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format_version": "0.2",
+  "id": "google-agent-registry",
+  "name": "Google Agent Registry",
+  "kind": "service",
+  "layers": [
+    "skills-mcp",
+    "context-delivery"
+  ],
+  "does": "Organization-scoped catalog and discovery for agents, MCP servers, tools, endpoints and skills.",
+  "pieces": [
+    {
+      "piece": "Provider-managed service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "New uploaded skill revisions scanned under enabled blocking (default for new skills) or nonblocking policy: no charge through 2026-12-31; USD 8 per million input tokens starting 2027-01-01. Existing revisions are not retroactively scanned. Account eligibility and other services are unverified.",
+    "free_tier": "Baseline registration, storage, discovery and Agent Registry API operations are documented at no charge; scan charges are separate."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Register your agentic components",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/agent-registry/pricing",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-pricing",
+        "marker": "Scanning charges",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "overlaps": [
+      "mcp-registry"
+    ],
+    "connects_to": [
+      "google-agent-gateway"
+    ]
+  },
+  "notes": "Standalone skills Preview; cross-cloud agent registration Limited Preview. Distinct from public MCP Registry. Discovery does not authorize invocation.",
+  "checked": "2026-12-10"
+}

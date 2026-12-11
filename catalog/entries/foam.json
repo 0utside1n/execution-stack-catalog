@@ -1,0 +1,83 @@
+{
+  "format_version": "0.1",
+  "id": "foam",
+  "name": "Foam",
+  "kind": "product",
+  "layers": [
+    "notes"
+  ],
+  "does": "Extends Visual Studio Code to organize linked Markdown notes and visualize their relationships.",
+  "pieces": [
+    {
+      "piece": "Foam",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Root license begins MIT and includes Microsoft MIT notices; full secondary notice text clipped."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Foam is free; editor, optional Git hosting and publication separate."
+  },
+  "links": {
+    "official": "https://github.com/foambubble/foam"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release API lists 2026-11-19."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/foambubble/foam",
+        "accessed": "2026-11-23 13:27 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/foambubble/foam",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "Foam is free, open source",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/foambubble/foam/main/LICENSE",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "The MIT Licence (MIT)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/foambubble/foam/releases/latest",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\":\"vscode@0.49.0\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Check extension release terms and any external publication or sync costs.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Proposed check: renaming a linked file breaks links despite advertised link updates.",
+    "Proposed check: notes cannot be recovered from the Markdown workspace alone."
+  ],
+  "privacy": {
+    "data_location": "Notes in local editor workspace; GitHub and web publication optional.",
+    "notes": "Remote sync permissions, editor/extension telemetry and backup not checked."
+  },
+  "version": {
+    "latest": "vscode@0.49.0",
+    "released": "2026-11-19",
+    "source": "https://api.github.com/repos/foambubble/foam/releases/latest"
+  }
+}

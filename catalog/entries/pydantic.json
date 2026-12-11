@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "pydantic",
+  "name": "Pydantic",
+  "kind": "library",
+  "layers": [
+    "trading-rules"
+  ],
+  "does": "Typed schemas for Python data. Can define what a strategy config contains and reject bad inputs (including agent output) before rules run.",
+  "pieces": [
+    {
+      "piece": "Pydantic",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 29202 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/pydantic/pydantic"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/pydantic/pydantic",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "De facto standard. Trade-off: Not a rules engine on its own. Version: 2.14.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

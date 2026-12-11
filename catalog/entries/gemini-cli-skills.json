@@ -1,0 +1,142 @@
+{
+  "format_version": "0.1",
+  "id": "gemini-cli-skills",
+  "name": "Gemini CLI skills",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Gemini CLI discovers Agent Skills from user, workspace and extensions, then activates relevant skills with documented consent workflow.",
+  "pieces": [
+    {
+      "piece": "Gemini CLI local skill feature",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Parent CLI software licence; it does not cover individual skills or Google service terms."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "The CLI software is free. Google's Gemini API pricing page lists a free tier with limited model access (page head read only).",
+    "limits": "Login with Google for consumer accounts (Google AI Pro and Ultra, free Code Assist for individuals) stopped on 2026-06-18. Paid API keys and Code Assist Standard or Enterprise licences remain. Quotas and prices not checked."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream google-gemini/gemini-cli commit dated 2026-11-23 (within six months). Project activity only; specific feature release, stable version and tests remain unverified."
+  },
+  "links": {
+    "official": "https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Discovery tiers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/google-gemini/gemini-cli/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:24 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/google-gemini/gemini-cli/commit/aafdfdfb50b57fda86165323014477796870d3ea",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "aafdfdfb50b57fda86165323014477796870d3ea",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/skills.md",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "Discovery tiers"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/LICENSE",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION"
+      },
+      {
+        "url": "https://api.github.com/repos/google-gemini/gemini-cli/releases/latest",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-release",
+        "read": "full",
+        "marker": "Release v0.72.0"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/README.md",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-repo",
+        "read": "full",
+        "marker": "Gemini CLI is an open-source AI agent"
+      },
+      {
+        "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli",
+        "accessed": "2026-12-02 13:31 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Gemini CLI and Gemini Code Assist IDE extensions will stop serving requests"
+      },
+      {
+        "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Gemini Code Assist consumer accounts"
+      },
+      {
+        "url": "https://antigravity.google/docs/cli/gcli-migration",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Migrating from Gemini CLI"
+      },
+      {
+        "url": "https://geminicli.com/docs/resources/tos-privacy/",
+        "accessed": "2026-12-02 13:26 Pacific",
+        "type": "official-docs",
+        "read": "full",
+        "marker": "Gemini CLI: License, Terms of Service, and Privacy Notices"
+      },
+      {
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "accessed": "2026-12-02 13:27 Pacific",
+        "type": "official-pricing",
+        "read": "excerpt-only",
+        "marker": "Start building free of charge with generous limits"
+      }
+    ]
+  },
+  "checked": "2026-12-02",
+  "version": {
+    "latest": "v0.72.0 (parent Gemini CLI release)",
+    "released": "2026-12-02",
+    "source": "https://api.github.com/repos/google-gemini/gemini-cli/releases/latest"
+  },
+  "privacy": {
+    "self_hostable": null,
+    "notes": "Discovery puts each skill's name and description in the system prompt; activation adds the SKILL.md body and folder structure to the conversation and allows reads in the skill directory. The CLI runs locally but sends prompts to a Google model service. Which terms and privacy notice apply depends on the sign-in route (Code Assist, Gemini API unpaid or paid, Vertex AI). Usage statistics can be turned off. Retention periods were not found."
+  },
+  "falsifiers": [
+    "A later stable release supersedes v0.72.0.",
+    "Tagged or installed discovery or activation behavior differs from the main-branch docs.",
+    "Google restores consumer sign-in or changes the Standard and Enterprise schedule."
+  ],
+  "notes": "Documented discovery priority: built-in, then extension, then user, then workspace; the .agents alias wins within a tier. Activation shows a consent prompt; install has a consent-skip option. Google stopped serving Gemini CLI requests for Google AI Pro, Ultra and free Code Assist for individuals on 2026-06-18; Standard and Enterprise Code Assist licences and paid API keys keep access. Google names Antigravity CLI as the successor; it keeps Agent Skills. Google's Gemini CLI terms page says using its OAuth sign-in from third-party tools to reach the Code Assist service breaks the terms. Some Gemini CLI pages and the README still describe personal-account sign-in."
+}

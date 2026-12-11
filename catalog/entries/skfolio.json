@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "skfolio",
+  "name": "skfolio",
+  "kind": "library",
+  "layers": [
+    "trading-analytics"
+  ],
+  "does": "Portfolio optimisation with a scikit-learn API.",
+  "pieces": [
+    {
+      "piece": "skfolio",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: pip"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 2550 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/skfolio/skfolio"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/skfolio/skfolio",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Cross-validation avoids look-ahead. Trade-off: sklearn learning curve. Version: 1.12.2 Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

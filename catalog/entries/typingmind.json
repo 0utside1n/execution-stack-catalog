@@ -1,0 +1,320 @@
+{
+  "format_version": "0.1",
+  "id": "typingmind",
+  "name": "TypingMind",
+  "kind": "product",
+  "layers": [
+    "chat-client"
+  ],
+  "does": "Chat front end for multiple models: personal browser client, compiled static self-host, hosted Teams and separately entitled self-hosted Teams. Personal chats local by default; optional cloud services.",
+  "pieces": [
+    {
+      "piece": "Personal vendor web client",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Personal compiled static client",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Compiled static client; local browser storage. Model endpoints must be reachable and may require CORS."
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "free-service",
+          "notes": "Compatible static-host deployment subject to host terms and HTTPS."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional personal cloud sync/backup",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Separate service; free limits/paid upgrades documented; amounts unverified."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Hosted Teams",
+      "modes": [
+        {
+          "mode": "paid-hosted",
+          "notes": "Separate recurring team entitlement."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Self-hosted Teams server",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Separately licensed instance; Docker server, MySQL 8.x and SMTP documented."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Documented Docker-capable server requirement; local deployment subject to separate Teams contract and capacity, not confirmed entitlement."
+        }
+      ]
+    },
+    {
+      "piece": "Teams MySQL database",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Possible managed MySQL, subject to deployment and contract."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "TypingMind EULA and Terms of Service (personal proprietary license; team license separate)",
+    "class": "proprietary-paid",
+    "notes": "Personal perpetual one-user license under ToS, plan-dependent device limits; compiled static deployment only, no modification or redistribution. EULA restricts making application available to third parties/commercial exploitation. Static FAQ describes users with their own keys; not proof of contractual permission to host for others. Comparison wording of five devices or users conflicts with ToS one-user rule; bulk offer separate. Hosted Teams renews by term; self-host Teams instance separately quoted (five seats default, extra seats quoted). Confirm governing contract and exact intended use. Entitlement remains unresolved. EULA describes grant as revocable and prohibits critical uses where failure could cause significant financial loss or other severe harm; confirm governing terms before any financially consequential workflow. This is a published restriction, not a legal determination."
+  },
+  "cost": {
+    "model": "mixed",
+    "paid_from": "Personal Standard $39 one-time displayed; Teams comparison $99/month starting; currency unverified.",
+    "limits": "14-day personal refund is not trial; API fees separate; optional cloud sync/backup separate; team subscription and self-host quote separate; team nonrefundable subject to law; five default self-host seats, extra seats quoted. Bulk offer separate.",
+    "self_host_cost_note": "Personal compiled static included with valid personal license; team self-host separate contract and infrastructure.",
+    "free_tier": "Vendor-hosted basic chat features described as free; working provider API key required and provider usage separately billed. This does not establish a free static self-host license or Teams entitlement."
+  },
+  "links": {
+    "official": "https://checkout.typingmind.com/buy",
+    "pricing": "https://checkout.typingmind.com/buy",
+    "docs": "https://docs.typingmind.com/static-self-host/how-to-set-up-static-self-host",
+    "repo": "https://github.com/TypingMind/typingmind"
+  },
+  "relations": {
+    "overlaps": [
+      "open-webui"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Personal: provide model keys and valid license, deploy compiled static files over HTTPS for non-localhost and update. Teams self-host: separate entitlement, Docker, MySQL 8.x, SMTP, domain and admin configuration. Local model/custom endpoint support documented in static README; CORS may need configuration. Inspect cloud-routing settings and verify consent/data path before relying on direct mode."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Static self-host repository latest returned commit dated 2026-10-10; active under six-month maturity definition. No GitHub release tag and exact compiled/hosted build unknown."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.typingmind.com/pricing",
+        "accessed": "2026-11-23 11:21 Pacific",
+        "type": "official-pricing",
+        "marker": "Pay once, use forever",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/static-self-host/how-to-set-up-static-self-host",
+        "accessed": "2026-11-23 14:09 Pacific",
+        "type": "official-docs",
+        "marker": "Set up Static Self-host",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/quickstart/typingmind-vs-typingmind-team",
+        "accessed": "2026-11-23 14:09 Pacific",
+        "type": "official-docs",
+        "marker": "Personal vs Teams",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.typingmind.com/faqs",
+        "accessed": "2026-11-23 14:09 Pacific",
+        "type": "official-docs",
+        "marker": "Frequently Asked Questions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.typingmind.com/",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "marker": "Lifetime",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://checkout.typingmind.com/buy",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-pricing",
+        "marker": "$39",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.typingmind.com/self-host-guide",
+        "accessed": "2026-11-23 12:42 Pacific",
+        "type": "official-docs",
+        "marker": "License Key",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://checkout.typingmind.com/buy",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-pricing",
+        "marker": "Get a lifetime license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/static-self-host/how-to-set-up-static-self-host",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "Set up Static Self-host",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/security-and-compliance/terms-of-service",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-docs",
+        "marker": "4.2 Personal License Terms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/security-and-compliance/end-user-license-agreement",
+        "accessed": "2026-11-23 16:25 Pacific",
+        "type": "official-docs",
+        "marker": "Restrictions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/static-self-host/static-self-host-faqs",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Do I have access to the full source code if I want to self-host?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/quickstart/typingmind-vs-typingmind-team",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "In total, there are 4 versions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/security-and-compliance/end-user-license-agreement",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Last updated: April 17, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/security-and-compliance/terms-of-service",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "4.2 Personal License Terms:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/security-and-compliance/privacy-policy",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Local / Static Mode (Default)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://checkout.typingmind.com/buy",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-pricing",
+        "marker": "Get a lifetime license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/TypingMind/typingmind/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "There aren’t any releases here",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/typingmind-team/getting-started/self-host-typingmind-team",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "MySQL 8.x for storing data.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/static-self-host/static-self-host-package-and-updates",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-docs",
+        "marker": "The static self-host version updates are delayed from 1 or 2 versions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.typingmind.com/changelog",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "Route via TypingMind Cloud:",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/TypingMind/typingmind/commits?per_page=1",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "cd87b2cf5f7126bd514b4190e9b19acea1b616ac",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/TypingMind/typingmind/cd87b2cf5f7126bd514b4190e9b19acea1b616ac/package.json",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"1.0.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/TypingMind/typingmind/cd87b2cf5f7126bd514b4190e9b19acea1b616ac/README.md",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-repo",
+        "marker": "Connect to local models",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.typingmind.com/security-and-compliance/end-user-license-agreement",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Not for Critical Use",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://checkout.typingmind.com/buy",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-pricing",
+        "marker": "TypingMind.com is free to use with some basic features.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Personal static local storage/IndexedDB by default; optional local encryption; provider requests directly by default; static license validation contacts vendor. Optional cloud sync and Teams SaaS store data with vendor (AWS encryption at rest per policy). Policy describes deletion after 90 days inactive without paid subscription; ToS says may delete. Self-hosted Teams uses MySQL 8.x with model, update and license calls; SMTP may be external. Blanket self-host claims require qualification; retention, license telemetry payload and specific provider terms unverified. Changelog documents a route via TypingMind Cloud for NVIDIA hosted API integration; direct browser-to-provider is not universal. Teams admin UI has chat-log recording/retention settings; configured defaults and availability not verified.",
+    "self_hostable": true
+  },
+  "notes": "Remove refund-as-trial representation; record distinct paid team self-host entitlement without claiming pricing. Confirm actual commercial intent and governing terms before adoption. Open questions: checkout currency, one-user versus comparison wording, FAQ versus EULA third-party availability and exact commercial/team contract. Do not interpret FAQ as an override. Critical-use EULA restriction is material for trading-stack use. Repository wrapper manifest 1.0.0 is not a reliable app release identifier. No signed contract, checkout currency or deployment-specific entitlement verified. Changelog and README are documentary only.",
+  "falsifiers": [
+    "Pricing page shows a subscription instead of a one-time licence.",
+    "Static self-host package withdrawn for licence holders.",
+    "UNRUN: Compare exact intended user count and deployment with current written entitlement/contract; contrary rights disprove interpretation.",
+    "UNRUN: Observe synthetic local static and self-host Teams network requests; identify license/update/model/SMTP and opt-in cloud paths.",
+    "UNRUN: Verify actual static and hosted build identifiers and update delay.",
+    "UNRUN: With separately authorized benign synthetic requests, compare direct versus explicit Cloud-routed custom model traffic and Teams chat-log retention settings."
+  ],
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "Static repository commit cd87b2cf5f7126bd514b4190e9b19acea1b616ac; hosted/compiled product version unknown",
+    "source": "https://api.github.com/repos/TypingMind/typingmind/commits?per_page=1"
+  }
+}

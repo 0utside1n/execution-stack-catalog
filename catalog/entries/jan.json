@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1",
+  "id": "jan",
+  "name": "Jan",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "skills-mcp",
+    "model-access"
+  ],
+  "does": "Desktop chat client for local and remote models; OpenAI-compatible local API can route to remote providers after startup with a loadable local model; MCP execution configurable.",
+  "pieces": [
+    {
+      "piece": "Desktop application and local API",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "API startup requires loadable local llama.cpp/MLX model; remote routing can follow. Local models on Mac require Apple Silicon per v0.8.8."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root code license; separate model weights, bundled components and binaries need individual review."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Desktop advertised free/open source; remote provider, local hardware and model-license costs separate. Provider rates and eligibility unverified."
+  },
+  "links": {
+    "official": "https://github.com/janhq/jan",
+    "repo": "https://github.com/janhq/jan",
+    "docs": "https://docs.jan.ai/desktop/api-server"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Select model and hardware, configure API and permissions. Windows docs list Windows 10+, x64 AVX2 or ARM64, 8 GB RAM minimum/16 GB recommended, 6 GB VRAM minimum for listed GPU types, 10 GB disk. Do not conflate VRAM/RAM or infer CPU-only support/unsupported configurations from this table alone. API startup requires a loadable local model; exact model fit untested."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official changelog 2026-10-28 for v0.8.8 is within six months; ESC maturity is release activity, not operational readiness."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/janhq/jan",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "janhq/jan",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/janhq/jan/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Local AI Models",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/janhq/jan/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Licensed under the Apache License, Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://jan.ai/docs/desktop/privacy",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Data We Track (With Permission)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.jan.ai/desktop/api-server",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://jan.ai/privacy",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Data Collection",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.jan.ai/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "lead",
+        "marker": "Free & Open source",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://jan.ai/changelog/2026-10-28-jan-v0.8.8",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "October 28th, 2026",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/janhq/jan/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "Jan v0.8.8: security fixes, llama.cpp 0.7.0, and Trusted Hosts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/janhq/jan/main/LICENSE",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-repo",
+        "marker": "Licensed under the Apache License, Version 2.0",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.jan.ai/desktop/install/windows",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "Compatibility",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test.",
+  "relations": {
+    "overlaps": [
+      "open-webui"
+    ],
+    "connects_to": [
+      "open-webui"
+    ]
+  },
+  "falsifiers": [
+    "UNRUN: API startup without loadable local model would contradict stated prerequisites in approved disposable install.",
+    "UNRUN: Inspect fresh server bind address, CORS/log settings and server-side MCP defaults; mismatch falsifies stated defaults.",
+    "UNRUN: Compare network destinations of local/remote dummy requests and telemetry settings; unexpected outbound local prompt content contradicts documented boundary.",
+    "UNRUN: In an authorized Windows test, compare documented minimum requirements and selected local model memory use; verify restore of data folder without assuming provider credentials are portable."
+  ],
+  "privacy": {
+    "data_location": "Local conversation history and usage logs; remote requests sent to configured providers.",
+    "notes": "Optional analytics use random ID and PostHog EU; API default loopback, CORS and verbose logs enabled, server-side MCP execution off, API key optional. Trusted-host browser origin checks. Credential encryption, log retention and provider retention unknown. Windows data folder contains downloaded models, conversation threads, settings and logs; backup/restore and encryption not demonstrated.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v0.8.8",
+    "released": "2026-10-28",
+    "source": "https://github.com/janhq/jan/releases/tag/v0.8.8"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "format_version": "0.1",
+  "id": "apps-script",
+  "name": "Google Apps Script",
+  "kind": "service",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Google-hosted scripting, HTTP web apps and Workspace or scheduled event automation; execution identity depends on deployment or trigger type.",
+  "pieces": [
+    {
+      "piece": "Google Apps Script",
+      "modes": [
+        {
+          "mode": "free-service"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "UNVERIFIED",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Six minutes per execution; 30 simultaneous executions per user; 20 triggers per user per script; daily trigger runtime 90 min consumer or 6 h Workspace. Per-user quotas reset 24 hours after first request."
+  },
+  "links": {
+    "official": "https://developers.google.com/apps-script/guides/services/quotas",
+    "docs": "https://developers.google.com/apps-script/guides/web"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://developers.google.com/apps-script/guides/services/quotas",
+        "accessed": "2026-11-23 12:12 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Script runtime"
+      },
+      {
+        "url": "https://developers.google.com/apps-script/guides/web",
+        "accessed": "2026-11-23 12:06 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Execute the app as me"
+      },
+      {
+        "url": "https://developers.google.com/apps-script/guides/services/quotas",
+        "accessed": "2026-11-23 12:07 Pacific",
+        "type": "official-docs",
+        "read": "excerpt-only",
+        "marker": "Script runtime"
+      },
+      {
+        "url": "https://developers.google.com/apps-script/guides/services/quotas",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Current limitations",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.google.com/apps-script/guides/web",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Execute the app as me",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.google.com/apps-script/guides/triggers/installable",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Installable triggers always run under the account of the person who created them",
+        "read": "full"
+      },
+      {
+        "url": "https://developers.google.com/apps-script/guides/triggers/installable",
+        "accessed": "2026-11-24 11:16 Pacific",
+        "type": "official-docs",
+        "marker": "Installable triggers always run under the account",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Installable triggers generally do not fire from script/API calls (documented Form.submitGrades exception). Clock triggers range from one minute to once a month, subject to timing randomization; add-ons have separate hourly restriction. Verify pagination, identity and restart handling.",
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Deferred: ordinary API edit fires installable edit trigger, or trigger executes as editor instead of creator."
+  ],
+  "privacy": {
+    "data_location": "Google-hosted; region and retention unverified",
+    "notes": "Web apps can execute as deployer or accessing user. Installable triggers execute as creator; authorization follows that account."
+  }
+}

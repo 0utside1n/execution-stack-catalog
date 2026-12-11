@@ -1,0 +1,117 @@
+{
+  "format_version": "0.1",
+  "id": "vector-store-hosting-routes",
+  "name": "Vector store hosting routes (Qdrant on PC, VPS or Qdrant Cloud)",
+  "kind": "pattern",
+  "layers": [
+    "knowledge-rag",
+    "hosting"
+  ],
+  "does": "Designed pattern: one Qdrant vector store whose host can change (own computer, a free or paid VPS, or Qdrant Cloud's free cluster) without changing the calling code, because vectors are derived and rebuilt from a kept export copy.",
+  "pieces": [
+    {
+      "piece": "Qdrant server",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker container; reachable only while the computer is on."
+        },
+        {
+          "mode": "vps",
+          "notes": "For example oracle-cloud-always-free or google-cloud-free-trial (e2-micro); always on; the owner runs TLS, firewall, key and backups."
+        },
+        {
+          "mode": "free-service",
+          "notes": "Qdrant Cloud free cluster: 0.5 vCPU, 1 GB RAM, 4 GB disk; suspended after a week unused, deleted after four."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Start-on-demand containers (for example cloudflare-containers) are not on Workers Free, and local disk is generally lost on scale-to-zero, so the store reloads a snapshot on each cold start (inferred)."
+        }
+      ]
+    },
+    {
+      "piece": "Query embedding",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Workers AI, when the same model is hosted there (bge-m3, qwen3-embedding-0.6b, embeddinggemma-300m)."
+        },
+        {
+          "mode": "vps",
+          "notes": "FastEmbed beside Qdrant on the same VPS, for any model with an ONNX build."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not applicable to a pattern; Qdrant is Apache-2.0",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Free on every route above within each provider's limits; the Qdrant Cloud inactivity rule and VPS idle-reclaim rules apply."
+  },
+  "relations": {
+    "connects_to": [
+      "qdrant",
+      "fastembed",
+      "cloudflare-workers",
+      "oracle-cloud-always-free",
+      "google-cloud-free-trial",
+      "cloudflare-containers"
+    ],
+    "overlaps": [
+      "cloudflare-vectorize",
+      "hybrid-provenance-retrieval"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Export copy of text and vectors kept off the store; a rebuild script; the Worker adds project and privacy filters to every query."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Written design only; no implementation established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://qdrant.tech/documentation/cloud/create-cluster/",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-docs",
+        "marker": "suspended after 1 week, and deleted after 4 weeks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/qdrant/qdrant-js",
+        "accessed": "2026-12-06 02:59 Pacific",
+        "type": "official-repo",
+        "marker": "Cloudflare Workers (OpenAPI only)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/Qdrant/Qwen3-Embedding-0.6B-onnx",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-repo",
+        "marker": "converted by Qdrant for inference with FastEmbed",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/free/docs/compute-getting-started",
+        "accessed": "2026-12-06 03:00 Pacific",
+        "type": "official-docs",
+        "marker": "1 non-preemptible e2-micro VM instance per month",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "A rebuild from the export copy loses vectors, IDs or payload fields.",
+    "The Worker cannot reach the chosen host within an acceptable time (not measured)."
+  ],
+  "notes": "The JSONL export copy is the portable record; Qdrant snapshots move a collection between hosts of the same engine.",
+  "checked": "2026-12-06"
+}

@@ -1,0 +1,143 @@
+{
+  "format_version": "0.1",
+  "id": "toolhive-playground",
+  "name": "ToolHive Desktop Playground",
+  "kind": "product",
+  "layers": [
+    "chat-client"
+  ],
+  "does": "Desktop chat playground with per-thread MCP tools, skills, model and agent settings; inline tool-call display and estimated provider costs. New threads inherit last settings.",
+  "pieces": [
+    {
+      "piece": "ToolHive Desktop Playground",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Documented Windows 10/11 x64, macOS Intel/Apple silicon, Linux amd64; container runtime for ToolHive. Thread settings persist across reloads; exact on-disk location, chat retention and backup procedure not verified."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Apache-2.0 confirmed from complete tagged v0.42.0 LICENSE. Vendor guide identifies Desktop as an Apache-licensed component; separate Enterprise offerings and third-party dependencies are not covered by this verification."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Community ToolHive free/open source.",
+    "limits": "Paid Stacklok Enterprise separate; model-provider usage may incur charges. Playground cost estimates use models.dev, not authoritative billing."
+  },
+  "links": {
+    "official": "https://docs.stacklok.com/toolhive/guides-ui/playground",
+    "docs": "https://docs.stacklok.com/toolhive/guides-ui/playground",
+    "repo": "https://github.com/stacklok/toolhive-studio"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v0.42.0 published 2026-11-24 per tagged GitHub release API."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-ui/playground",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "type": "official-docs",
+        "marker": "Configure MCP tools and skills for a thread",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-ui/playground",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Both selections are scoped to the thread and persist across reloads.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/contributing",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "All ToolHive components are open source and licensed under the Apache 2.0 license.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/updates/2026/05/18/updates",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "ToolHive Desktop UI v0.35.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/stacklok/toolhive-studio/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "v0.42.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-ui/install",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "This telemetry is enabled by default.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/faq",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Is ToolHive free to use?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/stacklok/toolhive-studio/main/LICENSE",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/stacklok/toolhive-studio/v0.42.0/LICENSE",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/stacklok/toolhive-studio/releases/tags/v0.42.0",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-release",
+        "marker": "2026-11-24T14:47:23Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/faq",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "How do I disable usage metrics?",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Local desktop evidence. Remote vendor-chat reach and action authorization remain unverified. Thread selection is not proof of isolation or action authorization. Provider fees separate.",
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure model provider/API keys or supported local endpoint (Ollama/LM Studio); container runtime; optional gateway; set thread scopes and telemetry preferences. Verify tool authorization independently."
+  },
+  "falsifiers": [
+    "UNRUN: Create two synthetic threads with different tool selections and reopen; unexpected inherited/shared settings contrary to documented behavior disprove scope claim.",
+    "UNRUN: Observe attachment and telemetry traffic with opt-out and local provider; unexpected destinations contradict scoped claims.",
+    "UNRUN: Compare runtime metrics opt-out and desktop Sentry opt-out separately in a separately authorized synthetic setup."
+  ],
+  "privacy": {
+    "data_location": "Desktop thread selections persist across reloads; new threads inherit last choices. Attachments sent to selected provider. Sentry telemetry default on, opt-out documented. Desktop runtime uses per-user Unix socket or Windows named pipe. OIDC gateway route uses loopback proxy and fresh JWT per call rather than storing long-lived key for that route. Chat storage location, retention, tool authorization/isolation and other credential handling unverified. ToolHive runtime FAQ separately documents usage metrics, random identifiers and approximate city-level location derived by its receiving service; opt-out exists. Do not conflate with desktop Sentry error reporting. Runtime FAQ describes no tool arguments/results or server URLs in its usage metrics; this is a vendor claim, not an egress test.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v0.42.0",
+    "source": "https://github.com/stacklok/toolhive-studio/releases/tag/v0.42.0",
+    "released": "2026-11-24"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "format_version": "0.1",
+  "id": "the-library",
+  "name": "The Library",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Private catalog and distribution workflow for reusable agent skills, agents and prompts; keyword search finds names or descriptions in the YAML catalog.",
+  "pieces": [
+    {
+      "piece": "The Library",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Copyright and permission notice must accompany copies or substantial portions; no warranty."
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "MIT grants use without licence fee; no hosted price established.",
+    "self_host_cost_note": "Host, agent, model and source-control charges may apply; not priced."
+  },
+  "links": {
+    "official": "https://github.com/disler/the-library"
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "Prior repo read showed one main commit dated 2026-03-15, about eight months before the read. Follow-up public GitHub release and tag collections both empty on 2026-11-24. Other channels not established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/disler/the-library",
+        "accessed": "2026-11-23 13:45 Pacific",
+        "marker": "The Catalog",
+        "read": "excerpt-only",
+        "type": "official-repo"
+      },
+      {
+        "url": "https://github.com/disler/the-library",
+        "accessed": "2026-11-24 10:23 Pacific",
+        "type": "official-repo",
+        "marker": "The Catalog",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/disler/the-library/47f455cd139b0e8498e13ce0d91de9741ebddf99/LICENSE",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/disler/the-library/47f455cd139b0e8498e13ce0d91de9741ebddf99/cookbook/search.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Sync the Library Repo",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/disler/the-library/47f455cd139b0e8498e13ce0d91de9741ebddf99/SKILL.md",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "Typed Dependencies",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/disler/the-library/releases",
+        "accessed": "2026-11-24 10:28 Pacific",
+        "type": "official-release",
+        "marker": "[]",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/disler/the-library/tags",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-release",
+        "marker": "[]",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/disler/the-library/47f455cd139b0e8498e13ce0d91de9741ebddf99/justfile",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "--dangerously-skip-permissions",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/disler/the-library/git/commits/47f455cd139b0e8498e13ce0d91de9741ebddf99",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "2026-03-15T15:00:28Z",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/disler/the-library/git/trees/47f455cd139b0e8498e13ce0d91de9741ebddf99?recursive=1",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-repo",
+        "marker": "\"truncated\": false",
+        "read": "full"
+      }
+    ]
+  },
+  "notes": "Private agent-artifact catalog; search syncs Git checkout and optional justfile bypasses approval prompts. Public GitHub releases and tags empty; full pinned tree has Markdown skill/cookbooks, YAML catalog and no package manifest. Source snapshot 47f455cd139b0e8498e13ce0d91de9741ebddf99, dated 2026-03-15; no numbered release established. Other channels not ruled out. Host/model terms and actual permissions depend on deployment.",
+  "checked": "2026-11-24",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure catalog, compatible harness, Git and source access. Keep approval controls separate; optional justfile disables prompts even for search. Search sync can change the local checkout."
+  },
+  "falsifiers": [
+    "Search cookbook no longer matches catalog names/descriptions.",
+    "License file changes.",
+    "Private sources require an additional external service.",
+    "Repository page shows a newer commit within six months."
+  ],
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local catalog checkout and local paths or GitHub source repositories; private fork recommended by author.",
+    "notes": "Search pulls catalog updates first; artifact retrieval copies full parent directories. Private access uses Git/SSH, token or authenticated CLI. Consuming model/harness data flow and retention not established."
+  },
+  "version": {
+    "latest": "Source snapshot 47f455cd139b0e8498e13ce0d91de9741ebddf99 (not a numbered release)",
+    "source": "https://api.github.com/repos/disler/the-library/git/commits/47f455cd139b0e8498e13ce0d91de9741ebddf99"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "format_version": "0.1",
+  "id": "composio",
+  "name": "Composio Connect",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Managed shared MCP endpoint for existing clients: seven meta-tools discover, authorize and execute upstream app actions; includes remote sandbox tools. Separate from SDK sessions and enterprise BYOC.",
+  "pieces": [
+    {
+      "piece": "Composio shared MCP service",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Vendor-managed endpoint; personal Free tier available; current Standard is coming soon."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Composio Terms of Service (effective 2026-10-17)",
+    "class": "service-terms",
+    "notes": "Hosted service rights, not an open-source SDK licence; connected services and skills have separate rights."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Personal Free: 10,000 app tool calls/month, up to 3 members, up to 3 custom MCP servers, no credit card; $2 one-time credits.",
+    "limits": "App calls stop at monthly cap. Instant tools and Maps draw credits separately. Standard advertised at $18 per seat/month but marked coming soon; Enterprise custom. Free excludes Firewall, SSO and zero data retention. Free: up to five shared connections and 25 shared skills; Standard advertised with separately billed overage and is coming soon in prior pricing; verify actual plan availability and currency."
+  },
+  "provider": {
+    "sign_up": "Personal Free pricing states no credit card; other identity requirements unverified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Hosted product release/commit activity window not established."
+  },
+  "links": {
+    "official": "https://docs.composio.dev/docs/composio-connect",
+    "pricing": "https://composio.dev/pricing/for-you"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.composio.dev/docs/composio-connect",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-docs",
+        "marker": "How Composio Connect works",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/pricing/for-you",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-pricing",
+        "marker": "Compare plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/terms",
+        "accessed": "2026-11-23 16:31 Pacific",
+        "type": "official-docs",
+        "marker": "9. Tool Execution Data and Model Training",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.composio.dev/docs/composio-connect",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "How Composio Connect works",
+        "read": "full"
+      },
+      {
+        "url": "https://composio.dev/pricing/for-you",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-pricing",
+        "marker": "Compare plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/terms",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-docs",
+        "marker": "Tool Execution Data and Model Training",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.composio.dev/docs/composio-connect",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-docs",
+        "marker": "Available MCP tools",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/byoc",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-docs",
+        "marker": "Does BYOC include everything in Composio Cloud?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/pricing/for-you",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-pricing",
+        "marker": "Compare plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/terms",
+        "accessed": "2026-11-24 10:37 Pacific",
+        "type": "official-docs",
+        "marker": "Tool Execution Data and Model Training",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.composio.dev/docs/governance/action-permissions",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "What the session policy does not cover",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.composio.dev/docs/governance/approvals",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-docs",
+        "marker": "Current limitations",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/pricing/platform",
+        "accessed": "2026-12-04 23:52 Pacific",
+        "type": "official-pricing",
+        "marker": "100,000 tool calls / mo",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.composio.dev/toolkits/googlesuper",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Authentication Details",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "MCP requirement enforcement",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://composio.dev/toolkits/googlesuper",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Tag filters don't cover Proxy Execute",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://workspace.google.com/terms/ai-tools/",
+        "accessed": "2026-12-10 08:46 Pacific",
+        "type": "official-docs",
+        "marker": "Additional Terms",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "accessed": "2026-12-10 10:23 Pacific",
+        "type": "official-docs",
+        "marker": "Availability and requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
+        "accessed": "2026-12-10 10:23 Pacific",
+        "type": "official-docs",
+        "marker": "Availability",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-10",
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Shared Connect is vendor-managed; tool calls and remote sandbox processing occur via managed infrastructure. Stored payload, execution metadata and linked credentials subject to applicable terms.",
+    "notes": "General terms effective 2026-10-17: no payload data model training; stored payload retained up to one year, deleted within 30 days of organization deletion, ZDR-covered calls not stored; de-identified operational metadata may be retained indefinitely. Shared Connect versus enterprise BYOC and actual account settings must not be conflated. BYOC vendor FAQ says credentials/state in customer cloud but Workbench excluded, external dependencies remain; not a tested deployment. holds_data=true is a planning trigger for persisted linked connections and potentially retained payload only. It is not evidence of an owner-accessible export, credential portability, customer-operated backups, restore SLA, or ability to reconstruct a connection after deletion. Reauthorization, data export and recovery route remain to be established."
+  },
+  "notes": "Do not use developer-platform quota as Connect quota. Connected app OAuth persists across sessions; authorization is not proof of effect-specific approval. Vendor docs and pricing cite different app-count scope; no exact app count asserted.\nConnect exposes seven meta-tools, including remote Python/Bash sandbox; OAuth persists across sessions. Pricing/terms excerpt-only; personal Free 10k tool calls/month, 3 members/servers, $2 one-time credits; Standard $18/member/month coming soon, enterprise BYOC advertised (scope unchecked). No exact app count due inconsistent docs/pricing wording; OAuth is not per-effect approval proof.\nBYOC vendor FAQ advertises vendor-operated customer-cloud runtime, provider credentials and data stores, with Workbench excluded and external workflow/provider/release dependencies. Treat offering as a separate lead, not a confirmed alternate deployment of personal Connect. Earlier setup documentation referenced ChatGPT Plus, legacy Developer Mode and historical Pro read/fetch. Current OpenAI help documents full hosted custom MCP on eligible Business/Enterprise/Edu web, direct Plugins setup without Developer Mode, and workspace permissions. Current Pro read/fetch and Plus entitlement for this specific external-server route are unconfirmed, not disproven. Plugin directory availability is distinct from custom MCP server eligibility. Host documentation governs. No signup or execution performed.\nChatGPT protocol-fit lead only until host plan and tool permissions reconcile; eligible hosted custom MCP is not universal write access. For Claude, verify actual connector eligibility, credential permissions and tools. BYOC is separate. Recovery plan must distinguish vendor-held data from upstream system of record, and whether export/reconnect/restore is possible; no recoverability guarantee established.\n\n2026-12-04 factual update: Developer-platform action permissions apply to supported session execution, not direct execution, legacy proxy or local actions; authentication-config tool lists are not the enforcement boundary. Scoped project API keys restrict endpoint access, not individual tools. Approval elicitation and sandbox detection have documented limitations; separate independent enforcement remains necessary where those paths can perform effects. Developer Platform Hobby advertises 100,000 tool calls/month including 20,000 managed-app calls; this is a different product quota from Connect Personal Free. Actual host compatibility, entitlements and enforcement are untested.\n\n2026-12-09 factual update: Google Super (GOOGLESUPER) combines multiple Google product tool surfaces with managed or custom OAuth. No separate Google Super API; configure underlying product APIs. Shared OAuth client across toolkits does not prove equivalent grants or actual upstream path. Workspace external-agent requirement and later billing milestone depend on covered use; no compliance or Cloud admin capability inferred.\n\n2026-12-10 factual qualification: Vendor documents Proxy Execute for raw Google API access; tag filters do not cover that path. Tool filtering and proxy configuration are separate. Agent OAuth marking does not prove the actual upstream path or compliance with covered Google Workspace access and retention terms; route-specific custody and eligibility remain unverified.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Connect eligible MCP client; configure account authorization and app connections; verify host plan, tool permissions and separate sandbox authority. Backup/export/reauthorization route unresolved."
+  },
+  "falsifiers": [
+    "Quota, member/server cap, or ZDR eligibility changes.",
+    "Terms permit payload training or different retention/deletion limits.",
+    "Connect no longer uses persistent OAuth or remote sandbox tools."
+  ],
+  "relations": {
+    "connects_to": [
+      "claude-remote-mcp",
+      "google-workspace-mcp",
+      "google-workspace-cli"
+    ]
+  }
+}

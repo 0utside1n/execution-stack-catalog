@@ -1,0 +1,170 @@
+{
+  "format_version": "0.1",
+  "id": "mcp-inspector",
+  "name": "Official MCP Inspector",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "MCP inspection tooling with web, CLI, TUI and experimental mcpdo. Secrets use the OS keychain when available; fallback file is unencrypted unless a key is supplied.",
+  "pieces": [
+    {
+      "piece": "Local inspection web/CLI/TUI tooling",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Docker and reverse proxy documented; self-managed server fit inferred. Restrict network access; not a production enforcement gateway."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 / MIT (code); CC-BY-4.0 (non-specification docs)",
+    "class": "mixed",
+    "notes": "Main LICENSE documents transition: new code/specification contributions Apache-2.0, earlier MIT contributions lacking relicensing consent remain MIT; non-specification docs CC-BY-4.0. Per-file relicensing consent not established. CC BY 4.0 legal code read: preserve supplied attribution and license/disclaimer notices, identify modifications, link license, impose no downstream restrictions; patents and trademarks excluded. Version-specific published LICENSE text served by npm CDN mirror was fully read via Exa; metadata also identifies /LICENSE. No archive hash verification, transitive dependency or binary notice audit."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Covered downloadable open-source software has no license fee; not a free hosted service or model entitlement. Runtime, integration, tool/API and infrastructure charges depend on deployment. No particular cloud free tier or vendor-hosted service price inferred."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Exact GitHub tag 2.16.0 non-draft/non-prerelease, published 2026-11-18T09:08:03Z; npm latest publication timestamp(s) 2026-11-18T09:32:25.116Z. Activity within six months; not production maturity."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/modelcontextprotocol/inspector/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "MCP Inspector"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/inspector",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "read": "excerpt-only",
+        "marker": "full_name"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/inspector/releases/latest",
+        "accessed": "2026-11-23 16:23 Pacific",
+        "type": "official-release",
+        "read": "excerpt-only",
+        "marker": "tag_name"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/inspector/main/README.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "MCP Inspector",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2Finspector/latest",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-release",
+        "marker": "@modelcontextprotocol/inspector@2.16.0",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/inspector/main/docs/secret-storage.md",
+        "accessed": "2026-11-24 10:25 Pacific",
+        "type": "official-repo",
+        "marker": "How the store is chosen",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/inspector/main/LICENSE",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-repo",
+        "marker": "licensing transition from the MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/inspector/releases/latest",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-release",
+        "marker": "2.16.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/inspector/main/docs/docker.md",
+        "accessed": "2026-11-24 10:30 Pacific",
+        "type": "official-docs",
+        "marker": "Running the Inspector in Docker",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/modelcontextprotocol/inspector/releases/tags/2.16.0",
+        "accessed": "2026-11-24 10:32 Pacific",
+        "type": "official-release",
+        "marker": "2.16.0",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2Finspector",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "2026-11-18T09:32:25.116Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/inspector@2.16.0/LICENSE",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "lead",
+        "marker": "licensing transition from the MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/inspector@2.16.0/?meta",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "lead",
+        "marker": "/LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://unpkg.com/@modelcontextprotocol/inspector@2.16.0/LICENSE",
+        "accessed": "2026-11-24 10:35 Pacific",
+        "type": "lead",
+        "marker": "licensing transition from the MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Section 3 -- License Conditions.",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "links": {
+    "official": "https://github.com/modelcontextprotocol/inspector",
+    "repo": "https://github.com/modelcontextprotocol/inspector"
+  },
+  "version": {
+    "latest": "2.16.0",
+    "released": "2026-11-18",
+    "source": "https://registry.npmjs.org/@modelcontextprotocol%2Finspector"
+  },
+  "falsifiers": [
+    "Secret-store fallback or header treatment changes.",
+    "npm latest, engine constraints or published licence notice changes.",
+    "Docker release distribution, persisted-volume secret-store behavior, or documented network access controls change.",
+    "Exact tagged release, registry publication metadata or mirrored package license differs; rerun source verification.",
+    "Vendor resolves the picomatch advisory or installed dependency graph differs from release notes."
+  ],
+  "notes": "Developer inspection tool, not production gateway or policy boundary. npm @modelcontextprotocol/inspector 2.16.0 confirms version; Node engines ^22.23.4 || ^24.22.1 || >=26.12.1. v2/main development; v1/main security fixes. Experimental mcpdo local daemon. Package metadata refers to LICENSE, not a single SPDX identifier. Exact tagged GitHub release record read in full. Documented GHCR image supports amd64/arm64; Docker default is web UI, not a production approval boundary. Upstream warns against exposing the process-spawning backend without separate access control. Exact release record: Adds optional per-server HTTP cookie jar, transport SSE size caps; release reports an unresolved picomatch ReDoS advisory GHSA-fc5q-39xc-vjpf, <=4.0.7, reached through vite for web dev mode from developer-configured globs. Advisory status after release not independently checked. Npm published UTC: 2026-11-18T09:32:25.116Z. Known dependency issue is vendor release-reported, not a current advisory or installed dependency audit.",
+  "privacy": {
+    "notes": "Keyring default where available; unencrypted mode-0600 file fallback unless encryption configured, or memory-only in documented container/no-volume case. Config headers may remain plaintext; memory mode does not remove earlier plaintext. Same-user child process can access files; encryption at rest is not sandboxing. Remote server and result retention unchecked. Docker documentation states that a mounted volume persists server configuration and can switch secret storage to durable plaintext absent encryption. An accessible web backend requires an independent access boundary; the built-in API token alone does not establish safe network exposure.",
+    "self_hostable": true
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "format_version": "0.1",
+  "id": "nemotron-3-embed-1b",
+  "name": "NVIDIA Nemotron-3-Embed-1B",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "model-access"
+  ],
+  "does": "NVIDIA's open-weight text embedding model (about 1.14B parameters): 2,048-dimension vectors, inputs up to 32,768 tokens, aimed at retrieval and RAG.",
+  "pieces": [
+    {
+      "piece": "Open model weights",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Model card lists data-centre and workstation GPUs; CPU use not stated."
+        },
+        {
+          "mode": "vps",
+          "notes": "Needs a GPU host per the listed SKUs (not tested on CPU)."
+        }
+      ]
+    },
+    {
+      "piece": "Hosted endpoints",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "OpenRouter lists a free endpoint with a 16K context; NVIDIA build.nvidia.com trial terms apply there."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "OpenMDW License Agreement 1.1 (OpenMDW-1.1)",
+    "class": "unknown",
+    "notes": "Model card says it is ready for commercial use; built on a model released under Apache 2.0. OSI status of OpenMDW-1.1 not checked."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Open weights: no fee. Free hosted endpoint listed on OpenRouter (terms and limits not read)."
+  },
+  "links": {
+    "official": "https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16",
+    "docs": "https://build.nvidia.com/nvidia/nemotron-3-embed-1b"
+  },
+  "relations": {
+    "overlaps": [
+      "qwen3-embedding-0-6b",
+      "bge-m3",
+      "jina-embeddings-v5-text-small"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Released 2026-07-16 per the model card, within six months."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "licensed under the OpenMDW License Agreement, version 1.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-embed-1b",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Embedding Dimension: 2048",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.api.nvidia.com/nim/re/reference/nvidia-nemotron-3-embed-1b",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "official-docs",
+        "marker": "Nemotron-3-Embed-1B-BF16 | 72.38 | 57.76 | 71.05",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openrouter.ai/nvidia/nemotron-3-embed-1b:free/api",
+        "accessed": "2026-12-06 03:06 Pacific",
+        "type": "lead",
+        "marker": "NVIDIA: Nemotron 3 Embed 1B (free)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "notes": "Hosted endpoints have their own terms, not read."
+  },
+  "falsifiers": [
+    "The model runs acceptably on CPU (would change the VPS note).",
+    "A Workers AI hosted copy appears."
+  ],
+  "notes": "Vendor table columns: RTEB 16, ViDoRE-V3 text, MMTEB retrieval. A multimodal Nemotron-3.5-Embed-1B was listed on 2026-10-20 (not assessed). No Workers AI copy was seen on the pages read.",
+  "checked": "2026-12-06"
+}

@@ -1,0 +1,110 @@
+{
+  "format_version": "0.1",
+  "id": "gitlab-com-free",
+  "name": "GitLab.com Free",
+  "kind": "service",
+  "layers": [
+    "free-service",
+    "backup",
+    "context-delivery"
+  ],
+  "does": "Managed GitLab.com repository hosting and CI/CD with storage and compute allocations.",
+  "pieces": [
+    {
+      "piece": "Git repository and LFS",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "free-service"
+        }
+      ]
+    },
+    {
+      "piece": "Instance runner CI/CD",
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": "Monthly allocation; additional minutes purchasable."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hosted service terms; exact terms not verified",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "10 GiB repository plus LFS per Free project (excerpt-only); 400 compute minutes/month per Free namespace (excerpt-only), runner cost factors apply.",
+    "limits": "Over-quota project may become read-only. Purchased minutes valid 12 months; expiry not yet enforced but not guaranteed."
+  },
+  "provider": {
+    "sign_up": "Email verification; phone and/or credit card verification may be required according to GitLab risk score. Verification separate from group billing; no charge for card verification according to docs. Runner/account eligibility untested.",
+    "regions": "Not verified.",
+    "move_off": "Project file exports are migration packages, not complete backups: some items omitted, only latest MR diff and pipeline preserved; compatibility constraints apply. No restoration tested."
+  },
+  "links": {
+    "official": "https://docs.gitlab.com/subscriptions/choosing_subscription/",
+    "docs": "https://docs.gitlab.com/subscriptions/gitlab_com/compute_minutes/"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Managed service documented; release history not checked."
+  },
+  "privacy": {
+    "data_location": "GitLab.com managed SaaS; region and terms not verified."
+  },
+  "falsifiers": [
+    "Current Free storage or runner allocation differs.",
+    "Hosted plan is no longer offered."
+  ],
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.gitlab.com/subscriptions/choosing_subscription/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "GitLab plans",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.gitlab.com/user/storage_usage_quotas/",
+        "accessed": "2026-11-24 09:30 Pacific",
+        "type": "official-docs",
+        "marker": "Free limit",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.gitlab.com/subscriptions/gitlab_com/compute_minutes/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Purchase additional compute minutes",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.gitlab.com/ci/pipelines/compute_minutes/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Free tier namespaces receive 400 compute minutes per month.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.gitlab.com/security/identity_verification/",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Identity verification",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.gitlab.com/user/project/settings/import_export/",
+        "accessed": "2026-11-24 09:46 Pacific",
+        "type": "official-docs",
+        "marker": "Migrate GitLab data by using file exports",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed candidate; self-managed separate offering. Confirm aliases and ownership; storage figure excerpt-only."
+}

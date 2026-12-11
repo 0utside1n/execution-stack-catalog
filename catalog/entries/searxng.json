@@ -1,0 +1,194 @@
+{
+  "format_version": "0.1",
+  "id": "searxng",
+  "name": "SearXNG",
+  "kind": "product",
+  "layers": [
+    "web-search",
+    "skills-mcp"
+  ],
+  "does": "Self-hostable web metasearch aggregating external search engines; HTTP API returns machine-readable results when the requested format is enabled.",
+  "pieces": [
+    {
+      "piece": "SearXNG",
+      "modes": [
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Valkey (official Compose template sidecar)",
+      "modes": [
+        {
+          "mode": "vps",
+          "notes": "Included in vendor Compose template, not established as a universal hard prerequisite."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Included in vendor Compose template; actual host suitability not tested."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0-or-later",
+    "class": "osi-open-source",
+    "notes": "README SPDX says or-later. AGPL v3 sections 4–6 cover conveyance and corresponding source; section 13 requires modified network-interactive versions to offer corresponding source to remote users. Unmodified use permitted; no warranty."
+  },
+  "cost": {
+    "model": "free",
+    "free_tier": "Software is free.",
+    "self_host_cost_note": "You pay for the machine it runs on."
+  },
+  "links": {
+    "official": "https://docs.searxng.org",
+    "repo": "https://github.com/searxng/searxng",
+    "docs": "https://docs.searxng.org"
+  },
+  "relations": {
+    "connects_to": [
+      "openclaw",
+      "n8n"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Enable JSON; configure network access, upstream engines, backup and access controls. OpenClaw plugin documents host minimum >=2026.6.9 and private/loopback HTTP; n8n tool node requires network access and JSON. Compose includes Valkey, not established as universal prerequisite."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Commit a7163d091037cae586c444b05f22ecca162bb492 dated 2026-11-23; documentation build 2026.11.23+a7163d091. Neither is a stable release number."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/searxng/searxng",
+        "accessed": "2026-11-23 12:17 Pacific",
+        "type": "official-repo",
+        "marker": "GNU Affero General Public License (AGPL-3.0)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.searxng.org/",
+        "accessed": "2026-11-24 10:23 Pacific",
+        "type": "official-docs",
+        "marker": "Welcome to SearXNG",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.searxng.org/own-instance.html",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "What are the consequences of using public instances?",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/searxng/searxng/master/docs/dev/search_api.rst",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-docs",
+        "marker": "Search API",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/searxng/searxng/master/README.rst",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "SPDX-License-Identifier: AGPL-3.0-or-later",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/searxng/searxng/commits/master",
+        "accessed": "2026-11-24 10:24 Pacific",
+        "type": "official-repo",
+        "marker": "2026-11-23T07:15:23Z",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/searxng/searxng/git/commits/a7163d091037cae586c444b05f22ecca162bb492",
+        "accessed": "2026-11-24 10:26 Pacific",
+        "type": "official-repo",
+        "marker": "2026-11-23T07:15:23Z",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/searxng/searxng/releases",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-release",
+        "marker": "[]",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/searxng/searxng/a7163d091037cae586c444b05f22ecca162bb492/docs/admin/installation-docker.rst",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/searxng/searxng/a7163d091037cae586c444b05f22ecca162bb492/container/docker-compose.yml",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "searxng-valkey",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/searxng/searxng/a7163d091037cae586c444b05f22ecca162bb492/LICENSE",
+        "accessed": "2026-11-24 10:29 Pacific",
+        "type": "official-repo",
+        "marker": "13. Remote Network Interaction; Use with the GNU General Public License.",
+        "read": "full"
+      },
+      {
+        "url": "https://hub.docker.com/v2/repositories/searxng/searxng/tags/latest",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "\"name\":\"latest\"",
+        "read": "full"
+      },
+      {
+        "url": "https://hub.docker.com/v2/repositories/searxng/searxng/tags/2026.11.23-a7163d091",
+        "accessed": "2026-11-24 10:33 Pacific",
+        "type": "official-release",
+        "marker": "\"name\":\"2026.11.23-a7163d091\"",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.openclaw.ai/tools/searxng-search.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Version requirement",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolsearxng.md",
+        "accessed": "2026-11-24 10:34 Pacific",
+        "type": "official-docs",
+        "marker": "Running a SearXNG instance",
+        "read": "full"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Instance on owner-controlled host; configured external engines receive queries.",
+    "notes": "OpenClaw documents short in-process result cache and private-network HTTP restriction; n8n requires reachable instance. Upstream retention depends on engine; public-instance operator logging unknown. OpenClaw air-gap claim conflicts with SearXNG upstream data flow when using external engines."
+  },
+  "falsifiers": [
+    "Repo shows an archive notice.",
+    "API docs no longer support configured JSON format.",
+    "Evidence of query forwarding contrary to the documented request flow.",
+    "License SPDX identifier changes."
+  ],
+  "checked": "2026-11-24",
+  "notes": "Docker Hub latest and dated tag 2026.11.23-a7163d091 both resolved to image-index digest sha256:a7fc607aa6723f5a8982105bcc5ffba4d1b9fc7c6922a31a88d6e4cba49ef12a. GitHub release collection empty; dated image is published, not an independently designated stable release. OpenClaw and n8n integrations documented, not installed or tested. OpenClaw docs say queries stay on network; SearXNG docs explicitly describe external-engine requests. Do not rely on air-gap language for public engine configuration.",
+  "version": {
+    "latest": "2026.11.23-a7163d091 (published Docker image tag)",
+    "released": "2026-11-23",
+    "source": "https://hub.docker.com/v2/repositories/searxng/searxng/tags/2026.11.23-a7163d091"
+  }
+}

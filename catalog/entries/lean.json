@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "lean",
+  "name": "QuantConnect LEAN",
+  "kind": "product",
+  "layers": [
+    "trading-backtest"
+  ],
+  "does": "Institutional-grade engine (C# core, Python algorithms) run locally through the lean CLI and Docker.",
+  "pieces": [
+    {
+      "piece": "QuantConnect LEAN",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Install: official image (quantconnect/lean)"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 22254 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/QuantConnect/Lean"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/QuantConnect/Lean",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Same code for backtest and live; multi-asset. Trade-off: Heavy C#/Docker stack. Version: CLI 1.0.230 (Oct 2026) Broker: plugin Can place orders. Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

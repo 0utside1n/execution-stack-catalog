@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "eodhd",
+  "name": "EODHD client",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Official Python client for EODHD APIs.",
+  "pieces": [
+    {
+      "piece": "EODHD client",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Run by the provider; reached over its API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Slow; 93 stars, last push 2026-10-21 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/EodHistoricalData/EODHD-APIs-Python-Financial-Library"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/EodHistoricalData/EODHD-APIs-Python-Financial-Library",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Wide global exchange coverage. Trade-off: Client is stale (2024); mostly paid. Version: 1.0.32 (Dec 2024) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

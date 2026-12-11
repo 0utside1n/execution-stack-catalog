@@ -1,0 +1,111 @@
+{
+  "format_version": "0.1",
+  "id": "google-cloud-compute-engine",
+  "name": "Google Cloud Compute Engine",
+  "kind": "provider",
+  "layers": [
+    "hosting-provider"
+  ],
+  "does": "Infrastructure-as-a-service for self-managed virtual machines and bare metal on Google infrastructure, with configurable machine types and durable storage.",
+  "pieces": [
+    {
+      "piece": "Compute Engine VM and persistent disk",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Google Cloud terms (inherited classification; exact terms not rechecked)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "usage",
+    "limits": "On-demand compute minimum one minute then per second; region, machine type and SKU affect cost; disk, networking, GPU separate. Trial and Free Tier covered by google-cloud-free-trial. External IPv4 is separately metered: published standard-VM in-use rate $0.005/hour, one free hour/month/account; unused reserved static IP can cost more. Internal IP and assigned external IPv6 no charge. Network pricing excerpt-only, checked 2026-11-24; not a guaranteed zero-cost public VM. General-purpose SKU page returned content_too_large; no exact compute SKU price asserted."
+  },
+  "provider": {
+    "regions": "Worldwide regions; specific machine types and capacity vary.",
+    "sign_up": "Billing account for Free Tier; eligible trial payment verification described in related entry.",
+    "move_off": "Custom boot disk images can be exported to Cloud Storage as tar.gz; public Google images cannot be exported. Cloud Build export has a 24-hour session limit and failed exports can leave billable resources. Separate app/data-disk backup and off-provider restore untested. Export details excerpt-only; plan before credit expiry."
+  },
+  "privacy": {
+    "data_location": "User-selected deployment region; full residency, backup and access terms unverified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current hosted service documentation; dated release/commit not established."
+  },
+  "links": {
+    "official": "https://cloud.google.com/products/compute",
+    "docs": "https://docs.cloud.google.com/compute/docs/overview",
+    "pricing": "https://cloud.google.com/products/compute/pricing"
+  },
+  "relations": {
+    "overlaps": [
+      "google-cloud-free-trial"
+    ]
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "30-day grace period for recovery",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/compute/docs/overview",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Compute Engine overview",
+        "read": "full"
+      },
+      {
+        "url": "https://docs.cloud.google.com/compute/docs",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Compute Engine documentation",
+        "read": "full"
+      },
+      {
+        "url": "https://cloud.google.com/products/compute/pricing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Pricing overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/compute/docs/images/export-image",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-docs",
+        "marker": "Limitations and restrictions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/vpc/network-pricing",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "External IP address pricing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cloud.google.com/products/compute/pricing",
+        "accessed": "2026-11-24 09:42 Pacific",
+        "type": "official-pricing",
+        "marker": "General-purpose",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "falsifiers": [
+    "VM self-management or durable storage changes.",
+    "Billing minimum or granularity changes."
+  ],
+  "notes": "Separate general IaaS candidate, not a duplicate trial offer; pricing/signup excerpt-only. Pricing example and exact SKU quote remain a gap; do not double-count trial credits or omit network charges.",
+  "checked": "2026-11-24"
+}

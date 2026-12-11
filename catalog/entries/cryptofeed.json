@@ -1,0 +1,50 @@
+{
+  "format_version": "0.1",
+  "id": "cryptofeed",
+  "name": "cryptofeed",
+  "kind": "library",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Websocket recorder with storage backends.",
+  "pieces": [
+    {
+      "piece": "cryptofeed",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Runs locally."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source",
+    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Open-source; running costs depend on where it runs."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Trading Stack registry (checked 26 Oct 2026): Active; 2932 stars, last push 2026-10-26 (GitHub via shields.io). Not re-verified in ESC."
+  },
+  "links": {
+    "official": "https://github.com/bmoscon/cryptofeed"
+  },
+  "evidence": {
+    "grade": "prior-report",
+    "sources": [
+      {
+        "url": "https://github.com/bmoscon/cryptofeed",
+        "accessed": "2026-10-26 00:00 Pacific",
+        "type": "prior-report",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Recording your own crypto tick data. Trade-off: AGPL; you run the recorder. Version: 3.0.1 (Sep 2026) Source time of day not recorded; date from the Trading Stack registry.",
+  "checked": "2026-12-05"
+}

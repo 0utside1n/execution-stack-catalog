@@ -1,0 +1,143 @@
+{
+  "format_version": "0.1",
+  "id": "cloudflare-think",
+  "name": "Cloudflare Think",
+  "kind": "library",
+  "layers": [
+    "agent-workspace",
+    "approvals"
+  ],
+  "does": "Experimental stateful chat-agent harness on Workers and Durable Objects, with persistent conversation, streaming, tools, approval pauses and action ledger. Supports top-level browser chat and RPC-driven sub-agents.",
+  "pieces": [
+    {
+      "piece": "@cloudflare/think on Workers",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Underlying SQLite Durable Objects Free plan documented; exact Think deployment and model free-plan fit not independently proven."
+        },
+        {
+          "mode": "paid-hosted",
+          "notes": "Underlying Workers Paid and Durable Objects usage pricing documented; optional additional services/model charges separate."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Applies to @cloudflare/think package manifest; deployed Workers, model and other service terms/costs are separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "Underlying Workers Free SQLite Durable Objects: 100,000 requests/day; 13,000 GB-s duration/day; 5 million rows read/day, 100,000 written/day and 5 GB total storage. Operations exceeding free limits fail. This is not an all-in Think quota.",
+    "paid_from": "$5/month underlying Workers Paid minimum in vendor example",
+    "limits": "Durable Objects paid usage: 1 million requests/month then $0.15/million, 400,000 GB-s/month then $12.50/million; SQLite storage includes 5 GB-month then $0.20/GB-month. Worker and model usage, storage operations and optional services may add charges. Actual Think deployment eligibility and complete bill unverified."
+  },
+  "links": {
+    "official": "https://developers.cloudflare.com/agents/harnesses/think/",
+    "docs": "https://developers.cloudflare.com/agents/harnesses/think/actions/",
+    "repo": "https://github.com/cloudflare/agents"
+  },
+  "relations": {
+    "connects_to": [
+      "cloudflare-workers"
+    ],
+    "overlaps": [
+      "hermes-agent",
+      "openclaw"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Every turn is fully authorized by default; action authorization is opt-in. Approval descriptor includes input and permissions but does not itself establish the project’s exact-effect, expiry and one-use owner grant. Settled ledger replay deduplicates keyed effects; a pending row can be reclaimed and re-executed after the default 5-minute lease when an explicit idempotency key is present. Thrown/timed-out calls can be retried. External idempotency/reconciliation and explicit owner gating remain application work. Agent URL authentication caveat inherited, not newly verified. Canonical state and off-platform backups remain yours."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Vendor labels it experimental."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/agents/harnesses/think/actions/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-docs",
+        "marker": "every turn is fully authorized, so authorization is opt-in",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/harnesses/think/",
+        "accessed": "2026-11-23 13:39 Pacific",
+        "type": "official-docs",
+        "marker": "build a stateful AI chat agent",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/cloudflare/agents/main/packages/think/package.json",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"0.24.0\"",
+        "read": "full"
+      },
+      {
+        "url": "https://registry.npmjs.org/@cloudflare%2fthink/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"version\":\"0.24.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/harnesses/think/",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "all backed by Durable Object SQLite",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/harnesses/think/actions/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "a durable ledger replays a settled result",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "SQLite storage backend",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/harnesses/think/actions/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Pending rows and the retry lease",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/harnesses/think/",
+        "accessed": "2026-11-24 09:41 Pacific",
+        "type": "official-docs",
+        "marker": "Server actions with idempotency, approvals, authorization, and reply attachments.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "data_location": "Cloudflare Durable Object SQLite stores messages; model is provided by application.",
+    "self_hostable": null,
+    "notes": "Model request boundaries, retention, eviction and regional settings remain to be checked. Existing custom work caveat on authentication is inherited, not newly verified."
+  },
+  "falsifiers": [
+    "An unauthorized caller can run an action after authorizeTurn() is set.",
+    "Retry repeats an external effect despite the ledger.",
+    "An approval recorded by Think is accepted as owner consent for a different effect or after expiry.",
+    "UNRUN: A mock external effect succeeds but its acknowledgement is lost; after recovery/retry the same operation causes a second external effect despite a caller-supplied idempotency key."
+  ],
+  "checked": "2026-11-24",
+  "version": {
+    "latest": "0.24.0",
+    "source": "https://registry.npmjs.org/@cloudflare%2fthink/latest"
+  }
+}

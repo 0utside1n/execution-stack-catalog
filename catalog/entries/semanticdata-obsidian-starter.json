@@ -1,0 +1,99 @@
+{
+  "format_version": "0.1",
+  "id": "semanticdata-obsidian-starter",
+  "name": "semanticdata Obsidian starter vault",
+  "kind": "template",
+  "layers": [
+    "notes"
+  ],
+  "does": "Preconfigured Obsidian starter vault with templates and plugin configuration.",
+  "pieces": [
+    {
+      "piece": "Vault files",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Repository root text; hosted service and component terms separate."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "MIT-licensed template; bundled plugins, theme and optional storage have separate terms and costs."
+  },
+  "links": {
+    "official": "https://github.com/semanticdata/obsidian-starter-vault",
+    "repo": "https://github.com/semanticdata/obsidian-starter-vault"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Review bundled content and plugin licenses; no third-party rights inferred from repository MIT license."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current release and commit history not independently established."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/semanticdata/obsidian-starter-vault",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "semanticdata/obsidian-starter-vault",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/semanticdata/obsidian-starter-vault/blob/main/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Obsidian Starter Vault",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/semanticdata/obsidian-starter-vault/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/semanticdata/obsidian-starter-vault",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "Open the folder in Obsidian",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/semanticdata/obsidian-starter-vault/main/LICENSE",
+        "accessed": "2026-11-24 11:11 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test.",
+  "relations": {
+    "connects_to": [
+      "obsidian"
+    ]
+  },
+  "falsifiers": [
+    "Proposed check: provided vault cannot open in documented Obsidian setup.",
+    "Proposed check: bundled theme or plugin licence restricts proposed redistribution."
+  ],
+  "privacy": {
+    "data_location": "Local vault folders with configuration, notes, templates and assets; optional cloud sync.",
+    "notes": "Included plugin permissions, network behavior and separate licences not audited."
+  },
+  "requires": [
+    "obsidian"
+  ]
+}

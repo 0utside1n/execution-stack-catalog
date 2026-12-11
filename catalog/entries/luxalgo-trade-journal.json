@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "luxalgo-trade-journal",
+  "name": "LuxAlgo Trade Journal",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Self-hosted trading journal with read-only broker sync, CSV statement import with a column mapper, analytics, trade replay and optional AI reviews using the user's own model key.",
+  "pieces": [
+    {
+      "piece": "Journal web app",
+      "holds_data": true,
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "docker compose or pnpm dev per the README."
+        },
+        {
+          "mode": "vps",
+          "notes": "README lists Docker on a VPS with persistent disk; serverless without disk not supported."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Stated in the README; licence file not read in full."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Self-hosted; AI features use the user's own provider key."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "README calls it an early release; APIs and schema may change before 1.0."
+  },
+  "links": {
+    "official": "https://github.com/LuxAlgo/trade-journal",
+    "repo": "https://github.com/LuxAlgo/trade-journal"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/LuxAlgo/trade-journal",
+        "accessed": "2026-12-05 14:45 Pacific",
+        "type": "official-repo",
+        "marker": "The open-source trade journal.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-05"
+}

@@ -1,0 +1,117 @@
+{
+  "format_version": "0.1",
+  "id": "process-compose",
+  "name": "process-compose",
+  "kind": "product",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Scheduler and orchestrator for non-containerized processes with dependency ordering, health checks, recovery, logs, CLI/TUI, remote API, dependency graph and optional MCP control.",
+  "pieces": [
+    {
+      "piece": "Process Compose",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Local single binary and YAML workflow."
+        },
+        {
+          "mode": "vps",
+          "notes": "Remote server/TUI deployment documented; VPS mode mapping inferred, not a tested hosting recipe."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Non-prerelease v1.124.0 published 2026-10-26 UTC."
+  },
+  "links": {
+    "official": "https://github.com/F1bonacc1/process-compose",
+    "docs": "https://f1bonacc1.github.io/process-compose/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/F1bonacc1/process-compose/blob/main/README.md",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Process Compose",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/F1bonacc1/process-compose",
+        "accessed": "2026-11-23 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "F1bonacc1/process-compose",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://f1bonacc1.github.io/process-compose/",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-docs",
+        "marker": "Processes dependencies and startup order",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/F1bonacc1/process-compose/releases/latest",
+        "accessed": "2026-11-24 09:33 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"v1.124.0\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/F1bonacc1/process-compose/main/LICENSE",
+        "accessed": "2026-11-24 09:34 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.0, January 2004",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://f1bonacc1.github.io/process-compose/client",
+        "accessed": "2026-11-24 09:35 Pacific",
+        "type": "official-docs",
+        "marker": "API Authentication",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://f1bonacc1.github.io/process-compose/",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "MCP Server integration for AI assistants",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://f1bonacc1.github.io/process-compose/client/",
+        "accessed": "2026-11-24 09:40 Pacific",
+        "type": "official-docs",
+        "marker": "TUI Client",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "UNRUN: Use disposable two-process graph to verify start order, health checks and recovery.",
+    "UNRUN: In an isolated local instance with API auth enabled verify requests lacking configured token receive 401.",
+    "UNRUN: In a disposable project, check whether optional MCP exposes only the configured process resources and permitted control operations."
+  ],
+  "privacy": {
+    "data_location": "Process logs can be configured locally; REST API, remote TUI and WebSocket process state can expose operational data to clients.",
+    "self_hostable": true,
+    "notes": "Optional token authentication; Unix-domain sockets documented for same-host communication. API auth failure documented as 401. Do not infer encryption or tenant isolation; retention, telemetry, credential storage and remote TLS not established. MCP can expose process tools/resources and optional control-plane operations; permissions and exposure must be explicitly scoped. Dependency visualization and push state events are documented, not tested."
+  },
+  "version": {
+    "latest": "v1.124.0",
+    "released": "2026-10-26",
+    "source": "https://api.github.com/repos/F1bonacc1/process-compose/releases/latest"
+  }
+}

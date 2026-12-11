@@ -1,0 +1,147 @@
+{
+  "format_version": "0.2",
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "kind": "service",
+  "layers": [
+    "model-access",
+    "model-routing"
+  ],
+  "does": "Hosted router to many model providers with an OpenAI-compatible API; some ':free' model variants.",
+  "pieces": [
+    {
+      "piece": "Router API",
+      "holds_data": false,
+      "modes": [
+        {
+          "mode": "free-service",
+          "notes": ":free variants: 20 RPM; 50 RPD, or 1,000 RPD after 10 credits purchased all time."
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "OpenRouter terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": ":free variants: 20 RPM; 50/day (<10 credits ever) or 1,000/day (>=10).",
+    "limits": "Failed attempts count; upstream providers may train/retain (FACT-helper). Credit threshold advertised USD 10; docs apply it from about 9 to absorb fees (FACT-helper)."
+  },
+  "links": {
+    "official": "https://openrouter.ai/",
+    "docs": "https://openrouter.ai/docs/api_reference/limits"
+  },
+  "relations": {
+    "overlaps": [
+      "litellm",
+      "portkey",
+      "bifrost",
+      "cloudflare-ai-gateway"
+    ]
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://openrouter.ai/docs/api_reference/limits",
+        "accessed": "2026-11-26 13:01 Pacific",
+        "type": "official-docs",
+        "marker": "Free usage limits",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openrouter.ai/pricing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-pricing",
+        "marker": "Platform fees",
+        "read": "full"
+      },
+      {
+        "url": "https://openrouter.ai/docs/guides/privacy/provider-logging",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Provider Policies",
+        "read": "full"
+      },
+      {
+        "url": "https://openrouter.ai/docs/guides/routing/provider-selection",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Provider Routing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openrouter.ai/terms",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "OpenRouter Service Overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openrouter.ai/docs/guides/privacy/zero-data-retention",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Zero Data Retention",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://openrouter.ai/docs/guides/features/in-region-routing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "In-Region Routing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huggingface.co/docs/inference-providers/routing",
+        "accessed": "2026-11-24 09:32 Pacific",
+        "type": "official-docs",
+        "marker": "Routing and Providers",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-11-26",
+  "maturity": {
+    "project_status": "active",
+    "basis": "Live service per official docs read 2026-11-26."
+  },
+  "notes": "Based on official-page excerpts read 2026-11-26. Free facet applies only to :free variants; published credit threshold and fee caveat are in cost.limits. Failed attempts count; no live remaining balance.",
+  "plan_required": "free",
+  "quota": [
+    {
+      "unit": "requests/min",
+      "scope": ":free variants",
+      "amount": 20,
+      "reset": "per minute"
+    },
+    {
+      "unit": "requests/day",
+      "scope": ":free accounts below published lifetime credit threshold",
+      "amount": 50,
+      "reset": "daily"
+    },
+    {
+      "unit": "requests/day",
+      "scope": ":free accounts at or above published lifetime credit threshold",
+      "amount": 1000,
+      "reset": "daily"
+    }
+  ],
+  "data_use": "Earlier research reports upstream providers may train or retain data; verify model/provider-specific policy.",
+  "stale_after": "P7D",
+  "privacy": {
+    "data_location": "Hosted gateway and upstream providers; eligible US/EU routing on Business/Enterprise.",
+    "self_hostable": false,
+    "notes": "Provider and gateway policies differ. Training filter separate from retention; ZDR/safety retention settings and third-party tools require independent checks."
+  },
+  "falsifiers": [
+    "Published fee or free-model cap changes.",
+    "Pinned provider or selected region bypassed.",
+    "Provider retaining content selected against configured strict policy."
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "format_version": "0.1",
+  "id": "obsidian-dataview",
+  "name": "Obsidian Dataview",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Obsidian plugin that queries Markdown frontmatter and inline metadata using a query language, inline expressions or JavaScript. Structured vault retrieval rather than an embedding database.",
+  "pieces": [
+    {
+      "piece": "Obsidian plugin",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "MIT text fully read at tag 0.5.70 in LICENSE.txt; tagged package manifest agrees. Earlier LICENSE and LICENSE.md attempts used incorrect filenames. Bundled dependency licenses not checked."
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "MIT license permits use without fee; separate Obsidian app/service terms and sync costs not checked."
+  },
+  "links": {
+    "official": "https://github.com/blacksmithgu/obsidian-dataview",
+    "docs": "https://blacksmithgu.github.io/obsidian-dataview/"
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "Repository metadata reports not archived and last push 2025-11-17; dependency-branch commit confirms date, within 6–18 months. Default branch latest returned commit and latest release April 2025. Quiet describes observed activity only; newer unobserved activity would falsify it."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/blacksmithgu/obsidian-dataview/blob/master/README.md",
+        "accessed": "2026-11-23 16:22 Pacific",
+        "type": "official-repo",
+        "marker": "Obsidian Dataview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/blacksmithgu/obsidian-dataview/blob/master/package.json",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview/releases/latest",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-release",
+        "marker": "0.5.70",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview/commits?per_page=1",
+        "accessed": "2026-11-23 16:30 Pacific",
+        "type": "official-repo",
+        "marker": "5ad0994ff384",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/blacksmithgu/obsidian-dataview/master/README.md",
+        "accessed": "2026-11-24 09:51 Pacific",
+        "type": "official-repo",
+        "marker": "JavaScript Queries: Security Note",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/blacksmithgu/obsidian-dataview/master/manifest.json",
+        "accessed": "2026-11-24 09:52 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"0.5.68\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/blacksmithgu/obsidian-dataview/0.5.70/manifest.json",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"0.5.68\"",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/blacksmithgu/obsidian-dataview/0.5.70/package.json",
+        "accessed": "2026-11-24 09:56 Pacific",
+        "type": "official-repo",
+        "marker": "\"license\": \"MIT\"",
+        "read": "full"
+      },
+      {
+        "url": "https://github.com/blacksmithgu/obsidian-dataview/releases/tag/0.5.70",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-release",
+        "marker": "0.5.70 (Beta)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://blacksmithgu.github.io/obsidian-dataview/",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-docs",
+        "marker": "Data Indexing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/blacksmithgu/obsidian-dataview/releases/download/0.5.70/manifest.json",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "\"version\": \"0.5.68\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview/commits?per_page=1",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "5ad0994ff384cbb797de382e7edff2388141b73a",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/blacksmithgu/obsidian-dataview/0.5.70/README.md",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-repo",
+        "marker": "JavaScript Queries: Security Note",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview/releases/latest",
+        "accessed": "2026-11-24 09:57 Pacific",
+        "type": "official-release",
+        "marker": "\"tag_name\": \"0.5.70\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "\"archived\": false",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview/license",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "\"name\": \"LICENSE.txt\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview/branches?per_page=100",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "\"name\": \"dependabot/npm_and_yarn/js-yaml-3.14.2\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/blacksmithgu/obsidian-dataview/0.5.70/LICENSE.txt",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "full"
+      },
+      {
+        "url": "https://api.github.com/repos/blacksmithgu/obsidian-dataview/commits/31a754f9dd92c14aabbfbbdaacee0f63f6156a37",
+        "accessed": "2026-11-24 10:02 Pacific",
+        "type": "official-repo",
+        "marker": "chore(deps): bump js-yaml from 3.14.1 to 3.14.2",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "relations": {
+    "connects_to": [
+      "obsidian"
+    ]
+  },
+  "version": {
+    "latest": "0.5.70",
+    "released": "2025-04-07",
+    "source": "https://github.com/blacksmithgu/obsidian-dataview/releases/tag/0.5.70"
+  },
+  "requires": [
+    "obsidian"
+  ],
+  "falsifiers": [
+    "Proposed check: a regular DQL query causes an unintended vault change despite documented sandbox.",
+    "Proposed check: JavaScript writes or sends vault data under an assumed read-only/local-only policy.",
+    "Proposed check: newer official release/activity invalidates inherited version or maturity assessment."
+  ],
+  "notes": "GitHub latest release tag 0.5.70 published 2025-04-07; release title says Beta, API prerelease=false. Tagged source manifest and package.json both say 0.5.68; extracted downloadable manifest also says 0.5.68 (not byte-verified). Keep release tag distinct from declared installed/package version; verify installed version and stable eligibility before deployment. MIT declaration verified in tagged package manifest.",
+  "privacy": {
+    "data_location": "Queries read the Obsidian vault and Markdown metadata; underlying vault sync or storage is separate.",
+    "notes": "Regular Dataview queries are documented as sandboxed; JavaScript queries run with Obsidian plugin privileges and may write/delete files or make network calls. A local vault does not establish local-only JavaScript or sync."
+  }
+}

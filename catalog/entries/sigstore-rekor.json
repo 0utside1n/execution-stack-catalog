@@ -1,0 +1,122 @@
+{
+  "format_version": "0.1",
+  "id": "sigstore-rekor",
+  "name": "Sigstore Rekor v2 (rekor-tiles)",
+  "kind": "product",
+  "layers": [
+    "storage-db"
+  ],
+  "does": "Software-signature transparency log with tile-backed storage; not a general application backup.",
+  "pieces": [
+    {
+      "piece": "Private Rekor v2 server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "POSIX binary/container documented."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-operated cloud backends GCP, AWS, GCP CloudSQL; compute/storage charges separate."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Root rekor-tiles main LICENSE; exact release and transitive rights unverified. Public instance terms separate."
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Backend and compute costs depend on deployment; public instance price/terms not established."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Upstream release v2.4.6 dated 2026-11-22; activity is not deployment or quality proof."
+  },
+  "links": {
+    "official": "https://github.com/sigstore/rekor-tiles"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/sigstore/rekor-tiles",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Rekor v2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/sigstore/rekor-tiles/blob/main/LICENSE",
+        "accessed": "2026-11-23 16:29 Pacific",
+        "type": "official-repo",
+        "marker": "Licensed under the Apache License, Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sigstore/rekor-tiles/main/README.md",
+        "marker": "Storage Backends",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 09:26 Pacific"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sigstore/rekor-tiles/main/README.md",
+        "marker": "Rekor v2 supports multiple storage backends",
+        "read": "excerpt-only",
+        "type": "official-repo",
+        "accessed": "2026-11-24 11:38 Pacific"
+      },
+      {
+        "url": "https://github.com/sigstore/rekor-tiles",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Storage Backends",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.sigstore.dev/logging/overview/",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-docs",
+        "marker": "Rekor",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sigstore/rekor-tiles/main/LICENSE",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/sigstore/rekor-tiles/releases/latest",
+        "accessed": "2026-11-24 12:31 Pacific",
+        "type": "official-release",
+        "marker": "v2.4.6",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "notes": "V2 scope only; public instance is a distinct service, not licensed by the server repository licence. Public shard URL rotates; do not infer backup or data confidentiality.\n\nRekor v2 storage backend binaries for POSIX, AWS, GCP and CloudSQL; identity transparency server mode unstable. Signature log is not general-purpose backup. Backend-specific binaries and local/cloud storage options differ; transparency data visibility and deployment policies must be checked separately.\n\nRekor metadata inclusion and append-only verification do not establish restoration of the underlying tile storage, confidentiality, or generic backup. Do not infer v2 backend details from the generic Rekor overview.",
+  "relations": {
+    "connects_to": [
+      "tessera"
+    ]
+  },
+  "falsifiers": [
+    "Storage backends or stable server modes change."
+  ],
+  "privacy": {
+    "data_location": "Configured transparency-log backend; deployment determines visibility.",
+    "self_hostable": true
+  },
+  "version": {
+    "latest": "v2.4.6",
+    "released": "2026-11-22",
+    "source": "https://github.com/sigstore/rekor-tiles/releases/latest"
+  }
+}

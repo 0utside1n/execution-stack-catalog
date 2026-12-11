@@ -1,0 +1,138 @@
+{
+  "format_version": "0.1",
+  "id": "headscale",
+  "name": "Headscale",
+  "kind": "product",
+  "layers": [
+    "private-network"
+  ],
+  "does": "Self-hosted coordination server for a single Tailscale network; exchanges peer keys, routes and policy, while Tailscale clients carry network traffic.",
+  "pieces": [
+    {
+      "piece": "Headscale coordination server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Optional DERP relay",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause",
+    "class": "osi-open-source",
+    "notes": "Tagged server license only; separate client and third-party components not covered."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source self-run server; infrastructure, relay capacity and operations separate; sponsorship optional, no managed Headscale plan verified."
+  },
+  "links": {
+    "official": "https://headscale.net/stable/",
+    "docs": "https://headscale.net/stable/",
+    "repo": "https://github.com/juanfont/headscale"
+  },
+  "privacy": {
+    "data_location": "Self-hosted coordination and policy database; peer traffic direct or via DERP; external identity provider optional.",
+    "self_hostable": true,
+    "notes": "Default Tailscale relay map may remain even with embedded DERP; self-managed relay-only choice can reduce third-party exposure but creates availability tradeoff. Coordination sees peer/routing metadata; exact retention, client telemetry and encrypted relay visibility unverified."
+  },
+  "version": {
+    "latest": "v0.29.7",
+    "released": "2026-10-30",
+    "source": "https://github.com/juanfont/headscale/releases/latest"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Official dated release; actual installation unverified."
+  },
+  "relations": {
+    "overlaps": [
+      "tailscale"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Select supported server/client versions, identity and policy, relay map, storage/restore and reachable control endpoint; project does not support or encourage reverse-proxy/container deployment. Preserve and restore configuration/data/database and identity/relay state; check support for exact Tailscale clients."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://headscale.net/stable/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Welcome to headscale",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/juanfont/headscale/releases/latest",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-release",
+        "marker": "v0.29.7",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://headscale.net/stable/ref/oidc/",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-docs",
+        "marker": "Headscale supports authentication via external identity providers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/juanfont/headscale/v0.29.7/README.md",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Design goal",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/juanfont/headscale/v0.29.7/LICENSE",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "BSD 3-Clause License",
+        "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/juanfont/headscale/main/docs/about/faq.md",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Which database should I use?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/juanfont/headscale/v0.29.7/docs/ref/derp.md",
+        "accessed": "2026-11-24 12:40 Pacific",
+        "type": "official-repo",
+        "marker": "Remove Tailscale's DERP servers",
+        "read": "full"
+      },
+      {
+        "url": "https://headscale.net/stable/setup/upgrade/",
+        "accessed": "2026-11-24 12:44 Pacific",
+        "type": "official-docs",
+        "marker": "Backup",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-11-24",
+  "falsifiers": [
+    "Tagged server license changes or official DERP and control-plane model differs."
+  ],
+  "notes": "Not a drop-in replacement for all hosted Tailscale functionality. Server release and Tailscale clients are distinct. Official upgrade guide requires sequential stable minor upgrades and backup of configuration, data directory and database before migration."
+}

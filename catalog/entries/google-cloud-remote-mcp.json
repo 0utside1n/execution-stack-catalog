@@ -1,0 +1,71 @@
+{
+  "format_version": "0.2",
+  "id": "google-cloud-remote-mcp",
+  "name": "Google Cloud managed remote MCP servers",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Product-specific hosted MCP endpoints on Google infrastructure; includes Preview Cloud CLI Execution for gcloud and bq commands.",
+  "pieces": [
+    {
+      "piece": "Managed service endpoints",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    },
+    {
+      "piece": "Cloud CLI Execution MCP (Preview)",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider service terms (exact terms not assessed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Exact pricing and eligibility not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current documentation; dated release or commit activity window not verified."
+  },
+  "links": {
+    "official": "https://docs.cloud.google.com/mcp/supported-products"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/mcp/supported-products",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Google Cloud MCP servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cloud.google.com/sdk/use-gcloud-mcp",
+        "accessed": "2026-12-09 23:54 Pacific",
+        "type": "official-docs",
+        "marker": "Sample use cases for run_gcloud_command",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "relations": {
+    "connects_to": [
+      "google-cloud-run",
+      "google-bigquery-mcp",
+      "google-cloud-assist-mcp"
+    ]
+  },
+  "notes": "Launch stage and eligibility vary by product and endpoint. Official CLI route is distinct from third-party CloudCLI and an unidentified native host plugin backend. Commands can perform changes. No blanket read-only or zero-cost claim.",
+  "checked": "2026-12-09"
+}
