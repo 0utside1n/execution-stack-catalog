@@ -54,7 +54,7 @@ def asset_data(root):
             v = a["verification"]
             verification, risk = v["status"], v["risk_if_wrong"]
             gate, role = a["enable_gate"]["needs"], a["safety_role"]
-            if (a["format_version"] != "0.1"
+            if (a["format_version"] not in ("0.1", "0.2")
                     or not isinstance(aid, str) or aid != p.stem
                     or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", aid)
                     or not isinstance(name, str) or not name.strip()

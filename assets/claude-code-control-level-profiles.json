@@ -1,0 +1,143 @@
+{
+  "format_version": "0.2",
+  "id": "claude-code-control-level-profiles",
+  "name": "Claude Code control-level settings profiles L1 to L4 (implementation not distributed)",
+  "kind": "settings",
+  "safety_role": "hardening",
+  "does": "Four Claude Code settings presets, one per agent control level: plan only, ask for each change, accept edits, and auto. All four share one deny and ask list and turn on the sandbox; switching level means copying one preset over the project settings.",
+  "language": "json",
+  "runs": {
+    "where": [
+      "agent-harness"
+    ],
+    "trigger": "Read by Claude Code at session start from the project settings file",
+    "as": "not-applicable",
+    "requires": [
+      "Claude Code"
+    ]
+  },
+  "serves": {
+    "layers": [
+      "coding-agent",
+      "approvals",
+      "sandbox"
+    ]
+  },
+  "source": {
+    "repo": null,
+    "path": null,
+    "commit": null,
+    "version": "0.2.0 (unreleased)",
+    "license": {
+      "spdx": "NOASSERTION",
+      "class": "unknown",
+      "notice": "Implementation not distributed. Obtain the actual source and comply with its applicable notices before copying."
+    },
+    "copied_into_esc": false
+  },
+  "adaptation": {
+    "level": "config",
+    "what": "Merge the deny and ask lists with the build's own; map each profile to the guide's control levels 1 to 4 (safeguards/levels-and-tiers.md)."
+  },
+  "privacy": {
+    "personal_material": "none-seen",
+    "notes": "Source implementation not distributed. Check any separately obtained presets before use."
+  },
+  "quality": {
+    "verdict": "rework",
+    "reason": "Levels as settings rather than prose is the right shape, but the level 4 preset sets defaultMode auto in project settings, which Claude Code ignores for auto and bypassPermissions. Level 4 therefore needs a user-level setting or must say it falls back.",
+    "strengths": [
+      "One preset per level; the level is visible in one file.",
+      "Bypass mode is disabled in every preset; auto mode is disabled in levels 1 to 3.",
+      "One shared deny and ask list, so levels differ only in mode."
+    ],
+    "rework_needed": [
+      "Level 4: defaultMode auto has no effect from project settings; move it to user settings or document the fallback.",
+      "State which rules each preset enforces and which stay written only (R-SEED-09)."
+    ],
+    "basis": [
+      {
+        "url": "https://code.claude.com/docs/en/permissions",
+        "accessed": "2026-12-11 16:17 Pacific",
+        "type": "official-docs",
+        "marker": "set defaultMode in your settings files",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "accessed": "2026-12-11 16:17 Pacific",
+        "type": "official-docs",
+        "marker": "auto and bypassPermissions don't take effect from project or local settings",
+        "read": "excerpt-only"
+      }
+    ],
+    "reviewed": "2026-12-11",
+    "reviewed_how": "Desk review of the four presets' permission keys against the official settings and permissions pages; presets not run."
+  },
+  "verification": {
+    "status": "untested",
+    "risk_if_wrong": "medium",
+    "before_use": "Obtain the exact presets, review every deny and ask rule, run Claude Code's own settings check on each, and confirm which mode a new session actually starts in at each level.",
+    "known_gaps": [
+      "Level 4's auto mode does not take effect from project settings (official settings page).",
+      "A deny list cannot stop every command shape; it narrows, it does not guarantee."
+    ],
+    "tests": [
+      {
+        "what": "Each level starts in its stated mode.",
+        "how": "Copy each preset over the project settings, start a new session and read the mode shown.",
+        "expected": "Levels 1 to 3 start in plan, default and acceptEdits; level 4 shows whether auto applied.",
+        "result": "not-run"
+      },
+      {
+        "what": "Bypass mode cannot be turned on.",
+        "how": "Try to switch to bypassPermissions at each level.",
+        "expected": "Refused at every level.",
+        "result": "not-run"
+      }
+    ]
+  },
+  "enable_gate": {
+    "needs": "user-yes-after-test",
+    "why": "Settings change what the agent may do without asking; the user confirms each level's actual mode first."
+  },
+  "parts": [
+    {
+      "id": "shared-rules",
+      "name": "Shared deny and ask list",
+      "role": "core",
+      "does": "Deny and ask rules and sandbox settings common to every level.",
+      "path": null
+    },
+    {
+      "id": "level-1",
+      "name": "Level 1: observe",
+      "role": "variant",
+      "does": "Starts in plan mode; nothing changes without leaving plan.",
+      "path": null
+    },
+    {
+      "id": "level-2",
+      "name": "Level 2: ask for each change",
+      "role": "variant",
+      "does": "Starts in default mode; each edit or command asks.",
+      "path": null
+    },
+    {
+      "id": "level-3",
+      "name": "Level 3: accept edits",
+      "role": "variant",
+      "does": "Starts in acceptEdits; file edits go ahead, commands still follow the lists.",
+      "path": null
+    },
+    {
+      "id": "level-4",
+      "name": "Level 4: auto",
+      "role": "variant",
+      "does": "Asks for auto mode; see known gaps.",
+      "path": null
+    }
+  ],
+  "checked": "2026-12-11",
+  "notes": "Metadata only; implementation unavailable in this distribution. Pick exactly one level variant; the shared part applies to all. Do not treat this record as a ready-to-install asset."
+}

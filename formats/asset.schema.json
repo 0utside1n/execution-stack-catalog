@@ -3,7 +3,7 @@
   "$id": "esc/formats/asset.schema.json",
   "title": "ESC reusable asset",
   "description": "One reusable piece of working material (script, hook, skill, agent, rule, settings preset, template, CI workflow, glue, tracking kit, test suite) that can be carried into a stack build. Facts and a quality verdict only; no rank. Every asset carries a verification block; untested is the default and is stated, not hidden.",
-  "x-format-version": "0.1",
+  "x-format-version": "0.2",
   "x-status": "DRAFT, PROPOSED (not approved)",
   "type": "object",
   "required": [
@@ -27,7 +27,11 @@
   "additionalProperties": false,
   "properties": {
     "format_version": {
-      "const": "0.1"
+      "enum": [
+        "0.1",
+        "0.2"
+      ],
+      "description": "0.2 is needed for kind module or generator, parts, module or source.version; 0.1 files stay valid."
     },
     "id": {
       "type": "string",
@@ -50,9 +54,11 @@
         "glue",
         "tracking-kit",
         "test-suite",
-        "method-doc"
+        "method-doc",
+        "module",
+        "generator"
       ],
-      "description": "hook = runs on a harness or git event; rule = standing instructions for an agent; settings = a config preset; glue = code or config that joins two entries."
+      "description": "hook = runs on a harness or git event; rule = standing instructions for an agent; settings = a config preset; glue = code or config that joins two entries. module (0.2) = an opt-in change applied to a build under stated conditions, with an undo and refusals; generator (0.2) = produces other files or records from inputs."
     },
     "safety_role": {
       "enum": [
@@ -245,6 +251,10 @@
         "copied_into_esc": {
           "type": "boolean",
           "description": "true only when the code itself sits in this repo under assets/files/<id>/."
+        },
+        "version": {
+          "type": "string",
+          "description": "0.2. Release version of the source (for example a template family release); not a revision and not a pin."
         }
       },
       "description": "Exact source location or all three location fields null when the implementation is not distributed. Null is not a revision.",
@@ -559,6 +569,88 @@
     "checked": {
       "type": "string",
       "description": "Date the asset facts were last checked, YYYY-MM-DD."
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "description": "0.2. Named parts of a family asset: the core and its add-ons or variants. Each part is enabled through this asset's gate; a part is not a separate asset.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role",
+          "does"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "core",
+              "add-on",
+              "variant"
+            ],
+            "description": "core = always part of the asset; add-on = optional extra on top of the core; variant = one of several alternatives (pick one)."
+          },
+          "does": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Path inside the source, or null when the source is not distributed."
+          }
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "applies_when",
+        "undo",
+        "must_refuse"
+      ],
+      "additionalProperties": false,
+      "description": "0.2. Required for kind module.",
+      "properties": {
+        "applies_when": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Conditions under which the module fits, for example a layer or entry id, or 'any'."
+        },
+        "undo": {
+          "type": "string",
+          "description": "How to take it back out."
+        },
+        "must_refuse": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Versions of this module that must be refused because they would break a rule."
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Asset ids it cannot be combined with."
+        }
+      }
     }
   }
 }

@@ -12,7 +12,7 @@ Machine files are the record. This page explains them.
 | `entry.schema.json` | One catalog entry: facts only. Format 0.3; 0.1 and 0.2 files stay valid. |
 | `lens.schema.json` | A grading lens: named assumptions, grades and context best-practice labels, each tied to its assumptions. |
 | `stack-spec.schema.json` | What a user's choices produce, for an implementing assistant. Format 0.3; 0.1 and 0.2 files stay valid. |
-| `asset.schema.json` | One reusable asset (script, hook, skill, template, glue...) with a required verification block. DRAFT, PROPOSED (not approved). |
+| `asset.schema.json` | One reusable asset (script, hook, skill, template, module, generator, glue...) with a required verification block. Format 0.2; 0.1 files stay valid. DRAFT, PROPOSED (not approved). |
 
 ## Rules for entries
 
@@ -48,6 +48,13 @@ Machine files are the record. This page explains them.
 4. The asset names its source repo, path, commit and licence (`license.spdx` holds an SPDX id, where entries use `license.name`). Code is not copied into ESC until it is scrubbed and its licence allows it.
 
 5. In an asset's `runs.requires` list, a stated minimum version is a floor, never a pin. Keep each item a runtime/tool string in the existing format. A floor needs a specific reason (such as a required feature, dependency or security fix) and an official source with access time and marker, explicitly tied to that minimum in the existing `notes` field or a linked distributable evidence receipt. If either is missing, omit the numeric minimum and mark it for recheck; do not invent schema fields or infer a floor from a tested release. This is distinct from entry `requires`, which lists prerequisite IDs.
+
+6. Asset format 0.2 (0.1 files stay valid) adds optional `parts`, `module` and `source.version`, and the kinds `module` and `generator`; any of these needs `format_version: "0.2"`.
+   - `parts` names the pieces of a family asset: one or more `core` parts, optional `add-on` parts, or a set of `variant` parts of which a build picks one. Parts are switched on through the asset's own gate. A part's `path` is null when the source is not distributed.
+   - Kind `module` is an opt-in change applied to a build under stated conditions. It needs a `module` block: `applies_when` (layer or entry ids, or `any`), `undo`, `must_refuse` (versions of the module that would break a rule) and optional `conflicts` (asset ids).
+   - Kind `generator` produces other files or records from inputs (for example a guide from a stack spec).
+   - `source.version` is the source's release version, not a revision and not a pin.
+   - The part and add-on relation follows the SPDX idea of optional components and variants, and the parent-child layout of software catalogs such as Backstage, without their vocabularies.
 
 ## Lenses
 
