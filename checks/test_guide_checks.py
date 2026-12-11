@@ -242,6 +242,39 @@ class RuleMapChecks(unittest.TestCase):
             self.assertTrue(any("rule-map.md is missing" in m for _, m in problems))
 
 
+class StepSubLineChecks(unittest.TestCase):
+    """Example, Expect and Gate sub-lines and floor check lines (step-format.md 2a)."""
+    GOOD = ("1. **Floor check** (A): read the floors.\n   Gate: every floor is met\n"
+            "2. (B) Do it.\n   Example: `{{ entry.name }} init` Check\n   Expect: a line saying it worked\n")
+    BAD = [
+        ("not indented", "1. (B) Do it.\nGate: it holds\n", "not indented three spaces"),
+        ("wrong indent", "1. (B) Do it.\n  Expect: output\n", "not indented three spaces"),
+        ("no numbered line", "Text first.\n   Gate: it holds\n1. (B) Do it.\n", "not indented three spaces"),
+        ("empty", "1. (B) Do it.\n   Expect:\n", "is empty"),
+        ("unmarked example", "1. (B) Do it.\n   Example: `{{ entry.name }} init`\n", "not marked Confirmed"),
+        ("real command in library", "1. (B) Do it.\n   Example: `tool init` Check\n", "must use fill-ins"),
+        ("floor check not tier A", "1. **Floor check** (B): read the floors.\n", "tagged (A) only"),
+    ]
+
+    def run_steps(self, steps):
+        files = good_files()
+        path = "guides/template/steps/layers/L-alpha.md"
+        files[path] = files[path].replace("1. (B) Do the thing.\n", steps)
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, files)
+            problems, _, _ = g.check_template(tmp, LAYERS)
+        return [m for p, m in problems if p.endswith("L-alpha.md")]
+
+    def test_good_sub_lines_pass(self):
+        self.assertEqual(self.run_steps(self.GOOD), [])
+
+    def test_each_bad_sub_line_stops(self):
+        for name, steps, expect in self.BAD:
+            with self.subTest(name):
+                probs = self.run_steps(steps)
+                self.assertTrue(any(expect in m for m in probs), f"{name}: {probs}")
+
+
 # ------------------------------------------------------------------------ made-up plans
 
 def plan_text(rows, version="0.1.0", sha="0" * 64, version_n=1):
@@ -1022,8 +1055,34 @@ class EntryFacetTests(unittest.TestCase):
             self.assertEqual(self.verdict(extra), [])
             for version in (None, "0.1"):
                 self.assertTrue(self.verdict(extra, version))
-        self.assertTrue(self.verdict(version="0.3"))
+        self.assertEqual(self.verdict(version="0.3"), [])
+        self.assertTrue(self.verdict(version="0.4"))
         self.assertTrue(self.verdict({"extra": True}))
+
+    FLOOR = {"min": "8.19.0", "reason": "A command the hook uses arrived in this version.", "check": "tool version",
+             "source": {"url": "https://example.com/readme", "accessed": "2026-01-01 00:00 Pacific", "type": "official-repo"}}
+
+    def test_floors_need_format_0_3_and_an_official_source(self):
+        self.assertEqual(self.verdict({"floors": [self.FLOOR]}, version="0.3"), [])
+        self.assertEqual(self.verdict({"floors": [{**self.FLOOR, "piece": "app"}]}, version="0.3"), [])
+        self.assertEqual(self.verdict({"quota": {"unit": "calls", "scope": "Free"}}, version="0.3"), [])
+        for version in (None, "0.1", "0.2"):
+            self.assertTrue(self.verdict({"floors": [self.FLOOR]}, version=version))
+        bad = [[], [{**self.FLOOR, "min": ""}], [{**self.FLOOR, "min": "v 8"}], [{k: v for k, v in self.FLOOR.items() if k != "check"}],
+               [{**self.FLOOR, "piece": "other"}], [self.FLOOR, dict(self.FLOOR)],
+               [{**self.FLOOR, "source": {**self.FLOOR["source"], "type": "prior-report"}}],
+               [{**self.FLOOR, "source": {**self.FLOOR["source"], "accessed": "yesterday"}}],
+               [{**self.FLOOR, "typo": CANARY}]]
+        for floors in bad:
+            with self.subTest(floors=json.dumps(floors)[:60]):
+                errs = self.verdict({"floors": floors}, version="0.3")
+                self.assertTrue(errs)
+                self.assertNotIn(CANARY, json.dumps(errs))
+
+    def test_floors_name_a_piece_when_there_are_several(self):
+        two = [{"piece": "app", "modes": [{"mode": "paid-hosted"}]}, {"piece": "db", "modes": [{"mode": "paid-hosted"}]}]
+        self.assertTrue(self.verdict({"pieces": two, "floors": [self.FLOOR]}, version="0.3"))
+        self.assertEqual(self.verdict({"pieces": two, "floors": [{**self.FLOOR, "piece": "db"}]}, version="0.3"), [])
 
     def test_quota_shapes_and_distinct_scopes(self):
         row = {"unit": "calls", "scope": "Free", "amount": 0, "reset": "daily"}

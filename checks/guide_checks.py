@@ -313,6 +313,41 @@ def _steps_section(body):
     return "\n".join(out)
 
 
+SUB_LINE = re.compile(r"^(\s*)(Example|Expect|Gate):(.*)$")
+NUMBERED = re.compile(r"^\d+\. ")
+
+
+def _sub_line_problems(steps_text, bad, library=False):
+    """Example, Expect and Gate sub-lines and floor check lines in a Steps section (step-format.md 2a)."""
+    under_item, fenced = False, False
+    for line in steps_text.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        if NUMBERED.match(line):
+            under_item = True
+            if "**Floor check**" in line and set(re.findall(r"\(([ABC])\)", line)) != {"A"}:
+                bad("a floor check line must be tagged (A) only")
+            continue
+        m = SUB_LINE.match(line)
+        if not m:
+            if line.strip() and not line.startswith(" "):
+                under_item = False
+            continue
+        indent, kind, text = m.groups()
+        if indent != "   " or not under_item:
+            bad(f"a {kind} sub-line is not indented three spaces under a numbered line")
+        if not text.strip():
+            bad(f"a {kind} sub-line is empty")
+        if kind == "Example":
+            if "Confirmed" not in text and "Check" not in text:
+                bad("an Example sub-line is not marked Confirmed [source] or Check")
+            if library and "{{" not in text:
+                bad("an Example sub-line in a library step must use fill-ins, not a real command")
+
+
 def _step_problems(sf, fm, body, bad, layer_ids, tver, raw=""):
     """Checks on one library step file. `bad(msg)` records a problem against that file."""
     for k in STEP_KEYS:
@@ -385,6 +420,7 @@ def _step_problems(sf, fm, body, bad, layer_ids, tver, raw=""):
         bad("Steps has no line tagged (A), (B) or (C)")
     elif tier and max(tags, key=TIER_RANK.get) != tier:
         bad("tier_max is not the highest tier tag in Steps")
+    _sub_line_problems(_steps_section(body), bad, library=True)
     for m in VAR.finditer(raw or body):
         name = m.group(1).strip()
         if FLAT.match(name):
