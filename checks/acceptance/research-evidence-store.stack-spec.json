@@ -1,0 +1,215 @@
+{
+  "format_version": "0.2",
+  "spec_id": "example-research-evidence-store",
+  "title": "Evidence-first research stack (acceptance example for the catalog formats; not a recommendation)",
+  "catalog_ref": "execution-stack-catalog main (entry format 0.3)",
+  "created": "2026-12-11",
+  "preferred_modes": [
+    "own-computer"
+  ],
+  "agent_level_default": 2,
+  "environments": [
+    {
+      "id": "pc",
+      "mode": "own-computer",
+      "role": "rehearse",
+      "order": 1
+    },
+    {
+      "id": "server",
+      "mode": "vps",
+      "role": "live",
+      "order": 2
+    }
+  ],
+  "choices": [
+    {
+      "layer": "storage-db",
+      "status": "chosen",
+      "entry": "sqlite",
+      "piece_modes": [
+        {
+          "piece": "SQLite library and database file",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Canonical store; Postgres only if a measured need appears."
+    },
+    {
+      "layer": "knowledge-rag",
+      "status": "chosen",
+      "entry": "sqlite",
+      "piece_modes": [
+        {
+          "piece": "SQLite library and database file",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Full-text keyword search first; vectors and graph are optional later branches."
+    },
+    {
+      "layer": "knowledge-rag",
+      "status": "undecided",
+      "when": "optional",
+      "why": "An embeddings and vector index option is adopted only if it beats keyword search on a fixed set of evaluation questions."
+    },
+    {
+      "layer": "model-access",
+      "status": "chosen",
+      "entry": "ollama",
+      "piece_modes": [
+        {
+          "piece": "Ollama runtime",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "optional",
+      "why": "Local extraction model, compared against a human baseline.",
+      "excluded_pieces": [
+        {
+          "piece": "Ollama cloud models",
+          "why": "Local only unless a source's extract policy allows a provider."
+        }
+      ]
+    },
+    {
+      "layer": "model-routing",
+      "status": "undecided",
+      "when": "later",
+      "why": "LiteLLM only if a cloud model is allowed by the source's extract policy."
+    },
+    {
+      "layer": "workflow-automation",
+      "status": "skipped",
+      "why": "Manual work orders first; OS scheduler or Prefect/Dagster are later branches."
+    },
+    {
+      "layer": "web-search",
+      "status": "skipped",
+      "why": "Sources are collected by adapters, not by open web search."
+    },
+    {
+      "layer": "container-runtime",
+      "status": "chosen",
+      "entry": "compose",
+      "piece_modes": [
+        {
+          "piece": "Docker Compose",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "backup",
+      "status": "chosen",
+      "entry": "restic",
+      "piece_modes": [
+        {
+          "piece": "restic CLI",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Backup repository (encrypted backup data and metadata)",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Restore drill into a quarantine area."
+    },
+    {
+      "layer": "credentials",
+      "status": "undecided",
+      "why": "Password manager, sops or infisical."
+    },
+    {
+      "layer": "coding-agent",
+      "status": "chosen",
+      "entry": "claude-code",
+      "piece_modes": [
+        {
+          "piece": "Local Claude Code client",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "assets": [
+        {
+          "asset": "claude-code-bash-guard",
+          "enable": "now"
+        },
+        {
+          "asset": "git-secret-scan-hooks",
+          "enable": "now"
+        }
+      ]
+    },
+    {
+      "layer": "context-delivery",
+      "status": "chosen",
+      "entry": "github-free",
+      "piece_modes": [
+        {
+          "piece": "Repositories",
+          "mode": "free-service"
+        }
+      ],
+      "when": "core",
+      "why": "Build repo with AGENTS.md, RESUME.md and tracking.",
+      "excluded_pieces": [
+        {
+          "piece": "Actions"
+        },
+        {
+          "piece": "Pages"
+        }
+      ]
+    },
+    {
+      "layer": "hosting-provider",
+      "status": "undecided",
+      "when": "later",
+      "why": "Server move is an optional later branch."
+    }
+  ],
+  "checks": [
+    {
+      "check": "backup-present",
+      "result": "ok",
+      "entries": [
+        "restic"
+      ],
+      "detail": "restic is chosen for backup."
+    },
+    {
+      "check": "credentials-present",
+      "result": "fail",
+      "detail": "No secrets home chosen."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Source capture (collectors for public APIs and feeds, a normalizer, a capped first batch through an egress allowlist) has no catalog layer and no entries.",
+      "kind": "layer-unfilled"
+    },
+    {
+      "what": "Read-only handoff of snapshots to another stack.",
+      "kind": "glue-missing"
+    },
+    {
+      "what": "Evidence store app: records, citations, coverage, tombstones, revocation, export and import parity.",
+      "kind": "custom-work"
+    }
+  ],
+  "custom_work": [
+    "Evidence store app and its tests on fictional records.",
+    "Snapshot exporter.",
+    "Source collectors under per-operation policy."
+  ],
+  "for_implementer": [
+    "Prove trust on fictional records before any real source, model, vector index or graph.",
+    "Text may leave the machine only if the source's extract policy names the provider."
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "format_version": "0.3",
+  "spec_id": "example-trading-options-research",
+  "title": "Trading research stack with an options focus (acceptance example for the catalog formats; not a recommendation)",
+  "catalog_ref": "execution-stack-catalog main (entry format 0.3)",
+  "created": "2026-12-11",
+  "preferred_modes": [
+    "own-computer",
+    "vendor-app"
+  ],
+  "agent_level_default": 2,
+  "environments": [
+    {
+      "id": "pc",
+      "mode": "own-computer",
+      "role": "rehearse",
+      "order": 1
+    }
+  ],
+  "choices": [
+    {
+      "layer": "trading-interface",
+      "status": "chosen",
+      "entry": "streamlit",
+      "piece_modes": [
+        {
+          "piece": "Streamlit",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "approval_tier": "B"
+    },
+    {
+      "layer": "trading-interface",
+      "status": "chosen",
+      "entry": "stlwc",
+      "piece_modes": [
+        {
+          "piece": "Streamlit chart wrapper",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Chart component inside the Streamlit app."
+    },
+    {
+      "layer": "trading-interface",
+      "status": "chosen",
+      "entry": "nautearsheet",
+      "piece_modes": [
+        {
+          "piece": "Nautilus tearsheets",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "trading-rules",
+      "status": "chosen",
+      "entry": "pydantic",
+      "piece_modes": [
+        {
+          "piece": "Pydantic",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "trading-rules",
+      "status": "chosen",
+      "entry": "zen",
+      "piece_modes": [
+        {
+          "piece": "GoRules ZEN",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "trading-backtest",
+      "status": "chosen",
+      "entry": "nautilus",
+      "piece_modes": [
+        {
+          "piece": "NautilusTrader",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "approval_tier": "C",
+      "why": "Models options natively; can place orders through built-in broker adapters, so its setup is Tier C."
+    },
+    {
+      "layer": "trading-analytics",
+      "status": "chosen",
+      "entry": "pyvollib",
+      "piece_modes": [
+        {
+          "piece": "py_vollib",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Option pricing and Greeks; the entry is filed under trading analytics."
+    },
+    {
+      "layer": "trading-analytics",
+      "status": "chosen",
+      "entry": "quantstats",
+      "piece_modes": [
+        {
+          "piece": "QuantStats",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "trading-market-data",
+      "status": "chosen",
+      "entry": "databento",
+      "piece_modes": [
+        {
+          "piece": "Databento",
+          "mode": "vendor-app"
+        }
+      ],
+      "when": "core",
+      "why": "Paid historical options feed; feed facts are in the entry."
+    },
+    {
+      "layer": "trading-market-data",
+      "status": "chosen",
+      "entry": "openbb",
+      "piece_modes": [
+        {
+          "piece": "OpenBB",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "trading-market-data",
+      "status": "chosen",
+      "entry": "exchcal",
+      "piece_modes": [
+        {
+          "piece": "exchange_calendars",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "storage-db",
+      "status": "chosen",
+      "entry": "parquet",
+      "piece_modes": [
+        {
+          "piece": "Parquet files",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "storage-db",
+      "status": "chosen",
+      "entry": "duckdb",
+      "piece_modes": [
+        {
+          "piece": "DuckDB",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "storage-db",
+      "status": "chosen",
+      "entry": "sqlite",
+      "piece_modes": [
+        {
+          "piece": "SQLite library and database file",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "container-runtime",
+      "status": "chosen",
+      "entry": "compose",
+      "piece_modes": [
+        {
+          "piece": "Docker Compose",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core"
+    },
+    {
+      "layer": "trading-broker-gateway",
+      "status": "skipped",
+      "why": "Research only; broker link added later, read-only or paper first."
+    },
+    {
+      "layer": "trading-research-agents",
+      "status": "skipped",
+      "why": "No AI agent in this stack."
+    },
+    {
+      "layer": "trading-charting",
+      "status": "undecided",
+      "why": "Charting and alerts are decided later."
+    },
+    {
+      "layer": "trading-signal-record",
+      "status": "undecided"
+    },
+    {
+      "layer": "trading-journal",
+      "status": "undecided"
+    },
+    {
+      "layer": "backup",
+      "status": "undecided"
+    },
+    {
+      "layer": "credentials",
+      "status": "undecided",
+      "why": "Databento API key needs a home."
+    }
+  ],
+  "checks": [
+    {
+      "check": "mode-supported",
+      "result": "ok",
+      "detail": "Every chosen piece lists the chosen mode in its entry."
+    },
+    {
+      "check": "cost-known",
+      "result": "warn",
+      "entries": [
+        "databento"
+      ],
+      "detail": "Paid feed; plan and history cost are facts to re-check at the decision step."
+    },
+    {
+      "check": "backup-present",
+      "result": "fail",
+      "detail": "No backup choice yet."
+    },
+    {
+      "check": "credentials-present",
+      "result": "fail",
+      "detail": "No home for the feed API key."
+    },
+    {
+      "check": "asset-classes-covered",
+      "result": "ok",
+      "entries": [
+        "databento",
+        "openbb",
+        "nautilus"
+      ],
+      "detail": "Equities and options are each listed by a chosen market-data entry."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Backup layer undecided.",
+      "kind": "layer-unfilled"
+    },
+    {
+      "what": "Credentials layer undecided.",
+      "kind": "layer-unfilled"
+    },
+    {
+      "what": "Engine reads Databento DBN files; loader glue between feed and Nautilus catalog.",
+      "kind": "glue-missing",
+      "between": [
+        "databento",
+        "nautilus"
+      ]
+    },
+    {
+      "what": "Strategy folder (strategy.py, config.yaml holding every number, rules/, tests/).",
+      "kind": "custom-work"
+    }
+  ],
+  "custom_work": [
+    "Strategy folder and known-answer tests.",
+    "DBN to Nautilus loader."
+  ],
+  "for_implementer": [
+    "Any order, including paper, is Tier C; going live needs the user's written, dated decision.",
+    "Numbers come from code with recorded inputs and versions."
+  ],
+  "asset_classes": [
+    "equities",
+    "options"
+  ]
+}

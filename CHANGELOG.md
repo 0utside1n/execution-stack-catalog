@@ -1,5 +1,9 @@
 # Changelog
 
+## Acceptance examples
+
+- `checks/acceptance/`: two stack specs drawn from real stacks (options-focused trading research, evidence-first research), checked in the guide tests. Their README lists what the formats could not say and what is now closed (feed facts, acting on accounts, asset classes) or still open, with reasons.
+
 ## Guide template 0.3.0
 
 - Safeguards: `AGENTS.md.jinja` now opens its rules with the shared seed block (R-SEED-01 to R-SEED-10, seed v0.1), copied word for word, followed by the build rules. R-ESC-11 is retired because it was the same rule as R-SEED-04; its ID is not reused. New `safeguards/rule-map.md` maps every build rule to the seed and is copied to `guide/safeguards/`. Builds gain four rules: read back every write (R-SEED-03), archive instead of delete (R-SEED-06), say which rules are enforced (R-SEED-09) and roles instead of names (R-SEED-10).
