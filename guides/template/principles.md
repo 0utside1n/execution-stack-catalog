@@ -1,4 +1,4 @@
-# Principles (template 0.2.4, DRAFT)
+# Principles (template 0.2.5, DRAFT)
 
 Every guide made from this template follows these principles. If a step and a principle disagree, the principle wins, and the mismatch is written as a row in `tracking/GAPS.md`.
 
@@ -10,7 +10,7 @@ Every guide made from this template follows these principles. If a step and a pr
 
 **P4. Reuse before build.** Start with the chosen tool's own features, then a maintained integration; new glue comes last. Before building, tell the user what the search turned up.
 
-**P5. Trusted sources, pinned versions.** Use official or verified sources first. Pin an exact version, and record the digest or checksum. Nothing updates itself. *When the spec chooses `container-runtime`:* run services in containers from official images, pinned by version tag with the digest recorded, or by digest in the file. A tool installed on the host is allowed only if it can be monitored.
+**P5. Trusted sources, pinned versions.** Use official or verified sources first. For artifacts that run and need reproducibility, choose and verify an exact pin, recording the digest or checksum where applicable. Catalog latest versions are dated observations; sourced minimum versions are floors, and tested releases are evidence, not pins. Host distribution selection follows the supported-LTS rule in the step format. Nothing updates itself. *When the spec chooses `container-runtime`:* run services in containers from official images, pinned by version tag with the digest recorded, or by digest in the file. A tool installed on the host is allowed only if it can be monitored.
 
 **P6. Private by default.** Nothing is reachable from the internet. Services listen on the local machine or a private network. Opening anything to the public is its own later step, done on purpose.
 

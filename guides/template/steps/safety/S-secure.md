@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "S-secure", version: "0.2.4"}
+template: {id: "S-secure", version: "0.2.5"}
 basis: "the source-pattern review rework: milestone 1.3 (sound structure; product-specific commands left out); keep: patterns keys-and-passwords, networking; rework: safety (owner rule left out)"
 ---
 

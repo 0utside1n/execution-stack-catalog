@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-hosting-provider", version: "0.2.4"}
+template: {id: "L-hosting-provider", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns agent-server-limits, tailnet-only-access, networking; milestone 2.1 (rework: region hints removed). Built inside M1 when the build has move steps (selection rule 3)."
 ---
 
@@ -37,7 +37,7 @@ A rented always-on host is chosen by the user, hardened, reachable only privatel
 ## Steps
 
 1. (A) Size from measurements plus headroom; propose a size class only.
-2. (C) The user chooses the provider, region and size, creates the host and protects the account.
+2. (C) The user chooses the provider, region and size, creates the host and protects the account. For a host distribution with LTS releases, choose a supported LTS of the chosen distro; check official support and tool compatibility as specified in the step format.
 3. (C) Firewall to the private network only, automatic security updates, a second way in kept open. The agent prepares lines; the user runs them.
 4. (B) Draft the agent's own account and exact allowed admin commands; (C) the user reviews, syntax-checks and installs them.
 5. (C) The user takes a provider snapshot of the hardened host.

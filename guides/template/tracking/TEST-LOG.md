@@ -5,4 +5,4 @@ One row per command or test whose result counts as evidence. Write what actually
 | Date | Step | Command or test | Expected | Actual | What we did |
 |---|---|---|---|---|---|
 
-<!-- ESC guide template 0.2.4. Basis: the source-pattern review keep: guide tracking TEST-LOG template. -->
+<!-- ESC guide template 0.2.5. Basis: the source-pattern review keep: guide tracking TEST-LOG template. -->

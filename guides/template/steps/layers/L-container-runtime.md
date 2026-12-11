@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-container-runtime", version: "0.2.4"}
+template: {id: "L-container-runtime", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns compose-layout, images-and-pinning, agent-server-limits (the runtime's admin group is near-root), templates/stack (compose rework); built inside F3 together with the hosting layer when chosen."
 ---
 

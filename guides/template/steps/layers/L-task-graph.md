@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "L-task-graph", version: "0.2.4"}
+template: {id: "L-task-graph", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns data-map and data-and-privacy (one place per kind of data; export route), networking (own database user), backups-and-restore."
 ---
 

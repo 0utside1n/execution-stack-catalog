@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-storage-db", version: "0.2.4"}
+template: {id: "L-storage-db", version: "0.2.5"}
 basis: "the source-pattern review keep: patterns networking (own database and user per app; no published port), backups-and-restore (dump while running, restore check), images-and-pinning, rollback (rehearse database updates)."
 ---
 

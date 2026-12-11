@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-model-routing", version: "0.2.4"}
+template: {id: "L-model-routing", version: "0.2.5"}
 basis: "Model and runtime design review; the source-pattern review kept capped narrow keys, model-routing and memory-budget patterns as used by L-model-access; principles P1, P4-P7, P9-P13."
 ---
 

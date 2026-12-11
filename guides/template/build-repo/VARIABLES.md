@@ -1,4 +1,4 @@
-# Build variables (template 0.2.4, DRAFT)
+# Build variables (template 0.2.5, DRAFT)
 
 This file is not copied into a build. It lists the variables that the `.jinja` files in this template use. Step F2 fills them when it makes the build repo. Names are flat snake_case, so a Copier question of the same name could fill them later (`step-format.md` section 1).
 
@@ -6,7 +6,7 @@ This file is not copied into a build. It lists the variables that the `.jinja` f
 |---|---|---|---|
 | `build_name` | Short name for this build, no personal names | `assistant-stack` | the user |
 | `esc_repo_url` | Where the ESC repository is | `<ESC repository URL>` | the template's origin |
-| `template_version` | Template version copied | `0.2.4` | `TEMPLATE_VERSION` |
+| `template_version` | Template version copied | `0.2.5` | `TEMPLATE_VERSION` |
 | `template_commit` | ESC commit the template came from | a commit id | git |
 | `catalog_commit` | ESC commit the stack spec was made against | a commit id | the spec's `catalog_ref` |
 | `spec_sha256` | SHA-256 of `stack-spec.json` | 64 hex characters | computed |
