@@ -34,6 +34,22 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "options",
+    "futures"
+  ],
+  "feed": {
+    "granularity": [
+      "eod"
+    ],
+    "historical": "VIX from 1990; VIX futures from 2013",
+    "live": "None",
+    "delivery": "CSV",
+    "cost": "Free",
+    "terms": "Cboe terms",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://www.cboe.com/tradable_products/vix/vix_historical_data/"
   },
@@ -48,6 +64,6 @@
       }
     ]
   },
-  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

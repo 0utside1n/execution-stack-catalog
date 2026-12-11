@@ -808,13 +808,22 @@ function renderFacets(parent, e) {
   parent.append(el('p','Last catalog check: '+(str(e.checked)||'unknown')+'. The recheck window is not a live freshness check or automatic refresh.','small mut'));
 }
 
-// Optional entry-format 0.3 facts: trading safety facts and version floors.
+// Optional entry-format 0.3 facts: trading safety facts, asset classes, market-data feed and version floors.
 function renderFloors(parent, e) {
   if (typeof e.acts_on_accounts === 'boolean' || typeof e.deterministic === 'boolean' || e.llm_role) {
     parent.append(el('h4', 'Trading safety facts'));
     fact(parent, 'Can act on accounts (orders, paper included)', typeof e.acts_on_accounts === 'boolean' ? (e.acts_on_accounts ? 'yes: setting it up and switching it on is Tier C, the user\'s own action' : 'no') : 'unknown (not recorded)');
     fact(parent, 'Deterministic', typeof e.deterministic === 'boolean' ? (e.deterministic ? 'yes' : 'no') : 'unknown (not recorded)');
     fact(parent, 'Language model role', str(e.llm_role) || 'unknown (not recorded)');
+  }
+  if (arr(e.asset_classes).length) fact(parent, 'Asset classes', arr(e.asset_classes).join(', '));
+  if (e.feed && typeof e.feed === 'object') {
+    const f = e.feed, yn = v => typeof v === 'boolean' ? (v ? 'yes' : 'no') : 'unknown';
+    parent.append(el('h4', 'Market-data feed (as stated by the source; prices go stale)'));
+    fact(parent, 'Granularity', arr(f.granularity).join(', ') || 'unknown');
+    fact(parent, 'History', str(f.historical) || 'unknown'); fact(parent, 'Live', str(f.live) || 'unknown');
+    fact(parent, 'Delivery', str(f.delivery) || 'unknown'); fact(parent, 'Feed cost as stated', str(f.cost) || 'unknown'); fact(parent, 'Terms', str(f.terms) || 'unknown');
+    fact(parent, 'Prices / option history / adjusted / point in time / delisted', [f.prices, f.option_history, f.adjusted, f.point_in_time, f.delisted].map(yn).join(' / '));
   }
   const floors = arr(e.floors);
   if (!floors.length) return;
@@ -831,9 +840,9 @@ function renderFloors(parent, e) {
 function inspectHistoryText(text) {
   const spec=JSON.parse(text);
   if (!spec || typeof spec!=='object' || Array.isArray(spec) ||
-      (spec.format_version!==undefined && !['0.1','0.2'].includes(spec.format_version)) ||
+      (spec.format_version!==undefined && !['0.1','0.2','0.3'].includes(spec.format_version)) ||
       !Array.isArray(spec.choices) || (spec.instances!==undefined && !Array.isArray(spec.instances)))
-    throw Error('Not a supported stack-spec JSON shape (0.1 or 0.2).');
+    throw Error('Not a supported stack-spec JSON shape (0.1, 0.2 or 0.3).');
   const warnings=[];
   function reference(id, context, active) {
     if(typeof id!=='string'||!id) return;

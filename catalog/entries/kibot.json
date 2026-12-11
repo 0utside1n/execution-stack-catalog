@@ -34,6 +34,26 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "futures",
+    "fx"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "1-min",
+      "eod"
+    ],
+    "historical": "Stocks 1-min from 1998, daily from 1962, tick from 2009; futures and FX from 2009",
+    "live": "None",
+    "delivery": "Bulk files",
+    "cost": "One-time, e.g. all stocks 1-min $3,000",
+    "terms": "See site",
+    "prices": true,
+    "option_history": false,
+    "adjusted": true
+  },
   "links": {
     "official": "https://www.kibot.com/buy.aspx"
   },
@@ -48,6 +68,6 @@
       }
     ]
   },
-  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

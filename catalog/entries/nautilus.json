@@ -34,6 +34,13 @@
   "acts_on_accounts": true,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures",
+    "fx",
+    "crypto"
+  ],
   "links": {
     "official": "https://github.com/nautechsystems/nautilus_trader"
   },
@@ -48,6 +55,6 @@
       }
     ]
   },
-  "notes": "Strongest deterministic engine and plug-in model. Trade-off: No UI. v2 still a release candidate. Version: 1.231.0 stable (Aug 2026); v2 RC in progress Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Strongest deterministic engine and plug-in model. Trade-off: No UI. v2 still a release candidate. Version: 1.231.0 stable (Aug 2026); v2 RC in progress Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

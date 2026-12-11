@@ -33,6 +33,23 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "reference"
+    ],
+    "historical": "300k+ symbols with classification",
+    "live": "n/a",
+    "delivery": "Python library",
+    "cost": "Free",
+    "terms": "MIT",
+    "prices": false,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/JerBouma/FinanceDatabase"
   },
@@ -47,6 +64,6 @@
       }
     ]
   },
-  "notes": "Building universes (e.g. all ETFs in a sector). Trade-off: Quality varies outside the US. Version: 2.5.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Building universes (e.g. all ETFs in a sector). Trade-off: Quality varies outside the US. Version: 2.5.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

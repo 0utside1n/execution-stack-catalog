@@ -34,6 +34,12 @@
   "acts_on_accounts": true,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures",
+    "fx"
+  ],
   "links": {
     "official": "https://github.com/vnpy/vnpy"
   },
@@ -48,6 +54,6 @@
       }
     ]
   },
-  "notes": "Only option with desktop UI, engine and broker gateways in one package. Trade-off: Built mainly for Chinese markets. Version: 4.5.0 (Oct 2026) Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Only option with desktop UI, engine and broker gateways in one package. Trade-off: Built mainly for Chinese markets. Version: 4.5.0 (Oct 2026) Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

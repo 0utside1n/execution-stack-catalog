@@ -34,6 +34,24 @@
   "acts_on_accounts": true,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options"
+  ],
+  "feed": {
+    "granularity": [
+      "quotes",
+      "intraday",
+      "eod"
+    ],
+    "historical": "Bars; limits vary",
+    "live": "Quotes, chains, streaming",
+    "delivery": "Unofficial client to Schwab Trader API",
+    "cost": "Free with an account",
+    "terms": "Account terms",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/alexgolec/schwab-py"
   },
@@ -48,6 +66,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: 1.5.1 (Jun 2025) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: 1.5.1 (Jun 2025) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

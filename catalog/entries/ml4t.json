@@ -34,6 +34,11 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "futures",
+    "fx"
+  ],
   "links": {
     "official": "https://github.com/ml4t/backtest"
   },
@@ -48,6 +53,6 @@
       }
     ]
   },
-  "notes": "Built for cross-checking results between engines. Trade-off: Young project. Version: 0.2.0 (Oct 2026) Broker: none Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Built for cross-checking results between engines. Trade-off: Young project. Version: 0.2.0 (Oct 2026) Broker: none Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

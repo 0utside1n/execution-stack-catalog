@@ -33,6 +33,24 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "futures"
+  ],
+  "feed": {
+    "granularity": [
+      "eod"
+    ],
+    "historical": "US daily from 1950 (top tier); futures from ~1980",
+    "live": "None (EOD)",
+    "delivery": "Windows updater app; norgatedata",
+    "cost": "US stocks $270-788/yr; futures $270/yr",
+    "terms": "Personal subscription",
+    "prices": true,
+    "option_history": false,
+    "adjusted": true,
+    "delisted": true
+  },
   "links": {
     "official": "https://norgatedata.com"
   },
@@ -47,6 +65,6 @@
       }
     ]
   },
-  "notes": "Honest equity backtests (includes delisted stocks). Trade-off: Paid; needs the Norgate Data Updater, likely Windows-only (verify) — awkward in Linux containers. Version: 1.0.77 (Jul 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Honest equity backtests (includes delisted stocks). Trade-off: Paid; needs the Norgate Data Updater, likely Windows-only (verify) — awkward in Linux containers. Version: 1.0.77 (Jul 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

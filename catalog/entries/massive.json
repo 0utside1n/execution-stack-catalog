@@ -33,6 +33,30 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "quotes",
+      "1-min",
+      "eod",
+      "events",
+      "reference"
+    ],
+    "historical": "Stocks 2-20+ yrs by tier; options 2-5+ yrs; futures 2-7+ yrs; FX/crypto 10+ yrs",
+    "live": "Delayed on lower tiers; real time on $199 (stocks/options/futures) or $49 (FX/crypto)",
+    "delivery": "REST, WebSocket, flat files; massive client",
+    "cost": "$0 / $29 / $79 / $199 per month",
+    "terms": "Individual plans non-professional; business priced separately",
+    "prices": true,
+    "option_history": true,
+    "adjusted": true
+  },
   "links": {
     "official": "https://github.com/massive-com/client-python"
   },
@@ -47,6 +71,6 @@
       }
     ]
   },
-  "notes": "One paid source for US stocks and options with history. Trade-off: Free tier is limited; package renamed from polygon-api-client to massive. Version: massive 2.9.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "One paid source for US stocks and options with history. Trade-off: Free tier is limited; package renamed from polygon-api-client to massive. Version: massive 2.9.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

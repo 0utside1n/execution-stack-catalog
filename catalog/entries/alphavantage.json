@@ -34,6 +34,29 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "intraday",
+      "fundamentals",
+      "events",
+      "news"
+    ],
+    "historical": "Daily and intraday 20+ yrs",
+    "live": "Premium plans",
+    "delivery": "REST",
+    "cost": "Free 25/day; $49.99-249.99/mo",
+    "terms": "Personal use",
+    "prices": true,
+    "option_history": false,
+    "adjusted": true
+  },
   "links": {
     "official": "https://www.alphavantage.co/premium/"
   },
@@ -48,6 +71,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Free limit is tiny Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Free limit is tiny Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

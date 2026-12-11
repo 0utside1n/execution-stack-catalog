@@ -33,6 +33,24 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "fx",
+    "commodities"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "quotes",
+      "1-min"
+    ],
+    "historical": "FX tick bid/ask, majors from 2003",
+    "live": "Via its platform",
+    "delivery": "Downloads; community client",
+    "cost": "Free",
+    "terms": "One bank's prices; check terms",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/Leo4815162342/dukascopy-node"
   },
@@ -47,6 +65,6 @@
       }
     ]
   },
-  "notes": "Free FX tick data. Trade-off: Dukascopy's own prices, not a consolidated feed; node tool needs Node. Version: dukascopy-node 1.51.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Free FX tick data. Trade-off: Dukascopy's own prices, not a consolidated feed; node tool needs Node. Version: dukascopy-node 1.51.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

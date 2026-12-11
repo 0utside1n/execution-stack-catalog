@@ -33,6 +33,23 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "rates",
+    "macro"
+  ],
+  "feed": {
+    "granularity": [
+      "eod"
+    ],
+    "historical": "Daily from several free sources (FRED, Stooq...)",
+    "live": "None",
+    "delivery": "Python library",
+    "cost": "Free",
+    "terms": "Each source's terms",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/pydata/pandas-datareader"
   },
@@ -47,6 +64,6 @@
       }
     ]
   },
-  "notes": "Fama-French factor data. Trade-off: Many old readers (e.g. Yahoo) are broken. Version: 0.11.1 (Jun 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Fama-French factor data. Trade-off: Many old readers (e.g. Yahoo) are broken. Version: 0.11.1 (Jun 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

@@ -33,6 +33,9 @@
   },
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities"
+  ],
   "links": {
     "official": "https://github.com/JerBouma/FinanceToolkit"
   },
@@ -47,6 +50,6 @@
       }
     ]
   },
-  "notes": "Fundamental filters and factors. Trade-off: Full data needs a paid Financial Modeling Prep key. Version: 2.3.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Fundamental filters and factors. Trade-off: Full data needs a paid Financial Modeling Prep key. Version: 2.3.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

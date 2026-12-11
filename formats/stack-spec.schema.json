@@ -2,76 +2,397 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "esc/formats/stack-spec.schema.json",
   "title": "ESC stack spec",
-  "description": "What a user's choices produce: a data file (this schema) plus a generated markdown brief. An implementing assistant reads it to build the stack. It records choices, checks and gaps; it never claims anything was installed or tested. Format 0.2 adds optional typed fields (marked 0.2); every 0.1 file stays valid. In a 0.2 file every piece of a chosen entry is stated (used, excluded or pending); in a 0.1 file a piece left out means 'not stated'.",
-  "x-format-version": "0.2",
+  "description": "What a user's choices produce: a data file (this schema) plus a generated markdown brief. An implementing assistant reads it to build the stack. It records choices, checks and gaps; it never claims anything was installed or tested. Format 0.2 adds optional typed fields (marked 0.2) and format 0.3 adds asset_classes (marked 0.3); every 0.1 and 0.2 file stays valid. In a 0.2 file every piece of a chosen entry is stated (used, excluded or pending); in a 0.1 file a piece left out means 'not stated'.",
+  "x-format-version": "0.3",
   "type": "object",
-  "required": ["spec_id", "catalog_ref", "created", "choices", "checks", "gaps"],
+  "required": [
+    "spec_id",
+    "catalog_ref",
+    "created",
+    "choices",
+    "checks",
+    "gaps"
+  ],
   "additionalProperties": false,
   "properties": {
-    "format_version": {"enum": ["0.1", "0.2"], "description": "Use 0.2 for any field marked 0.2."},
-    "spec_id": {"type": "string"},
-    "title": {"type": "string"},
-    "catalog_ref": {"type": "string", "description": "Catalog commit or version the choices were made against."},
-    "created": {"type": "string"},
-    "lens": {"type": ["string", "null"], "description": "Lens shown while choosing, if any. Informational only."},
-    "preferred_modes": {"type": "array", "items": {"type": "string"}, "description": "Hosting-mode ids the user said they prefer."},
-    "agent_level_default": {"type": "integer", "enum": [1, 2, 3, 4], "description": "0.2 (G8). Agent control level a guide starts at."},
-    "environments": {"type": "array", "description": "0.2 (G5). Where self-run pieces run, in build order (for example own computer to rehearse, then a VPS to go live). One environment means one build phase.", "items": {
-      "type": "object", "required": ["id", "mode", "role", "order"], "additionalProperties": false,
-      "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
-        "mode": {"type": "string", "description": "Hosting-mode id."},
-        "role": {"enum": ["rehearse", "live"]},
-        "order": {"type": "integer", "minimum": 1},
-        "note": {"type": "string"}
+    "format_version": {
+      "enum": [
+        "0.1",
+        "0.2",
+        "0.3"
+      ],
+      "description": "Use 0.2 for any field marked 0.2 and 0.3 for any field marked 0.3. A 0.3 file may use 0.2 fields."
+    },
+    "spec_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "catalog_ref": {
+      "type": "string",
+      "description": "Catalog commit or version the choices were made against."
+    },
+    "created": {
+      "type": "string"
+    },
+    "lens": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Lens shown while choosing, if any. Informational only."
+    },
+    "preferred_modes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hosting-mode ids the user said they prefer."
+    },
+    "agent_level_default": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "description": "0.2 (G8). Agent control level a guide starts at."
+    },
+    "environments": {
+      "type": "array",
+      "description": "0.2 (G5). Where self-run pieces run, in build order (for example own computer to rehearse, then a VPS to go live). One environment means one build phase.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "mode",
+          "role",
+          "order"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "mode": {
+            "type": "string",
+            "description": "Hosting-mode id."
+          },
+          "role": {
+            "enum": [
+              "rehearse",
+              "live"
+            ]
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "note": {
+            "type": "string"
+          }
+        }
       }
-    }},
-    "instances": {"type": "array", "description": "0.2. One running copy or account of one piece in one mode. Layers that share a copy point their piece_modes at the same instance id; separate copies get separate ids.", "items": {
-      "type": "object", "required": ["id", "entry", "piece", "mode"], "additionalProperties": false,
-      "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
-        "entry": {"type": "string"},
-        "piece": {"type": "string"},
-        "mode": {"type": "string"},
-        "environment": {"type": "string", "description": "Environment id; its mode must equal this mode."},
-        "count": {"type": "integer", "minimum": 2, "description": "How many copies, when more than one."},
-        "note": {"type": "string"}
+    },
+    "instances": {
+      "type": "array",
+      "description": "0.2. One running copy or account of one piece in one mode. Layers that share a copy point their piece_modes at the same instance id; separate copies get separate ids.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "entry",
+          "piece",
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "piece": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string",
+            "description": "Environment id; its mode must equal this mode."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 2,
+            "description": "How many copies, when more than one."
+          },
+          "note": {
+            "type": "string"
+          }
+        }
       }
-    }},
-    "choices": {"type": "array", "description": "Several chosen rows for one layer form a set: all are built (G6). An open choice between options is one undecided row. Two chosen rows never name the same entry for the same layer.", "items": {
-      "type": "object", "required": ["layer", "status"], "additionalProperties": false,
-      "properties": {
-        "layer": {"type": "string"},
-        "status": {"enum": ["chosen", "skipped", "undecided"]},
-        "entry": {"type": "string"},
-        "piece_modes": {"type": "array", "items": {"type": "object", "required": ["piece", "mode"], "additionalProperties": false,
-          "properties": {"piece": {"type": "string"}, "mode": {"type": "string"}, "instance": {"type": "string", "description": "0.2. Instance id this use runs on."}}}},
-        "excluded_pieces": {"type": "array", "description": "0.2. Pieces the user left out on purpose.", "items": {"type": "object", "required": ["piece"], "additionalProperties": false,
-          "properties": {"piece": {"type": "string"}, "why": {"type": "string"}}}},
-        "pending_pieces": {"type": "array", "description": "0.2. Pieces still open: whether to use it (decision), or used but where it runs is not picked (mode).", "items": {"type": "object", "required": ["piece", "need"], "additionalProperties": false,
-          "properties": {"piece": {"type": "string"}, "need": {"enum": ["decision", "mode"]}}}},
-        "build_after": {"type": "array", "items": {"type": "string"}, "description": "0.2 (G1). Layer ids this choice is built after."},
-        "approval_tier": {"enum": ["A", "B", "C"], "description": "0.2 (G2). Approval tier for this decision and its build step."},
-        "assets": {"type": "array", "description": "0.2 (G4). Assets this choice brings, and when to enable each.", "items": {"type": "object", "required": ["asset", "enable"], "additionalProperties": false,
-          "properties": {"asset": {"type": "string"}, "enable": {"enum": ["now", "later", "no"]}}}},
-        "when": {"enum": ["core", "optional", "later"], "description": "0.2 (G7). Whether the build step is core, optional, or planned for later."},
-        "why": {"type": "string", "description": "User's own reason, if given."}
+    },
+    "choices": {
+      "type": "array",
+      "description": "Several chosen rows for one layer form a set: all are built (G6). An open choice between options is one undecided row. Two chosen rows never name the same entry for the same layer.",
+      "items": {
+        "type": "object",
+        "required": [
+          "layer",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "layer": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "chosen",
+              "skipped",
+              "undecided"
+            ]
+          },
+          "entry": {
+            "type": "string"
+          },
+          "piece_modes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "piece",
+                "mode"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "piece": {
+                  "type": "string"
+                },
+                "mode": {
+                  "type": "string"
+                },
+                "instance": {
+                  "type": "string",
+                  "description": "0.2. Instance id this use runs on."
+                }
+              }
+            }
+          },
+          "excluded_pieces": {
+            "type": "array",
+            "description": "0.2. Pieces the user left out on purpose.",
+            "items": {
+              "type": "object",
+              "required": [
+                "piece"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "piece": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "pending_pieces": {
+            "type": "array",
+            "description": "0.2. Pieces still open: whether to use it (decision), or used but where it runs is not picked (mode).",
+            "items": {
+              "type": "object",
+              "required": [
+                "piece",
+                "need"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "piece": {
+                  "type": "string"
+                },
+                "need": {
+                  "enum": [
+                    "decision",
+                    "mode"
+                  ]
+                }
+              }
+            }
+          },
+          "build_after": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "0.2 (G1). Layer ids this choice is built after."
+          },
+          "approval_tier": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "description": "0.2 (G2). Approval tier for this decision and its build step."
+          },
+          "assets": {
+            "type": "array",
+            "description": "0.2 (G4). Assets this choice brings, and when to enable each.",
+            "items": {
+              "type": "object",
+              "required": [
+                "asset",
+                "enable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "asset": {
+                  "type": "string"
+                },
+                "enable": {
+                  "enum": [
+                    "now",
+                    "later",
+                    "no"
+                  ]
+                }
+              }
+            }
+          },
+          "when": {
+            "enum": [
+              "core",
+              "optional",
+              "later"
+            ],
+            "description": "0.2 (G7). Whether the build step is core, optional, or planned for later."
+          },
+          "why": {
+            "type": "string",
+            "description": "User's own reason, if given."
+          }
+        }
       }
-    }},
-    "checks": {"type": "array", "description": "Generated by the viewer or an assistant from entry facts.", "items": {
-      "type": "object", "required": ["check", "result", "detail"], "additionalProperties": false,
-      "properties": {
-        "check": {"enum": ["connects", "overlap", "mode-supported", "license", "cost-known", "trial-expiry", "backup-present", "approvals-present", "credentials-present", "restore-drill-planned", "prerequisites"]},
-        "result": {"enum": ["ok", "warn", "fail", "unknown"]},
-        "entries": {"type": "array", "items": {"type": "string"}},
-        "detail": {"type": "string"}
+    },
+    "checks": {
+      "type": "array",
+      "description": "Generated by the viewer or an assistant from entry facts.",
+      "items": {
+        "type": "object",
+        "required": [
+          "check",
+          "result",
+          "detail"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "enum": [
+              "connects",
+              "overlap",
+              "mode-supported",
+              "license",
+              "cost-known",
+              "trial-expiry",
+              "backup-present",
+              "approvals-present",
+              "credentials-present",
+              "restore-drill-planned",
+              "prerequisites",
+              "asset-classes-covered"
+            ]
+          },
+          "result": {
+            "enum": [
+              "ok",
+              "warn",
+              "fail",
+              "unknown"
+            ]
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
       }
-    }},
-    "gaps": {"type": "array", "description": "Required layers with no choice, and glue nobody provides.", "items": {
-      "type": "object", "required": ["what", "kind"], "additionalProperties": false,
-      "properties": {"what": {"type": "string"}, "kind": {"enum": ["layer-unfilled", "glue-missing", "custom-work", "unknown-fact"]}, "between": {"type": "array", "items": {"type": "string"}, "description": "Entry or layer ids."}}
-    }},
-    "custom_work": {"type": "array", "items": {"type": "string"}},
-    "for_implementer": {"type": "array", "items": {"type": "string"}, "description": "Plain instructions and open questions for the implementing assistant."}
+    },
+    "gaps": {
+      "type": "array",
+      "description": "Required layers with no choice, and glue nobody provides.",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "layer-unfilled",
+              "glue-missing",
+              "custom-work",
+              "unknown-fact"
+            ]
+          },
+          "between": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Entry or layer ids."
+          }
+        }
+      }
+    },
+    "custom_work": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "for_implementer": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Plain instructions and open questions for the implementing assistant."
+    },
+    "asset_classes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "equities",
+          "options",
+          "futures",
+          "fx",
+          "crypto",
+          "rates",
+          "credit",
+          "commodities",
+          "macro",
+          "prediction-markets"
+        ]
+      },
+      "description": "0.3. Asset classes this stack must handle. Checked against the asset_classes of chosen entries in trading layers (check asset-classes-covered)."
+    }
   }
 }

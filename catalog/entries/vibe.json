@@ -34,6 +34,12 @@
   "acts_on_accounts": true,
   "deterministic": false,
   "llm_role": "core",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures",
+    "crypto"
+  ],
   "links": {
     "official": "https://github.com/HKUDS/Vibe-Trading"
   },
@@ -48,6 +54,6 @@
       }
     ]
   },
-  "notes": "Broadest single package and it has a UI. Trade-off: LLM-centric; very fast churn. Version: 0.1.18 (21 Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Broadest single package and it has a UI. Trade-off: LLM-centric; very fast churn. Version: 0.1.18 (21 Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

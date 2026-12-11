@@ -34,6 +34,26 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "1-min",
+      "fundamentals",
+      "events"
+    ],
+    "historical": "5 to 30+ yrs by tier; 1-min on top tier",
+    "live": "Limited",
+    "delivery": "REST",
+    "cost": "Free 250 calls/day; $19-99/mo (annual)",
+    "terms": "Display and redistribution need agreement",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://site.financialmodelingprep.com/pricing-plans"
   },
@@ -48,6 +68,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Restated fundamentals; point-in-time unproven Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Restated fundamentals; point-in-time unproven Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

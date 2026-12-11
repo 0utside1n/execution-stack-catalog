@@ -34,6 +34,28 @@
   "acts_on_accounts": false,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "quotes",
+      "l2",
+      "1-min",
+      "eod"
+    ],
+    "historical": "US equities, OPRA (full from 2023-03), CME from 2010, ICE, Eurex; tick to daily",
+    "live": "Real time",
+    "delivery": "API, DBN files; databento client",
+    "cost": "Standard $199/mo incl. live (personal); history pay-per-GB; $125 free credit",
+    "terms": "Personal vs commercial licences; exchange fees on some plans",
+    "prices": true,
+    "option_history": true,
+    "adjusted": false
+  },
   "links": {
     "official": "https://github.com/databento/databento-python"
   },
@@ -48,6 +70,6 @@
       }
     ]
   },
-  "notes": "Institutional-grade data. Trade-off: The data is paid. Version: 0.88.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Institutional-grade data. Trade-off: The data is paid. Version: 0.88.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

@@ -34,6 +34,26 @@
   "acts_on_accounts": true,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "quotes",
+      "1-min",
+      "eod"
+    ],
+    "historical": "Stocks bars, trades, quotes from 2016",
+    "live": "Free IEX only; $99/mo full market and OPRA",
+    "delivery": "REST, WebSocket; alpaca-py",
+    "cost": "Free; $99/mo",
+    "terms": "Account terms",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/alpacahq/alpaca-py"
   },
@@ -48,6 +68,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: 0.44.0 (Aug 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: 0.44.0 (Aug 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

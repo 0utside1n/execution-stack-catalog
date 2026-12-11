@@ -34,6 +34,23 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options"
+  ],
+  "feed": {
+    "granularity": [
+      "events",
+      "news"
+    ],
+    "historical": "Calendars and news archive",
+    "live": "Real time with delta updates",
+    "delivery": "REST",
+    "cost": "Sales-led; also via Massive add-on",
+    "terms": "Commercial",
+    "prices": false,
+    "option_history": false
+  },
   "links": {
     "official": "https://docs.benzinga.com/"
   },
@@ -48,6 +65,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Official Python client is stale Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Official Python client is stale Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

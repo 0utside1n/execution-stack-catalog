@@ -34,6 +34,24 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "quotes",
+      "l2",
+      "1-min"
+    ],
+    "historical": "Many venues; depth not stated",
+    "live": "REST, WebSocket, FIX",
+    "delivery": "API, S3 flat files",
+    "cost": "$25 free credit; $79-599/mo",
+    "terms": "See site",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://www.coinapi.io/products/market-data-api/pricing"
   },
@@ -48,6 +66,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Complex metering Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Complex metering Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

@@ -33,6 +33,28 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "1-min",
+      "fundamentals",
+      "events",
+      "news"
+    ],
+    "historical": "Daily 30+ yrs global; US 1-min from 2004; tick add-on",
+    "live": "Delayed or live by plan",
+    "delivery": "REST, WebSocket",
+    "cost": "Free 20 calls/day; $19.99-99.99/mo",
+    "terms": "Personal plans; commercial separate",
+    "prices": true,
+    "option_history": false,
+    "adjusted": true
+  },
   "links": {
     "official": "https://github.com/EodHistoricalData/EODHD-APIs-Python-Financial-Library"
   },
@@ -47,6 +69,6 @@
       }
     ]
   },
-  "notes": "Wide global exchange coverage. Trade-off: Client is stale (2024); mostly paid. Version: 1.0.32 (Dec 2024) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Wide global exchange coverage. Trade-off: Client is stale (2024); mostly paid. Version: 1.0.32 (Dec 2024) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

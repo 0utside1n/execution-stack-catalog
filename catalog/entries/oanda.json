@@ -34,6 +34,23 @@
   "acts_on_accounts": true,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "fx"
+  ],
+  "feed": {
+    "granularity": [
+      "quotes",
+      "1-min",
+      "eod"
+    ],
+    "historical": "FX from 2005",
+    "live": "Real time",
+    "delivery": "REST, streaming",
+    "cost": "Free with an account (demo works)",
+    "terms": "Broker prices",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/hootnot/oanda-api-v20"
   },
@@ -48,6 +65,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: oandapyV20 0.7.2 (2021) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Listed for reference; the guide does not recommend a broker. Version: oandapyV20 0.7.2 (2021) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

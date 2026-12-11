@@ -34,6 +34,27 @@
   "acts_on_accounts": true,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures",
+    "fx"
+  ],
+  "feed": {
+    "granularity": [
+      "quotes",
+      "intraday",
+      "eod"
+    ],
+    "historical": "No expired options, no delisted; short bar history",
+    "live": "Per-exchange subscriptions, a few $/mo non-pro",
+    "delivery": "TWS / Gateway API",
+    "cost": "Account plus subscriptions",
+    "terms": "Non-pro vs pro",
+    "prices": true,
+    "option_history": false,
+    "delisted": false
+  },
   "links": {
     "official": "https://github.com/ib-api-reloaded/ib_async"
   },
@@ -48,6 +69,6 @@
       }
     ]
   },
-  "notes": "Plugs IB into any Python tool; can be used read-only. Trade-off: You build your own engine around it. Version: 2.1.0 (Dec 2025) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Plugs IB into any Python tool; can be used read-only. Trade-off: You build your own engine around it. Version: 2.1.0 (Dec 2025) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

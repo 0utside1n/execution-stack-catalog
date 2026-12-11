@@ -34,6 +34,19 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "feed": {
+    "granularity": [
+      "events",
+      "reference"
+    ],
+    "historical": "Calendars for about 70 exchanges",
+    "live": "n/a",
+    "delivery": "Python library",
+    "cost": "Free",
+    "terms": "Apache-2.0",
+    "prices": false,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/gerrymanoim/exchange_calendars"
   },
@@ -48,6 +61,6 @@
       }
     ]
   },
-  "notes": "Holidays, half-days and session times without a network call. Trade-off: Cross-check against the exchange. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Holidays, half-days and session times without a network call. Trade-off: Cross-check against the exchange. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

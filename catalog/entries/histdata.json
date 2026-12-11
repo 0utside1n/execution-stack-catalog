@@ -33,6 +33,23 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "fx",
+    "commodities"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "1-min"
+    ],
+    "historical": "FX tick and 1-min, 66 instruments",
+    "live": "None",
+    "delivery": "CSV",
+    "cost": "Free; small fees for bulk",
+    "terms": "No warranty",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/philipperemy/FX-1-Minute-Data"
   },
@@ -47,6 +64,6 @@
       }
     ]
   },
-  "notes": "Long free FX history for research. Trade-off: Bid-only, gaps, unclear timezone. Version: histdata 1.1 (2023) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Long free FX history for research. Trade-off: Bid-only, gaps, unclear timezone. Version: histdata 1.1 (2023) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }
