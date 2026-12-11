@@ -51,6 +51,24 @@ def asset_problems(a, layer_ids, entry_ids, asset_ids, own_id=None):
     if any(k in source and source[k] is None for k in location):
         if not all(k in source and source[k] is None for k in location) or source.get("copied_into_esc") is not False:
             out.append("unavailable source needs three null location fields and copied_into_esc false")
+    if (any(k in a for k in ("parts", "module")) or "version" in source or a.get("kind") in ("module", "generator")) \
+            and a.get("format_version") != "0.2":
+        out.append("uses a format 0.2 asset field or kind but format_version is not 0.2")
+    if a.get("kind") == "module" and "module" not in a:
+        out.append("kind module needs a module block")
+    if "module" in a and a.get("kind") != "module":
+        out.append("a module block belongs only to kind module")
+    part_ids = [p.get("id") for p in _list(a.get("parts")) if isinstance(p, dict)]
+    if len(part_ids) != len(set(part_ids)):
+        out.append("parts lists the same part id twice")
+    if _list(a.get("parts")) and not any(isinstance(p, dict) and p.get("role") == "core" for p in _list(a.get("parts"))) \
+            and not any(isinstance(p, dict) and p.get("role") == "variant" for p in _list(a.get("parts"))):
+        out.append("parts needs a core part or a set of variants")
+    if source.get("repo") is None and any(isinstance(p, dict) and p.get("path") for p in _list(a.get("parts"))):
+        out.append("a part names a path but the source is not distributed")
+    conflicts = _strs(_dict(a.get("module")).get("conflicts"))
+    if any(x not in asset_ids for x in conflicts):
+        out.append("module.conflicts names an asset that does not exist")
     v = _dict(a.get("verification"))
     tests = [t for t in _list(v.get("tests")) if isinstance(t, dict)]
 

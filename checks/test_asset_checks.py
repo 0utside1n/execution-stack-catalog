@@ -24,7 +24,7 @@ import asset_checks as ac  # noqa: E402
 
 CANARY = "CANARY-5b7e20"
 LAYERS = {x["id"] for x in json.loads((REPO / "formats" / "layers.json").read_text(encoding="utf-8"))["layers"]}
-EXAMPLES = ("claude-code-bash-guard", "git-secret-scan-hooks", "build-tracking-kit")
+EXAMPLES = ("claude-code-bash-guard", "git-secret-scan-hooks", "build-tracking-kit", "claude-code-control-level-profiles")
 
 
 def load_asset(name):
@@ -94,7 +94,7 @@ class AssetRules(unittest.TestCase):
         a["source"].update(commit=None, copied_into_esc=True)
         self.assertTrue(any("unavailable source" in p for p in problems(a)))
 
-    def test_the_three_example_assets_have_no_problems(self):
+    def test_the_example_assets_have_no_problems(self):
         for name in EXAMPLES:
             with self.subTest(name):
                 self.assertEqual(problems(load_asset(name)), [])
@@ -186,6 +186,48 @@ REQ_CASES = [
     ("two-entry cycle", {"a": ent(["b"]), "b": ent(["a"])}, "part of a cycle"),
     ("three-entry cycle", {"a": ent(["b"]), "b": ent(["c"]), "c": ent(["a"])}, "part of a cycle"),
 ]
+
+
+class Format02Checks(unittest.TestCase):
+    """Asset format 0.2: parts, module, generator and source.version."""
+
+    def profiles(self):
+        return load_asset("claude-code-control-level-profiles")
+
+    def module(self):
+        a = load_asset("build-tracking-kit")
+        a.update(format_version="0.2", kind="module", module={"applies_when": ["any"], "undo": "Revert its commit.", "must_refuse": ["A version that opens a port."]})
+        return a
+
+    def test_good_0_2_assets_pass(self):
+        self.assertEqual(problems(self.profiles()), [])
+        self.assertEqual(problems(self.module()), [])
+        g = load_asset("build-tracking-kit")
+        g.update(format_version="0.2", kind="generator")
+        self.assertEqual(problems(g), [])
+
+    def test_each_broken_0_2_asset_stops(self):
+        cases = [
+            ("parts in 0.1", lambda a: a.update(format_version="0.1"), "format_version is not 0.2"),
+            ("duplicate part", lambda a: a["parts"].append(dict(a["parts"][0])), "same part id twice"),
+            ("no core or variants", lambda a: [p.update(role="add-on") for p in a["parts"]], "core part or a set of variants"),
+            ("part path without source", lambda a: a["parts"][0].update(path="x/y.json"), "source is not distributed"),
+        ]
+        for name, change, expect in cases:
+            with self.subTest(name):
+                a = self.profiles()
+                change(a)
+                self.assertTrue(any(expect in m for m in problems(a)), f"{name}: {problems(a)}")
+        m = self.module()
+        m.pop("module")
+        self.assertIn("kind module needs a module block", problems(m))
+        m = self.module()
+        m["module"]["conflicts"] = ["no-such-asset"]
+        self.assertIn("module.conflicts names an asset that does not exist", problems(m))
+        g = load_asset("build-tracking-kit")
+        g["module"] = self.module()["module"]
+        g["format_version"] = "0.2"
+        self.assertIn("a module block belongs only to kind module", problems(g))
 
 
 class RequiresRules(unittest.TestCase):

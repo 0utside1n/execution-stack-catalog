@@ -7,6 +7,10 @@
 - Steps: optional `Example:`, `Expect:` and `Gate:` sub-lines under a numbered line, and a tier A **Floor check** line that reads entry version floors (`step-format.md` section 2a); `checks/guide_checks.py` checks where they sit and how they are marked. `L-credentials` opens with a floor check. `S-backup-restore-drill` notes each snapshot's ID and restores by that ID, never by "latest", with gate lines on the first backup and on the restore.
 - Trading steps: every `L-trading*` step's Stop and ask names trading Tier C (orders on any account including paper, going live without a dated decision, publishing strategy files or results). Selection rule 3 makes lines that act on an entry that can act on accounts Tier C; decision points show the trading safety facts.
 
+## Asset format 0.2
+
+- Optional `parts` (core, add-on or variant), `module` block (applies_when, undo, must_refuse, conflicts), `source.version`, and kinds `module` and `generator`. `checks/asset_checks.py` checks the version, part ids, part roles, paths and module rules. New metadata-only record `claude-code-control-level-profiles` (levels 1 to 4 as variants of one settings asset; verdict rework: level 4's auto mode does not take effect from project settings).
+
 ## Stack spec format 0.3
 
 - Optional `asset_classes` and the `asset-classes-covered` check, which `checks/esc_check.py` recomputes from the chosen trading entries. The viewer's spec inspector reads 0.3 files; the stack builder still writes 0.2.
