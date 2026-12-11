@@ -34,6 +34,25 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "fx",
+    "rates",
+    "macro"
+  ],
+  "feed": {
+    "granularity": [
+      "events",
+      "fundamentals"
+    ],
+    "historical": "Indicators for ~196 countries",
+    "live": "Calendar updates",
+    "delivery": "REST; official client",
+    "cost": "By quote; paid trial",
+    "terms": "Commercial",
+    "prices": false,
+    "option_history": false
+  },
   "links": {
     "official": "https://tradingeconomics.com/api"
   },
@@ -48,6 +67,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Opaque pricing Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Opaque pricing Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

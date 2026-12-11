@@ -33,6 +33,12 @@
   },
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "options",
+    "fx",
+    "rates",
+    "credit"
+  ],
   "links": {
     "official": "https://github.com/domokane/FinancePy"
   },
@@ -47,6 +53,6 @@
       }
     ]
   },
-  "notes": "Easier to read than QuantLib. Trade-off: GPL; slower than QuantLib. Version: 1.1.2 (Aug 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Easier to read than QuantLib. Trade-off: GPL; slower than QuantLib. Version: 1.1.2 (Aug 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

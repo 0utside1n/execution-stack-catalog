@@ -34,6 +34,9 @@
   "acts_on_accounts": true,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "futures"
+  ],
   "links": {
     "official": "https://github.com/robcarver17/pysystemtrade"
   },
@@ -48,6 +51,6 @@
       }
     ]
   },
-  "notes": "The only serious open futures framework with roll handling built in. Trade-off: Opinionated; IB-only for live; needs MongoDB + Parquet; steep learning curve; GPL. Version: 1.8.3 Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "The only serious open futures framework with roll handling built in. Trade-off: Opinionated; IB-only for live; needs MongoDB + Parquet; steep learning curve; GPL. Version: 1.8.3 Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

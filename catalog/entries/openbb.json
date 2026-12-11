@@ -34,6 +34,29 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "optional",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "intraday",
+      "fundamentals",
+      "events",
+      "news"
+    ],
+    "historical": "Depends on provider",
+    "live": "Depends on provider",
+    "delivery": "Python; providers bring own keys",
+    "cost": "Free; providers may charge",
+    "terms": "Each provider's terms apply",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/OpenBB-finance/OpenBB"
   },
@@ -48,6 +71,6 @@
       }
     ]
   },
-  "notes": "Best open data hub. Trade-off: Coverage depends on your provider API keys. Version: 5.0.0 (Sep 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Best open data hub. Trade-off: Coverage depends on your provider API keys. Version: 5.0.0 (Sep 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

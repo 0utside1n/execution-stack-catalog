@@ -34,6 +34,12 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "futures",
+    "fx",
+    "crypto"
+  ],
   "links": {
     "official": "https://github.com/ml4t"
   },
@@ -48,6 +54,6 @@
       }
     ]
   },
-  "notes": "Leak-aware ML research pipeline around ML4T Backtest. Trade-off: Very new (0.1-0.3) and changing almost daily. Version: data 0.3.1, engineer 0.2.1, diagnostic 0.1.9, live 0.1.3 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Leak-aware ML research pipeline around ML4T Backtest. Trade-off: Very new (0.1-0.3) and changing almost daily. Version: data 0.3.1, engineer 0.2.1, diagnostic 0.1.9, live 0.1.3 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

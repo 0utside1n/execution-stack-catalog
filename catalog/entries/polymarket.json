@@ -34,6 +34,9 @@
   "acts_on_accounts": true,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "prediction-markets"
+  ],
   "links": {
     "official": "https://github.com/Polymarket/py-clob-client"
   },
@@ -48,6 +51,6 @@
       }
     ]
   },
-  "notes": "Prediction-market data and trading. Trade-off: Needs a crypto wallet; access depends on country. Version: 0.34.6 (Feb 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Prediction-market data and trading. Trade-off: Needs a crypto wallet; access depends on country. Version: 0.34.6 (Feb 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

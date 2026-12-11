@@ -34,6 +34,28 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "1-min",
+      "eod"
+    ],
+    "historical": "Stocks 1-min from 2000 incl. 7,000+ delisted; futures from 2008",
+    "live": "None",
+    "delivery": "Bulk files",
+    "cost": "See site",
+    "terms": "See site",
+    "prices": true,
+    "option_history": true,
+    "adjusted": true,
+    "delisted": true
+  },
   "links": {
     "official": "https://firstratedata.com/"
   },
@@ -48,6 +70,6 @@
       }
     ]
   },
-  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

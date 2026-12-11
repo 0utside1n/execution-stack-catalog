@@ -34,6 +34,24 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "options",
+    "futures"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "1-min",
+      "tick"
+    ],
+    "historical": "Options EOD summaries, interval quotes, trades",
+    "live": "None",
+    "delivery": "Files",
+    "cost": "Per dataset",
+    "terms": "Cboe data policies",
+    "prices": true,
+    "option_history": true
+  },
   "links": {
     "official": "https://datashop.cboe.com/"
   },
@@ -48,6 +66,6 @@
       }
     ]
   },
-  "notes": "Trade-off: Per-dataset purchases add up Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Trade-off: Per-dataset purchases add up Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

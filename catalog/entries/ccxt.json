@@ -34,6 +34,22 @@
   "acts_on_accounts": true,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "intraday",
+      "quotes"
+    ],
+    "historical": "Whatever each exchange's API returns",
+    "live": "Yes, per exchange",
+    "delivery": "Python/JS library",
+    "cost": "Free",
+    "terms": "Each exchange's terms",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/ccxt/ccxt"
   },
@@ -48,6 +64,6 @@
       }
     ]
   },
-  "notes": "Any crypto venue through one interface. Trade-off: Exchanges still behave differently. Version: 4.5.90 (Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Any crypto venue through one interface. Trade-off: Exchanges still behave differently. Version: 4.5.90 (Oct 2026) Broker: built-in Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

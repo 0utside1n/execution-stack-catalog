@@ -33,6 +33,23 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities"
+  ],
+  "feed": {
+    "granularity": [
+      "events",
+      "fundamentals"
+    ],
+    "historical": "SEC filings from 1993; XBRL from ~2009",
+    "live": "New filings as published",
+    "delivery": "Python library over SEC EDGAR",
+    "cost": "Free",
+    "terms": "SEC fair-access: identify yourself, 10 requests/s",
+    "prices": false,
+    "option_history": false,
+    "point_in_time": true
+  },
   "links": {
     "official": "https://github.com/dgunning/edgartools"
   },
@@ -47,6 +64,6 @@
       }
     ]
   },
-  "notes": "Free point-in-time US fundamentals. Trade-off: US filers only; SEC needs a User-Agent with your email. Version: 5.62.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Free point-in-time US fundamentals. Trade-off: US filers only; SEC needs a User-Agent with your email. Version: 5.62.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

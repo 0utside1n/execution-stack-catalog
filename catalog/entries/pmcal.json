@@ -33,6 +33,24 @@
   },
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "futures"
+  ],
+  "feed": {
+    "granularity": [
+      "events",
+      "reference"
+    ],
+    "historical": "50+ exchange and futures product calendars",
+    "live": "n/a",
+    "delivery": "Python library",
+    "cost": "Free",
+    "terms": "MIT",
+    "prices": false,
+    "option_history": false
+  },
   "links": {
     "official": "https://github.com/rsheftel/pandas_market_calendars"
   },
@@ -47,6 +65,6 @@
       }
     ]
   },
-  "notes": "Futures and equity session times in one place. Trade-off: Overlaps exchange_calendars; pick one. Version: 5.5.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Futures and equity session times in one place. Trade-off: Overlaps exchange_calendars; pick one. Version: 5.5.0 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

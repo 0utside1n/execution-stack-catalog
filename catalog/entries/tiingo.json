@@ -33,6 +33,24 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "intraday"
+    ],
+    "historical": "Daily 30+ years; IEX intraday",
+    "live": "IEX real time (not full market)",
+    "delivery": "REST, WebSocket",
+    "cost": "Free; $30/mo; commercial $50/mo",
+    "terms": "Internal use; redistribution separate",
+    "prices": true,
+    "option_history": false,
+    "adjusted": true
+  },
   "links": {
     "official": "https://github.com/hydrosquall/tiingo-python"
   },
@@ -47,6 +65,6 @@
       }
     ]
   },
-  "notes": "Cheap clean end-of-day data. Trade-off: Unofficial client; releases slowing. Version: 0.16.1 (Apr 2025) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Cheap clean end-of-day data. Trade-off: Unofficial client; releases slowing. Version: 0.16.1 (Apr 2025) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

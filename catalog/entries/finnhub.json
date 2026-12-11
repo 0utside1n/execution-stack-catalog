@@ -34,6 +34,27 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "quotes",
+      "eod",
+      "fundamentals",
+      "events",
+      "news"
+    ],
+    "historical": "Not verified",
+    "live": "WebSocket",
+    "delivery": "REST, WebSocket; finnhub-python",
+    "cost": "Free tier; paid tiers unverified",
+    "terms": "Free tier personal use only",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://finnhub.io/"
   },
@@ -48,6 +69,6 @@
       }
     ]
   },
-  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

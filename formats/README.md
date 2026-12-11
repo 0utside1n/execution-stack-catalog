@@ -11,7 +11,7 @@ Machine files are the record. This page explains them.
 | `maturity.json` | Levels for custom work (idea → stable) and status for third-party projects. |
 | `entry.schema.json` | One catalog entry: facts only. Format 0.3; 0.1 and 0.2 files stay valid. |
 | `lens.schema.json` | A grading lens: named assumptions, grades and context best-practice labels, each tied to its assumptions. |
-| `stack-spec.schema.json` | What a user's choices produce, for an implementing assistant. Format 0.2; 0.1 files stay valid. |
+| `stack-spec.schema.json` | What a user's choices produce, for an implementing assistant. Format 0.3; 0.1 and 0.2 files stay valid. |
 | `asset.schema.json` | One reusable asset (script, hook, skill, template, glue...) with a required verification block. DRAFT, PROPOSED (not approved). |
 
 ## Rules for entries
@@ -32,10 +32,11 @@ Machine files are the record. This page explains them.
     - `retired` is the confirmed effective whole-entry retirement date (YYYY-MM-DD), not exclusion from a lens or retirement of one login route. Keep the record for history; the stack checker stops on a chosen or explicit undecided selection or instance of a retired entry. Skipped references, lens grades and relations may retain history. The checker does not itself control a viewer, gateway or service.
     - `stale_after` is a positive whole-day (`PnD`) or whole-hour (`PTnH`) ISO 8601 duration for fact recheck, not an automatic edit or a live freshness check. Suggested recheck intervals are 30 days for price/quota and seven days for model availability/retirement; use the shortest applicable window. Missing facets mean unknown, not false or free.
 
-11. Entry format 0.3 adds optional `floors`, `acts_on_accounts`, `deterministic` and `llm_role`, and needs explicit `format_version: "0.3"` when any is present. Format 0.2 facets stay valid in a 0.3 file. No mandatory migration.
+11. Entry format 0.3 adds optional `floors`, `acts_on_accounts`, `deterministic`, `llm_role`, `asset_classes` and `feed`, and needs explicit `format_version: "0.3"` when any is present. Format 0.2 facets stay valid in a 0.3 file. No mandatory migration.
     - Each floor has `min` (the lowest version that meets the reason, as the tool prints it), `reason`, `check` (how a user reads the installed version) and one official `source` with access time. Optional `piece` names the piece; it is required when the entry has more than one piece. A prior report or a lead is not enough for a floor.
     - A floor is a published fact, not proof that a user's installed version meets it. Omitted means no floor is known, not that none exists. Guide steps read floors in a floor check line (`guides/template/step-format.md` section 2a).
     - Optional `acts_on_accounts` (boolean): the entry can place, change or cancel orders or otherwise act on a brokerage or exchange account, paper accounts included, directly or through a built-in or plugin connection. A stack spec that gives such a choice an `approval_tier` lower than C is stopped by the checker, and guide lines that act on it are Tier C. Optional `deterministic` (boolean): the same inputs give the same outputs. Optional `llm_role`: `none`, `optional`, `research` or `core`. Omitted means unknown; `false` is an explicit sourced fact. These are entry-level facts. A tool-level permission scheme such as MCP tool annotations (read-only, destructive) is related but describes one tool call, not a whole product.
+    - Optional `asset_classes`: asset classes the entry can model, trade or serve data for (`equities`, `options`, `futures`, `fx`, `crypto`, `rates`, `credit`, `commodities`, `macro`, `prediction-markets`). Optional `feed` for market-data sources: `granularity` (required inside `feed`), `historical`, `live`, `delivery`, `cost`, `terms` as stated text, and booleans `prices`, `option_history`, `adjusted`, `point_in_time`, `delisted`. Omitted means unknown. The text fields follow the DCAT idea of temporal coverage, resolution and access service without its vocabulary, because sources state them in prose. A stated price goes stale: it is as of the entry's `checked` date.
 
 **Version observations.** The entry field `version.latest` is a dated catalog fact as of `checked`, not a minimum requirement, installation default or reproducibility pin. A floor in `floors` is a minimum with its reason and source; it is not a pin either. A generated guide must not copy it as a pin. Choose and verify the artifact version actually used against its official source and record the exact pin and digest or checksum where applicable.
 
@@ -75,6 +76,8 @@ Format 0.2 (accepted with 0.1; every 0.1 file stays valid). All new fields are o
 | `choices[].assets` | Assets from `assets/` this choice brings, with `enable: now, later or no`. |
 | `choices[].when` | `core`, `optional` or `later` for this choice's build step. |
 | `agent_level_default` | Agent control level (1 to 4) a guide starts at. |
+
+Format 0.3 (0.1 and 0.2 files stay valid; a 0.3 file may use every 0.2 field) adds `asset_classes`: the asset classes the stack must handle. A 0.3 spec that lists them has exactly one `asset-classes-covered` check: `ok` when a chosen entry in a layer under `trading` lists each class, `fail` when every chosen trading entry records its classes and one class is in none, `unknown` otherwise. `checks/esc_check.py` recomputes the result from the catalog and stops when it differs.
 
 Rules:
 

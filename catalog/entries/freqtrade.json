@@ -34,6 +34,9 @@
   "acts_on_accounts": true,
   "deterministic": true,
   "llm_role": "optional",
+  "asset_classes": [
+    "crypto"
+  ],
   "links": {
     "official": "https://github.com/freqtrade/freqtrade"
   },
@@ -48,6 +51,6 @@
       }
     ]
   },
-  "notes": "Most widely used open crypto bot; strong backtest/dry-run/live parity. Trade-off: Crypto only; strategy format specific to Freqtrade. Version: 2026.9 Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Most widely used open crypto bot; strong backtest/dry-run/live parity. Trade-off: Crypto only; strategy format specific to Freqtrade. Version: 2026.9 Broker: built-in Can place orders. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

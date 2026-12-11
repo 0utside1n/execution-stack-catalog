@@ -34,6 +34,22 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities"
+  ],
+  "feed": {
+    "granularity": [
+      "events"
+    ],
+    "historical": "Rolling year online; archives",
+    "live": "Published about 7 business days after settlement",
+    "delivery": "Files, FINRA Query API",
+    "cost": "Free",
+    "terms": "Non-commercial",
+    "prices": false,
+    "option_history": false,
+    "point_in_time": true
+  },
   "links": {
     "official": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest"
   },
@@ -48,6 +64,6 @@
       }
     ]
   },
-  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

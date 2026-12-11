@@ -87,6 +87,16 @@
             "required": [
               "llm_role"
             ]
+          },
+          {
+            "required": [
+              "feed"
+            ]
+          },
+          {
+            "required": [
+              "asset_classes"
+            ]
           }
         ]
       },
@@ -698,6 +708,95 @@
         "core"
       ],
       "description": "Format 0.3. Role a language model plays: none; optional (can be added); research (used to explore or draft, not to produce decisions); core (needed for its main function). Omit if unknown."
+    },
+    "asset_classes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "equities",
+          "options",
+          "futures",
+          "fx",
+          "crypto",
+          "rates",
+          "credit",
+          "commodities",
+          "macro",
+          "prediction-markets"
+        ]
+      },
+      "description": "Format 0.3. Asset classes the entry can model, trade or serve data for. Omit if unknown."
+    },
+    "feed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Format 0.3. For market-data sources: what the feed provides. Text fields are as stated by the source, with the entry's checked date. Omitted booleans mean unknown.",
+      "required": [
+        "granularity"
+      ],
+      "properties": {
+        "historical": {
+          "type": "string",
+          "description": "History depth, for example 'since 2010; 1-min and EOD'."
+        },
+        "live": {
+          "type": "string",
+          "description": "Real-time, delayed or none, and how it is delivered."
+        },
+        "granularity": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "tick",
+              "quotes",
+              "l2",
+              "1-min",
+              "intraday",
+              "eod",
+              "events",
+              "fundamentals",
+              "news",
+              "reference"
+            ]
+          }
+        },
+        "delivery": {
+          "type": "string",
+          "description": "API, library, file download or terminal."
+        },
+        "cost": {
+          "type": "string",
+          "description": "Free tier and starting paid price as stated, with the date checked."
+        },
+        "terms": {
+          "type": "string",
+          "description": "Use terms that matter: non-professional vs professional, redistribution."
+        },
+        "prices": {
+          "type": "boolean",
+          "description": "Serves prices (not only reference, news or fundamentals)."
+        },
+        "option_history": {
+          "type": "boolean",
+          "description": "Serves historical option chains, including expired contracts."
+        },
+        "adjusted": {
+          "type": "boolean",
+          "description": "Serves split and dividend adjusted prices or corporate actions."
+        },
+        "point_in_time": {
+          "type": "boolean",
+          "description": "Serves data as it was known at each date (no look-ahead)."
+        },
+        "delisted": {
+          "type": "boolean",
+          "description": "Includes delisted instruments (no survivorship bias)."
+        }
+      }
     }
   }
 }

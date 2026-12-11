@@ -33,6 +33,22 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "options"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "1-min"
+    ],
+    "historical": "US options EOD from 2007; 1-min from 2020",
+    "live": "Delayed $199; live from $299",
+    "delivery": "REST",
+    "cost": "$199-899/mo",
+    "terms": "Data agreements for live",
+    "prices": true,
+    "option_history": true
+  },
   "links": {
     "official": "https://orats.com"
   },
@@ -47,6 +63,6 @@
       }
     ]
   },
-  "notes": "High-quality IV surfaces. Trade-off: Paid; no open client. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "High-quality IV surfaces. Trade-off: Paid; no open client. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

@@ -7,8 +7,13 @@
 - Steps: optional `Example:`, `Expect:` and `Gate:` sub-lines under a numbered line, and a tier A **Floor check** line that reads entry version floors (`step-format.md` section 2a); `checks/guide_checks.py` checks where they sit and how they are marked. `L-credentials` opens with a floor check. `S-backup-restore-drill` notes each snapshot's ID and restores by that ID, never by "latest", with gate lines on the first backup and on the restore.
 - Trading steps: every `L-trading*` step's Stop and ask names trading Tier C (orders on any account including paper, going live without a dated decision, publishing strategy files or results). Selection rule 3 makes lines that act on an entry that can act on accounts Tier C; decision points show the trading safety facts.
 
+## Stack spec format 0.3
+
+- Optional `asset_classes` and the `asset-classes-covered` check, which `checks/esc_check.py` recomputes from the chosen trading entries. The viewer's spec inspector reads 0.3 files; the stack builder still writes 0.2.
+
 ## Entry format 0.3
 
+- Optional `asset_classes` and market-data `feed` facts (granularity, history, live, delivery, stated cost and terms, adjusted, point-in-time, delisted, option history). Harvested from the Trading Stack registry (checked 26 Oct 2026; not re-verified): asset classes for 78 entries, feed facts for 47. The viewer shows them. The schema-subset checker now enforces `uniqueItems`.
 - Optional trading safety facts `acts_on_accounts`, `deterministic` and `llm_role`. `checks/esc_check.py` stops a stack spec that gives a choice that can act on accounts an `approval_tier` lower than C. Harvested for 123 entries from the Trading Stack registry (checked 26 Oct 2026; not re-verified): 20 can act on accounts, 76 cannot, 27 unknown. The viewer shows them on entry cards.
 - Optional `floors`: minimum version, reason, how to check it and one official source. Needs `format_version: "0.3"`; 0.1 and 0.2 files stay valid. `checks/esc_check.py` checks the piece, duplicates and that the source is official. The viewer shows floors on entry cards. First use: `gitleaks` (8.19.0).
 

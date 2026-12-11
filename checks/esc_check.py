@@ -82,6 +82,8 @@ def validate(value, schema, where, path):
     if isinstance(value, list):
         if "minItems" in schema and len(value) < schema["minItems"]:
             err(path, f"{where}: needs at least {schema['minItems']} item(s)")
+        if schema.get("uniqueItems") and len({json.dumps(v, sort_keys=True) for v in value}) != len(value):
+            err(path, f"{where}: lists the same item twice")
         if "items" in schema:
             for i, item in enumerate(value):
                 validate(item, schema["items"], f"{where}[{i}]", path)
@@ -141,7 +143,7 @@ def strs(x):
 
 
 ENTRY_V02 = ("plan_required", "quota", "data_use", "retired", "stale_after")
-ENTRY_V03 = ("floors", "acts_on_accounts", "deterministic", "llm_role")
+ENTRY_V03 = ("floors", "acts_on_accounts", "deterministic", "llm_role", "feed", "asset_classes")
 
 
 def check_entry_facets(e, path):
@@ -216,15 +218,65 @@ def entry_pieces(e):
     return out
 
 
+def trading_layers(layers):
+    """Layer ids under the trading layer (any depth), from formats/layers.json rows."""
+    parent = {as_dict(x).get("id"): as_dict(x).get("parent") for x in as_list(layers)}
+    out = set()
+    for lid in parent:
+        n, seen = lid, set()
+        while isinstance(n, str) and n not in seen:
+            seen.add(n)
+            if n == "trading":
+                out.add(lid)
+                break
+            n = parent.get(n)
+    return out
+
+
+def asset_class_coverage(s, choices, entries, layers):
+    """Per spec asset class: ok (a chosen trading entry lists it), fail (every chosen trading entry
+    records its asset classes and none lists it) or unknown. Returns {class: result}."""
+    tl = trading_layers(layers)
+    chosen = [entries.get(c.get("entry")) for c in choices
+              if c.get("status") == "chosen" and c.get("layer") in tl and isinstance(c.get("entry"), str)]
+    chosen = [e for e in chosen if e is not None]
+    out = {}
+    for cls in strs(s.get("asset_classes")):
+        if any(cls in strs(e.get("asset_classes")) for e in chosen):
+            out[cls] = "ok"
+        elif chosen and all("asset_classes" in e for e in chosen):
+            out[cls] = "fail"
+        else:
+            out[cls] = "unknown"
+    return out
+
+
+def check_asset_classes(s, path, choices, entries, layers):
+    """A 0.3 spec with asset_classes states one asset-classes-covered check whose result matches the catalog."""
+    if "asset_classes" not in s or layers is None:
+        return
+    cov = asset_class_coverage(s, choices, entries, layers)
+    want = "fail" if "fail" in cov.values() else "unknown" if "unknown" in cov.values() else "ok"
+    rows = [as_dict(x) for x in as_list(s.get("checks")) if as_dict(x).get("check") == "asset-classes-covered"]
+    if len(rows) != 1:
+        err(path, "a spec with asset_classes needs exactly one asset-classes-covered check")
+    elif rows[0].get("result") != want:
+        err(path, "asset-classes-covered result does not match the chosen trading entries")
+
+
 def check_stack(s, path, entries, layer_ids, mode_ids, asset_ids, layers=None):
     """Cross-checks for one stack spec (format 0.1 and 0.2). Messages never echo values."""
-    v02 = s.get("format_version") == "0.2"
+    v02 = s.get("format_version") in ("0.2", "0.3")
+    v03 = s.get("format_version") == "0.3"
+    uses_v03 = "asset_classes" in s or any(as_dict(x).get("check") == "asset-classes-covered" for x in as_list(s.get("checks")))
+    if uses_v03 and not v03:
+        err(path, "uses a format 0.3 field or value but format_version is not 0.3")
     choices = [as_dict(c) for c in as_list(s.get("choices"))]
     uses_v02 = any(k in s for k in V02_TOP) or any(k in c for c in choices for k in V02_CHOICE) \
         or any("instance" in as_dict(pm) for c in choices for pm in as_list(c.get("piece_modes"))) \
         or any(as_dict(x).get("check") == "restore-drill-planned" for x in as_list(s.get("checks")))
     if uses_v02 and not v02:
-        err(path, "uses a format 0.2 field or value but format_version is not 0.2")
+        err(path, "uses a format 0.2 field or value but format_version is not 0.2 or later")
     for m in strs(s.get("preferred_modes")):
         if m not in mode_ids:
             err(path, "unknown hosting mode id")
@@ -359,6 +411,7 @@ def check_stack(s, path, entries, layer_ids, mode_ids, asset_ids, layers=None):
     if any(cyclic(n) for n in list(after)):
         err(path, "build_after has a cycle")
 
+    check_asset_classes(s, path, choices, entries, layers)
     assessment = guide_checks.catalog_prerequisites(s.get("choices"), entries, layers)
     for problem in guide_checks.prerequisite_check_problems(s, assessment):
         err(path, problem)

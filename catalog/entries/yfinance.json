@@ -34,6 +34,27 @@
   "acts_on_accounts": false,
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options",
+    "fx",
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "intraday"
+    ],
+    "historical": "Daily long; intraday short windows",
+    "live": "Delayed quotes",
+    "delivery": "Unofficial scraper",
+    "cost": "Free",
+    "terms": "Yahoo data for personal use only; can break without notice",
+    "prices": true,
+    "option_history": false,
+    "adjusted": true,
+    "delisted": false
+  },
   "links": {
     "official": "https://github.com/ranaroussi/yfinance"
   },
@@ -48,6 +69,6 @@
       }
     ]
   },
-  "notes": "Free and easy. Trade-off: Not an authoritative feed. Version: 1.7.0 (Aug 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Free and easy. Trade-off: Not an authoritative feed. Version: 1.7.0 (Aug 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

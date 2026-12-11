@@ -34,6 +34,26 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "equities"
+  ],
+  "feed": {
+    "granularity": [
+      "eod",
+      "fundamentals",
+      "events"
+    ],
+    "historical": "Daily from 1998; fundamentals from 1990; S&P 500 members from 1957",
+    "live": "None",
+    "delivery": "Nasdaq Data Link API, bulk",
+    "cost": "See site",
+    "terms": "Personal vs professional",
+    "prices": true,
+    "option_history": false,
+    "adjusted": true,
+    "point_in_time": true,
+    "delisted": true
+  },
   "links": {
     "official": "https://www.quantrocket.com/pricing/data/sharadar"
   },
@@ -48,6 +68,6 @@
       }
     ]
   },
-  "notes": "Point-in-time US research Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Point-in-time US research Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

@@ -1142,6 +1142,40 @@ class EntryFacetTests(unittest.TestCase):
         entries["example"]["acts_on_accounts"] = False
         self.assertEqual(check("A"), [])
 
+    def test_feed_and_asset_classes(self):
+        good = {"asset_classes": ["equities", "fx"], "feed": {"granularity": ["eod", "1-min"], "live": "Delayed", "delisted": True}}
+        self.assertEqual(self.verdict(good, version="0.3"), [])
+        self.assertTrue(self.verdict(good, version="0.2"))
+        for extra in ({"asset_classes": []}, {"asset_classes": ["FX"]}, {"asset_classes": ["fx", "fx"]},
+                      {"feed": {}}, {"feed": {"granularity": ["EOD"]}}, {"feed": {"granularity": ["eod"], "delisted": "yes"}},
+                      {"feed": {"granularity": ["eod"], "typo": CANARY}}):
+            with self.subTest(extra=str(extra)[:40]):
+                errs = self.verdict(extra, version="0.3")
+                self.assertTrue(errs)
+                self.assertNotIn(CANARY, json.dumps(errs))
+
+    def test_asset_classes_covered_check(self):
+        layers = [{"id": "trading"}, {"id": "alpha", "parent": "trading"}, {"id": "beta"}]
+        base = {**self.entry, "format_version": "0.3", "layers": ["alpha"]}
+        def check(entry_classes, spec_classes, result, version="0.3", layer="alpha"):
+            e = dict(base)
+            if entry_classes is not None:
+                e["asset_classes"] = entry_classes
+            spec = {"format_version": version, "asset_classes": spec_classes,
+                    "checks": [{"check": "asset-classes-covered", "result": result, "detail": "made up"}] if result else [],
+                    "choices": [{"layer": layer, "entry": "example", "status": "chosen",
+                                 "piece_modes": [{"piece": "app", "mode": "paid-hosted"}]}]}
+            self.ec.errors.clear()
+            self.ec.check_stack(spec, "fixture.json", {"example": e}, {"alpha", "beta", "trading"}, {"paid-hosted"}, set(), layers)
+            return [x["problem"] for x in self.ec.errors]
+        self.assertEqual(check(["fx", "crypto"], ["fx"], "ok"), [])
+        self.assertEqual(check(["crypto"], ["fx"], "fail"), [])
+        self.assertEqual(check(None, ["fx"], "unknown"), [])
+        self.assertEqual(check(["crypto"], ["fx"], "unknown", layer="beta"), [])
+        self.assertIn("asset-classes-covered result does not match the chosen trading entries", check(["crypto"], ["fx"], "ok"))
+        self.assertIn("a spec with asset_classes needs exactly one asset-classes-covered check", check(["fx"], ["fx"], None))
+        self.assertIn("uses a format 0.3 field or value but format_version is not 0.3", check(["fx"], ["fx"], "ok", version="0.2"))
+
     def test_retired_stack_references(self):
         e = {**self.entry, "format_version": "0.2", "retired": "2026-02-28"}
         entries = {"example": e}

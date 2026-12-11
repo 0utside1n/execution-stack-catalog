@@ -34,6 +34,23 @@
   "acts_on_accounts": false,
   "deterministic": true,
   "llm_role": "none",
+  "asset_classes": [
+    "crypto"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "l2",
+      "eod"
+    ],
+    "historical": "Trades, books, derivatives",
+    "live": "Yes",
+    "delivery": "API",
+    "cost": "Contact sales",
+    "terms": "Institutional",
+    "prices": true,
+    "option_history": false
+  },
   "links": {
     "official": "https://www.kaiko.com/"
   },
@@ -48,6 +65,6 @@
       }
     ]
   },
-  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }

@@ -33,6 +33,25 @@
   },
   "deterministic": false,
   "llm_role": "none",
+  "asset_classes": [
+    "equities",
+    "options"
+  ],
+  "feed": {
+    "granularity": [
+      "tick",
+      "quotes",
+      "1-min",
+      "eod"
+    ],
+    "historical": "US options: EOD free from 2023; 1-min from 2020; tick from 2016/2012",
+    "live": "Real time on paid tiers",
+    "delivery": "Local Theta Terminal; REST, streaming",
+    "cost": "Options $40 / $80 / $160 per month",
+    "terms": "Individual personal use, no redistribution",
+    "prices": true,
+    "option_history": true
+  },
   "links": {
     "official": "https://thetadata.net/docs/"
   },
@@ -47,6 +66,6 @@
       }
     ]
   },
-  "notes": "Historical option chains at retail prices. Trade-off: Paid; may need the local Java Theta Terminal running (verify). Version: 1.0.15 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
+  "notes": "Historical option chains at retail prices. Trade-off: Paid; may need the local Java Theta Terminal running (verify). Version: 1.0.15 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
   "checked": "2026-12-05"
 }
