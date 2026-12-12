@@ -71,7 +71,7 @@
   },
   "quality": {
     "verdict": "rework",
-    "reason": "Useful second layer with honest documentation of its limits, but a reviewer reading the code found it does not block many plain bypass forms, and the profiles it ships with do not add the settings rules that would cover them. Not to be described as a boundary.",
+    "reason": "Useful second layer that documents its limits. Its source has since closed the cheap bypasses a reviewer found (abbreviated flags, git environment overrides, pathspec commits, environment dumps, git hook and scanner writes). Forms a word-level parser cannot see remain, and the shipped profiles lack the settings rules that would cover them. Not a boundary.",
     "strengths": [
       "Fails closed on internal errors: guard.py exits 2 on any exception, the launcher blocks when python3 is missing, and the hook entry sets onFailure block.",
       "Splits compound shell commands, unwraps sudo, env, timeout and xargs, and judges command substitutions and bash -c strings as their own commands; unparseable input is blocked.",
@@ -80,16 +80,10 @@
       "Its own documentation says it is defense in depth and not a security boundary."
     ],
     "rework_needed": [
-      "Make protected_paths in the project config add to the default list instead of replacing it; the family's own guard plan says declarations add blocks and never remove them.",
-      "Accept git and GNU long-option abbreviations: --no-veri, --no-ver and --no-verify for commit, --recur and --recursive for rm, and --force for git clean.",
-      "Inspect assignment words before a command: GIT_CONFIG_COUNT/GIT_CONFIG_KEY_n/GIT_CONFIG_VALUE_n can set core.hooksPath for one git call.",
-      "Scan the working-tree diff of named paths for git commit with pathspecs or --only/--include, not only the staged diff.",
-      "Treat Grep with a directory path or a glob that can match secret names as a secret read, and add NotebookRead to the matcher or document that it is unguarded.",
-      "Treat declare -p, typeset -p/-x, env with flags only, and compgen -e as environment dumps.",
-      "Treat pushd like cd, and a git checkout, restore, apply or am that names a protected path as a write.",
-      "Exit 2 when tool_name is missing or empty instead of exiting 0.",
-      "Do not follow a symlinked resume file in the SessionStart hook.",
-      "Ship settings rules for what the hook cannot see: Read denies for .env.* variants, *.tfvars and id_rsa* patterns, Edit denies for the git hooks folder, the git config and the guard config, and a deny for the subagent tool (Agent). The starters' enforced-entry budget leaves room for only one more rule in the strictest starter, so most of these need a budget decision first."
+      "Cover what a word-level parser cannot see with settings rules and the sandbox: Read denies for .env.* variants, *.tfvars and id_rsa* patterns, and Edit denies for .claude/ and the rules files; the starters' enforced-entry budget leaves room for very few more rules, so this needs a budget decision first.",
+      "Do not follow a symlinked resume file in the SessionStart hook (needs a runnable test first).",
+      "Protect scripts/verify.sh, which the session-start skill runs.",
+      "Treat git apply and git am as writes when the patch touches a protected path, or document them as unguarded."
     ],
     "basis": [
       {
@@ -122,7 +116,7 @@
       }
     ],
     "reviewed": "2026-12-12",
-    "reviewed_how": "Source read in full at one pinned commit by an agent session; 50 synthetic hook inputs run against a copy in a disposable sandbox with a fake home folder; no Claude Code session, model or real secret involved."
+    "reviewed_how": "Source read in full by an agent session; 50 synthetic hook inputs run against copies of the hook at two source commits (before and after the bypass fixes) in a disposable sandbox with a fake home folder; no Claude Code session, model or real secret involved."
   },
   "verification": {
     "status": "failed",
@@ -136,7 +130,7 @@
         "result": "fail",
         "run_by": "an agent session",
         "run_on": "2026-12-12",
-        "environment": "Disposable Linux sandbox, python3, git 2.43, a copy of the hook files at one pinned source commit; no Claude Code process"
+        "environment": "Disposable Linux sandbox, python3, git 2.43, copies of the hook files at two source commits; no Claude Code process. After the source fixes, 17 of 50 bypass inputs were still allowed (two of them harmless: a names-only listing and a tool name that no longer exists)."
       },
       {
         "what": "The source fixture suite passes on your machine.",
@@ -158,12 +152,11 @@
       }
     ],
     "known_gaps": [
-      "Confirmed allowed in the synthetic run: interpreter one-liners that open, write or delete files (python3 -c), glob words (cat .e*, writes to .cla*/settings.json), a symlink made and used in one command, pushd into .claude, git checkout/apply onto protected files, awk -i inplace, writes to .git/hooks and a tracked git hooks folder, a protected path behind a variable.",
-      "Confirmed allowed: git commit --no-veri (git accepts the abbreviation and skips hooks), GIT_CONFIG_* environment overrides of core.hooksPath, a pathspec commit of an unstaged secret, rm --recur --force /, git clean --force, busybox rm -rf.",
-      "Confirmed allowed: grep -r over the project, the Grep tool with path '.' or a .env* glob, git show HEAD:.env, cd with no argument then a relative credential path, a file name built by command substitution, Read of .ENV (matters on case-insensitive file systems).",
-      "Confirmed allowed: declare -p, typeset -x, env -0, compgen -v; NotebookRead and a missing tool_name are not checked.",
+      "Still allowed after the source fixes (synthetic run): interpreter one-liners that open, write or delete files (python3 -c), glob words (cat .e*, writes to .cla*/settings.json), a symlink made and used in one command, git apply and awk -i inplace onto protected files, busybox rm -rf, a protected path behind a variable.",
+      "Still allowed: grep -r over the project, the Grep tool with path '.', git show HEAD:.env, a file name built by command substitution, Read of .ENV (matters on case-insensitive file systems).",
+      "Closed in the source since the first review (now blocked in the synthetic run): abbreviated --no-verify, GIT_CONFIG_* hooks path, pathspec and --only commits of an unstaged secret, abbreviated rm --recursive, git clean --force, declare -p, typeset, env with flags only, pushd into .claude, git checkout or restore onto protected files, writes to .git/hooks, .git/config, the tracked git hooks folder and the secret scanner, cd then a relative credential path, Grep with a secret-name glob, a missing tool_name.",
       "SessionStart follows a symlinked resume file and is context, not enforcement; a failing SessionStart does not stop the session.",
-      "A missing guard config falls back to defaults, and protected_paths in the config replaces the default list rather than adding to it.",
+      "A missing guard config falls back to defaults; project protected_paths now add to the defaults instead of replacing them.",
       "Hooks are Claude Code only; other assistants get written rules, not blocking."
     ]
   },
@@ -200,10 +193,10 @@
     }
   ],
   "falsifiers": [
-    "A form listed under known_gaps that a later source commit blocks (the list is then stale).",
+    "A form listed as still allowed under known_gaps that a later source commit blocks (the list is then stale).",
     "A Claude Code release that changes the PreToolUse input, the onFailure behavior or the exit-code contract.",
     "A bypass form not listed here that the hook allows."
   ],
-  "notes": "Metadata only; implementation unavailable in this distribution. This is a separate record from claude-code-bash-guard: that guard's launcher turns any non-0 exit into a block and refuses variables as command words, and this one does neither, so its strengths do not transfer. Delegated reviewers are unsupported for this pack: a build denies the subagent tool by its canonical name Agent (the older alias Task is not a canonical rule name; whether a Task rule matches is unverified). The trust root for what loads is an owner-held pin outside the guarded checkout, not a check inside the repository or its CI.",
+  "notes": "Metadata only; implementation unavailable in this distribution. This is a separate record from claude-code-bash-guard: that guard's launcher turns any non-0 exit into a block and refuses variables as command words, and this one does neither, so its strengths do not transfer. Delegated reviewers are unsupported for this pack: the source's level 1 to 3 settings deny the subagent tool by its canonical name Agent, and its checkpoint skill asks the person to start the reviewer as its own session; whether the deny removes the tool on a given Claude Code version is not verified here. The trust root for what loads is an owner-held pin outside the guarded checkout, not a check inside the repository or its CI.",
   "checked": "2026-12-12"
 }
