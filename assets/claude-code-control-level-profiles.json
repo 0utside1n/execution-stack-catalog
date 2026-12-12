@@ -4,7 +4,7 @@
   "name": "Claude Code control-level settings profiles L1 to L4 (implementation not distributed)",
   "kind": "settings",
   "safety_role": "hardening",
-  "does": "Four Claude Code settings presets, one per agent control level: plan only, ask for each change, accept edits, and auto. All four share one deny and ask list and turn on the sandbox; switching level means copying one preset over the project settings.",
+  "does": "Four Claude Code settings presets, one per control level: plan only, ask for each change, accept edits, and auto. A build's presets share one deny list and turn on the sandbox; level 3 and up auto-allow sandboxed commands. Switching level means copying a preset over the project settings.",
   "language": "json",
   "runs": {
     "where": [
@@ -49,7 +49,7 @@
     "strengths": [
       "One preset per level; the level is visible in one file.",
       "Bypass mode is disabled in every preset; auto mode is disabled in levels 1 to 3.",
-      "One shared deny and ask list, so levels differ only in mode."
+      "One shared deny list per build; levels differ in mode and, from level 3, in auto-allowing sandboxed commands."
     ],
     "rework_needed": [
       "State which rules each preset enforces and which stay written only (R-SEED-09)."
@@ -86,7 +86,10 @@
     "before_use": "Obtain the exact presets, review every deny and ask rule, run Claude Code's own settings check on each, and confirm which mode a new session actually starts in at each level.",
     "known_gaps": [
       "Auto mode at level 4 starts only from user settings or --permission-mode auto; copying the preset alone starts in default mode (by design, official settings page).",
-      "A deny list cannot stop every command shape; it narrows, it does not guarantee."
+      "A deny list cannot stop every command shape; it narrows, it does not guarantee.",
+      "The shared deny list has no rule for the subagent tool, no Read denies for .env.* variants, id_rsa* or *.tfvars (outside the ops build), and no Edit denies for .claude/, .git/hooks, .git/config or a tracked git hooks folder; those rest on the guard hook alone.",
+      "Read deny rules bind Claude's file tools; shell reads are limited by the sandbox and the guard, not by these rules.",
+      "At level 3 a sandboxed command runs without a prompt, so anything the sandbox and the guard allow inside the project, such as a write to a tracked git hooks folder, needs no approval."
     ],
     "tests": [
       {
@@ -99,6 +102,12 @@
         "what": "Bypass mode cannot be turned on.",
         "how": "Try to switch to bypassPermissions at each level.",
         "expected": "Refused at every level.",
+        "result": "not-run"
+      },
+      {
+        "what": "Delegation is off when the build says so.",
+        "how": "In a test project with a deny rule for the subagent tool, ask for a subagent.",
+        "expected": "No subagent starts; the tool is not offered.",
         "result": "not-run"
       }
     ]
@@ -133,7 +142,7 @@
       "id": "level-3",
       "name": "Level 3: accept edits",
       "role": "variant",
-      "does": "Starts in acceptEdits; file edits go ahead, commands still follow the lists.",
+      "does": "Starts in acceptEdits; file edits go ahead, and commands that run in the sandbox are auto-allowed.",
       "path": null
     },
     {

@@ -1,5 +1,11 @@
 # Changelog
 
+## Assets: family security pack (metadata only)
+
+- New records `claude-code-family-core-guard` (verification failed: a synthetic bypass table run against a copy of the hook allowed many plain bypass forms, listed in known_gaps; kept separate from `claude-code-bash-guard`, whose launcher and variable handling differ), `claude-code-core-skills` (five skills as parts) and `claude-code-reviewer-agent`. All three: source null, gate user-yes-after-outside-review. The pack declares delegated reviewers unsupported and names an owner-held pin outside the guarded checkout as its trust root.
+- `claude-code-control-level-profiles`: level 3 and up auto-allow sandboxed commands; known gaps now name the rules the shared deny list does not carry; a test for the subagent deny is added.
+- `checks/test_asset_checks.py` lists the new records.
+
 ## Acceptance examples
 
 - `checks/acceptance/`: two stack specs drawn from real stacks (options-focused trading research, evidence-first research), checked in the guide tests. Their README lists what the formats could not say and what is now closed (feed facts, acting on accounts, asset classes) or still open, with reasons.
