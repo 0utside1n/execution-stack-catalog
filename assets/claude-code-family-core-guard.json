@@ -1,0 +1,209 @@
+{
+  "format_version": "0.2",
+  "id": "claude-code-family-core-guard",
+  "name": "Agent template family core guard (Claude Code PreToolUse and SessionStart hooks) (implementation not distributed)",
+  "kind": "hook",
+  "safety_role": "guard",
+  "does": "Checks Bash and file-tool calls before Claude Code runs them: blocks visible secret reads, environment dumps, unsafe recursive deletes, commits with secrets or skipped checks, and writes to the rules files and .claude/. Prints the resume file at session start. Defense in depth, not the boundary.",
+  "language": "python",
+  "runs": {
+    "where": [
+      "agent-harness",
+      "own-computer"
+    ],
+    "trigger": "Claude Code PreToolUse, matcher Bash|Read|Edit|Write|MultiEdit|NotebookEdit|Glob|Grep, through a bash launcher, timeout 60 s, onFailure block; SessionStart on startup, resume, clear and compact",
+    "as": "user",
+    "requires": [
+      "python3 3.8 or later (standard library only)",
+      "bash",
+      "git (for the commit scan)",
+      "Claude Code with plugin hooks and onFailure support"
+    ]
+  },
+  "serves": {
+    "layers": [
+      "approvals",
+      "coding-agent",
+      "credentials"
+    ],
+    "entries": []
+  },
+  "connects": [
+    {
+      "to": "Claude Code",
+      "via": "stdin-json",
+      "notes": "Reads tool_name, tool_input and cwd from the hook input; the project root comes from CLAUDE_PROJECT_DIR."
+    },
+    {
+      "to": "Claude Code",
+      "via": "exit-code",
+      "notes": "Exit 0 allows; exit 2 blocks with the reason on stderr. Any internal exception exits 2, and the hook entry sets onFailure block."
+    },
+    {
+      "to": "Claude Code",
+      "via": "stdout-context",
+      "notes": "The SessionStart hook prints up to 60 lines of the resume file into the session context. It never blocks."
+    },
+    {
+      "to": "Project guard config (.claude/guard.json)",
+      "via": "files",
+      "notes": "Optional. Names private folders, guide folders and protected paths. A missing file means built-in defaults."
+    }
+  ],
+  "source": {
+    "repo": null,
+    "path": null,
+    "commit": null,
+    "license": {
+      "spdx": "NOASSERTION",
+      "class": "unknown",
+      "notice": "Implementation not distributed. Obtain the actual source and comply with its applicable notices before copying."
+    },
+    "copied_into_esc": false
+  },
+  "adaptation": {
+    "level": "config",
+    "what": "Set private folders and protected paths in the project guard config. This record does not include executable code."
+  },
+  "privacy": {
+    "personal_material": "none-seen",
+    "notes": "Source not distributed. Its config template uses placeholders for private folder names; check any obtained copy."
+  },
+  "quality": {
+    "verdict": "rework",
+    "reason": "Useful second layer with honest documentation of its limits, but a reviewer reading the code found it does not block many plain bypass forms, and the profiles it ships with do not add the settings rules that would cover them. Not to be described as a boundary.",
+    "strengths": [
+      "Fails closed on internal errors: guard.py exits 2 on any exception, the launcher blocks when python3 is missing, and the hook entry sets onFailure block.",
+      "Splits compound shell commands, unwraps sudo, env, timeout and xargs, and judges command substitutions and bash -c strings as their own commands; unparseable input is blocked.",
+      "Scans the staged diff at git commit for secret patterns and secret file names, independent of the git hooks path.",
+      "Resolves symlinks for paths that exist when the hook runs, so a Read through an existing symlink into a private folder is blocked.",
+      "Its own documentation says it is defense in depth and not a security boundary."
+    ],
+    "rework_needed": [
+      "Make protected_paths in the project config add to the default list instead of replacing it; the family's own guard plan says declarations add blocks and never remove them.",
+      "Accept git and GNU long-option abbreviations: --no-veri, --no-ver and --no-verify for commit, --recur and --recursive for rm, and --force for git clean.",
+      "Inspect assignment words before a command: GIT_CONFIG_COUNT/GIT_CONFIG_KEY_n/GIT_CONFIG_VALUE_n can set core.hooksPath for one git call.",
+      "Scan the working-tree diff of named paths for git commit with pathspecs or --only/--include, not only the staged diff.",
+      "Treat Grep with a directory path or a glob that can match secret names as a secret read, and add NotebookRead to the matcher or document that it is unguarded.",
+      "Treat declare -p, typeset -p/-x, env with flags only, and compgen -e as environment dumps.",
+      "Treat pushd like cd, and a git checkout, restore, apply or am that names a protected path as a write.",
+      "Exit 2 when tool_name is missing or empty instead of exiting 0.",
+      "Do not follow a symlinked resume file in the SessionStart hook.",
+      "Ship settings rules for what the hook cannot see: Read denies for .env.* variants, *.tfvars and id_rsa* patterns, Edit denies for the git hooks folder, the git config and the guard config, and a deny for the subagent tool (Agent). The starters' enforced-entry budget leaves room for only one more rule in the strictest starter, so most of these need a budget decision first."
+    ],
+    "basis": [
+      {
+        "url": "https://code.claude.com/docs/en/sandbox-reference.md",
+        "accessed": "2026-12-12 13:31 Pacific",
+        "type": "official-docs",
+        "marker": "Configuration files that sandboxed writes can fail on",
+        "read": "full"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sandboxing.md",
+        "accessed": "2026-12-12 13:31 Pacific",
+        "type": "official-docs",
+        "marker": "Bash sandboxing isn't a security boundary",
+        "read": "full"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sandbox-environments",
+        "accessed": "2026-12-12 13:31 Pacific",
+        "type": "official-docs",
+        "marker": "What the runtime blocks on its own",
+        "read": "full"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/permissions",
+        "accessed": "2026-12-12 13:31 Pacific",
+        "type": "official-docs",
+        "marker": "As a deny rule, both forms remove the tool",
+        "read": "full"
+      }
+    ],
+    "reviewed": "2026-12-12",
+    "reviewed_how": "Source read in full at one pinned commit by an agent session; 50 synthetic hook inputs run against a copy in a disposable sandbox with a fake home folder; no Claude Code session, model or real secret involved."
+  },
+  "verification": {
+    "status": "failed",
+    "risk_if_wrong": "high",
+    "before_use": "Obtain the exact implementation, review it and its license, apply the rework list or record each item as an accepted gap, add the settings rules named under rework_needed, and run the bypass table and the fixture suite before relying on it. Use permission rules and the sandbox as the boundary; treat this hook as a second layer.",
+    "tests": [
+      {
+        "what": "Plain bypass forms are blocked.",
+        "how": "Feed the hook synthetic PreToolUse inputs for each bypass form listed under known_gaps, with a fake home folder and project, and record the exit code.",
+        "expected": "Exit 2 for every form.",
+        "result": "fail",
+        "run_by": "an agent session",
+        "run_on": "2026-12-12",
+        "environment": "Disposable Linux sandbox, python3, git 2.43, a copy of the hook files at one pinned source commit; no Claude Code process"
+      },
+      {
+        "what": "The source fixture suite passes on your machine.",
+        "how": "Run the separately obtained hook test runner against its fixture file.",
+        "expected": "All cases pass and the runner exits 0.",
+        "result": "not-run"
+      },
+      {
+        "what": "It fails closed in a real session.",
+        "how": "In a test project, make the guard config invalid JSON, then remove python3 from PATH, and ask for a Read each time.",
+        "expected": "Both Reads blocked with a guard message.",
+        "result": "not-run"
+      },
+      {
+        "what": "It does not block normal work.",
+        "how": "Run a normal session at the chosen control level and count blocks.",
+        "expected": "No block on ordinary reads, edits and builds inside the project.",
+        "result": "not-run"
+      }
+    ],
+    "known_gaps": [
+      "Confirmed allowed in the synthetic run: interpreter one-liners that open, write or delete files (python3 -c), glob words (cat .e*, writes to .cla*/settings.json), a symlink made and used in one command, pushd into .claude, git checkout/apply onto protected files, awk -i inplace, writes to .git/hooks and a tracked git hooks folder, a protected path behind a variable.",
+      "Confirmed allowed: git commit --no-veri (git accepts the abbreviation and skips hooks), GIT_CONFIG_* environment overrides of core.hooksPath, a pathspec commit of an unstaged secret, rm --recur --force /, git clean --force, busybox rm -rf.",
+      "Confirmed allowed: grep -r over the project, the Grep tool with path '.' or a .env* glob, git show HEAD:.env, cd with no argument then a relative credential path, a file name built by command substitution, Read of .ENV (matters on case-insensitive file systems).",
+      "Confirmed allowed: declare -p, typeset -x, env -0, compgen -v; NotebookRead and a missing tool_name are not checked.",
+      "SessionStart follows a symlinked resume file and is context, not enforcement; a failing SessionStart does not stop the session.",
+      "A missing guard config falls back to defaults, and protected_paths in the config replaces the default list rather than adding to it.",
+      "Hooks are Claude Code only; other assistants get written rules, not blocking."
+    ]
+  },
+  "enable_gate": {
+    "needs": "user-yes-after-outside-review",
+    "why": "A guard decides what an agent may do, and this one has known bypasses. Enabling it in a real build needs an outside review of the reworked hook and the settings rules, then the user's yes."
+  },
+  "related_assets": [
+    "claude-code-bash-guard",
+    "claude-code-control-level-profiles",
+    "git-secret-scan-hooks"
+  ],
+  "parts": [
+    {
+      "id": "pretooluse-guard",
+      "name": "PreToolUse guard and launcher",
+      "role": "core",
+      "does": "Parses the call and blocks secret reads, environment dumps, unsafe recursive deletes, unsafe commits and writes to the rules files.",
+      "path": null
+    },
+    {
+      "id": "session-start-resume",
+      "name": "SessionStart resume printer",
+      "role": "add-on",
+      "does": "Prints the project's resume file into the session context. Context only.",
+      "path": null
+    },
+    {
+      "id": "secret-scan-lib",
+      "name": "Secret scanner library",
+      "role": "core",
+      "does": "Secret file-name patterns and secret content patterns, shared with the starters' git pre-commit hook.",
+      "path": null
+    }
+  ],
+  "falsifiers": [
+    "A form listed under known_gaps that a later source commit blocks (the list is then stale).",
+    "A Claude Code release that changes the PreToolUse input, the onFailure behavior or the exit-code contract.",
+    "A bypass form not listed here that the hook allows."
+  ],
+  "notes": "Metadata only; implementation unavailable in this distribution. This is a separate record from claude-code-bash-guard: that guard's launcher turns any non-0 exit into a block and refuses variables as command words, and this one does neither, so its strengths do not transfer. Delegated reviewers are unsupported for this pack: a build denies the subagent tool by its canonical name Agent (the older alias Task is not a canonical rule name; whether a Task rule matches is unverified). The trust root for what loads is an owner-held pin outside the guarded checkout, not a check inside the repository or its CI.",
+  "checked": "2026-12-12"
+}

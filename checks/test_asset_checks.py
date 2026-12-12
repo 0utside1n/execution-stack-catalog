@@ -24,7 +24,8 @@ import asset_checks as ac  # noqa: E402
 
 CANARY = "CANARY-5b7e20"
 LAYERS = {x["id"] for x in json.loads((REPO / "formats" / "layers.json").read_text(encoding="utf-8"))["layers"]}
-EXAMPLES = ("claude-code-bash-guard", "git-secret-scan-hooks", "build-tracking-kit", "claude-code-control-level-profiles")
+EXAMPLES = ("claude-code-bash-guard", "git-secret-scan-hooks", "build-tracking-kit", "claude-code-control-level-profiles",
+            "claude-code-family-core-guard", "claude-code-core-skills", "claude-code-reviewer-agent")
 
 
 def load_asset(name):
