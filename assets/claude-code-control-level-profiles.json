@@ -87,7 +87,7 @@
     "known_gaps": [
       "Auto mode at level 4 starts only from user settings or --permission-mode auto; copying the preset alone starts in default mode (by design, official settings page).",
       "A deny list cannot stop every command shape; it narrows, it does not guarantee.",
-      "The shared deny list has no rule for the subagent tool, no Read denies for .env.* variants, id_rsa* or *.tfvars (outside the ops build), and no Edit denies for .claude/, .git/hooks, .git/config or a tracked git hooks folder; those rest on the guard hook alone.",
+      "Levels 1 to 3 deny the subagent tool (Agent); every level denies reads of common secret-file variants (.env.local, .env.production and similar, *.tfvars, *.tfstate, *.pem, *.key, SSH private keys) and edits to .git/hooks, a tracked git hooks folder, the secret scanner, .claude/ and the rules files. .git/config edits are not denied (git push -u writes it), and other secret names rest on the guard hook alone; glob support in the Linux/WSL sandbox is partial.",
       "Read deny rules bind Claude's file tools; shell reads are limited by the sandbox and the guard, not by these rules.",
       "At level 3 a sandboxed command runs without a prompt, so anything the sandbox and the guard allow inside the project, such as a write to a tracked git hooks folder, needs no approval."
     ],

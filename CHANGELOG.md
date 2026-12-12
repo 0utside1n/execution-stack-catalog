@@ -2,6 +2,7 @@
 
 ## Assets: family security pack (metadata only)
 
+- `claude-code-control-level-profiles`: known gaps now reflect the source's subagent deny at levels 1 to 3 and its second-layer deny rules for secret-file variants and protected paths.
 - `claude-code-family-core-guard` re-checked after its source closed the cheap bypasses: known gaps now list what is still allowed and what was closed; verification stays failed because forms a word-level parser cannot see still pass.
 - New records `claude-code-family-core-guard` (verification failed: a synthetic bypass table run against a copy of the hook allowed many plain bypass forms, listed in known_gaps; kept separate from `claude-code-bash-guard`, whose launcher and variable handling differ), `claude-code-core-skills` (five skills as parts) and `claude-code-reviewer-agent`. All three: source null, gate user-yes-after-outside-review. The pack declares delegated reviewers unsupported and names an owner-held pin outside the guarded checkout as its trust root.
 - `claude-code-control-level-profiles`: level 3 and up auto-allow sandboxed commands; known gaps now name the rules the shared deny list does not carry; a test for the subagent deny is added.
