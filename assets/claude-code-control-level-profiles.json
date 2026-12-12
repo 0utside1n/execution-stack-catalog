@@ -45,14 +45,13 @@
   },
   "quality": {
     "verdict": "rework",
-    "reason": "Levels as settings rather than prose is the right shape, but the level 4 preset sets defaultMode auto in project settings, which Claude Code ignores for auto and bypassPermissions. Level 4 therefore needs a user-level setting or must say it falls back.",
+    "reason": "Levels as settings rather than prose is the right shape. The level 4 preset now leaves the mode to the user: Claude Code ignores auto in project settings, so auto starts from user settings or --permission-mode auto. Still missing: a statement of which rules each preset enforces.",
     "strengths": [
       "One preset per level; the level is visible in one file.",
       "Bypass mode is disabled in every preset; auto mode is disabled in levels 1 to 3.",
       "One shared deny and ask list, so levels differ only in mode."
     ],
     "rework_needed": [
-      "Level 4: defaultMode auto has no effect from project settings; move it to user settings or document the fallback.",
       "State which rules each preset enforces and which stay written only (R-SEED-09)."
     ],
     "basis": [
@@ -65,13 +64,20 @@
       },
       {
         "url": "https://code.claude.com/docs/en/settings",
-        "accessed": "2026-12-11 16:17 Pacific",
+        "accessed": "2026-12-12 10:49 Pacific",
         "type": "official-docs",
-        "marker": "auto and bypassPermissions don't take effect from project or local settings",
+        "marker": "set them in user or managed settings instead, or pass --permission-mode",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "accessed": "2026-12-12 10:49 Pacific",
+        "type": "official-docs",
+        "marker": "the value doesn't take effect",
         "read": "excerpt-only"
       }
     ],
-    "reviewed": "2026-12-11",
+    "reviewed": "2026-12-12",
     "reviewed_how": "Desk review of the four presets' permission keys against the official settings and permissions pages; presets not run."
   },
   "verification": {
@@ -79,14 +85,14 @@
     "risk_if_wrong": "medium",
     "before_use": "Obtain the exact presets, review every deny and ask rule, run Claude Code's own settings check on each, and confirm which mode a new session actually starts in at each level.",
     "known_gaps": [
-      "Level 4's auto mode does not take effect from project settings (official settings page).",
+      "Auto mode at level 4 starts only from user settings or --permission-mode auto; copying the preset alone starts in default mode (by design, official settings page).",
       "A deny list cannot stop every command shape; it narrows, it does not guarantee."
     ],
     "tests": [
       {
         "what": "Each level starts in its stated mode.",
         "how": "Copy each preset over the project settings, start a new session and read the mode shown.",
-        "expected": "Levels 1 to 3 start in plan, default and acceptEdits; level 4 shows whether auto applied.",
+        "expected": "Levels 1 to 3 start in plan, default and acceptEdits; level 4 starts in default mode, and in auto when started with --permission-mode auto.",
         "result": "not-run"
       },
       {
@@ -134,10 +140,10 @@
       "id": "level-4",
       "name": "Level 4: auto",
       "role": "variant",
-      "does": "Asks for auto mode; see known gaps.",
+      "does": "Sets no mode and leaves auto mode available; the user starts auto from user settings or --permission-mode auto.",
       "path": null
     }
   ],
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "notes": "Metadata only; implementation unavailable in this distribution. Pick exactly one level variant; the shared part applies to all. Do not treat this record as a ready-to-install asset."
 }

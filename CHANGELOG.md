@@ -13,7 +13,7 @@
 
 ## Asset format 0.2
 
-- Optional `parts` (core, add-on or variant), `module` block (applies_when, undo, must_refuse, conflicts), `source.version`, and kinds `module` and `generator`. `checks/asset_checks.py` checks the version, part ids, part roles, paths and module rules. New metadata-only record `claude-code-control-level-profiles` (levels 1 to 4 as variants of one settings asset; verdict rework: level 4's auto mode does not take effect from project settings).
+- Optional `parts` (core, add-on or variant), `module` block (applies_when, undo, must_refuse, conflicts), `source.version`, and kinds `module` and `generator`. `checks/asset_checks.py` checks the version, part ids, part roles, paths and module rules. New metadata-only record `claude-code-control-level-profiles` (levels 1 to 4 as variants of one settings asset; verdict rework: the presets do not yet say which rules they enforce). Its source has since fixed level 4, which now leaves the mode to user settings or `--permission-mode auto` because project settings ignore auto.
 
 ## Stack spec format 0.3
 
