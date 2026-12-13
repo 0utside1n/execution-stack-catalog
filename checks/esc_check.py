@@ -144,14 +144,27 @@ def strs(x):
 
 ENTRY_V02 = ("plan_required", "quota", "data_use", "retired", "stale_after")
 ENTRY_V03 = ("floors", "acts_on_accounts", "deterministic", "llm_role", "feed", "asset_classes")
+ENTRY_V04 = ('capture_role', 'terms_url', 'access_rights', 'status', 'blocked_by', 'rights', 'rights_evidence', 'ai_preferences', 'runtime', 'lifecycle')
+RELATIONS_V04 = ('runs_inside', 'depends_on', 'part_of', 'cross_checks')
+CHECKS_V04 = ('rights-cover-use', 'component-without-host', 'runtime-range-overlap', 'two-engines', 'agent-without-rules-gate', 'flow-incomplete', 'link-contract-match')
 
 
 def check_entry_facets(e, path):
     """Semantic checks not covered by the small JSON Schema subset."""
-    if any(k in e for k in ENTRY_V02) and e.get("format_version") not in ("0.2", "0.3"):
+    if any(k in e for k in ENTRY_V02) and e.get("format_version") not in ("0.2", "0.3", "0.4"):
         err(path, "uses a format 0.2 entry facet but format_version is not 0.2 or later")
-    if any(k in e for k in ENTRY_V03) and e.get("format_version") != "0.3":
+    if any(k in e for k in ENTRY_V03) and e.get("format_version") not in ("0.3", "0.4"):
         err(path, "uses a format 0.3 entry facet but format_version is not 0.3")
+    uses_v04 = (any(k in e for k in ENTRY_V04) or e.get("kind") == "source"
+                or any(k in as_dict(e.get("relations")) for k in RELATIONS_V04))
+    if uses_v04 and e.get("format_version") != "0.4":
+        err(path, "uses a format 0.4 entry facet but format_version is not 0.4")
+    if e.get("kind") == "source":
+        for k in ("status", "rights", "rights_evidence"):
+            if k not in e:
+                err(path, f"source is missing {k}")
+    if e.get("status") == "blocked" and "blocked_by" not in e:
+        err(path, "blocked source needs blocked_by")
     piece_names = {p.get("piece") for p in as_list(e.get("pieces")) if isinstance(p, dict)}
     seen_floor = set()
     for raw in as_list(e.get("floors")):
@@ -266,12 +279,19 @@ def check_asset_classes(s, path, choices, entries, layers):
 
 def check_stack(s, path, entries, layer_ids, mode_ids, asset_ids, layers=None):
     """Cross-checks for one stack spec (format 0.1 and 0.2). Messages never echo values."""
-    v02 = s.get("format_version") in ("0.2", "0.3")
-    v03 = s.get("format_version") == "0.3"
+    v02 = s.get("format_version") in ("0.2", "0.3", "0.4")
+    v03 = s.get("format_version") in ("0.3", "0.4")
     uses_v03 = "asset_classes" in s or any(as_dict(x).get("check") == "asset-classes-covered" for x in as_list(s.get("checks")))
     if uses_v03 and not v03:
         err(path, "uses a format 0.3 field or value but format_version is not 0.3")
     choices = [as_dict(c) for c in as_list(s.get("choices"))]
+    uses_v04 = (any(k in s for k in ("links", "never_store", "egress_allow", "domain", "policy_enforcement"))
+                or any(k in c for c in choices for k in ("admit_when", "source_operations"))
+                or any(isinstance(x, dict) for x in as_list(s.get("custom_work")))
+                or any(as_dict(x).get("check") in CHECKS_V04 for x in as_list(s.get("checks")))
+                or any(as_dict(x).get("kind") == "rights-unknown" for x in as_list(s.get("gaps"))))
+    if uses_v04 and s.get("format_version") != "0.4":
+        err(path, "uses a format 0.4 field or value but format_version is not 0.4")
     uses_v02 = any(k in s for k in V02_TOP) or any(k in c for c in choices for k in V02_CHOICE) \
         or any("instance" in as_dict(pm) for c in choices for pm in as_list(c.get("piece_modes"))) \
         or any(as_dict(x).get("check") == "restore-drill-planned" for x in as_list(s.get("checks")))
@@ -440,6 +460,30 @@ def main(argv=None):
     schemas = {n: load(f / f"{n}.schema.json") for n in ("entry", "lens", "stack-spec", "asset")}
     layers, modes, maturity = (as_dict(load(f / n)) for n in ("layers.json", "hosting-modes.json", "maturity.json"))
     layer_ids = {x.get("id") for x in as_list(layers.get("layers")) if isinstance(x, dict)}
+    if "flow" in layers or "domains" in layers:
+        if layers.get("format_version") != "0.4":
+            err(f / "layers.json", "flow and domains require layer format 0.4")
+        flow_schema = {"type": "array", "items": {"type": "object", "required": ["from", "to", "direction"],
+            "additionalProperties": False, "properties": {"from": {"type": "string"}, "to": {"type": "string"},
+            "direction": {"enum": ["outbound", "inbound", "bi-directional", "unknown"]}}}}
+        domain_schema = {"type": "array", "items": {"type": "object", "required": ["id", "required_layers"],
+            "additionalProperties": False, "properties": {"id": {"type": "string"},
+            "required_layers": {"type": "array", "items": {"type": "string"}, "uniqueItems": True}}}}
+        if "flow" in layers:
+            validate(layers["flow"], flow_schema, "flow", f / "layers.json")
+        if "domains" in layers:
+            validate(layers["domains"], domain_schema, "domains", f / "layers.json")
+        for edge in map(as_dict, as_list(layers.get("flow"))):
+            if any(sid(edge.get(k)) not in layer_ids for k in ("from", "to")):
+                err(f / "layers.json", "flow edge names unknown layer")
+        seen_domains = set()
+        for domain in map(as_dict, as_list(layers.get("domains"))):
+            did = sid(domain.get("id"))
+            if did in seen_domains:
+                err(f / "layers.json", "duplicate domain id")
+            seen_domains.add(did)
+            if any(l not in layer_ids for l in strs(domain.get("required_layers"))):
+                err(f / "layers.json", "domain names unknown layer")
     mode_ids = {x.get("id") for x in as_list(modes.get("modes")) if isinstance(x, dict)}
     custom_levels = {x.get("id") for x in as_list(maturity.get("custom_levels")) if isinstance(x, dict)}
     statuses = {x.get("id") for x in as_list(maturity.get("project_status")) if isinstance(x, dict)}

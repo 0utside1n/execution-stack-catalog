@@ -1,6 +1,6 @@
 {
   "format": "esc-layers",
-  "format_version": "0.1",
+  "format_version": "0.4",
   "status": "DRAFT",
   "note": "Seed list, not closed. Add a layer by appending an object; never renumber or reuse an id. A layer may have parent to nest it under another.",
   "layers": [
@@ -260,6 +260,29 @@
       "does": "AI agent apps and frameworks used to research trading ideas; best used to feed rules, not to decide trades.",
       "optional": true,
       "parent": "trading"
+    }
+  ],
+  "flow": [
+    {
+      "from": "trading-market-data",
+      "to": "trading-backtest",
+      "direction": "outbound"
+    },
+    {
+      "from": "trading-rules",
+      "to": "trading-backtest",
+      "direction": "outbound"
+    }
+  ],
+  "domains": [
+    {
+      "id": "trading",
+      "required_layers": [
+        "trading-market-data",
+        "trading-rules",
+        "trading-backtest",
+        "trading-interface"
+      ]
     }
   ]
 }

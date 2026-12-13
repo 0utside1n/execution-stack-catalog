@@ -9,9 +9,9 @@ Machine files are the record. This page explains them.
 | `layers.json` | Layer list (expandable; layers can nest with `parent`). |
 | `hosting-modes.json` | Ways a piece can run (vendor app, paid hosted, own computer, VPS, free serverless, free service, trial credit). |
 | `maturity.json` | Levels for custom work (idea → stable) and status for third-party projects. |
-| `entry.schema.json` | One catalog entry: facts only. Format 0.3; 0.1 and 0.2 files stay valid. |
+| `entry.schema.json` | One catalog entry: facts only. Format 0.4; 0.1–0.3 files stay valid. |
 | `lens.schema.json` | A grading lens: named assumptions, grades and context best-practice labels, each tied to its assumptions. |
-| `stack-spec.schema.json` | What a user's choices produce, for an implementing assistant. Format 0.3; 0.1 and 0.2 files stay valid. |
+| `stack-spec.schema.json` | What a user's choices produce, for an implementing assistant. Format 0.4; 0.1–0.3 files stay valid. |
 | `asset.schema.json` | One reusable asset (script, hook, skill, template, module, generator, glue...) with a required verification block. Format 0.2; 0.1 files stay valid. DRAFT, PROPOSED (not approved). |
 
 ## Rules for entries
@@ -32,7 +32,7 @@ Machine files are the record. This page explains them.
     - `retired` is the confirmed effective whole-entry retirement date (YYYY-MM-DD), not exclusion from a lens or retirement of one login route. Keep the record for history; the stack checker stops on a chosen or explicit undecided selection or instance of a retired entry. Skipped references, lens grades and relations may retain history. The checker does not itself control a viewer, gateway or service.
     - `stale_after` is a positive whole-day (`PnD`) or whole-hour (`PTnH`) ISO 8601 duration for fact recheck, not an automatic edit or a live freshness check. Suggested recheck intervals are 30 days for price/quota and seven days for model availability/retirement; use the shortest applicable window. Missing facets mean unknown, not false or free.
 
-11. Entry format 0.3 adds optional `floors`, `acts_on_accounts`, `deterministic`, `llm_role`, `asset_classes` and `feed`, and needs explicit `format_version: "0.3"` when any is present. Format 0.2 facets stay valid in a 0.3 file. No mandatory migration.
+11. Entry format 0.3 adds optional `floors`, `acts_on_accounts`, `deterministic`, `llm_role`, `asset_classes` and `feed`, and needs explicit `format_version: "0.3"` or newer when any is present. Format 0.2 facets stay valid in a 0.3 file. No mandatory migration.
     - Each floor has `min` (the lowest version that meets the reason, as the tool prints it), `reason`, `check` (how a user reads the installed version) and one official `source` with access time. Optional `piece` names the piece; it is required when the entry has more than one piece. A prior report or a lead is not enough for a floor.
     - A floor is a published fact, not proof that a user's installed version meets it. Omitted means no floor is known, not that none exists. Guide steps read floors in a floor check line (`guides/template/step-format.md` section 2a).
     - Optional `acts_on_accounts` (boolean): the entry can place, change or cancel orders or otherwise act on a brokerage or exchange account, paper accounts included, directly or through a built-in or plugin connection. A stack spec that gives such a choice an `approval_tier` lower than C is stopped by the checker, and guide lines that act on it are Tier C. Optional `deterministic` (boolean): the same inputs give the same outputs. Optional `llm_role`: `none`, `optional`, `research` or `core`. Omitted means unknown; `false` is an explicit sourced fact. These are entry-level facts. A tool-level permission scheme such as MCP tool annotations (read-only, destructive) is related but describes one tool call, not a whole product.
@@ -92,6 +92,45 @@ Rules:
 2. Several chosen rows for one layer form a set: all of them are built (for example uptime checks plus notifications under monitoring). An open choice between options is one undecided row. Two chosen rows never name the same entry for the same layer.
 3. A chosen row needs an entry. Pieces and modes must be ones the entry lists. Gap `between` ids are entry or layer ids.
 4. How a piece is delivered (image, package, hosted service) is an entry fact and is not in the spec.
+
+## Format 0.4 declarations
+
+Earlier entry and spec records remain valid; there is no mandatory migration. New 0.4 fields, source kind, relation types, check names and the rights-unknown gap require explicit format 0.4. This format step declares shapes only; it does not claim the fitness functions or guide steps have been implemented.
+
+| Field | Meaning |
+|---|---|
+| Entry `kind: source`, `capture_role` | Source versus fetcher/parser/normalizer product. |
+| `terms_url`, `license.name`, `access_rights`, `status`, `blocked_by` | Source terms link, SPDX identifier or LicenseRef where known, access conditions, usable/blocked and blocking reason. The existing license object remains unchanged. |
+| `rights` | All six operations: fetch, retain, extract, embed, export, publish. Each is an object with status allowed/disallowed/unknown and optional note. Missing permission is never allowed. |
+| `rights_evidence[]`, `ai_preferences` | Source type, URL and checked date; optional separately recorded publisher preferences, using the pinned vocabulary revision. Missing publisher signal is not permission. |
+| `relations.runs_inside`, `depends_on`, `part_of`, `cross_checks` | Possible hosts (one required), hard runtime dependencies distinct from guide ordering `requires`, composition, symmetric cross-check relation. |
+| `runtime.python` | PEP 440 version specifier. |
+| `lifecycle` | Renamed, merged or shut-down, effective date, optional successor; whole-entry retirement stays separate. |
+| Layer `flow`, `domains` | Directional layer edges and per-domain required layer IDs. Existing optional flags stay intact. New layer IDs are added atomically with their required guide steps; `source-capture` and `trading-rule-library` are reserved for that content work. |
+| Spec `domain`, `choices[].source_operations` | Explicit selected domain and source operations, never inferred rights. |
+| Choice `admit_when` | Baseline, evaluation, metric, numeric threshold. |
+| `custom_work` | Legacy strings or objects with what and contract pointers: path, SHA-256, version and kind (JSON Schema or ODCS). |
+| `links` | Other spec ID, dataset, contract reference, version, export/import direction. |
+| `never_store`, `egress_allow`, `policy_enforcement` | Forbidden storage categories and exact allowed domains; egress policy is default deny when specified, not runtime enforcement. Each applicable list can record its enforcer or written-only status. Omission is unstated, not authorization. |
+
+The check vocabulary adds `rights-cover-use`, `component-without-host`, `runtime-range-overlap`, `two-engines`, `agent-without-rules-gate`, `flow-incomplete`, `link-contract-match`. The gap vocabulary adds `rights-unknown`. Values are declared here; later checks compute results rather than treating declarations as passing evidence.
+
+### Terms map
+
+| ESC term | Outside vocabulary / boundary |
+|---|---|
+| fetch | RFC 9309 robots exclusion; robots.txt is not legal authorization. |
+| extract | TDMRep text/data mining and ODRL AI data-mining vocabulary. |
+| embed | RSL ai-index and ODRL AI index vocabulary. |
+| retain, export, publish | Catalog-local terms; no equivalence asserted. |
+| license.name, access_rights | SPDX and DCAT dcterms:license / dcterms:accessRights. |
+| terms_url | schema.org usageInfo. |
+| allowed/disallowed/unknown | Three-state catalog decision inspired by IETF aipref y/n/missing, not the publisher signal itself. |
+| depends_on, part_of | Backstage relation vocabulary; runs_inside and cross_checks have catalog-specific semantics. |
+| flow.direction | CycloneDX direction vocabulary. |
+| runtime.python | PEP 440. |
+| admit_when | Promptfoo threshold and baseline evaluation concepts. |
+| contracts and links | JSON Schema, ODCS, OpenLineage dataset names and stable reference/version conventions. |
 
 ## Unavailable evidence and assets
 
