@@ -1101,8 +1101,32 @@ class EntryFacetTests(unittest.TestCase):
             for version in (None, "0.1"):
                 self.assertTrue(self.verdict(extra, version))
         self.assertEqual(self.verdict(version="0.3"), [])
-        self.assertTrue(self.verdict(version="0.4"))
+        self.assertEqual(self.verdict(version="0.4"), [])
+        self.assertTrue(self.verdict(version="0.5"))
         self.assertTrue(self.verdict({"extra": True}))
+
+    def test_04_source_and_relation_version_guard(self):
+        rights = {op: {"status": "unknown"} for op in ("fetch", "retain", "extract", "embed", "export", "publish")}
+        source = {"kind": "source", "status": "usable", "rights": rights, "rights_evidence": []}
+        self.assertEqual(self.verdict(source, "0.4"), [])
+        self.assertTrue(self.verdict(source, "0.3"))
+        self.assertTrue(self.verdict({**source, "status": "blocked"}, "0.4"))
+        self.assertTrue(self.verdict({**source, "rights": {**rights, "fetch": {"status": "maybe"}}}, "0.4"))
+        self.assertEqual(self.verdict({"relations": {"runs_inside": ["host"]}}, "0.4"), [])
+        self.assertTrue(self.verdict({"relations": {"runs_inside": ["host"]}}, "0.3"))
+        self.assertEqual(self.verdict({"runtime": {"python": ">=3.10,<4"}}, "0.4"), [])
+
+    def test_04_stack_shape_version_guard(self):
+        schema = json.loads((REPO / "formats/stack-spec.schema.json").read_text(encoding="utf-8"))
+        spec = {"format_version": "0.4", "spec_id": "example", "catalog_ref": "abc", "created": "2026-01-01",
+                "choices": [], "checks": [], "gaps": [], "never_store": ["credentials"], "egress_allow": [],
+                "custom_work": ["legacy", {"what": "new", "contracts": [{"path": "schema.json", "sha256": "a" * 64,
+                    "version": "1", "kind": "json-schema"}]}]}
+        self.ec.validate(spec, schema, "spec", "fixture.json")
+        self.ec.check_stack(spec, "fixture.json", {}, set(), set(), set())
+        self.assertEqual(self.ec.errors, [])
+        self.ec.check_stack({**spec, "format_version": "0.3"}, "fixture.json", {}, set(), set(), set())
+        self.assertTrue(self.ec.errors)
 
     FLOOR = {"min": "8.19.0", "reason": "A command the hook uses arrived in this version.", "check": "tool version",
              "source": {"url": "https://example.com/readme", "accessed": "2026-01-01 00:00 Pacific", "type": "official-repo"}}

@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "esc/formats/stack-spec.schema.json",
   "title": "ESC stack spec",
-  "description": "What a user's choices produce: a data file (this schema) plus a generated markdown brief. An implementing assistant reads it to build the stack. It records choices, checks and gaps; it never claims anything was installed or tested. Format 0.2 adds optional typed fields (marked 0.2) and format 0.3 adds asset_classes (marked 0.3); every 0.1 and 0.2 file stays valid. In a 0.2 file every piece of a chosen entry is stated (used, excluded or pending); in a 0.1 file a piece left out means 'not stated'.",
-  "x-format-version": "0.3",
+  "description": "What a user's choices produce: a data file (this schema) plus a generated markdown brief. An implementing assistant reads it to build the stack. It records choices, checks and gaps; it never claims anything was installed or tested. Format 0.2 adds optional typed fields (marked 0.2) and format 0.3 adds asset_classes (marked 0.3); format 0.4 adds optional source, admission, contract and cross-stack policy declarations; every earlier file stays valid. In a 0.2 file every piece of a chosen entry is stated (used, excluded or pending); in a 0.1 file a piece left out means 'not stated'.",
+  "x-format-version": "0.4",
   "type": "object",
   "required": [
     "spec_id",
@@ -19,9 +19,10 @@
       "enum": [
         "0.1",
         "0.2",
-        "0.3"
+        "0.3",
+        "0.4"
       ],
-      "description": "Use 0.2 for any field marked 0.2 and 0.3 for any field marked 0.3. A 0.3 file may use 0.2 fields."
+      "description": "Use the latest version required by any field used. A newer file may use fields from earlier versions."
     },
     "spec_id": {
       "type": "string"
@@ -277,6 +278,46 @@
           "why": {
             "type": "string",
             "description": "User's own reason, if given."
+          },
+          "admit_when": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "baseline": {
+                "type": "string"
+              },
+              "evaluation": {
+                "type": "string"
+              },
+              "metric": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "baseline",
+              "evaluation",
+              "metric",
+              "threshold"
+            ]
+          },
+          "source_operations": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "fetch",
+                "retain",
+                "extract",
+                "embed",
+                "export",
+                "publish"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "description": "Explicit operations planned for this source; absent means not stated, never permission."
           }
         }
       }
@@ -306,7 +347,14 @@
               "credentials-present",
               "restore-drill-planned",
               "prerequisites",
-              "asset-classes-covered"
+              "asset-classes-covered",
+              "rights-cover-use",
+              "component-without-host",
+              "runtime-range-overlap",
+              "two-engines",
+              "agent-without-rules-gate",
+              "flow-incomplete",
+              "link-contract-match"
             ]
           },
           "result": {
@@ -348,7 +396,8 @@
               "layer-unfilled",
               "glue-missing",
               "custom-work",
-              "unknown-fact"
+              "unknown-fact",
+              "rights-unknown"
             ]
           },
           "between": {
@@ -364,7 +413,53 @@
     "custom_work": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": [
+          "string",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "contracts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "json-schema",
+                    "odcs"
+                  ]
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "version",
+                "kind"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "what",
+          "contracts"
+        ]
       }
     },
     "for_implementer": {
@@ -393,6 +488,222 @@
         ]
       },
       "description": "0.3. Asset classes this stack must handle. Checked against the asset_classes of chosen entries in trading layers (check asset-classes-covered)."
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "to_spec": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string"
+          },
+          "contract_ref": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "export",
+              "import"
+            ]
+          }
+        },
+        "required": [
+          "to_spec",
+          "dataset",
+          "contract_ref",
+          "version",
+          "direction"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "never_store": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "egress_allow": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Domain name, not a URL.",
+        "pattern": "^(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$"
+      },
+      "uniqueItems": true
+    },
+    "domain": {
+      "type": "string",
+      "description": "Explicit domain ID from formats/layers.json."
+    },
+    "policy_enforcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "never_store": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enforced_by": {
+              "type": "string",
+              "description": "Enforcer identifier or written-only."
+            }
+          },
+          "required": [
+            "enforced_by"
+          ]
+        },
+        "egress_allow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enforced_by": {
+              "type": "string",
+              "description": "Enforcer identifier or written-only."
+            }
+          },
+          "required": [
+            "enforced_by"
+          ]
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "links"
+            ]
+          },
+          {
+            "required": [
+              "never_store"
+            ]
+          },
+          {
+            "required": [
+              "egress_allow"
+            ]
+          },
+          {
+            "required": [
+              "domain"
+            ]
+          },
+          {
+            "required": [
+              "policy_enforcement"
+            ]
+          },
+          {
+            "required": [
+              "choices"
+            ],
+            "properties": {
+              "choices": {
+                "contains": {
+                  "required": [
+                    "admit_when"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "required": [
+              "choices"
+            ],
+            "properties": {
+              "choices": {
+                "contains": {
+                  "required": [
+                    "source_operations"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "required": [
+              "custom_work"
+            ],
+            "properties": {
+              "custom_work": {
+                "contains": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          {
+            "required": [
+              "checks"
+            ],
+            "properties": {
+              "checks": {
+                "contains": {
+                  "required": [
+                    "check"
+                  ],
+                  "properties": {
+                    "check": {
+                      "enum": [
+                        "rights-cover-use",
+                        "component-without-host",
+                        "runtime-range-overlap",
+                        "two-engines",
+                        "agent-without-rules-gate",
+                        "flow-incomplete",
+                        "link-contract-match"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "required": [
+              "gaps"
+            ],
+            "properties": {
+              "gaps": {
+                "contains": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "rights-unknown"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "format_version"
+        ],
+        "properties": {
+          "format_version": {
+            "const": "0.4"
+          }
+        }
+      }
+    }
+  ]
 }

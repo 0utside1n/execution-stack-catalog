@@ -3,7 +3,7 @@
   "$id": "esc/formats/entry.schema.json",
   "title": "ESC catalog entry",
   "description": "One option in the open, unranked ESC catalog. Facts only: no rank, score or recommendation lives in an entry. Grades live in lenses.",
-  "x-format-version": "0.3",
+  "x-format-version": "0.4",
   "type": "object",
   "required": [
     "id",
@@ -59,7 +59,8 @@
           "format_version": {
             "enum": [
               "0.2",
-              "0.3"
+              "0.3",
+              "0.4"
             ]
           }
         }
@@ -106,9 +107,172 @@
         ],
         "properties": {
           "format_version": {
-            "const": "0.3"
+            "enum": [
+              "0.3",
+              "0.4"
+            ]
           }
         }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "capture_role"
+            ]
+          },
+          {
+            "required": [
+              "terms_url"
+            ]
+          },
+          {
+            "required": [
+              "access_rights"
+            ]
+          },
+          {
+            "required": [
+              "status"
+            ]
+          },
+          {
+            "required": [
+              "blocked_by"
+            ]
+          },
+          {
+            "required": [
+              "rights"
+            ]
+          },
+          {
+            "required": [
+              "rights_evidence"
+            ]
+          },
+          {
+            "required": [
+              "ai_preferences"
+            ]
+          },
+          {
+            "required": [
+              "runtime"
+            ]
+          },
+          {
+            "required": [
+              "lifecycle"
+            ]
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "source"
+              }
+            }
+          },
+          {
+            "required": [
+              "relations"
+            ],
+            "properties": {
+              "relations": {
+                "required": [
+                  "runs_inside"
+                ]
+              }
+            }
+          },
+          {
+            "required": [
+              "relations"
+            ],
+            "properties": {
+              "relations": {
+                "required": [
+                  "depends_on"
+                ]
+              }
+            }
+          },
+          {
+            "required": [
+              "relations"
+            ],
+            "properties": {
+              "relations": {
+                "required": [
+                  "part_of"
+                ]
+              }
+            }
+          },
+          {
+            "required": [
+              "relations"
+            ],
+            "properties": {
+              "relations": {
+                "required": [
+                  "cross_checks"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "format_version"
+        ],
+        "properties": {
+          "format_version": {
+            "const": "0.4"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "status",
+          "rights",
+          "rights_evidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "blocked_by"
+        ]
       }
     }
   ],
@@ -118,7 +282,8 @@
       "enum": [
         "0.1",
         "0.2",
-        "0.3"
+        "0.3",
+        "0.4"
       ]
     },
     "id": {
@@ -137,7 +302,8 @@
         "template",
         "provider",
         "custom-build",
-        "pattern"
+        "pattern",
+        "source"
       ]
     },
     "layers": {
@@ -357,6 +523,38 @@
           "items": {
             "type": "string"
           }
+        },
+        "runs_inside": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "part_of": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "cross_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "minItems": 1
         }
       }
     },
@@ -797,6 +995,265 @@
           "description": "Includes delisted instruments (no survivorship bias)."
         }
       }
+    },
+    "capture_role": {
+      "enum": [
+        "fetcher",
+        "parser",
+        "normalizer"
+      ]
+    },
+    "terms_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "access_rights": {
+      "type": "string",
+      "description": "Source access conditions, distinct from permission to use its content."
+    },
+    "status": {
+      "enum": [
+        "usable",
+        "blocked"
+      ]
+    },
+    "blocked_by": {
+      "enum": [
+        "terms",
+        "robots",
+        "tdm-reservation",
+        "auth"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fetch": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "allowed",
+                "disallowed",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "retain": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "allowed",
+                "disallowed",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "extract": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "allowed",
+                "disallowed",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "embed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "allowed",
+                "disallowed",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "export": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "allowed",
+                "disallowed",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "publish": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "allowed",
+                "disallowed",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      },
+      "required": [
+        "fetch",
+        "retain",
+        "extract",
+        "embed",
+        "export",
+        "publish"
+      ]
+    },
+    "rights_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_type": {
+            "enum": [
+              "robots_txt",
+              "tdmrep",
+              "aipref",
+              "rsl",
+              "terms_page",
+              "api_terms"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checked": {
+            "type": "string",
+            "description": "Date evidence was checked. YYYY-MM-DD.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "source_type",
+          "url",
+          "checked"
+        ]
+      }
+    },
+    "ai_preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spec": {
+          "const": "draft-ietf-aipref-vocab-08"
+        },
+        "train-ai": {
+          "enum": [
+            "y",
+            "n"
+          ]
+        },
+        "ai-use": {
+          "enum": [
+            "y",
+            "n"
+          ]
+        },
+        "search": {
+          "enum": [
+            "y",
+            "n"
+          ]
+        }
+      },
+      "required": [
+        "spec"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "python": {
+          "type": "string",
+          "description": "PEP 440 version specifier."
+        }
+      },
+      "required": [
+        "python"
+      ]
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "renamed",
+            "merged",
+            "shut-down"
+          ]
+        },
+        "successor": {
+          "type": "string",
+          "description": "Successor entry ID or public product name, where known."
+        },
+        "date": {
+          "type": "string",
+          "description": "Effective date, YYYY-MM-DD.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "status",
+        "date"
+      ]
     }
   }
 }
