@@ -48,6 +48,37 @@ Two blocks. The seed rules are a shared block (seed v0.1 of the Outside In agent
 13. [R-ESC-14] Push only to this build's private remote. Force-pushing, skipping a commit hook and making any repository public are left to the user.
 14. [R-ESC-15] Catalogued assets (guards, scanners, settings presets, scripts) are switched on only through an enable step whose gate has been met. Never turn one on or off yourself.
 
+## Enforcement declarations (tracking only)
+
+The `enforced_by` column describes what is evidenced for this build, not a new permission, settings change, or enabled control. The template starts conservatively at `written-only`; it makes no claim that catalogued assets are active. `hook`, `permission`, or an exact enforcer/asset identifier is appropriate only when the actual coverage is verified and linked to dated evidence. Record any partial coverage precisely; the uncovered part stays written-only. Every written-only rule or uncovered part has a corresponding Unenforced rule row in `tracking/GAPS.md`. The user-approved gate and existing rule restrictions are unchanged. No declaration switches on a guard or grants access.
+
+| Rule | enforced_by | Verified coverage / evidence | Gap ref |
+|---|---|---|---|
+| R-SEED-01 | written-only | | G-ENF-R-SEED-01 |
+| R-SEED-02 | written-only | | G-ENF-R-SEED-02 |
+| R-SEED-03 | written-only | | G-ENF-R-SEED-03 |
+| R-SEED-04 | written-only | | G-ENF-R-SEED-04 |
+| R-SEED-05 | written-only | | G-ENF-R-SEED-05 |
+| R-SEED-06 | written-only | | G-ENF-R-SEED-06 |
+| R-SEED-07 | written-only | | G-ENF-R-SEED-07 |
+| R-SEED-08 | written-only | | G-ENF-R-SEED-08 |
+| R-SEED-09 | written-only | | G-ENF-R-SEED-09 |
+| R-SEED-10 | written-only | | G-ENF-R-SEED-10 |
+| R-ESC-01 | written-only | | G-ENF-R-ESC-01 |
+| R-ESC-02 | written-only | | G-ENF-R-ESC-02 |
+| R-ESC-03 | written-only | | G-ENF-R-ESC-03 |
+| R-ESC-04 | written-only | | G-ENF-R-ESC-04 |
+| R-ESC-05 | written-only | | G-ENF-R-ESC-05 |
+| R-ESC-06 | written-only | | G-ENF-R-ESC-06 |
+| R-ESC-07 | written-only | | G-ENF-R-ESC-07 |
+| R-ESC-08 | written-only | | G-ENF-R-ESC-08 |
+| R-ESC-09 | written-only | | G-ENF-R-ESC-09 |
+| R-ESC-10 | written-only | | G-ENF-R-ESC-10 |
+| R-ESC-12 | written-only | | G-ENF-R-ESC-12 |
+| R-ESC-13 | written-only | | G-ENF-R-ESC-13 |
+| R-ESC-14 | written-only | | G-ENF-R-ESC-14 |
+| R-ESC-15 | written-only | | G-ENF-R-ESC-15 |
+
 ## At the start of each session
 
 1. Open `RESUME.md`, `tracking/checkpoints.yaml`, open `tracking/GAPS.md` rows, Pending `tracking/DECISIONS.md` rows, and the file for the current step. No `RESUME.md` means the build is still in its foundation steps.

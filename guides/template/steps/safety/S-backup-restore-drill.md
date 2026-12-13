@@ -78,7 +78,7 @@ The fixed list, and:
 
 ## Records
 
-`DECISIONS.md`: backup tool, place, retention. `TEST-LOG.md`: every check above. Stack README: what each service backs up. `DATA-MAP.md` if it changed.
+`DECISIONS.md`: backup tool, place, retention. `TEST-LOG.md`: every check above. Stack README: what each service backs up. `DATA-MAP.md` if it changed. Record the latest `last_restore_test` for the service/snapshot in `DATA-MAP.md` with date, who performed the verification, the actual result (`pass`, `fail`, `skipped`, `not-run`) and the linked `TEST-LOG.md` row. Preserve previous attempts in the test log; a failed or omitted attempt never counts as a restore pass. A pass needs the exact snapshot and the scratch-area comparison evidence from line 7. No restore or other action is authorized by the record itself.
 
 ## Assets
 
