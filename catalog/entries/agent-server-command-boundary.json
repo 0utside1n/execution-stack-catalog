@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "agent-server-command-boundary",
+  "name": "Agent server command boundary",
+  "kind": "pattern",
+  "layers": [
+    "coding-agent",
+    "approvals"
+  ],
+  "does": "Use a dedicated constrained principal, external approval for privilege expansion and explicit command and destination rules. Container administration access may be root-equivalent.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Test denial of out-of-scope commands and destinations; do not equate container group access with isolation."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

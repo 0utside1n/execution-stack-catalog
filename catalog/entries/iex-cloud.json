@@ -1,0 +1,67 @@
+{
+  "format_version": "0.4",
+  "id": "iex-cloud",
+  "name": "IEX Cloud (historical)",
+  "kind": "service",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Historical financial data API service. Public migration notices report cessation on 2024-08-31; not an active selection. The IEX exchange is distinct.",
+  "pieces": [
+    {
+      "piece": "Former hosted API",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Historical only; reported shut down."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not checked (historical service)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://iexcloud.io"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Original operator shutdown notice unavailable; public migration reports corroborate the date."
+  },
+  "evidence": {
+    "grade": "lead-only",
+    "sources": [
+      {
+        "url": "https://massive.com/blog/iex-cloud-migration-guide",
+        "marker": "IEX Cloud retirement. Migrate your apps from IEXCloud to Massive",
+        "read": "excerpt-only",
+        "type": "lead",
+        "accessed": "2026-12-12 22:16 Pacific"
+      },
+      {
+        "url": "https://databento.com/blog/migrating-from-iex-cloud-to-databento",
+        "marker": "Migrating from IEX Cloud to Databento",
+        "read": "excerpt-only",
+        "type": "lead",
+        "accessed": "2026-12-12 22:16 Pacific"
+      },
+      {
+        "url": "https://www.tiingo.com/blog/iex-cloud-alternatives",
+        "marker": "IEX Cloud vs. the IEX Exchange: what actually shut down",
+        "read": "excerpt-only",
+        "type": "lead",
+        "accessed": "2026-12-12 22:16 Pacific"
+      }
+    ]
+  },
+  "lifecycle": {
+    "status": "shut-down",
+    "date": "2024-08-31"
+  },
+  "retired": "2024-08-31",
+  "checked": "2026-12-12"
+}

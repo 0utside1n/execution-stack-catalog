@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "data-retention-and-portability",
+  "name": "Data retention and portability",
+  "kind": "pattern",
+  "layers": [
+    "storage-db",
+    "backup"
+  ],
+  "does": "Inventory data destinations, sensitivity, retention and deletion obligations; minimize unnecessary copies and external disclosure.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Test export and restore and document deletion limits before migration."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

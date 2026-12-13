@@ -34,7 +34,13 @@
         }
       ],
       "when": "core",
-      "why": "Canonical store; Postgres only if a measured need appears."
+      "why": "Canonical store; Postgres only if a measured need appears.",
+      "pending_pieces": [
+        {
+          "piece": "FTS5 full-text index",
+          "need": "decision"
+        }
+      ]
     },
     {
       "layer": "knowledge-rag",
@@ -47,7 +53,13 @@
         }
       ],
       "when": "core",
-      "why": "Full-text keyword search first; vectors and graph are optional later branches."
+      "why": "Full-text keyword search first; vectors and graph are optional later branches.",
+      "pending_pieces": [
+        {
+          "piece": "FTS5 full-text index",
+          "need": "decision"
+        }
+      ]
     },
     {
       "layer": "knowledge-rag",
@@ -191,7 +203,7 @@
   ],
   "gaps": [
     {
-      "what": "Source capture (collectors for public APIs and feeds, a normalizer, a capped first batch through an egress allowlist) has no catalog layer and no entries.",
+      "what": "Source capture (collectors for public APIs and feeds, a normalizer, a capped first batch through an egress allowlist) is available in the catalog but has not been selected or approved for this example.",
       "kind": "layer-unfilled"
     },
     {

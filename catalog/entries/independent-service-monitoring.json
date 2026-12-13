@@ -1,0 +1,44 @@
+{
+  "format_version": "0.4",
+  "id": "independent-service-monitoring",
+  "name": "Independent service monitoring",
+  "kind": "pattern",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Monitor service health, job heartbeats and meaningful alerts, including failures that the monitored host cannot report itself.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Verify alerts and recovery notifications with a controlled failure; review log retention."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

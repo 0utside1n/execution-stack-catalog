@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "trading-library-service-adapter",
+  "name": "Trading library service adapter",
+  "kind": "pattern",
+  "layers": [
+    "trading",
+    "skills-mcp"
+  ],
+  "does": "Prefer an in-process call when components share a runtime; otherwise reuse an existing service or expose a narrow validated interface over a private network.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Test input validation, failure behavior, access scope and version compatibility."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "trading-ui-engine-boundary",
+  "name": "Trading UI and engine boundary",
+  "kind": "pattern",
+  "layers": [
+    "trading-interface",
+    "trading"
+  ],
+  "does": "Keep presentation separate from execution authority. Reuse reports or charts and use an explicit read interface when the UI and engine are separate.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Test data refresh, read-only permissions and rejection of unauthorized execution requests."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

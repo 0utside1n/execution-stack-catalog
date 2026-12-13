@@ -4,9 +4,10 @@
   "name": "SQLite",
   "kind": "library",
   "layers": [
-    "storage-db"
+    "storage-db",
+    "knowledge-rag"
   ],
-  "does": "Embedded SQL database engine; no separate server process; stores data in a disk database file.",
+  "does": "Embedded SQL database engine; no separate server process; stores data in a disk database file. FTS5 provides lexical full-text indexing and MATCH queries when available in the SQLite build; it is not vector search or a separate service.",
   "pieces": [
     {
       "piece": "SQLite library and database file",
@@ -16,6 +17,20 @@
         },
         {
           "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "FTS5 full-text index",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Within an FTS5-enabled SQLite build."
+        },
+        {
+          "mode": "vps",
+          "notes": "Within an FTS5-enabled SQLite build."
         }
       ],
       "holds_data": true
@@ -40,7 +55,7 @@
   },
   "custom_work_left": {
     "level": "config",
-    "what": "Plan transaction-safe backups and concurrency behavior."
+    "what": "Plan transaction-safe backups and concurrency behavior. Verify FTS5 availability in the selected runtime and maintain the text index with the source data."
   },
   "maturity": {
     "project_status": "active",
@@ -118,6 +133,13 @@
         "type": "official-docs",
         "marker": "SQLite is in the public domain and does not require a license",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.sqlite.org/fts5.html",
+        "marker": "Overview of FTS5",
+        "read": "excerpt-only",
+        "type": "official-docs",
+        "accessed": "2026-12-12 22:03 Pacific"
       }
     ]
   },
