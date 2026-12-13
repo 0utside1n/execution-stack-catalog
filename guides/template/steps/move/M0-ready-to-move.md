@@ -11,7 +11,7 @@ adds_data: false
 assets: []
 tier_max: B
 level: {recommended: 2, highest: 3}
-template: {id: "M0", version: "0.3.0"}
+template: {id: "M0", version: "0.4.0"}
 basis: "Ready-to-move review: rehearsal, restore-tested backups, explicit cutover and rollback, launch readiness checklist; selection rule 2."
 ---
 
