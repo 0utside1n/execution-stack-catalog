@@ -1,6 +1,17 @@
 {
-  "format_version": "0.3",
+  "format_version": "0.4",
   "id": "ml4t",
+  "runtime": {
+    "python": ">=3.12,<3.15"
+  },
+  "relations": {
+    "cross_checks": [
+      "backtrader",
+      "lean",
+      "vectorbt",
+      "zipline"
+    ]
+  },
   "name": "ML4T Backtest",
   "kind": "library",
   "layers": [

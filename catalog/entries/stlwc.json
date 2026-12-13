@@ -1,6 +1,11 @@
 {
-  "format_version": "0.3",
+  "format_version": "0.4",
   "id": "stlwc",
+  "relations": {
+    "runs_inside": [
+      "streamlit"
+    ]
+  },
   "name": "Streamlit chart wrapper",
   "kind": "product",
   "layers": [
