@@ -1,0 +1,60 @@
+{
+  "format_version": "0.4",
+  "id": "hackingthemarkets-tv-ibkr",
+  "name": "TradingView Interactive Brokers Integration (hackingthemarkets)",
+  "kind": "template",
+  "layers": [
+    "trading-broker-gateway",
+    "trading-signal-record"
+  ],
+  "does": "Python and Redis example integrating TradingView webhooks with Interactive Brokers order placement.",
+  "pieces": [
+    {
+      "piece": "TradingView Interactive Brokers Integration (hackingthemarkets)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/hackingthemarkets/tradingview-interactive-brokers",
+    "repo": "https://github.com/hackingthemarkets/tradingview-interactive-brokers"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/hackingthemarkets/tradingview-interactive-brokers/blob/08ff55d9406cc07a4334c2d9a2974d40f792604e/README.md",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-repo",
+        "marker": "TradingView Interactive Brokers Integration using Webhooks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/hackingthemarkets/tradingview-interactive-brokers/blob/08ff55d9406cc07a4334c2d9a2974d40f792604e/broker.py",
+        "accessed": "2026-12-12 22:17 Pacific",
+        "type": "official-repo",
+        "marker": "ib.placeOrder",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Pinned broker.py calls the brokerage order-placement API. Example repository, not evidence of production reliability or eligibility. Account and data rights have not been verified.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true
+}

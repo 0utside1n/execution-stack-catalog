@@ -1,0 +1,53 @@
+{
+  "format_version": "0.4",
+  "id": "nadirali-ibkr-tv-bridge",
+  "name": "IBKR TradingView Bridge Bot (NadirAliOfficial)",
+  "kind": "product",
+  "layers": [
+    "trading-broker-gateway",
+    "trading-signal-record"
+  ],
+  "does": "FastAPI and ib_insync bridge from TradingView alert webhooks to Interactive Brokers paper or live order execution.",
+  "pieces": [
+    {
+      "piece": "IBKR TradingView Bridge Bot (NadirAliOfficial)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/NadirAliOfficial/ibkr-tv-bridge-bot",
+    "repo": "https://github.com/NadirAliOfficial/ibkr-tv-bridge-bot"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/NadirAliOfficial/ibkr-tv-bridge-bot/blob/7bce1f1ca4b127f9b7f55324ad8ac61d6ba43d22/README.md",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-repo",
+        "marker": "IBKR TradingView Bridge Bot",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Documented order placement, cancellation and position closing are account effects. Broker eligibility and safe operational behavior are unverified.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true
+}

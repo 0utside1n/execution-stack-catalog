@@ -1,0 +1,56 @@
+{
+  "format_version": "0.4",
+  "id": "aries-finance-dev-mcp",
+  "name": "Aries / Finance.dev MCP",
+  "kind": "service",
+  "layers": [
+    "trading-research-agents",
+    "trading-broker-gateway",
+    "skills-mcp"
+  ],
+  "does": "Hosted MCP service for stock, option and prediction-market research and account/order operations, including paper simulation.",
+  "pieces": [
+    {
+      "piece": "Aries / Finance.dev MCP",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider terms (not fully reviewed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Service maturity not independently verified."
+  },
+  "links": {
+    "official": "https://finance.dev/mcp-server"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://finance.dev/mcp-server",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-docs",
+        "marker": "One MCP for Stocks, Options, and Prediction Markets",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Finance.dev identifies this as Aries MCP. Regional eligibility, conventional futures coverage, pricing and data rights remain unverified.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true,
+  "asset_classes": [
+    "equities",
+    "options",
+    "prediction-markets"
+  ]
+}

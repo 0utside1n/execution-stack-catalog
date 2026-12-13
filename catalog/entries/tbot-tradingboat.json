@@ -1,0 +1,53 @@
+{
+  "format_version": "0.4",
+  "id": "tbot-tradingboat",
+  "name": "TBOT TradingBoat",
+  "kind": "product",
+  "layers": [
+    "trading-broker-gateway",
+    "trading-signal-record"
+  ],
+  "does": "Decodes TradingView alerts delivered through Redis and sends orders to Interactive Brokers through ib_insync.",
+  "pieces": [
+    {
+      "piece": "TBOT TradingBoat",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/PlusGenie/tbot-tradingboat",
+    "repo": "https://github.com/PlusGenie/tbot-tradingboat"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/PlusGenie/tbot-tradingboat/blob/a75210c9caa9a1d1ad2afd1ef66587aa4ffb74f7/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "The Purpose of TBOT",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Uses an event-driven workflow with order status tracking and database records. Account and market-data terms are separate from software availability.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true
+}
