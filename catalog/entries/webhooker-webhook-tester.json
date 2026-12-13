@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "webhooker-webhook-tester",
+  "name": "Webhook Tester (webhooker.eu)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Self-hosted Docker request bin for inspecting HTTP method, headers, query and body.",
+  "pieces": [
+    {
+      "piece": "Webhook Tester (webhooker.eu)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/webhooker-eu/webhook-tester",
+    "repo": "https://github.com/webhooker-eu/webhook-tester"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/webhooker-eu/webhook-tester/blob/5090e3400ebb57f59404a79e425d36bc0dd60526/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "Webhook Tester",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Isolation and retention behavior not independently verified.",
+  "checked": "2026-12-12"
+}

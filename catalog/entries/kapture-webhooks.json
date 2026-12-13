@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "kapture-webhooks",
+  "name": "Kapture PHP Webhook Receiver & Inspector",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Self-hosted PHP service for receiving and inspecting HTTP requests, with optional transparent forwarding.",
+  "pieces": [
+    {
+      "piece": "Kapture PHP Webhook Receiver & Inspector",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/clsmedia/kapture",
+    "repo": "https://github.com/clsmedia/kapture"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/clsmedia/kapture/blob/5f43b5005e50638d8dd5f2975f8082135fc8e990/README.md",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-repo",
+        "marker": "Kapture — PHP Webhook Receiver & Inspector",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Broad request capture can include sensitive fields. Retention, redaction and isolation are unverified; forwarding has external effects.",
+  "checked": "2026-12-12"
+}
