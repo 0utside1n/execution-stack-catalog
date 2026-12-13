@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "fikrifirmanf-tradingview-chart-mcp",
+  "name": "TradingView Chart MCP (fikrifirmanf)",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "skills-mcp"
+  ],
+  "does": "Unofficial Playwright-based MCP server that controls TradingView web charts, screenshots, drawings and alerts.",
+  "pieces": [
+    {
+      "piece": "TradingView Chart MCP (fikrifirmanf)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/fikrifirmanf/tradingview-chart-mcp",
+    "repo": "https://github.com/fikrifirmanf/tradingview-chart-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/fikrifirmanf/tradingview-chart-mcp/blob/8e9e69fd3892eab62742acf2b333d391d00829f6/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "tradingview-chart-mcp",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Browser interaction can modify chart state; applicable account permissions, terms and data rights not verified.",
+  "checked": "2026-12-12"
+}
