@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "nmc03-trading-journal",
+  "name": "Trading Journal (nmc03)",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Single-user self-hosted SQLite trade journal for recording decisions, plans and outcomes.",
+  "pieces": [
+    {
+      "piece": "Trading Journal (nmc03)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/nmc03/trading-journal",
+    "repo": "https://github.com/nmc03/trading-journal"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/nmc03/trading-journal/blob/9166520a52443ba661bec1c99cc9af7a4dc2c480/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "What it is",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README states demo data are synthetic and operation does not require a cloud account. Telemetry and isolation claims untested.",
+  "checked": "2026-12-12"
+}

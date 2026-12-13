@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "trading-journel-immodi",
+  "name": "Trading Journal (immodi)",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "React, ASP.NET Core and EF Core journal with JSON import, authentication and analytics.",
+  "pieces": [
+    {
+      "piece": "Trading Journal (immodi)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/immodi/trading-journel",
+    "repo": "https://github.com/immodi/trading-journel"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/immodi/trading-journel/blob/00b926a0254bbdf6c65b00f082aa71d0afe571e2/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "Trading Journal",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README describes test coverage and planned annotations; independent account isolation and runtime proof absent.",
+  "checked": "2026-12-12"
+}

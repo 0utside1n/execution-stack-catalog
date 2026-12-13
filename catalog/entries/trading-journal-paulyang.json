@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "trading-journal-paulyang",
+  "name": "Trading Journal (Paulyang5049)",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Next.js and SQLite trade journal with chart attachments, analytics and CSV imports including documented IBKR layouts.",
+  "pieces": [
+    {
+      "piece": "Trading Journal (Paulyang5049)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/Paulyang5049/trading-journal",
+    "repo": "https://github.com/Paulyang5049/trading-journal"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Paulyang5049/trading-journal/blob/c8318a499e4b549702037f05dcf4443e195e0d6c/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "Trading Journal",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "CSV import does not establish broker connection capability or permission.",
+  "checked": "2026-12-12"
+}

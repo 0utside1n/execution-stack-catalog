@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "rrmetrics",
+  "name": "RR Metrics",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Local SQLite trade journal with manual entry, CSV import/export, broker sync and performance analysis.",
+  "pieces": [
+    {
+      "piece": "RR Metrics",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/Snoe0/rrmetrics",
+    "repo": "https://github.com/Snoe0/rrmetrics"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Snoe0/rrmetrics/blob/c1d6458187407d539b9ecc9c0fa9051bdebfaf43/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "RR Metrics",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Automated broker sync is documented; exact account permissions and order access remain unknown.",
+  "checked": "2026-12-12"
+}
