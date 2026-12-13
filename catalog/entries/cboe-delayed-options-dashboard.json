@@ -1,0 +1,90 @@
+{
+  "format_version": "0.4",
+  "id": "cboe-delayed-options-dashboard",
+  "name": "Cboe delayed options quotes dashboard (automated extraction)",
+  "kind": "source",
+  "layers": [
+    "trading-market-data"
+  ],
+  "does": "Public Cboe quotes dashboard; automated retrieval of delayed quote tables is explicitly prohibited by the provider.",
+  "pieces": [
+    {
+      "piece": "Public quotes dashboard",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Manual ticker entry in the provider website; not an automated data feed."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Cboe website terms and data-provider rights",
+    "class": "service-terms",
+    "notes": "The dashboard explicitly restricts delayed quote table downloads. Separate licensed feeds and DataShop are not this access route."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current public dashboard observed; service maturity not independently assessed."
+  },
+  "links": {
+    "official": "https://www.cboe.com/data/quotes/options_quotes/dashboard"
+  },
+  "terms_url": "https://www.cboe.com/data/quotes/options_quotes/dashboard",
+  "access_rights": "Automated quote-table downloads prohibited; manual ticker entry is the stated route. No separate license or authorized feed inferred.",
+  "status": "blocked",
+  "blocked_by": "terms",
+  "rights": {
+    "fetch": {
+      "status": "disallowed",
+      "note": "Automated delayed quote-table downloads prohibited on this dashboard."
+    },
+    "retain": {
+      "status": "unknown",
+      "note": "Not established by the reviewed dashboard notice."
+    },
+    "extract": {
+      "status": "disallowed",
+      "note": "Automated delayed quote-table downloads prohibited on this dashboard."
+    },
+    "embed": {
+      "status": "unknown",
+      "note": "Not established by the reviewed dashboard notice."
+    },
+    "export": {
+      "status": "unknown",
+      "note": "Not established by the reviewed dashboard notice."
+    },
+    "publish": {
+      "status": "unknown",
+      "note": "Not established by the reviewed dashboard notice."
+    }
+  },
+  "rights_evidence": [
+    {
+      "source_type": "terms_page",
+      "url": "https://www.cboe.com/data/quotes/options_quotes/dashboard",
+      "checked": "2026-12-12"
+    }
+  ],
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.cboe.com/data/quotes/options_quotes/dashboard",
+        "accessed": "2026-12-12 22:19 Pacific",
+        "type": "official-docs",
+        "marker": "Quotes Dashboard",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "asset_classes": [
+    "options"
+  ],
+  "notes": "Blocked status applies to automated extraction from the named dashboard only; it is not a finding about separate licensed products or manual access. No market-data payload was retrieved.",
+  "checked": "2026-12-12"
+}
