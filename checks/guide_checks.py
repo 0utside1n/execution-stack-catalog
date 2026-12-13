@@ -270,7 +270,7 @@ def front_matter(text):
 
 # ------------------------------------------------------------------------- template checks
 
-LIB_ID = re.compile(r"^(?:F[1-3]|M[1-3]|U1|[SDGCE]-[a-z0-9]+(?:-[a-z0-9]+)*|L-[a-z0-9]+(?:-[a-z0-9]+)*)$")
+LIB_ID = re.compile(r"^(?:F[1-3]|M[0-3]|U1|[SDGCE]-[a-z0-9]+(?:-[a-z0-9]+)*|L-[a-z0-9]+(?:-[a-z0-9]+)*)$")
 FOLDER = {"F": "foundation", "M": "move", "U": "upkeep", "S": "safety",
           "D": "common", "G": "common", "C": "common", "E": "common", "L": "layers"}
 PHASES = ("foundation", "build", "move", "live", "upkeep")
@@ -496,7 +496,7 @@ def check_template(root, layer_ids):
     rules = t / "selection-rules.md"
     try:
         rtext = rules.read_text(encoding="utf-8")
-        toks = set(re.findall(r"`([A-Za-z0-9-]+)`", rtext)) | set(re.findall(r"\b(F[1-3]|M[1-3]|U1)\b", rtext))
+        toks = set(re.findall(r"`([A-Za-z0-9-]+)`", rtext)) | set(re.findall(r"\b(F[1-3]|M[0-3]|U1)\b", rtext))
         for tok in sorted(toks):
             if LIB_ID.match(tok) and tok not in lib:
                 add(rules, "names a library step that does not exist")
@@ -810,6 +810,7 @@ def _spec_problems(plan, plan_path, rows, lib, bad, not_checked, entries=None, p
         bad("the spec file is not a JSON object")
         return
     _stack_spec_problems(spec_data, rows, lib, plan_path, bad, not_checked, entries, parent_layers, layers)
+    _format04_plan_problems(spec_data, rows, plan_path, bad, not_checked)
     envs = spec_data.get("environments")
     if not isinstance(envs, list):
         not_checked.append("move steps against environments (the spec has no environments list)")
@@ -1095,6 +1096,193 @@ def _stack_spec_problems(spec, rows, lib, plan_path, bad, not_checked, entries=N
         row = rows[froms.index(step)]
         if len(whens) == 1 and next(iter(whens)) in KINDS and row["kind"] != next(iter(whens)):
             bad(f"the step for layer {nm(layer)} has a different kind than its choice's when says (rule 9)")
+
+
+def _format04_plan_problems(spec, rows, plan_path, bad, not_checked):
+    """Check the generated plan against the explicit 0.4 gate contract."""
+    if spec.get("format_version") != "0.4":
+        return
+    environments = spec.get("environments")
+    roles = {e.get("role") for e in environments if isinstance(e, dict) and isinstance(e.get("role"), str)} if isinstance(environments, list) else set()
+    ids = [r.get("from") for r in rows]
+    two = {"rehearse", "live"} <= roles
+    if not isinstance(environments, list):
+        by_entry = {}
+        for c in spec.get("choices", []) if isinstance(spec.get("choices"), list) else []:
+            if isinstance(c, dict) and c.get("status") == "chosen" and isinstance(c.get("entry"), str):
+                modes = by_entry.setdefault(c["entry"], set())
+                for piece in c.get("piece_modes", []) if isinstance(c.get("piece_modes"), list) else []:
+                    if isinstance(piece, dict) and isinstance(piece.get("mode"), str):
+                        modes.add(piece["mode"])
+        two = any("own-computer" in modes and modes & {"vps", "free-serverless"} for modes in by_entry.values())
+    if two:
+        if ids.count("M0") != 1 or "M1" not in ids or ids.index("M0") >= ids.index("M1"):
+            bad("format 0.4 requires exactly one M0 before M1 for rehearsal and live")
+        else:
+            m0, m1 = rows[ids.index("M0")], rows[ids.index("M1")]
+            if "n" in m0 and m0["n"] not in (m1.get("requires") or []):
+                bad("M1 must explicitly require M0")
+            if "n" in m0 and ("S-rehearse-change" not in ids or rows[ids.index("S-rehearse-change")].get("n") not in (m0.get("requires") or [])):
+                bad("M0 must explicitly require the rehearsal checkpoint")
+    elif "M0" in ids:
+        bad("M0 requires rehearsal and live environments")
+    choices = spec.get("choices", [])
+    for c in choices if isinstance(choices, list) else []:
+        if not isinstance(c, dict) or c.get("status") != "chosen" or not isinstance(c.get("admit_when"), dict):
+            continue
+        candidate, baseline = c.get("entry"), c["admit_when"].get("baseline")
+        # Use explicit plan entry mappings; do not guess what a baseline label means.
+        if not isinstance(candidate, str) or not isinstance(baseline, str) or baseline == candidate:
+            bad("admission gate needs distinct candidate and baseline identities")
+            continue
+        built = [i for i, r in enumerate(rows) if baseline in (r.get("entries") or []) and r.get("phase") == "build" and r.get("from") != "D-decide-layer"]
+        decisions = [i for i, r in enumerate(rows) if r.get("from") == "D-decide-layer" and candidate in (r.get("entries") or [])]
+        if len(decisions) != 1:
+            bad("admission gate needs exactly one decision step identifying its candidate entry")
+        elif not built:
+            not_checked.append("admission gate baseline build not mapped by entry; ordering unverified")
+        elif decisions[0] <= max(built):
+            bad("admission decision must follow the baseline build")
+        else:
+            gate_index = decisions[0]
+            gate = rows[gate_index]
+            if "requires" in gate and any(rows[i].get("n") not in gate["requires"] for i in built):
+                bad("admission decision must explicitly require its baseline build steps")
+            uses = [i for i, r in enumerate(rows) if candidate in (r.get("entries") or []) and i != gate_index]
+            if any(i < gate_index for i in uses):
+                bad("candidate entry is used before its admission decision")
+            if "n" in gate and any(gate["n"] not in (rows[i].get("requires") or []) for i in uses if i > gate_index):
+                bad("candidate step must explicitly require its admission decision")
+    # Contract paths are relative to the build repo; never read outside it.
+    root = plan_path.parent.parent.resolve()
+    for item in spec.get("custom_work", []) if isinstance(spec.get("custom_work"), list) else []:
+        if not isinstance(item, dict):
+            continue
+        for contract in item.get("contracts", []) if isinstance(item.get("contracts"), list) else []:
+            if not isinstance(contract, dict) or not isinstance(contract.get("path"), str):
+                continue  # schema checker reports malformed items
+            try:
+                path = Path(contract["path"])
+                target = (root / path).resolve()
+                if path.is_absolute() or not target.is_relative_to(root):
+                    bad("contract path must remain inside the build repo")
+                    continue
+                if not target.is_file():
+                    not_checked.append("contract file not found; declared hash unverified")
+                elif hashlib.sha256(target.read_bytes()).hexdigest() != contract.get("sha256"):
+                    bad("contract file hash differs from its declared SHA-256")
+            except (OSError, ValueError, RuntimeError):
+                not_checked.append("contract file unreadable; declared hash unverified")
+    _format04_tracking(root, bad, not_checked)
+
+
+def _tracking_table(path, required, not_checked):
+    """Read only matching simple Markdown tables; do not treat another table as rows."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        not_checked.append(path.name + " not found or unreadable")
+        return []
+    header, rows, found = None, [], False
+    for line in lines:
+        if not line.strip().startswith("|"):
+            header = None
+            continue
+        cells = [x.strip() for x in line.strip().strip("|").split("|")]
+        if set(required) <= set(cells):
+            header, found = cells, True
+        elif header and all(re.fullmatch(r"[: -]+", x) for x in cells):
+            continue
+        elif header and len(cells) == len(header):
+            rows.append(dict(zip(header, cells)))
+        elif header:
+            not_checked.append(path.name + " contains a table row with unrecognized columns")
+    if not found:
+        not_checked.append(path.name + " has no matching 0.4 tracking header")
+    return rows
+
+
+def _format04_tracking(root, bad, not_checked):
+    from datetime import date
+    tracking = root / "tracking"
+    gaps = _tracking_table(tracking / "GAPS.md", ("Status", "Fixed by", "Verified by", "Review by"), not_checked)
+    decisions = _tracking_table(tracking / "DECISIONS.md", ("Decision ID", "Status"), not_checked)
+    by_gap = {}
+    for gap in gaps:
+        key = gap.get("Gap ID")
+        if key:
+            if key in by_gap:
+                bad("GAPS.md repeats a gap ID")
+            by_gap[key] = gap
+    if any("Gap ID" not in gap for gap in gaps):
+        not_checked.append("legacy gap identity fields are absent")
+    decision_ids = [d.get("Decision ID") for d in decisions if d.get("Decision ID")]
+    if len(decision_ids) != len(set(decision_ids)):
+        bad("DECISIONS.md repeats a decision ID")
+    decided = {d.get("Decision ID") for d in decisions if d.get("Status") == "Decided" and d.get("Decision ID")}
+    def valid_date(value):
+        try:
+            return date.fromisoformat(value) is not None
+        except (ValueError, TypeError):
+            return False
+    edges = {}
+    for gap in gaps:
+        status = gap["Status"]
+        if status not in ("Open", "Fix proposed", "Fixed", "Verified", "Accepted", "Won't fix", "Reopened"):
+            bad("GAPS.md uses an unknown status")
+        if status == "Verified":
+            if not gap["Fixed by"] or not gap["Verified by"] or gap["Fixed by"].casefold() == gap["Verified by"].casefold():
+                bad("verified gap needs different recorded fixer and verifier")
+            if "Evidence" in gap and not gap["Evidence"]:
+                bad("verified gap needs a recorded evidence reference")
+        if status == "Accepted":
+            if not valid_date(gap["Review by"]):
+                bad("accepted gap needs a valid review date")
+            if not gap.get("Decision ref") or gap["Decision ref"] not in decided:
+                bad("accepted gap needs an exact decided decision reference")
+        if status == "Reopened":
+            prior, key = gap.get("Linked gap"), gap.get("Gap ID")
+            if not key or not prior or prior == key or prior not in by_gap:
+                bad("reopened gap needs a distinct existing predecessor")
+            else:
+                edges[key] = [prior]
+    if _has_cycle(edges):
+        bad("reopened gaps have a predecessor cycle")
+    tests = _tracking_table(tracking / "TEST-LOG.md", ("Step", "Result"), not_checked)
+    results = {}
+    for test in tests:
+        result = test["Result"]
+        if result not in ("pass", "fail", "skipped", "not-run"):
+            bad("TEST-LOG.md uses an unknown result")
+        results.setdefault(test["Step"], {})[test.get("Command or test", "")] = result
+    checkpoint = tracking / "checkpoints.yaml"
+    if checkpoint.is_file():
+        try:
+            ck = parse_yaml(checkpoint.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, YamlError):
+            return
+        if isinstance(ck, dict) and isinstance(ck.get("steps"), list):
+            for row in ck["steps"]:
+                if not isinstance(row, dict) or row.get("status") != "done":
+                    continue
+                recorded = results.get(str(row.get("n")), {}).values()
+                if recorded and any(x != "pass" for x in recorded):
+                    bad("a done checkpoint has a test without a later passing result")
+    for path in (root / "AGENTS.md", tracking / "DATA-MAP.md"):
+        for item in _tracking_table(path, ("enforced_by", "Gap ref"), not_checked):
+            if item.get("enforced_by") == "written-only":
+                gap = by_gap.get(item.get("Gap ref"))
+                if not gap or gap.get("Kind") != "Unenforced rule" or gap.get("Status") in ("Fixed", "Verified"):
+                    bad("written-only declaration needs a linked unresolved unenforced-rule gap")
+    restores = _tracking_table(tracking / "DATA-MAP.md", ("Snapshot ref", "last_restore_test.date", "last_restore_test.by", "last_restore_test.result", "TEST-LOG evidence ref"), not_checked)
+    evidence = {t.get("Evidence ref") for t in tests if t.get("Result") == "pass" and t.get("Evidence ref")}
+    for r in restores:
+        result = r["last_restore_test.result"]
+        if result not in ("pass", "fail", "skipped", "not-run"):
+            bad("restore record has an unknown result")
+        if result == "pass" and (not valid_date(r["last_restore_test.date"]) or not r["last_restore_test.by"] or not r["Snapshot ref"] or r["TEST-LOG evidence ref"] not in evidence):
+            bad("restore pass needs dated snapshot and linked passing test evidence")
+    not_checked.append("tracking provenance, snapshot relevance and restore recency, admission evidence and runtime policy enforcement require review; records alone do not certify them")
 
 
 def _checkpoint_problems(ck_path, rows, bad):

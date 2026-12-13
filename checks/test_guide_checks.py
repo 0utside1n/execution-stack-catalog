@@ -1269,5 +1269,153 @@ class EntryFacetTests(unittest.TestCase):
         self.assertEqual(check(spec), [])
 
 
+class Fitness04Tests(unittest.TestCase):
+    def assess(self, entries, choices, **extra):
+        import esc_check as e
+        spec = {"format_version": "0.4", "spec_id": "one", "choices": choices, **extra}
+        rows, gaps = e.fitness_04(spec, entries, self.metadata, self.peers)
+        return {r["check"]: r["result"] for r in rows}, gaps
+
+    def setUp(self):
+        self.metadata = {"domains": [{"id": "trading", "required_layers": ["trading-rules", "trading-backtest"]}],
+                         "flow": [{"from": "trading-rules", "to": "trading-backtest", "direction": "outbound"}]}
+        self.peers = {}
+
+    def chosen(self, entry, layer="trading-backtest", **extra):
+        return {"entry": entry, "layer": layer, "status": "chosen", **extra}
+
+    def test_host_alternatives_and_skipped_host(self):
+        entries = {"component": {"relations": {"runs_inside": ["a", "b"]}}, "a": {}, "b": {}}
+        c = self.chosen("component")
+        for choices, expected in (([c], "fail"), ([c, self.chosen("b")], "ok"),
+                                  ([c, {**self.chosen("a"), "status": "skipped"}], "fail")):
+            self.assertEqual(self.assess(entries, choices)[0]["component-without-host"], expected)
+
+    def test_engines_agents_and_flow(self):
+        entries = {"a": {"deterministic": True, "asset_classes": ["equity", "fx"], "llm_role": "core"},
+                   "b": {"deterministic": True, "asset_classes": ["fx", "equity"]}, "r": {}}
+        choices = [self.chosen("a"), self.chosen("b")]
+        results, _ = self.assess(entries, choices, domain="trading")
+        for name in ("two-engines", "agent-without-rules-gate", "flow-incomplete"):
+            self.assertEqual(results[name], "warn")
+        results, _ = self.assess(entries, [self.chosen("a"), self.chosen("r", "trading-rules")], domain="trading")
+        for name in ("two-engines", "agent-without-rules-gate", "flow-incomplete"):
+            self.assertEqual(results[name], "ok")
+        self.assertEqual(self.assess(entries, choices)[0]["flow-incomplete"], "unknown")
+        entries["b"].pop("asset_classes")
+        self.assertEqual(self.assess(entries, choices)[0]["two-engines"], "unknown")
+
+    def test_rights_explicit_operations(self):
+        entries = {"src": {"kind": "source", "status": "usable", "rights": {"fetch": {"status": "allowed"}, "retain": {"status": "disallowed"}}}}
+        for ops, want, gaps in ((["fetch"], "ok", set()), (["retain"], "fail", set()),
+                                (["embed"], "unknown", {"src"}), (None, "unknown", {"src"})):
+            c = self.chosen("src", "source-capture", **({"source_operations": ops} if ops else {}))
+            r, g = self.assess(entries, [c]); self.assertEqual((r["rights-cover-use"], g), (want, gaps))
+        entries["src"]["status"] = "blocked"
+        self.assertEqual(self.assess(entries, [self.chosen("src", source_operations=["fetch"])])[0]["rights-cover-use"], "fail")
+
+    def test_peer_contract_requires_reciprocal_exact_version(self):
+        link = {"to_spec": "two", "dataset": "d", "contract_ref": "c", "version": "1", "direction": "export"}
+        self.assertEqual(self.assess({}, [], links=[link])[0]["link-contract-match"], "unknown")
+        peer = {"links": [{**link, "to_spec": "one", "direction": "import"}]}
+        self.peers["two"] = [peer]
+        self.assertEqual(self.assess({}, [], links=[link])[0]["link-contract-match"], "unknown")
+        contract = {"path": "c", "version": "1", "kind": "json-schema", "sha256": "a" * 64}
+        own = [{"contracts": [dict(contract)]}]
+        peer["custom_work"] = [{"contracts": [dict(contract)]}]
+        self.assertEqual(self.assess({}, [], links=[link], custom_work=own)[0]["link-contract-match"], "ok")
+        peer["custom_work"][0]["contracts"][0]["sha256"] = "b" * 64
+        self.assertEqual(self.assess({}, [], links=[link], custom_work=own)[0]["link-contract-match"], "fail")
+        peer["links"][0]["version"] = "2"
+        self.assertEqual(self.assess({}, [], links=[link], custom_work=own)[0]["link-contract-match"], "fail")
+
+    def test_runtime_intersection_or_explicit_unrun(self):
+        entries = {"a": {"runtime": {"python": ">=3.10,<3.12"}}, "b": {"runtime": {"python": ">=3.12"}}}
+        result = self.assess(entries, [self.chosen("a"), self.chosen("b")])[0]["runtime-range-overlap"]
+        try:
+            from packaging.specifiers import SpecifierSet
+            from packaging.version import Version
+            from packaging import __version__
+            available = Version(__version__) >= Version("26.3") and hasattr(SpecifierSet, "is_unsatisfiable")
+        except ImportError:
+            available = False
+        if not available:
+            self.assertEqual(result, "unknown")
+            self.skipTest("UNRUN: packaging >=26.3 unavailable; unknown path verified")
+        self.assertEqual(result, "fail")
+        entries["b"]["runtime"]["python"] = ">=3.11"
+        self.assertEqual(self.assess(entries, [self.chosen("a"), self.chosen("b")])[0]["runtime-range-overlap"], "ok")
+
+    def test_legacy_unchanged_and_unknown_rights_gap(self):
+        import esc_check as e
+        for v in ("0.1", "0.2", "0.3"):
+            self.assertEqual(e.fitness_04({"format_version": v}, {}, self.metadata, {}), ([], set()))
+        spec = {"format_version": "0.4", "choices": [self.chosen("src")]}
+        entries = {"src": {"kind": "source", "status": "usable"}}
+        e.errors.clear()
+        e.check_fitness_04(spec, "synthetic", entries)
+        self.assertTrue(any("rights-unknown" in x["problem"] for x in e.errors))
+        e.errors.clear()
+        spec["gaps"] = [{"kind": "rights-unknown", "between": ["src"]}]
+        e.check_fitness_04(spec, "synthetic", entries)
+        self.assertEqual(e.errors, [])
+
+    def test_lists_and_declared_results(self):
+        import esc_check as e
+        spec = {"format_version": "0.4", "choices": [], "egress_allow": ["example.org", "EXAMPLE.ORG"],
+                "policy_enforcement": {"never_store": {"enforced_by": "written-only"}},
+                "checks": [{"check": "runtime-range-overlap", "result": "ok"}]}
+        e.errors.clear(); e.check_fitness_04(spec, "synthetic", {})
+        self.assertEqual(len(e.errors), 3); e.errors.clear()
+
+    def test_plan_gates_and_tracking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); (root / "tracking").mkdir()
+            spec = {"format_version": "0.4", "environments": [{"role": "rehearse"}, {"role": "live"}],
+                    "choices": [self.chosen("candidate", admit_when={"baseline": "base"})]}
+            rows = [{"from": "L-alpha", "phase": "build", "entries": ["base"]},
+                    {"from": "D-decide-layer", "phase": "build", "entries": ["candidate"]}, {"from": "M0"}, {"from": "M1"}]
+            def check(s, r):
+                bad, notes = [], []
+                g._format04_plan_problems(s, r, root / "guide" / "plan.yaml", bad.append, notes)
+                return bad
+            self.assertEqual(check(spec, rows), [])
+            self.assertTrue(check(spec, rows[:-2] + [{"from": "M1"}]))
+            self.assertTrue(check(spec, rows[:2] + [{"from": "M0"}] + rows[2:]))
+            self.assertTrue(check(spec, [rows[1], rows[0], *rows[2:]]))
+            self.assertTrue(check({**spec, "environments": [{"role": "live"}]}, rows))
+            self.assertEqual(check({**spec, "format_version": "0.3"}, rows[:-2]), [])
+            (root / "tracking" / "GAPS.md").write_text("| Status | Fixed by | Verified by | Review by |\n|---|---|---|---|\n| Verified | A | a | |\n")
+            self.assertTrue(any("fixer" in x for x in check(spec, rows)))
+
+
+    def test_tracking_exact_links_and_restore(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); tracking = root / "tracking"; tracking.mkdir()
+            (tracking / "DECISIONS.md").write_text("| Decision ID | Status |\n|---|---|\n| d1 | Decided |\n")
+            header = "| Gap ID | Kind | Status | Fixed by | Verified by | Review by | Linked gap | Decision ref | Evidence |\n|---|---|---|---|---|---|---|---|---|\n"
+            good = "| g1 | Question | Accepted | | | 2026-12-12 | | d1 | |\n| g2 | Question | Reopened | | | | g1 | | |\n| g3 | Unenforced rule | Open | | | | | | |\n"
+            (tracking / "GAPS.md").write_text(header + good)
+            (root / "AGENTS.md").write_text("| enforced_by | Gap ref |\n|---|---|\n| written-only | g3 |\n")
+            (tracking / "TEST-LOG.md").write_text("| Step | Result | Command or test | Evidence ref |\n|---|---|---|---|\n| 1.1 | pass | restore | t1 |\n")
+            restore_header = "| Snapshot ref | last_restore_test.date | last_restore_test.by | last_restore_test.result | TEST-LOG evidence ref |\n|---|---|---|---|---|\n"
+            (tracking / "DATA-MAP.md").write_text(restore_header + "| snap | 2026-12-12 | reviewer | pass | t1 |\n")
+            def check():
+                bad, notes = [], []
+                g._format04_tracking(root, bad.append, notes)
+                return bad
+            self.assertEqual(check(), [])
+            (tracking / "GAPS.md").write_text(header + good.replace("| d1 |", "| missing |"))
+            self.assertTrue(any("decision reference" in x for x in check()))
+            (tracking / "GAPS.md").write_text(header + good.replace("| g1 | | |", "| g2 | | |"))
+            self.assertTrue(any("predecessor" in x for x in check()))
+            (tracking / "GAPS.md").write_text(header + good)
+            (root / "AGENTS.md").write_text("| enforced_by | Gap ref |\n|---|---|\n| written-only | missing |\n")
+            self.assertTrue(any("unenforced-rule" in x for x in check()))
+            (tracking / "DATA-MAP.md").write_text(restore_header + "| snap | 2026-12-12 | reviewer | pass | missing |\n")
+            self.assertTrue(any("restore pass" in x for x in check()))
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

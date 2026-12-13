@@ -24,6 +24,12 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Install pinned checker dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/esc-check-venv"
+          "$RUNNER_TEMP/esc-check-venv/bin/python" -m pip install --require-hashes --only-binary=:all: --no-deps -r checks/requirements.txt
+          "$RUNNER_TEMP/esc-check-venv/bin/python" -c 'from packaging import __version__; from packaging.specifiers import SpecifierSet; assert __version__ == "26.4" and SpecifierSet(">=3.12,<3.12").is_unsatisfiable()'
+          echo "$RUNNER_TEMP/esc-check-venv/bin" >> "$GITHUB_PATH"
       - name: Format check
         run: python3 checks/esc_check.py
       - name: Guide tests

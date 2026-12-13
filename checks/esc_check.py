@@ -277,7 +277,189 @@ def check_asset_classes(s, path, choices, entries, layers):
         err(path, "asset-classes-covered result does not match the chosen trading entries")
 
 
-def check_stack(s, path, entries, layer_ids, mode_ids, asset_ids, layers=None):
+def fitness_04(spec, entries, layer_metadata=None, spec_index=None):
+    """Read-only fitness results for 0.4. No absent fact is treated as permission.
+
+    Return (checks, unknown-rights entry IDs). The latter are for validating
+    gap records; emitted diagnostics contain no supplied data values.
+    """
+    if spec.get("format_version") != "0.4":
+        return [], set()
+    choices = [c for c in map(as_dict, as_list(spec.get("choices")))
+               if c.get("status") == "chosen"]
+    selected = {sid(c.get("entry")) for c in choices}
+    selected.discard(None)
+    missing = any(sid(c.get("entry")) not in entries for c in choices)
+    facts = {eid: as_dict(entries[eid]) for eid in selected if eid in entries}
+    out = []
+
+    def emit(name, result, level, msg):
+        out.append({"check": name, "result": result,
+                    "severity": level if result in ("warn", "fail") else "info", "msg": msg})
+
+    # Hosts are alternatives, not a requirement to select every host.
+    hosts = [strs(as_dict(e.get("relations")).get("runs_inside")) for e in facts.values()]
+    absent_host = any(h and not (set(h) & selected) for h in hosts)
+    emit("component-without-host", "fail" if absent_host else "unknown" if missing else "ok", "error",
+         "a selected component lacks a selected host" if absent_host else
+         "some selected entry facts are missing" if missing else "no recorded host requirement is unmet")
+
+    # PEP 440 intersection, not sampled versions or lexical comparisons.
+    ranges = [as_dict(e.get("runtime")).get("python") for e in facts.values() if "runtime" in e]
+    if not ranges:
+        emit("runtime-range-overlap", "unknown", "error", "no recorded Python ranges to intersect")
+    else:
+        try:
+            from packaging.specifiers import SpecifierSet, InvalidSpecifier
+            from packaging.version import Version
+            from packaging import __version__
+            if Version(__version__) < Version("26.3") or not hasattr(SpecifierSet, "is_unsatisfiable"):
+                raise ImportError("range API unavailable")
+            intersection = SpecifierSet()
+            for value in ranges:
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError("missing range")
+                intersection &= SpecifierSet(value)
+            incompatible = intersection.is_unsatisfiable()
+            emit("runtime-range-overlap", "fail" if incompatible else "unknown" if missing else "ok", "error",
+                 "recorded Python ranges have empty intersection" if incompatible else
+                 "some selected entry facts are missing" if missing else "recorded Python ranges overlap; unstated runtimes are not certified")
+        except (ImportError, AttributeError):
+            emit("runtime-range-overlap", "unknown", "error", "UNRUN: packaging >=26.3 range API unavailable")
+        except (ValueError, InvalidSpecifier, TypeError):
+            emit("runtime-range-overlap", "unknown", "error", "one or more recorded Python ranges cannot be interpreted")
+
+    engines = {sid(c.get("entry")) for c in choices if c.get("layer") == "trading-backtest"}
+    engine_facts = [facts.get(eid, {}) for eid in engines]
+    deterministic = [e for e in engine_facts if e.get("deterministic") is True]
+    classes = [frozenset(strs(e.get("asset_classes"))) for e in deterministic]
+    duplicate = any(a and a == b for i, a in enumerate(classes) for b in classes[i+1:])
+    uncertain = len(engines) > 1 and any(e.get("deterministic") not in (True, False) or
+                (e.get("deterministic") is True and not strs(e.get("asset_classes"))) for e in engine_facts)
+    emit("two-engines", "warn" if duplicate else "unknown" if uncertain else "ok", "warning",
+         "two deterministic engines cover the same asset classes" if duplicate else
+         "engine determinism or asset classes are unstated" if uncertain else "no recorded duplicate deterministic engines")
+    covered = {sid(c.get("layer")) for c in choices if sid(c.get("entry")) in facts}
+    agent = any(e.get("llm_role") in ("research", "core") for e in facts.values())
+    no_rules = agent and "trading-rules" not in covered
+    emit("agent-without-rules-gate", "warn" if no_rules else "unknown" if missing else "ok", "warning",
+         "a selected research/core agent has no selected trading-rules layer" if no_rules else
+         "some selected entry facts are missing" if missing else "no recorded agent lacks a rules layer")
+    domain = sid(spec.get("domain"))
+    domains = [d for d in map(as_dict, as_list(as_dict(layer_metadata).get("domains"))) if d.get("id") == domain]
+    if domain is None or len(domains) != 1:
+        emit("flow-incomplete", "unknown", "warning", "explicit domain metadata is missing or ambiguous")
+    else:
+        required = set(strs(domains[0].get("required_layers")))
+        flow = as_list(as_dict(layer_metadata).get("flow"))
+        relevant = [(sid(e.get("from")), sid(e.get("to"))) for e in map(as_dict, flow)
+                    if sid(e.get("from")) in required and sid(e.get("to")) in required]
+        incomplete = any(a not in covered or b not in covered for a, b in relevant)
+        emit("flow-incomplete", "warn" if incomplete else "unknown" if not relevant else "ok", "warning",
+             "a required domain flow endpoint is unfilled" if incomplete else
+             "no required domain flow edges are recorded" if not relevant else "recorded required flow endpoints are selected")
+
+    unknown_rights, denied = set(), False
+    operations = {"fetch", "retain", "extract", "embed", "export", "publish"}
+    for c in choices:
+        eid = sid(c.get("entry"))
+        e = facts.get(eid, {})
+        if e.get("kind") != "source":
+            continue
+        planned = strs(c.get("source_operations"))
+        if not planned or e.get("status") not in ("usable", "blocked"):
+            unknown_rights.add(eid)
+        if e.get("status") == "blocked":
+            denied = True
+        for operation in planned:
+            status = as_dict(as_dict(e.get("rights")).get(operation)).get("status")
+            if status == "disallowed":
+                denied = True
+            elif operation not in operations or status != "allowed":
+                unknown_rights.add(eid)
+    emit("rights-cover-use", "fail" if denied else "unknown" if unknown_rights or missing else "ok", "error",
+         "a selected source is blocked or a planned operation is disallowed" if denied else
+         "source operation scope or rights are not established" if unknown_rights or missing else "no recorded planned source operation lacks permission")
+
+    unmatched = unknown_link = False
+    for link in map(as_dict, as_list(spec.get("links"))):
+        peer_id = sid(link.get("to_spec"))
+        peers = as_list(as_dict(spec_index).get(peer_id))
+        if peer_id == spec.get("spec_id"):
+            unmatched = True
+            continue
+        if len(peers) != 1:
+            unknown_link = True
+            continue
+        peer = as_dict(peers[0])
+        direction = {"export": "import", "import": "export"}.get(sid(link.get("direction")))
+        matches = [p for p in map(as_dict, as_list(peer.get("links")))
+                   if p.get("to_spec") == spec.get("spec_id") and p.get("dataset") == link.get("dataset")
+                   and p.get("direction") == direction]
+        if len(matches) != 1 or any(matches[0].get(k) != link.get(k) for k in ("contract_ref", "version")):
+            unmatched = True
+            continue
+        def pins(doc):
+            return [c for w in map(as_dict, as_list(doc.get("custom_work")))
+                    for c in map(as_dict, as_list(w.get("contracts")))
+                    if c.get("path") == link.get("contract_ref") and c.get("version") == link.get("version")]
+        a, b = pins(spec), pins(peer)
+        if len(a) != 1 or len(b) != 1:
+            unknown_link = True
+        else:
+            ha, hb = a[0].get("sha256"), b[0].get("sha256")
+            if not all(isinstance(h, str) and re.fullmatch(r"[a-fA-F0-9]{64}", h) for h in (ha, hb)):
+                unknown_link = True
+            elif ha.lower() != hb.lower() or a[0].get("kind") != b[0].get("kind"):
+                unmatched = True
+    emit("link-contract-match", "fail" if unmatched else "unknown" if unknown_link else "ok", "error",
+         "a local peer link is missing, ambiguous or has a different contract/version/hash" if unmatched else
+         "peer spec or contract pin absent or ambiguous; no remote lookup performed" if unknown_link else "recorded peer link declarations and contract pins match; actual bytes require verification")
+    return out, unknown_rights
+
+
+def check_fitness_04(spec, path, entries, layer_metadata=None, spec_index=None, fitness=None):
+    rows, rights_unknown = fitness_04(spec, entries, layer_metadata, spec_index)
+    if not rows:
+        return
+    for row in rows:
+        name, result = row["check"], row["result"]
+        declared = [x for x in map(as_dict, as_list(spec.get("checks"))) if x.get("check") == name]
+        if len(declared) > 1 or (declared and declared[0].get("result") != result):
+            err(path, name + ": declared result differs from recomputation or is duplicated")
+        if row["severity"] == "error":
+            err(path, name + ": " + row["msg"])
+        if fitness is not None:
+            fitness.append({"file": str(path), **row})
+    gap_ids = {eid for g in map(as_dict, as_list(spec.get("gaps"))) if g.get("kind") == "rights-unknown"
+               for eid in strs(g.get("between"))}
+    if rights_unknown - gap_ids:
+        err(path, "rights-unknown: a selected source with unstated rights needs a gap identifying that source")
+    if fitness is not None and rights_unknown:
+        fitness.append({"file": str(path), "gap": "rights-unknown", "count": len(rights_unknown),
+                        "msg": "one or more selected sources have unstated rights"})
+    for field in ("never_store", "egress_allow"):
+        items = strs(spec.get(field))
+        if any(not x.strip() or x != x.strip() for x in items):
+            err(path, field + ": empty or padded list item")
+        if field == "egress_allow" and len({x.lower() for x in items}) != len(items):
+            err(path, "egress_allow: duplicate case-insensitive domain")
+        enforcement = as_dict(as_dict(spec.get("policy_enforcement")).get(field))
+        if enforcement and (field not in spec or not str(enforcement.get("enforced_by", "")).strip()):
+            err(path, field + ": enforcement requires a stated list and nonempty enforcer")
+    for c in map(as_dict, as_list(spec.get("choices"))):
+        if "source_operations" in c and as_dict(entries.get(sid(c.get("entry")))).get("kind") != "source":
+            err(path, "source_operations: choice must name a source entry")
+        if "admit_when" in c:
+            gate = as_dict(c["admit_when"])
+            if any(not isinstance(gate.get(k), str) or not gate[k].strip() for k in ("baseline", "evaluation", "metric")):
+                err(path, "admit_when: baseline, evaluation and metric must be nonempty")
+            threshold = gate.get("threshold")
+            if not isinstance(threshold, (int, float)) or isinstance(threshold, bool) or (isinstance(threshold, float) and not math.isfinite(threshold)):
+                err(path, "admit_when: threshold must be finite")
+
+
+def check_stack(s, path, entries, layer_ids, mode_ids, asset_ids, layers=None, layer_metadata=None, spec_index=None, fitness=None):
     """Cross-checks for one stack spec (format 0.1 and 0.2). Messages never echo values."""
     v02 = s.get("format_version") in ("0.2", "0.3", "0.4")
     v03 = s.get("format_version") in ("0.3", "0.4")
@@ -432,6 +614,7 @@ def check_stack(s, path, entries, layer_ids, mode_ids, asset_ids, layers=None):
         err(path, "build_after has a cycle")
 
     check_asset_classes(s, path, choices, entries, layers)
+    check_fitness_04(s, path, entries, layer_metadata, spec_index, fitness)
     assessment = guide_checks.catalog_prerequisites(s.get("choices"), entries, layers)
     for problem in guide_checks.prerequisite_check_problems(s, assessment):
         err(path, problem)
@@ -616,6 +799,7 @@ def main(argv=None):
             continue
         seen_specs.add(p.resolve())
         spec_files.append(p)
+    loaded_specs, spec_index, fitness = [], {}, []
     for p in spec_files:
         before = len(errors)
         s = load(p)
@@ -624,11 +808,16 @@ def main(argv=None):
             if len(errors) == before:  # read fine but is not an object (load reports unreadable files itself)
                 err(shown, "a stack spec must be a JSON object")
             continue
+        loaded_specs.append((p, s))
+        if isinstance(s.get("spec_id"), str):
+            spec_index.setdefault(s["spec_id"], []).append(s)
+    for p, s in loaded_specs:
+        shown = shown_path(p)
         if not schemas["stack-spec"]:
             continue
         validate(s, schemas["stack-spec"], "stack-spec", shown)
         check_dates(s, shown)
-        check_stack(s, shown, entries, layer_ids, mode_ids, asset_ids, as_list(layers.get("layers")))
+        check_stack(s, shown, entries, layer_ids, mode_ids, asset_ids, as_list(layers.get("layers")), layers, spec_index, fitness)
         if isinstance(s.get("lens"), str) and s["lens"] and s["lens"] not in lens_ids:
             err(shown, "stack names a lens that does not exist")
 
@@ -657,8 +846,9 @@ def main(argv=None):
     result = {"checked": {"assets": len(asset_ids), "entries": len(entries), "lenses": len(lens_ids),
                           "guide_steps": guide_steps, "guide_plans": len(args.plan),
                           "stack_specs": len(spec_files)},
+              "fitness": fitness,
               "errors": sorted(errors, key=lambda x: (x["file"], x["problem"])),
-              "not_checked": sorted(set(["lens piece_mode ids", "checks other than prerequisites and asset-classes-covered are stated, not recomputed; legacy missing prerequisites rows remain allowed",
+              "not_checked": sorted(set(["lens piece_mode ids", "checks other than prerequisites, asset-classes-covered and format 0.4 fitness are stated, not recomputed; legacy missing prerequisites rows remain allowed",
                                          "asset facts against their sources (licence, commit and tests are stated, not rerun)",
                                          "guide template prose, links and secret patterns in tracking files",
                                          "stack specs not named stack-spec.json under guides/ and not named by a --plan"]
