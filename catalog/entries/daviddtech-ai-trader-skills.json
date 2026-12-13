@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "daviddtech-ai-trader-skills",
+  "name": "AI Trader MCP skills directory",
+  "kind": "template",
+  "layers": [
+    "trading-research-agents",
+    "skills-mcp"
+  ],
+  "does": "Skills and reference material for agent-assisted Pine Script and crypto backtesting through a separate Trader Dev MCP service.",
+  "pieces": [
+    {
+      "piece": "AI Trader MCP skills directory",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/DaviddTech/ai-trading-agent",
+    "repo": "https://github.com/DaviddTech/ai-trading-agent"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/DaviddTech/ai-trading-agent/blob/fa5d9dfe9f02c281c314278edc16bb1527abc670/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "AI Trader MCP",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "The README describes research and education rather than live order execution. The separate hosted service, its account boundary and costs are not established by the directory.",
+  "checked": "2026-12-12"
+}

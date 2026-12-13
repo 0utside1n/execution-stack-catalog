@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "pinets",
+  "name": "PineTS",
+  "kind": "library",
+  "layers": [
+    "trading-rules",
+    "trading-analytics"
+  ],
+  "does": "JavaScript and TypeScript runtime for executing Pine Script indicators on supplied data in Node.js or browser environments.",
+  "pieces": [
+    {
+      "piece": "PineTS",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0 / commercial",
+    "class": "mixed",
+    "notes": "README badge; exact scope not audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/LuxAlgo/PineTS",
+    "repo": "https://github.com/LuxAlgo/PineTS"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "What is PineTS?",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README describes Pine v5/v6 support and AGPL/commercial licensing routes. Exact license scope, data rights and compatibility are not independently established.",
+  "checked": "2026-12-12"
+}

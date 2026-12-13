@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "tradicted-journal",
+  "name": "Tradicted Journal",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Offline-first desktop trade journal for Windows, macOS and Linux with local SQLite, CSV and a trading-plan checklist.",
+  "pieces": [
+    {
+      "piece": "Tradicted Journal",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/tradicted/tradicted-journal",
+    "repo": "https://github.com/tradicted/tradicted-journal"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/tradicted/tradicted-journal/blob/b07a5e2759ee6c63982512164b1905c7dd7f7952/README.md",
+        "accessed": "2026-12-12 21:12 Pacific",
+        "type": "official-repo",
+        "marker": "Tradicted Journal",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Includes sizing calculators and performance reporting; no independent runtime or data-rights validation.",
+  "checked": "2026-12-12"
+}

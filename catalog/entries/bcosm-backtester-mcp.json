@@ -1,0 +1,56 @@
+{
+  "format_version": "0.4",
+  "id": "bcosm-backtester-mcp",
+  "name": "backtester-mcp (bcosm)",
+  "kind": "product",
+  "layers": [
+    "trading-backtest",
+    "skills-mcp"
+  ],
+  "does": "Local MCP server with a Numba backtest engine and statistical diagnostics for strategy validation.",
+  "pieces": [
+    {
+      "piece": "backtester-mcp (bcosm)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/bcosm/backtester-mcp",
+    "repo": "https://github.com/bcosm/backtester-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/bcosm/backtester-mcp/blob/30bdb1fe22cf9b2b02c9200daa4c5fdf903d4c9a/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "backtester-mcp",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README checkout describes version 0.3.0; installed or released artifact not verified.",
+  "checked": "2026-12-12",
+  "version": {
+    "latest": "0.3.0",
+    "source": "https://github.com/bcosm/backtester-mcp/blob/30bdb1fe22cf9b2b02c9200daa4c5fdf903d4c9a/README.md"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format_version": "0.4",
+  "id": "canli-validation-mcp",
+  "name": "Canli Validation MCP",
+  "kind": "product",
+  "layers": [
+    "trading-backtest",
+    "trading-analytics",
+    "skills-mcp"
+  ],
+  "does": "Statistical validation MCP for backtest overfitting, multiple-test corrections and track-record analysis.",
+  "pieces": [
+    {
+      "piece": "Canli Validation MCP",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "README claim; license file not read."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/arhancanli/canli-validation-mcp",
+    "repo": "https://github.com/arhancanli/canli-validation-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/arhancanli/canli-validation-mcp/blob/cdf82fae125a97eebb4717c328920f2be8029231/README.md",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-repo",
+        "marker": "canli-validation-mcp",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README describes local computation and a separate hosted receipt route. MIT/free claim, hosted data transfer and statistical implementation not independently verified.",
+  "checked": "2026-12-12"
+}
