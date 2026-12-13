@@ -111,7 +111,7 @@ Generated from `plan.yaml`: one row per step, `status: todo` and `evidence: null
 |---|---|---|
 | `F1`–`F3` | `steps/foundation/` | Prepare and decide, workshop, skeleton |
 | `S-` | `steps/safety/` | Backup and restore drill, decide backup, secure, rehearse a change |
-| `M1`–`M3` | `steps/move/` | Provision the live host, rebuild there, cut over |
+| `M0`–`M3` | `steps/move/` | Check readiness (0.4), provision the live host, rebuild there, cut over |
 | `U1` | `steps/upkeep/` | Keep it healthy |
 | `D-`, `G-`, `C-`, `E-` | `steps/common/` | Decide a layer, glue, custom work, enable an asset |
 | `L-<layer id>` | `steps/layers/` | One step per ESC layer |

@@ -39,12 +39,15 @@ The chosen part is set up for the user's trading desk, with its limits written d
 1. (A) Choose where rules live (cards, rule files, a script library) and keep them in the build repo with versions.
 2. (B) Each rule names its source and is marked not validated until a test says otherwise.
 3. (B) Record the format in `DECISIONS.md`.
+4. (A) Before any validation run, write the hypothesis, intended market and horizon, testable rule/version, expected outcome, evaluation metric and pass criterion. Record the label horizon, data availability at decision time, planned cost assumptions, time-ordered evaluation split, purging and embargo plan, trial budget and untouched forward-test plan. Use a dated strategy version and evidence pointer; a result-driven change is a new version and counts as another trial, not a rewrite of the hypothesis.
+5. (B) Link the rules version and hypothesis to the backtest evidence in `TEST-LOG.md`; keep raw data and sensitive results out of git. If the rule is custom work, carry its validation criteria into the custom build spec without replacing the guide checkpoint.
 
 ## Checkpoint
 
 The user verifies:
 - [ ] The choice and its limits are in `DECISIONS.md`.
 - [ ] Nothing in this layer can place an order unless the user decided it.
+- [ ] The dated hypothesis, version, evaluation plan and pass criterion precede the test; any changed rule has its own version and trial record. Evidence: `DECISIONS.md` and `TEST-LOG.md`. Unvalidated rules stay unvalidated.
 
 ## Undo
 
@@ -57,7 +60,7 @@ Stop the part and remove its folder; restore data from the backup taken first.
 ## Stop and ask
 
 The fixed list (`safeguards/stop-and-ask.md`), and:
-- a rule would need a number its source never gave.
+- a rule would need a number its source never gave, or validation would use future information or an outcome-selected hypothesis.
 - a line would place, change or cancel an order on any account (paper included), switch a strategy from backtest or paper to live without a written, dated decision, or publish or upload strategy files, results or statements (trading Tier C; selection-rules.md rule 3, Acts on accounts).
 
 ## Records

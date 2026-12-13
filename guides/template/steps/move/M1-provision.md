@@ -6,7 +6,7 @@ kind: core
 layers: [hosting-provider]
 entries: ["{{ choice.entry }}"]
 decisions: [hosting-provider]
-requires: [S-rehearse-change]
+requires: [M0, S-rehearse-change]
 adds_data: false
 assets: []
 tier_max: C
