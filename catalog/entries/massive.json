@@ -1,5 +1,5 @@
 {
-  "format_version": "0.3",
+  "format_version": "0.4",
   "id": "massive",
   "name": "Massive (formerly Polygon) client",
   "kind": "service",
@@ -61,16 +61,28 @@
     "official": "https://github.com/massive-com/client-python"
   },
   "evidence": {
-    "grade": "prior-report",
+    "grade": "official-excerpt",
     "sources": [
       {
         "url": "https://github.com/massive-com/client-python",
         "accessed": "2026-10-26 00:00 Pacific",
         "type": "prior-report",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://massive.com/blog/polygon-is-now-massive",
+        "accessed": "2026-12-12 22:16 Pacific",
+        "type": "official-docs",
+        "marker": "Polygon.io is Now Massive",
+        "read": "excerpt-only"
       }
     ]
   },
   "notes": "One paid source for US stocks and options with history. Trade-off: Free tier is limited; package renamed from polygon-api-client to massive. Version: massive 2.9.1 (Oct 2026) Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role, feed, asset_classes) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lifecycle": {
+    "status": "renamed",
+    "successor": "Massive",
+    "date": "2025-10-30"
+  }
 }

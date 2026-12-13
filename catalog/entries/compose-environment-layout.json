@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "compose-environment-layout",
+  "name": "Compose environment layout",
+  "kind": "pattern",
+  "layers": [
+    "container-runtime",
+    "hosting"
+  ],
+  "does": "Separate shared service definitions from explicit environment overlays; make port exposure, profiles, health checks, resource budgets and secret references deliberate.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Validate resolved configuration and environment-specific bindings without exposing credential values."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

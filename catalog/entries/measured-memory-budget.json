@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "measured-memory-budget",
+  "name": "Measured memory budget",
+  "kind": "pattern",
+  "layers": [
+    "hosting",
+    "container-runtime"
+  ],
+  "does": "Budget peak memory and headroom by service; enable optional components according to observed capacity rather than assumed model fit.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Measure representative concurrency and memory peaks; document resource limits."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "untrusted-input-action-separation",
+  "name": "Untrusted input and action separation",
+  "kind": "pattern",
+  "layers": [
+    "approvals",
+    "agent-workspace"
+  ],
+  "does": "Keep external content separate from trusted authority and privileged execution. Minimize blast radius and require approval for consequential actions.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Use synthetic adversarial input to test denial; define isolation and credential revocation on incident."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

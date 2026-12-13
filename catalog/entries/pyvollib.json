@@ -4,7 +4,8 @@
   "name": "py_vollib",
   "kind": "library",
   "layers": [
-    "trading-analytics"
+    "trading-analytics",
+    "trading-options-analytics"
   ],
   "does": "Black, Black-Scholes and Black-Scholes-Merton with analytical and numerical Greeks.",
   "pieces": [

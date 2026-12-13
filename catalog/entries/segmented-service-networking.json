@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "segmented-service-networking",
+  "name": "Segmented service networking",
+  "kind": "pattern",
+  "layers": [
+    "private-network",
+    "container-runtime"
+  ],
+  "does": "Create purpose-specific service networks, minimize published ports and restrict internal egress; use service-specific database identities.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Test permitted and denied reachability from representative network positions."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}

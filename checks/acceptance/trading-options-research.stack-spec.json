@@ -190,7 +190,13 @@
           "mode": "own-computer"
         }
       ],
-      "when": "core"
+      "when": "core",
+      "pending_pieces": [
+        {
+          "piece": "FTS5 full-text index",
+          "need": "decision"
+        }
+      ]
     },
     {
       "layer": "container-runtime",

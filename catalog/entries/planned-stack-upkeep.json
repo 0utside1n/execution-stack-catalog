@@ -1,0 +1,45 @@
+{
+  "format_version": "0.4",
+  "id": "planned-stack-upkeep",
+  "name": "Planned stack upkeep",
+  "kind": "pattern",
+  "layers": [
+    "monitoring",
+    "backup"
+  ],
+  "does": "Combine automated low-risk checks with deliberate human review of updates, exports, recovery and access. Avoid silent upgrades.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Assign ownership and check intervals; verify backups and update recovery before adopting changes."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Design description; implementation and deployment not tested."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-12"
+}
