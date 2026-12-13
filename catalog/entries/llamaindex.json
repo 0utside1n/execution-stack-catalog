@@ -1,0 +1,51 @@
+{
+  "format_version": "0.4",
+  "id": "llamaindex",
+  "name": "LlamaIndex Framework",
+  "kind": "library",
+  "layers": [
+    "knowledge-rag",
+    "agent-workspace"
+  ],
+  "does": "Data and orchestration framework for RAG and agentic applications, with a Python core and optional integrations.",
+  "pieces": [
+    {
+      "piece": "LlamaIndex Framework",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting and external model or data costs are not established."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://github.com/run-llama/llama_index",
+    "repo": "https://github.com/run-llama/llama_index"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/README.md",
+        "accessed": "2026-12-12 22:11 Pacific",
+        "type": "official-repo",
+        "marker": "LlamaIndex Framework",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "The README distinguishes the framework from the separate LlamaParse service and describes a shift in company focus. Model and parsing service costs and data terms are separate.",
+  "checked": "2026-12-12"
+}

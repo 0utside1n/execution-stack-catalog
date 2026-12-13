@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "sqlite-utils",
+  "name": "sqlite-utils",
+  "kind": "library",
+  "layers": [
+    "storage-db",
+    "knowledge-rag"
+  ],
+  "does": "Python command-line utility and library for SQLite database manipulation, JSON/CSV imports, full-text search and schema transformations.",
+  "pieces": [
+    {
+      "piece": "sqlite-utils",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/simonw/sqlite-utils",
+    "repo": "https://github.com/simonw/sqlite-utils"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/simonw/sqlite-utils/blob/024097b465128c28b87a114fff6aee88ffecb116/README.md",
+        "accessed": "2026-12-12 21:12 Pacific",
+        "type": "official-repo",
+        "marker": "Some feature highlights",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Separate from the SQLite engine. Data classification and migration reliability depend on the surrounding application.",
+  "checked": "2026-12-12"
+}

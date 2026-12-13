@@ -1,0 +1,57 @@
+{
+  "format_version": "0.4",
+  "id": "microsoft-graphrag",
+  "name": "Microsoft GraphRAG",
+  "kind": "library",
+  "layers": [
+    "knowledge-rag"
+  ],
+  "does": "Graph-based retrieval and transformation research pipeline using language models to build structured context from text.",
+  "pieces": [
+    {
+      "piece": "Microsoft GraphRAG",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting and external model or data costs are not established."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://github.com/microsoft/graphrag",
+    "repo": "https://github.com/microsoft/graphrag"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/graphrag/blob/51363e0f7f32c0ae74d2c0e3d84f40c08676541d/README.md",
+        "accessed": "2026-12-12 22:11 Pacific",
+        "type": "official-repo",
+        "marker": "Overview",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/graphrag/blob/51363e0f7f32c0ae74d2c0e3d84f40c08676541d/docs/get_started.md",
+        "accessed": "2026-12-12 22:12 Pacific",
+        "type": "official-repo",
+        "marker": "Install GraphRAG",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README describes maintenance mode and warns indexing can consume significant model resources; model cost and data transfer depend on configuration. Release/runtime constraints not independently verified.",
+  "checked": "2026-12-12"
+}

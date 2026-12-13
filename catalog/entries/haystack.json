@@ -1,0 +1,51 @@
+{
+  "format_version": "0.4",
+  "id": "haystack",
+  "name": "Haystack",
+  "kind": "library",
+  "layers": [
+    "knowledge-rag",
+    "agent-workspace"
+  ],
+  "does": "Python orchestration framework for retrieval and LLM applications, with local or provider model integrations.",
+  "pieces": [
+    {
+      "piece": "Haystack",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting and external model or data costs are not established."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://github.com/deepset-ai/haystack",
+    "repo": "https://github.com/deepset-ai/haystack"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/deepset-ai/haystack/blob/ec258fcb9d152cf5cc2fd0e3ce19c053dfd8ec72/README.md",
+        "accessed": "2026-12-12 22:11 Pacific",
+        "type": "official-repo",
+        "marker": "Installation",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Open-source framework is distinct from the managed Haystack Enterprise Platform; exact release/license and service costs remain unverified.",
+  "checked": "2026-12-12"
+}

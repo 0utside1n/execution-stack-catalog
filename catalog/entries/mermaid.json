@@ -1,0 +1,51 @@
+{
+  "format_version": "0.4",
+  "id": "mermaid",
+  "name": "Mermaid",
+  "kind": "library",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Diagram renderer using Markdown-like diagram syntax.",
+  "pieces": [
+    {
+      "piece": "Mermaid",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/mermaid-js/mermaid",
+    "repo": "https://github.com/mermaid-js/mermaid"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/mermaid-js/mermaid/blob/37aed1afb1cba9288486adfc4e586b4785714bb1/README.md",
+        "accessed": "2026-12-12 21:12 Pacific",
+        "type": "official-repo",
+        "marker": "Mermaid v13 is a rewrite of Mermaid",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README describes repository and package restructuring for version 13; actual released package and compatibility require separate verification.",
+  "checked": "2026-12-12"
+}
