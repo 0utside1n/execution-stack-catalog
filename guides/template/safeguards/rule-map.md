@@ -26,6 +26,10 @@ Relation words, with the matching OSCAL mapping term in brackets: **extends** (s
 | R-ESC-14 | build only | | Push only to the build's private remote; force-push, hook skips and making a repo public are the user's |
 | R-ESC-15 | build only | | Catalogued assets are switched on only through an enable step whose gate is met |
 
+## Enforcement declaration cross-reference
+
+The active-rule `enforced_by` table in `AGENTS.md` is the per-build record for both seed and build rules; the relation table above is not proof of enforcement. Retired rules have no separate enforcer row. A `written-only` declaration or uncovered portion links to an Unenforced rule gap; an evidenced `hook`, `permission` or identified asset records its precise coverage, date and evidence. The mapping alone never proves a guard is enabled. Keep rule IDs and the word-for-word seed block unchanged; update enforcement declarations only through the existing approved process.
+
 ## Seed rules new to builds
 
 These were not ESC build rules before template 0.3.0: R-SEED-01 (the person decides; ESC said it only in prose), R-SEED-03 (read back every write), R-SEED-06 (archive instead of delete), R-SEED-09 (say which rules are enforced and which are only written), R-SEED-10 (roles and placeholders, not names or machine paths).
