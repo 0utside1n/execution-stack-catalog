@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.4",
   "id": "zeus-options-terminal",
   "name": "ZEUS Options Terminal",
   "kind": "product",
@@ -31,7 +31,7 @@
   },
   "maturity": {
     "project_status": "unknown",
-    "basis": "README describes an early-stage 0.6.0 release."
+    "basis": "README identifies release 0.9.3; operating maturity not independently verified."
   },
   "links": {
     "official": "https://github.com/jackson-cmd/zeus-options-terminal",
@@ -46,8 +46,21 @@
         "type": "official-repo",
         "marker": "Self-hosted, all-in-one options trading terminal",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/jackson-cmd/zeus-options-terminal",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-repo",
+        "marker": "ZEUS Options Terminal",
+        "read": "excerpt-only"
       }
     ]
   },
-  "checked": "2026-12-05"
+  "checked": "2026-12-12",
+  "notes": "The README identifies version 0.9.3 dated 2026-12-10. Documented read-only brokerage access and separate simulated options trading are not evidence of real account order execution. Market-data provider rights and costs are separate from software licensing.",
+  "version": {
+    "latest": "0.9.3",
+    "released": "2026-12-10",
+    "source": "https://github.com/jackson-cmd/zeus-options-terminal"
+  }
 }

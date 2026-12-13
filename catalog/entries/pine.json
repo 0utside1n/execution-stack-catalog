@@ -1,5 +1,5 @@
 {
-  "format_version": "0.3",
+  "format_version": "0.4",
   "id": "pine",
   "name": "Pine Script library (reference)",
   "kind": "product",
@@ -12,8 +12,8 @@
       "piece": "Pine Script library (reference)",
       "modes": [
         {
-          "mode": "own-computer",
-          "notes": "Runs locally."
+          "mode": "vendor-app",
+          "notes": "Native Pine Script runs on TradingView cloud infrastructure; users edit scripts in the chart interface."
         }
       ]
     }
@@ -21,15 +21,15 @@
   "license": {
     "name": "Other",
     "class": "unknown",
-    "notes": "From the Trading Stack registry; licence file not re-read in ESC."
+    "notes": "Exact license varies by script; earlier license classification was not independently verified."
   },
   "cost": {
     "model": "unknown",
-    "limits": "Not established in ESC; see the provider."
+    "limits": "Exact cost and plan requirements not established."
   },
   "maturity": {
     "project_status": "active",
-    "basis": "Trading Stack registry (checked 26 Oct 2026): Active. Not re-verified in ESC."
+    "basis": "Earlier catalog observation dated 26 Oct 2026; current release cadence not independently verified."
   },
   "acts_on_accounts": false,
   "deterministic": false,
@@ -45,9 +45,30 @@
         "accessed": "2026-10-26 00:00 Pacific",
         "type": "prior-report",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/pine-script-docs/",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-docs",
+        "marker": "Pine Script v6",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/pAulseperformance/awesome-pinescript/blob/686ad5f399eeeca0a85b9fd48b5e5c4220de8550/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "Awesome Pine Script",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/pine-script-docs/welcome/",
+        "accessed": "2026-12-12 22:19 Pacific",
+        "type": "official-docs",
+        "marker": "Welcome to Pine Script® v6",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Readable rules in a place many traders already write ideas. Trade-off: Proprietary language; each script has its own terms. Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
-  "checked": "2026-12-05"
+  "notes": "Pine Script is a cloud-based proprietary language; each published script has its own terms. Earlier catalog trading facts (acts_on_accounts, deterministic, llm_role) were recorded 26 Oct 2026; not re-verified here. Earlier evidence time of day was not recorded. The Pine v6 manual covers indicators, strategies, alerts and repainting. The language reference does not establish independent market-data access or redistribution rights. Awesome Pine Script is an additional curated reference collection, not a separate execution engine; linked scripts have their own terms.",
+  "checked": "2026-12-12"
 }
