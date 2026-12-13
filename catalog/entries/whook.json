@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "whook",
+  "name": "whook",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Self-hostable webhook gateway that captures inbound events, retries and replays them.",
+  "pieces": [
+    {
+      "piece": "whook",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "README badge; license file not read."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/edaywalid/whook",
+    "repo": "https://github.com/edaywalid/whook"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/edaywalid/whook/blob/a7d54e4713139fd6dfb9f5e2a5093c59163c56da/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "whook",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README reports Go 1.25 and MIT badge; exact artifact and deployment controls not verified.",
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,55 @@
+{
+  "format_version": "0.4",
+  "id": "hookradar",
+  "name": "HookRadar",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Webhook tester and debugger with request inspection, replay and CSV export; self-hosting is documented.",
+  "pieces": [
+    {
+      "piece": "HookRadar",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/aniketmishra-0/Hookradar",
+    "repo": "https://github.com/aniketmishra-0/Hookradar"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/aniketmishra-0/Hookradar/blob/4c8daa8df50016c6fe37316d0e92a1f48da34cb1/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "What Is HookRadar?",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Shared hosted instance is a separate route; isolation, retention and redaction unverified.",
+  "checked": "2026-12-12"
+}

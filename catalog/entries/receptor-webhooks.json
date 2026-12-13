@@ -1,0 +1,54 @@
+{
+  "format_version": "0.4",
+  "id": "receptor-webhooks",
+  "name": "Receptor Webhook Tester & Inspector",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Rust webhook request inspector with embedded web UI, SQLite capture, request replay and documented binary/container deployment routes.",
+  "pieces": [
+    {
+      "piece": "Receptor Webhook Tester & Inspector",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT OR Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "README states alternative licenses; license files not audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting and external model or data costs are not established."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://github.com/bhanuwealthy/receptor",
+    "repo": "https://github.com/bhanuwealthy/receptor"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/bhanuwealthy/receptor/blob/dacf90fe5fd85ab4fb7f1c644385ee54f9f472ae/README.MD",
+        "accessed": "2026-12-12 22:11 Pacific",
+        "type": "official-repo",
+        "marker": "Receptor — Self-hosted Webhook Tester & Inspector (Rust)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README states MIT OR Apache-2.0 and describes a UI intended to sit behind a separate access control. Retention, redaction, replay authority and isolation are not independently tested.",
+  "checked": "2026-12-12"
+}
