@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "event-bridge-fangzhengmei",
+  "name": "event-bridge (fangzhengmei)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "SQLite-backed inbound webhook gateway with optional transformation, downstream forwarding, retry and dead-letter handling.",
+  "pieces": [
+    {
+      "piece": "event-bridge (fangzhengmei)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/fangzhengmei/event-bridge",
+    "repo": "https://github.com/fangzhengmei/event-bridge"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/fangzhengmei/event-bridge/blob/053d9836577ef8f494343d3f0379083d4c3d27d5/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "event-bridge",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Optional in-process transformation and delivery can cause external effects. No passive-only guarantee.",
+  "checked": "2026-12-12"
+}

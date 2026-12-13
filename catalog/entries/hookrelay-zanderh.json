@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "hookrelay-zanderh",
+  "name": "HookRelay (ZanderH-code)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Webhook inbox and durable replay service with optional signature verification and recorded retry attempts.",
+  "pieces": [
+    {
+      "piece": "HookRelay (ZanderH-code)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/ZanderH-code/hookrelay",
+    "repo": "https://github.com/ZanderH-code/hookrelay"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/ZanderH-code/hookrelay/blob/93955d1037c49ffbdfe00cd4e42d50de1241b8de/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "HookRelay",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README describes development preview with Docker packaging and tests planned. No production readiness or passive-only guarantee.",
+  "checked": "2026-12-12"
+}

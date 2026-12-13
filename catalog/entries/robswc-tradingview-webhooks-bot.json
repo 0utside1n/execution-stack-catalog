@@ -1,0 +1,55 @@
+{
+  "format_version": "0.4",
+  "id": "robswc-tradingview-webhooks-bot",
+  "name": "TradingView Webhooks Bot (robswc)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Python and Flask event-driven framework for custom logic driven by TradingView webhooks.",
+  "pieces": [
+    {
+      "piece": "TradingView Webhooks Bot (robswc)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/robswc/tradingview-webhooks-bot",
+    "repo": "https://github.com/robswc/tradingview-webhooks-bot"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/robswc/tradingview-webhooks-bot/blob/a164fc88edafbe2e877c6193dd17afb4f76f1236/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "The What",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Extensible action framework, not a passive recorder; downstream effects and input data rights depend on configuration.",
+  "checked": "2026-12-12"
+}

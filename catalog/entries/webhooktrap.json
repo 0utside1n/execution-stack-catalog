@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "webhooktrap",
+  "name": "Webhook Trap",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Webhook capture and replay tooling with local agent testing scenarios.",
+  "pieces": [
+    {
+      "piece": "Webhook Trap",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/jiordiviera/webhooktrap",
+    "repo": "https://github.com/jiordiviera/webhooktrap"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/jiordiviera/webhooktrap/blob/2e2b0312cdab378978fb893f62258a7cf6d6c10e/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "Webhook Trap",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README describes a version 2 rewrite in progress and separate version 1 branch; do not conflate releases.",
+  "checked": "2026-12-12"
+}
