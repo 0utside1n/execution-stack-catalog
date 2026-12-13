@@ -1415,6 +1415,22 @@ class Fitness04Tests(unittest.TestCase):
             (tracking / "DATA-MAP.md").write_text(restore_header + "| snap | 2026-12-12 | reviewer | pass | missing |\n")
             self.assertTrue(any("restore pass" in x for x in check()))
 
+    def test_real_contract_examples(self):
+        import esc_check as e
+        root = REPO / "spec/examples/contract-link"
+        self.assertTrue(root.is_dir(), "standalone examples must be present")
+        specs = [json.loads(p.read_text()) for p in sorted(root.glob("*.stack-spec.json"))]
+        self.assertEqual(len(specs), 2)
+        peers = {s["spec_id"]: [s] for s in specs}
+        schema = json.loads((REPO / "formats/stack-spec.schema.json").read_text())
+        for s in specs:
+            e.errors.clear(); e.validate(s, schema, "spec", "synthetic")
+            self.assertEqual(e.errors, [])
+            for item in s["custom_work"]:
+                for c in item["contracts"]:
+                    self.assertEqual(hashlib.sha256((root / c["path"]).read_bytes()).hexdigest(), c["sha256"])
+            self.assertEqual({r["check"]:r["result"] for r in e.fitness_04(s, {}, {}, peers)[0]}["link-contract-match"], "ok")
+        e.errors.clear()
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ adds_data: true
 assets: []
 tier_max: C
 level: {recommended: 2, highest: 2}
-template: {id: "L-source-capture", version: "0.3.0"}
+template: {id: "L-source-capture", version: "0.4.0"}
 basis: "Source access and content permissions are separate; deny-by-default egress, explicit rights, bounded first capture."
 ---
 

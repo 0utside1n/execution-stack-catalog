@@ -1,0 +1,49 @@
+{
+  "format_version": "0.4",
+  "spec_id": "synthetic-producer",
+  "catalog_ref": "12cd430b380429cc20e26b6a6f619e0d28011e3e",
+  "created": "2026-01-01",
+  "choices": [],
+  "checks": [],
+  "gaps": [
+    {
+      "what": "Synthetic record adapter",
+      "kind": "custom-work"
+    }
+  ],
+  "custom_work": [
+    {
+      "what": "Synthetic record adapter",
+      "contracts": [
+        {
+          "path": "contracts/synthetic-record.schema.json",
+          "sha256": "4eb66054a2fdac3390a6aea9bce467418cdb501d57599c2b8182ac7d5b562c9a",
+          "version": "1.0.0",
+          "kind": "json-schema"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "to_spec": "synthetic-consumer",
+      "dataset": "synthetic-records",
+      "contract_ref": "contracts/synthetic-record.schema.json",
+      "version": "1.0.0",
+      "direction": "export"
+    }
+  ],
+  "never_store": [
+    "credentials",
+    "personal data"
+  ],
+  "egress_allow": [],
+  "policy_enforcement": {
+    "never_store": {
+      "enforced_by": "written-only"
+    },
+    "egress_allow": {
+      "enforced_by": "written-only"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# ESC guide template 0.3.0 (DRAFT, never run end to end)
+# ESC guide template 0.4.0 (DRAFT, never run end to end)
 
 This folder turns an ESC stack spec into a staged build guide for one user's stack. That guide lives in the user's own private build repo, together with build tracking and agent safeguards. An assistant applies the template by hand. No generator script exists yet.
 
@@ -8,7 +8,7 @@ This folder turns an ESC stack spec into a staged build guide for one user's sta
 
 | Path | What |
 |---|---|
-| `TEMPLATE_VERSION` | `0.3.0`. A build records it in `.esc/build.json` |
+| `TEMPLATE_VERSION` | `0.4.0`. A build records it in `.esc/build.json` |
 | `principles.md` | P1 to P13. A principle beats a step |
 | `step-format.md` | Step file format, `plan.yaml`, checkpoints, variables, library ids |
 | `selection-rules.md` | Rules 1 to 10: how a spec picks, orders and fills steps |
@@ -59,7 +59,7 @@ An unpublished demonstration guide kept inside ESC is not a build repo. It leave
 
 Files ending in `.jinja` hold build variables (`build-repo/VARIABLES.md`). Drop the suffix when copying. The suffix also stops coding agents from reading `safeguards/AGENTS.md.jinja` as instructions for work inside ESC itself.
 
-Unchanged safeguard files keep their 0.2.4 stamps; their contents were not revised in 0.2.5 or 0.3.0. `safeguards/AGENTS.md.jinja` and the new `safeguards/rule-map.md` carry 0.3.0. A historical plan should be checked against its matching template and checker revision, not treated as a current validation result. The version wording does not demonstrate that a guide or host has been built.
+Unchanged safeguard files keep their 0.2.4 stamps; their contents were not revised in 0.2.5 or 0.4.0. `safeguards/AGENTS.md.jinja` and the new `safeguards/rule-map.md` carry 0.4.0. A historical plan should be checked against its matching template and checker revision, not treated as a current validation result. The version wording does not demonstrate that a guide or host has been built.
 
 ## Variables
 

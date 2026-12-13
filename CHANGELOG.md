@@ -1,5 +1,9 @@
 # Changelog
 
+## Guide template and catalog formats 0.4
+
+- Source capture and operation-specific rights, component hosts, runtime range checks, trading flow and admission gates, M0 move readiness, evidence-linked tracking and contract examples. The template is 0.4.0; no real build or runtime guard activation is claimed.
+
 ## Assets: family security pack (metadata only)
 
 - `claude-code-control-level-profiles`: known gaps now reflect the source's subagent deny at levels 1 to 3 and its second-layer deny rules for secret-file variants and protected paths.
