@@ -1,6 +1,11 @@
 {
-  "format_version": "0.3",
+  "format_version": "0.4",
   "id": "hummingdash",
+  "relations": {
+    "runs_inside": [
+      "streamlit"
+    ]
+  },
   "name": "Hummingbot Dashboard",
   "kind": "product",
   "layers": [

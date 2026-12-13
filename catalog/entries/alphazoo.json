@@ -1,6 +1,11 @@
 {
-  "format_version": "0.3",
+  "format_version": "0.4",
   "id": "alphazoo",
+  "relations": {
+    "runs_inside": [
+      "vibe"
+    ]
+  },
   "name": "Alpha Zoo (478 factors)",
   "kind": "library",
   "layers": [
