@@ -1,0 +1,85 @@
+{
+  "format_version": "0.4",
+  "id": "github-rest",
+  "name": "GitHub REST API",
+  "kind": "source",
+  "layers": [
+    "source-capture"
+  ],
+  "does": "Public repository metadata and content available through approved REST endpoints.",
+  "pieces": [
+    {
+      "piece": "Publisher-controlled source endpoint",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "External source; not a grant of access or a hosting recommendation."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GitHub Terms of Service; repository and item-specific licenses",
+    "class": "service-terms",
+    "notes": "Source access and underlying content rights are separate."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "H. API Terms",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-12",
+  "status": "usable",
+  "access_rights": "Terms sections D and H; public access only under approved endpoint, rate, privacy and use constraints; no token sharing or scraping to evade limits.",
+  "rights": {
+    "fetch": {
+      "status": "allowed",
+      "note": "Limited lawful public API access under Section H; no private data or prohibited collection."
+    },
+    "retain": {
+      "status": "unknown",
+      "note": "Item license, privacy and retention scope must be established."
+    },
+    "extract": {
+      "status": "unknown",
+      "note": "Item-specific license and lawful use must be checked before transformation."
+    },
+    "embed": {
+      "status": "unknown",
+      "note": "No blanket AI processing right; check item terms and relevant access reciprocity provisions."
+    },
+    "export": {
+      "status": "unknown",
+      "note": "Public visibility does not authorize off-service export."
+    },
+    "publish": {
+      "status": "unknown",
+      "note": "Check item license, attribution, privacy and publication rights."
+    }
+  },
+  "rights_evidence": [
+    {
+      "source_type": "api_terms",
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "checked": "2026-12-12"
+    }
+  ],
+  "notes": "Sections D.5/D.6/D.8/D.9 and H distinguish lawful access, service functionality and further rights. A public repository may be viewable without a reusable content license. Do not treat fork permission as an unrestricted downstream license.",
+  "terms_url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+}

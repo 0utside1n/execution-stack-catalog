@@ -1,0 +1,67 @@
+{
+  "format_version": "0.4",
+  "id": "docling",
+  "name": "Docling",
+  "kind": "library",
+  "layers": [
+    "source-capture"
+  ],
+  "does": "Converts documents into structured representations, including page layout and tables.",
+  "pieces": [
+    {
+      "piece": "Local Docling library or runtime",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Software license only; dependencies, weights and captured content have separate terms."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Software distribution; compute, hosting, optional external services and dependencies are separate."
+  },
+  "version": {
+    "latest": "2.158.0",
+    "released": "2026-12-10",
+    "source": "https://github.com/docling-project/docling/releases/tag/v2.158.0"
+  },
+  "links": {
+    "official": "https://github.com/docling-project/docling/releases/tag/v2.158.0",
+    "docs": "https://github.com/docling-project/docling/blob/v2.158.0/LICENSE"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release listed by upstream within six months of the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/docling-project/docling/releases/tag/v2.158.0",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-release",
+        "marker": "v2.158.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/docling-project/docling/blob/v2.158.0/LICENSE",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-12",
+  "capture_role": "parser",
+  "notes": "Use a local pipeline; separately check model weights and licenses and prevent automatic downloads without an approved egress decision."
+}

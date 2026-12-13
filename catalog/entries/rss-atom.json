@@ -1,0 +1,85 @@
+{
+  "format_version": "0.4",
+  "id": "rss-atom",
+  "name": "RSS / Atom feeds",
+  "kind": "source",
+  "layers": [
+    "source-capture"
+  ],
+  "does": "Publisher-specific XML syndication feeds and item links.",
+  "pieces": [
+    {
+      "piece": "Publisher-controlled source endpoint",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "External source; not a grant of access or a hosting recommendation."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "No universal content license",
+    "class": "unknown",
+    "notes": "Source access and underlying content rights are separate."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://www.rssboard.org/rss-specification"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.rssboard.org/rss-specification",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "RSS 2.0 Specification",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.rfc-editor.org/info/rfc4287/",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "The Atom Syndication Format",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-12",
+  "status": "usable",
+  "access_rights": "A feed format defines syntax, not access permission; resolve each publisher endpoint and terms before any content request.",
+  "rights": {
+    "fetch": {
+      "status": "unknown",
+      "note": "Publisher access terms, robots and scope needed."
+    },
+    "retain": {
+      "status": "unknown",
+      "note": "Publisher retention terms and item rights needed."
+    },
+    "extract": {
+      "status": "unknown",
+      "note": "Publisher/item permission needed for extraction."
+    },
+    "embed": {
+      "status": "unknown",
+      "note": "Publisher/item permission and AI-use reservations needed."
+    },
+    "export": {
+      "status": "unknown",
+      "note": "Publisher/item rights and approved destination needed."
+    },
+    "publish": {
+      "status": "unknown",
+      "note": "Publisher/item license and attribution conditions needed."
+    }
+  },
+  "rights_evidence": [],
+  "notes": "Conditional candidate only, not a source-wide grant. No publisher selected, so rights_evidence intentionally empty and terms_url omitted. Syntax standards are evidence of the format only."
+}

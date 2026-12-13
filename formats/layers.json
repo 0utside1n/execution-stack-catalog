@@ -260,6 +260,12 @@
       "does": "AI agent apps and frameworks used to research trading ideas; best used to feed rules, not to decide trades.",
       "optional": true,
       "parent": "trading"
+    },
+    {
+      "id": "source-capture",
+      "name": "Source capture and normalization",
+      "does": "Capture and normalize explicitly admitted sources with recorded operation-specific rights and bounded data flow.",
+      "optional": true
     }
   ],
   "flow": [
