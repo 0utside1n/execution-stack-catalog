@@ -1,0 +1,131 @@
+{
+  "format_version": "0.4",
+  "id": "tradingview-platform",
+  "name": "TradingView (native platform)",
+  "kind": "service",
+  "layers": [
+    "trading-charting",
+    "trading-interface",
+    "trading-backtest"
+  ],
+  "does": "Hosted charts, saved layouts, screeners, native alerts and Pine strategy simulation. Supports manual broker-connected chart trading; embeddable display widgets are a separate platform feature.",
+  "pieces": [
+    {
+      "piece": "Native charting and analysis service",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Vendor web, desktop and mobile clients; hosted alert processing."
+        }
+      ]
+    },
+    {
+      "piece": "Display widgets",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Vendor-provided embeddable components with built-in data; not a raw data API."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "TradingView Terms of Use",
+    "class": "service-terms",
+    "notes": "Section 3 restricts platform content and market data to permitted human-readable display; limited separately documented exceptions do not grant a general non-display license."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Basic plan available without payment.",
+    "limits": "Official comparison lists Basic with 3 active price alerts, no technical or watchlist alerts and no webhook notifications. Paid plans vary in price/technical/watchlist alert counts, webhook availability and screener quotas. Exact applicable entitlement and market-data subscriptions must be checked."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Current vendor features documented; release cadence not independently assessed."
+  },
+  "acts_on_accounts": true,
+  "links": {
+    "official": "https://www.tradingview.com/",
+    "docs": "https://www.tradingview.com/features/",
+    "pricing": "https://www.tradingview.com/pricing/"
+  },
+  "terms_url": "https://www.tradingview.com/policies/",
+  "data_use": "Section 3 limits platform content and market data to human-readable display, subject to applicable terms. Automated extraction, processing for decisions or trading, unrestricted retention and redistribution are not granted. Native webhooks and widgets do not confer external data-feed rights. Explicit route-specific permission is needed for any proposed non-display use.",
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.tradingview.com/features/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "Supercharged Supercharts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/pricing/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-pricing",
+        "marker": "Active price alerts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/support/solutions/43000529348-how-to-configure-webhook-alerts/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "How to configure webhook alerts",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/support/solutions/43000746975-tradingview-layouts-a-quick-guide/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "TradingView layouts: a quick guide",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/support/solutions/43000742436-tradingview-pine-screener-key-features-and-requirements/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "Pine Screener main features",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/pine-script-docs/faq/strategies/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "Can I connect my strategies to my paper trading account?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/support/solutions/43000766334-chart-trading-on-tradingview-key-features-and-advantages/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "Chart trading components",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://en.tradingview.com/widget-docs/getting-started/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "How widgets work",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/policies/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "Ownership of information; license to use TradingView; redistribution of data; non-display usage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/mcp/docs/",
+        "accessed": "2026-12-12 22:45 Pacific",
+        "type": "official-docs",
+        "marker": "Webhook alerts can't be created through MCP",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Distinct from catalog entries pine (language and script reference) and tradingview-mcp (separate agent-facing service with its own terms). Native price, technical and watchlist alerts, notifications, webhook messages, layouts, general screeners, Pine Screener and strategy report are platform features. Pine Screener uses compatible indicators; simulated strategy orders are not live or paper-account orders. Chart trading can place and modify broker orders; the capability flag is not authorization. Webhook configuration requires two-factor verification; MCP cannot create webhook alerts. Widgets display vendor data under applicable attribution and use terms. No external feed, automated decision route, order operation, account test, runtime test or user-specific entitlement is established.",
+  "checked": "2026-12-12"
+}
