@@ -1,0 +1,53 @@
+{
+  "format_version": "0.4",
+  "id": "alpaca-trading-mcp",
+  "name": "Alpaca Trading MCP",
+  "kind": "service",
+  "layers": [
+    "trading-broker-gateway",
+    "skills-mcp"
+  ],
+  "does": "Official Alpaca MCP interface for paper and live trading tools, with hosted and local routes documented.",
+  "pieces": [
+    {
+      "piece": "Alpaca Trading MCP",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        },
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider terms (not fully reviewed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Service maturity not independently verified."
+  },
+  "links": {
+    "official": "https://docs.alpaca.markets/us/docs/agentic"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.alpaca.markets/us/docs/agentic",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-docs",
+        "marker": "AI Agent Tools",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Distinct from the Alpaca Python SDK and Broker API MCP. Toolset filters are documented; enforcement, eligibility and data rights are unverified.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "madiver-tradingview-mcp",
+  "name": "TradingView MCP (madiver)",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "skills-mcp"
+  ],
+  "does": "Unofficial desktop chart and Pine development bridge with local connection and launcher support.",
+  "pieces": [
+    {
+      "piece": "TradingView MCP (madiver)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/madiver/TradingView-MCP",
+    "repo": "https://github.com/madiver/TradingView-MCP"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/madiver/TradingView-MCP/blob/930a8fc08574ed33038c35584edb313f2cb2cb2e/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "TradingView MCP",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README identifies tradesdontlie upstream and authenticated alert-management endpoints. Fork identity and interface stability are distinct from official TradingView MCP.",
+  "checked": "2026-12-12"
+}

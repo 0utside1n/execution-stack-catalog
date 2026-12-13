@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "rsp-o-6-tradingview-mcp",
+  "name": "TradingView MCP Bridge (rsp-O-6)",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "skills-mcp"
+  ],
+  "does": "Unofficial TradingView Desktop bridge for chart analysis and Pine development using the Electron debugging interface.",
+  "pieces": [
+    {
+      "piece": "TradingView MCP Bridge (rsp-O-6)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/rsp-O-6/tradingview-mcp",
+    "repo": "https://github.com/rsp-O-6/tradingview-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/rsp-O-6/tradingview-mcp/blob/2751fde992191216582a5e5b285e8696bc5a50fe/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "TradingView MCP Bridge",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README is similar to other desktop bridges. Exact shared lineage and source equivalence remain unverified.",
+  "checked": "2026-12-12"
+}

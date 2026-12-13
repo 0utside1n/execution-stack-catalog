@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "hookbox-mamyan",
+  "name": "Hookbox (mamyan2001-gif)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Self-hosted webhook inbox with request inspection, optional HMAC verification and replay.",
+  "pieces": [
+    {
+      "piece": "Hookbox (mamyan2001-gif)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/mamyan2001-gif/hookbox",
+    "repo": "https://github.com/mamyan2001-gif/hookbox"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/mamyan2001-gif/hookbox/blob/48de4cd9c5071a28f119d623f014d1eb72a80058/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "Hookbox",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Docker route documented. Payload redaction, retention and delivery controls are not independently tested.",
+  "checked": "2026-12-12"
+}

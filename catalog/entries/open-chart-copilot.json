@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "open-chart-copilot",
+  "name": "Open Chart Copilot",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "skills-mcp"
+  ],
+  "does": "Chrome side-panel extension, Node bridge and MCP server for chart observation, native alerts and programmatic chart control.",
+  "pieces": [
+    {
+      "piece": "Open Chart Copilot",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/kpalastro/open-chart-copilot-public",
+    "repo": "https://github.com/kpalastro/open-chart-copilot-public"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/kpalastro/open-chart-copilot-public/blob/74bd82247da8147900fa284c747bb90d1de01ef0/README.md",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-repo",
+        "marker": "Open Chart Copilot",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Unaffiliated with TradingView; browser injection and alert/control effects need account and data rights assessment.",
+  "checked": "2026-12-12"
+}

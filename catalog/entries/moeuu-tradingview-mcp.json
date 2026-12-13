@@ -1,0 +1,53 @@
+{
+  "format_version": "0.4",
+  "id": "moeuu-tradingview-mcp",
+  "name": "TradingView MCP (moeuu)",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "trading-analytics",
+    "skills-mcp"
+  ],
+  "does": "Local MCP and loopback REST API for market context, technical indicators and chart rendering; supports CSV and inline data plus optional browser workflows.",
+  "pieces": [
+    {
+      "piece": "TradingView MCP (moeuu)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/moeuu/tradingview-mcp",
+    "repo": "https://github.com/moeuu/tradingview-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/moeuu/tradingview-mcp/blob/a25367d37a930e680d752fb561e2d7ff0f0df950/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "TradingView MCP",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Separate supplied-data computation from browser or upstream retrieval. Determinism is a project claim, not independently verified. TradingView and exchange permissions apply.",
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,49 @@
+{
+  "format_version": "0.4",
+  "id": "finviz",
+  "name": "Finviz",
+  "kind": "service",
+  "layers": [
+    "trading-charting",
+    "trading-market-data"
+  ],
+  "does": "Web screener and market information service.",
+  "pieces": [
+    {
+      "piece": "Finviz",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider terms (not fully reviewed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Service maturity not independently verified."
+  },
+  "links": {
+    "official": "https://finviz.com/knowledge-base/screener/getting-started-with-screener/introduction-to-screener"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://finviz.com/knowledge-base/screener/getting-started-with-screener/introduction-to-screener",
+        "accessed": "2026-12-12 21:15 Pacific",
+        "type": "official-docs",
+        "marker": "Stock quotes delayed by 1 minute",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "The documented screener quote delay and premium features do not establish API or automated export rights.",
+  "checked": "2026-12-12"
+}

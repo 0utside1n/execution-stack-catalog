@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "webhook-inspector-sen",
+  "name": "webhook-inspector (sen-ltd)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Small self-hosted PHP request inspection service that captures HTTP headers and bodies.",
+  "pieces": [
+    {
+      "piece": "webhook-inspector (sen-ltd)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/sen-ltd/webhook-inspector",
+    "repo": "https://github.com/sen-ltd/webhook-inspector"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/sen-ltd/webhook-inspector/blob/3c1964ae041f163fcac7f6779901e269be9632b0/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "webhook-inspector",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Broad raw capture requires separately evaluated redaction, retention and isolation controls.",
+  "checked": "2026-12-12"
+}

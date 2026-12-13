@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.4",
   "id": "tradingview-mcp",
   "name": "TradingView MCP Server (official)",
   "kind": "service",
@@ -23,7 +23,7 @@
   "license": {
     "name": "TradingView terms",
     "class": "service-terms",
-    "notes": "Docs restrict use to personal use; no bulk downloads, databases or feeds; no automated trading; no apps for other people."
+    "notes": "Docs restrict use to personal use; no bulk downloads, databases or feeds; no automated trading; no apps for other people. Documented restrictions also include automated decisions and training."
   },
   "cost": {
     "model": "subscription",
@@ -46,8 +46,16 @@
         "type": "official-docs",
         "marker": "Connect TradingView to your AI assistant",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.tradingview.com/mcp/docs/",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-docs",
+        "marker": "create_alert",
+        "read": "excerpt-only"
       }
     ]
   },
-  "checked": "2026-12-05"
+  "checked": "2026-12-12",
+  "notes": "Documented simple price alerts only; indicator, multi-condition and webhook alerts are unavailable through this tool. Script operations may be asynchronous. Personal-use and data-entitlement restrictions apply; automated trading or automated decisions, bulk data storage and redistribution are not permitted under the documented terms. No live account or tool execution tested."
 }

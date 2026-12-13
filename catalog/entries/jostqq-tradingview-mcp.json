@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "jostqq-tradingview-mcp",
+  "name": "TradingView MCP (JostQQ)",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "skills-mcp"
+  ],
+  "does": "Unofficial MCP bridge for TradingView Desktop chart control, Pine editor and strategy testing using Chrome DevTools Protocol.",
+  "pieces": [
+    {
+      "piece": "TradingView MCP (JostQQ)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/JostQQ/tradingview-mcp",
+    "repo": "https://github.com/JostQQ/tradingview-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/JostQQ/tradingview-mcp/blob/4d9b440935d5e8b862ab61a72812adf801684564/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "What it is",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README credits tradesdontlie upstream. Uses undocumented internal application interfaces; compatibility, account permissions and data rights remain unverified.",
+  "checked": "2026-12-12"
+}

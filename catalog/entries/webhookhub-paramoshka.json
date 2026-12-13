@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "webhookhub-paramoshka",
+  "name": "WebhookHub (Paramoshka)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Go and PostgreSQL webhook receiver with request inspection, delivery history, retries and replay.",
+  "pieces": [
+    {
+      "piece": "WebhookHub (Paramoshka)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/Paramoshka/WebhookHub",
+    "repo": "https://github.com/Paramoshka/WebhookHub"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Paramoshka/WebhookHub/blob/b368117c22b113979f206df943d6888eda0072c4/README.md",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-repo",
+        "marker": "WebhookHub",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Stores and forwards events; redaction, retention and downstream delivery authorization are not independently established.",
+  "checked": "2026-12-12"
+}

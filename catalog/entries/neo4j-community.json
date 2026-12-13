@@ -1,0 +1,51 @@
+{
+  "format_version": "0.4",
+  "id": "neo4j-community",
+  "name": "Neo4j Community Edition",
+  "kind": "product",
+  "layers": [
+    "storage-db",
+    "knowledge-rag"
+  ],
+  "does": "Self-hosted graph database for property graphs with a query language and transaction support.",
+  "pieces": [
+    {
+      "piece": "Neo4j Community Edition",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source",
+    "notes": "Community Edition declaration in README; exact license file not audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting and external model or data costs are not established."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "links": {
+    "official": "https://github.com/neo4j/neo4j",
+    "repo": "https://github.com/neo4j/neo4j"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/neo4j/neo4j/blob/60ecacb5367523cd13217e86342047e25c557632/README.asciidoc",
+        "accessed": "2026-12-12 22:11 Pacific",
+        "type": "official-repo",
+        "marker": "Neo4j Community Edition is an open source product licensed under GPLv3.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Community Edition is documented as GPLv3; Enterprise closed-source components and managed Aura are distinct products.",
+  "checked": "2026-12-12"
+}

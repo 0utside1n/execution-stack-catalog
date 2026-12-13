@@ -1,0 +1,60 @@
+{
+  "format_version": "0.4",
+  "id": "cloudquant-backtrader-mcp",
+  "name": "Backtrader MCP (cloudQuant)",
+  "kind": "product",
+  "layers": [
+    "trading-backtest",
+    "skills-mcp"
+  ],
+  "does": "Local MCP server for Backtrader strategies, confined CSV datasets, typed drafts and bounded offline backtest runs.",
+  "pieces": [
+    {
+      "piece": "Backtrader MCP (cloudQuant)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/cloudQuant/backtrader-mcp",
+    "repo": "https://github.com/cloudQuant/backtrader-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/cloudQuant/backtrader-mcp/blob/ad6312a11c2fe7ff9a4c3fcfcfab5037a951b58c/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "Backtrader MCP",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README claims no broker, live orders, credentials or arbitrary Python tool. Those boundaries have not been independently tested.",
+  "checked": "2026-12-12",
+  "runtime": {
+    "python": ">=3.10"
+  },
+  "relations": {
+    "depends_on": [
+      "backtrader"
+    ]
+  }
+}

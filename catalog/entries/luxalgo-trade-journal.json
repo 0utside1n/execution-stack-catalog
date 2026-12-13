@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.4",
   "id": "luxalgo-trade-journal",
   "name": "LuxAlgo Trade Journal",
   "kind": "product",
@@ -49,8 +49,16 @@
         "type": "official-repo",
         "marker": "The open-source trade journal.",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/LuxAlgo/trade-journal",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-repo",
+        "marker": "Trade Journal",
+        "read": "excerpt-only"
       }
     ]
   },
-  "checked": "2026-12-05"
+  "checked": "2026-12-12",
+  "notes": "The repository describes journal-core and journal-importers workspace packages; published package equivalence is not verified. JSON backup/export is not a general JSON restore importer. Optional AI and provider calls are separate from local journaling."
 }

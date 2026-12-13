@@ -1,0 +1,58 @@
+{
+  "format_version": "0.4",
+  "id": "tradenote-selfhost",
+  "name": "TradeNote-SelfHost",
+  "kind": "product",
+  "layers": [
+    "hosting",
+    "backup",
+    "trading-journal"
+  ],
+  "does": "CLI and deployment helper for hosting TradeNote in Codespaces or using Docker on Linux or macOS; includes backup and restoration tooling.",
+  "pieces": [
+    {
+      "piece": "TradeNote-SelfHost",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/gitricko/tradenote-selfhost",
+    "repo": "https://github.com/gitricko/tradenote-selfhost"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/gitricko/tradenote-selfhost/blob/cefd25162d196c7ce327524bc8bc4f00069c6b21/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "TradeNote-SelfHost",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "This is a deployment helper, not another journal engine. Codespaces costs and data-handling conditions require separate review.",
+  "checked": "2026-12-12",
+  "relations": {
+    "depends_on": [
+      "tradenote"
+    ]
+  }
+}

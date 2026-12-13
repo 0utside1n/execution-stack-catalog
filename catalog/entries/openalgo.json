@@ -1,0 +1,53 @@
+{
+  "format_version": "0.4",
+  "id": "openalgo",
+  "name": "OpenAlgo",
+  "kind": "product",
+  "layers": [
+    "trading-broker-gateway",
+    "trading-rules"
+  ],
+  "does": "Self-hosted algorithmic trading platform with broker adapters, strategy interfaces and order execution.",
+  "pieces": [
+    {
+      "piece": "Platform",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source",
+    "notes": "Repository license declaration; full license not independently audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Source availability does not establish total hosting, provider or data cost."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release history and operational maturity not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/marketcalls/openalgo",
+    "repo": "https://github.com/marketcalls/openalgo"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/marketcalls/openalgo",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-repo",
+        "marker": "OpenAlgo",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Broker coverage and shared-session behavior are documented; regional eligibility, data rights and operational behavior not independently verified.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true
+}

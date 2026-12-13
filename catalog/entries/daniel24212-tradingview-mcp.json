@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "daniel24212-tradingview-mcp",
+  "name": "TradingView MCP Bridge (daniel24212)",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "skills-mcp"
+  ],
+  "does": "Unofficial TradingView Desktop bridge for chart analysis, Pine development and workflows through Electron debugging.",
+  "pieces": [
+    {
+      "piece": "TradingView MCP Bridge (daniel24212)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/daniel24212/tradingview-mcp",
+    "repo": "https://github.com/daniel24212/tradingview-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/daniel24212/tradingview-mcp/blob/403027a28b03716d3f37c51bc29378c967bc9263/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "TradingView MCP Bridge",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Uses undocumented interfaces that may change. Permissions and data rights not independently verified.",
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,53 @@
+{
+  "format_version": "0.4",
+  "id": "tradingmcp-atila",
+  "name": "TradingMCP (atilaahmettaner)",
+  "kind": "product",
+  "layers": [
+    "trading-analytics",
+    "trading-backtest",
+    "skills-mcp"
+  ],
+  "does": "MCP server for market data, technical analysis, options and backtesting.",
+  "pieces": [
+    {
+      "piece": "TradingMCP (atilaahmettaner)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/atilaahmettaner/tradingmcp",
+    "repo": "https://github.com/atilaahmettaner/tradingmcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/atilaahmettaner/tradingmcp/blob/898ccd33fcefedd9df80b4bc111e35a81adc8938/README.md",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-repo",
+        "marker": "TradingMCP: Market Data & Technical Analysis for AI Assistants",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Repository was renamed from tradingview-mcp. Separate hosted route is described; feed rights and eligibility not established.",
+  "checked": "2026-12-12"
+}

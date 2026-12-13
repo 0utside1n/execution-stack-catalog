@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "hookforms",
+  "name": "HookForms",
+  "kind": "product",
+  "layers": [
+    "workflow-automation",
+    "trading-signal-record"
+  ],
+  "does": "Self-hosted form and webhook inbox that forwards submissions to notification channels or another webhook endpoint.",
+  "pieces": [
+    {
+      "piece": "HookForms",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/bts-io/hookforms",
+    "repo": "https://github.com/bts-io/hookforms"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/bts-io/hookforms/blob/e25585fb4bbcb971039fa0357f410c737050decc/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "Self-hosted webhook inbox with multi-channel notifications.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "External delivery creates data effects; not a trading journal or passive recorder.",
+  "checked": "2026-12-12"
+}

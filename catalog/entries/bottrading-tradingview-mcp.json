@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "bottrading-tradingview-mcp",
+  "name": "Bottrading TradingView MCP",
+  "kind": "product",
+  "layers": [
+    "trading-charting",
+    "skills-mcp"
+  ],
+  "does": "Unofficial desktop MCP for chart analysis, Pine development and workflow automation through Chrome DevTools Protocol.",
+  "pieces": [
+    {
+      "piece": "Bottrading TradingView MCP",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/bottradingnet/tradingview-mcp",
+    "repo": "https://github.com/bottradingnet/tradingview-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/bottradingnet/tradingview-mcp/blob/eb6cdb852427168049f3b6b6fa6b08f3e2f72769/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "Bottrading TradingView MCP",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "README warns of subscription and terms restrictions. No-backend and local processing claims are not independently tested.",
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,49 @@
+{
+  "format_version": "0.4",
+  "id": "ibkr-trading-apis",
+  "name": "IBKR Trading APIs",
+  "kind": "service",
+  "layers": [
+    "trading-broker-gateway"
+  ],
+  "does": "Interactive Brokers trading interfaces including TWS and Web API routes.",
+  "pieces": [
+    {
+      "piece": "IBKR Trading APIs",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider terms (not fully reviewed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Service maturity not independently verified."
+  },
+  "links": {
+    "official": "https://www.interactivebrokers.com/en/trading/ib-api.php"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.interactivebrokers.com/en/trading/ib-api.php",
+        "accessed": "2026-12-12 21:14 Pacific",
+        "type": "official-docs",
+        "marker": "IBKR Trading API Solutions",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Distinct from Flex statement reporting and third-party wrapper libraries. Regional/account permissions and data rights remain separate.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true
+}

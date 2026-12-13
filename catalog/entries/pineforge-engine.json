@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.4",
   "id": "pineforge-engine",
   "name": "PineForge engine",
   "kind": "library",
@@ -29,7 +29,7 @@
   },
   "maturity": {
     "project_status": "unknown",
-    "basis": "Version 0.x; parity figures are self-reported by the project."
+    "basis": "README documents 1.16.0; parity figures are self-reported by the project."
   },
   "links": {
     "official": "https://github.com/pineforge-4pass/pineforge-engine",
@@ -44,8 +44,20 @@
         "type": "official-repo",
         "marker": "Open-source C++17 engine for backtesting and forward execution",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/pineforge-4pass/pineforge-engine",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-repo",
+        "marker": "PineForge Engine",
+        "read": "excerpt-only"
       }
     ]
   },
-  "checked": "2026-12-05"
+  "checked": "2026-12-12",
+  "notes": "Current README documents version 1.16.0 and ABI 7, requiring a rebuild for the new release; matching separate code generation is needed. Engine licensing does not establish code-generator licensing. Parity and deterministic behavior are vendor claims, not independent tests.",
+  "version": {
+    "latest": "1.16.0",
+    "source": "https://github.com/pineforge-4pass/pineforge-engine"
+  }
 }

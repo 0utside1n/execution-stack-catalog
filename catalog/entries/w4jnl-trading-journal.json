@@ -1,0 +1,56 @@
+{
+  "format_version": "0.4",
+  "id": "w4jnl-trading-journal",
+  "name": "Trading Journal (w4jnl)",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Futures-oriented Go and SQLite journal with documented MotiveWave, TopstepX and Interactive Brokers fill intake, web and mobile interfaces, and AI reviews.",
+  "pieces": [
+    {
+      "piece": "Trading Journal (w4jnl)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/w4jnl/trading-journal",
+    "repo": "https://github.com/w4jnl/trading-journal"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/w4jnl/trading-journal/blob/1315cb773b769805b940ea5ec0bf48596fc64c17/README.md",
+        "accessed": "2026-12-12 21:11 Pacific",
+        "type": "official-repo",
+        "marker": "self-hosted journal for futures traders",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Broker and model-provider routes have separate account and data boundaries. Fill intake and copytrader references do not establish the journal's own order execution scope.",
+  "checked": "2026-12-12",
+  "asset_classes": [
+    "futures"
+  ],
+  "llm_role": "optional"
+}

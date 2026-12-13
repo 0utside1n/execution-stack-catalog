@@ -1,0 +1,55 @@
+{
+  "format_version": "0.4",
+  "id": "canli-paper-trading-mcp",
+  "name": "Canli Paper Trading MCP",
+  "kind": "product",
+  "layers": [
+    "trading-broker-gateway",
+    "skills-mcp"
+  ],
+  "does": "Local MCP server for previewing and sending or canceling Alpaca paper-account orders, with documented limits and confirmation checks.",
+  "pieces": [
+    {
+      "piece": "MCP package",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Vendor documentation states MIT; license file not independently audited."
+  },
+  "cost": {
+    "model": "free",
+    "limits": "Vendor says no software charge; account, data and hosting costs are separate."
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "version": {
+    "latest": "0.3.1",
+    "source": "https://canlicapital.com/mcp-servers/paper-trading"
+  },
+  "acts_on_accounts": true,
+  "links": {
+    "official": "https://canlicapital.com/mcp-servers/paper-trading"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://canlicapital.com/mcp-servers/paper-trading",
+        "accessed": "2026-12-12 22:12 Pacific",
+        "type": "official-docs",
+        "marker": "canli-paper-trading-mcp 0.3.1",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Vendor documents paper-only account effects and order preview/confirmation checks. Refusal and safety claims are untested; no account access, credentials or trade execution established.",
+  "checked": "2026-12-12"
+}

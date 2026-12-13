@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "fabston-tradingview-webhook-bot",
+  "name": "TradingView Webhook Bot (fabston)",
+  "kind": "product",
+  "layers": [
+    "trading-signal-record",
+    "workflow-automation"
+  ],
+  "does": "Flask webhook listener that sends TradingView alert notifications to messaging and email destinations.",
+  "pieces": [
+    {
+      "piece": "TradingView Webhook Bot (fabston)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/fabston/TradingView-Webhook-Bot",
+    "repo": "https://github.com/fabston/TradingView-Webhook-Bot"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/fabston/TradingView-Webhook-Bot/blob/7eff8f9e9e13f350d7a3f258329285eb3a0bbd37/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "About",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Notification forwarding is an external data transfer; no durable signal recording or data permission inferred.",
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,71 @@
+{
+  "format_version": "0.4",
+  "id": "ibkr-flex",
+  "name": "IBKR Flex Queries",
+  "kind": "service",
+  "layers": [
+    "trading-broker-gateway",
+    "trading-journal"
+  ],
+  "does": "Broker statement reporting interface for generating and retrieving Flex Query reports.",
+  "pieces": [
+    {
+      "piece": "IBKR Flex Queries",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Provider terms (not fully reviewed)",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Service maturity not independently verified."
+  },
+  "links": {
+    "official": "https://www.interactivebrokers.com/docs/web-api/api-reference/get-statement",
+    "docs": "https://www.interactivebrokers.com/docs/web-api/api-reference/send-request"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.interactivebrokers.com/docs/web-api/api-reference/get-statement",
+        "accessed": "2026-12-12 22:12 Pacific",
+        "type": "official-docs",
+        "marker": "Retrieve generated report",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.interactivebrokers.com/docs/web-api/api-reference/send-request",
+        "accessed": "2026-12-12 22:12 Pacific",
+        "type": "official-docs",
+        "marker": "Trigger report generation",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Official documentation describes requesting a statement and retrieving its generated CSV or XML report. Reporting uses a separate access credential; no account connection tested. Distinct from order endpoints.",
+  "checked": "2026-12-12",
+  "quota": [
+    {
+      "unit": "requests",
+      "scope": "report generation per access token",
+      "amount": 1,
+      "reset": "second"
+    },
+    {
+      "unit": "requests",
+      "scope": "report generation per access token",
+      "amount": 10,
+      "reset": "minute"
+    }
+  ]
+}
