@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "traderspost-pine-mcp",
+  "name": "Pine Script MCP (TradersPost)",
+  "kind": "product",
+  "layers": [
+    "trading-rules",
+    "skills-mcp"
+  ],
+  "does": "Node-based MCP server for Pine Script function lookup, documentation and examples.",
+  "pieces": [
+    {
+      "piece": "Pine Script MCP (TradersPost)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/TradersPost/pine-mcp",
+    "repo": "https://github.com/TradersPost/pine-mcp"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/TradersPost/pine-mcp/blob/e5ac1023d5720b4ec67683e4947b2a61bcf00f73/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "Pine Script MCP Server",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Documentation assistance, not evidence of official TradingView affiliation or independent Pine runtime execution. Documentation reuse terms unverified.",
+  "checked": "2026-12-12"
+}
