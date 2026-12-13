@@ -1,0 +1,85 @@
+{
+  "format_version": "0.4",
+  "id": "arxiv-api",
+  "name": "arXiv API (descriptive metadata)",
+  "kind": "source",
+  "layers": [
+    "source-capture"
+  ],
+  "does": "Descriptive scholarly metadata and links to e-prints.",
+  "pieces": [
+    {
+      "piece": "Publisher-controlled source endpoint",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "External source; not a grant of access or a hosting recommendation."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "CC0-1.0 (descriptive metadata only); item-specific e-print license",
+    "class": "mixed",
+    "notes": "Source access and underlying content rights are separate."
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://info.arxiv.org/help/api/tou.html"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://info.arxiv.org/help/api/tou.html",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "Things that you can (and should!) do",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-12",
+  "status": "usable",
+  "access_rights": "Free APIs subject to terms, rate limits and authorization; legacy API at most one request per three seconds and one connection across controlled machines.",
+  "rights": {
+    "fetch": {
+      "status": "allowed",
+      "note": "Only API descriptive metadata, with published access limits and approved egress."
+    },
+    "retain": {
+      "status": "allowed",
+      "note": "Descriptive metadata is CC0; exclude paper bodies from this record."
+    },
+    "extract": {
+      "status": "allowed",
+      "note": "Metadata may be transformed; not a license for paper bodies."
+    },
+    "embed": {
+      "status": "allowed",
+      "note": "Local processing of CC0 descriptive metadata only; external model transfers are separate."
+    },
+    "export": {
+      "status": "allowed",
+      "note": "Descriptive metadata only, subject to separate destination and privacy checks."
+    },
+    "publish": {
+      "status": "allowed",
+      "note": "Descriptive metadata only; link to e-prints rather than redistributing them."
+    }
+  },
+  "rights_evidence": [
+    {
+      "source_type": "api_terms",
+      "url": "https://info.arxiv.org/help/api/tou.html",
+      "checked": "2026-12-12"
+    }
+  ],
+  "notes": "Rights apply to the CC0 descriptive metadata scope, not all API-returned content. Personal/research e-print use is separately addressed by the terms; redistribution requires an item license or permission. Do not follow full-text links automatically.",
+  "terms_url": "https://info.arxiv.org/help/api/tou.html"
+}

@@ -1,0 +1,67 @@
+{
+  "format_version": "0.4",
+  "id": "apache-tika",
+  "name": "Apache Tika",
+  "kind": "library",
+  "layers": [
+    "source-capture"
+  ],
+  "does": "Detects document types and extracts text and metadata through local parsing.",
+  "pieces": [
+    {
+      "piece": "Local Apache Tika library or runtime",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Software license only; dependencies, weights and captured content have separate terms."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Software distribution; compute, hosting, optional external services and dependencies are separate."
+  },
+  "version": {
+    "latest": "4.3.0",
+    "released": "2026-12-08",
+    "source": "https://tika.apache.org/download.html"
+  },
+  "links": {
+    "official": "https://tika.apache.org/download.html",
+    "docs": "https://tika.apache.org/license.html"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release listed by upstream within six months of the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://tika.apache.org/download.html",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-release",
+        "marker": "Apache Tika 4.3.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://tika.apache.org/license.html",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-12",
+  "capture_role": "parser",
+  "notes": "Use isolated local parsing with resource and file-type bounds; disable unapproved network-backed components. Code license does not grant document rights."
+}

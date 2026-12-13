@@ -1,0 +1,98 @@
+{
+  "format_version": "0.4",
+  "id": "reddit",
+  "name": "Reddit Data API",
+  "kind": "source",
+  "layers": [
+    "source-capture"
+  ],
+  "does": "Reddit user content through the Data API; unavailable for the proposed capture workflow without established approved use.",
+  "pieces": [
+    {
+      "piece": "Publisher-controlled source endpoint",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "External source; not a grant of access or a hosting recommendation."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Reddit Data API Terms and user-content rights",
+    "class": "service-terms",
+    "notes": "Source access and underlying content rights are separate."
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://redditinc.com/policies/data-api-terms"
+  },
+  "maturity": {
+    "project_status": "unknown"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://redditinc.com/policies/data-api-terms",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "3.2 Restrictions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://redditinc.com/policies/developer-terms",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "Developer Terms",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-12",
+  "status": "blocked",
+  "access_rights": "Developer-provided access info and approved use case required; separate agreement for unpermitted or commercial uses or research beyond rate limits.",
+  "rights": {
+    "fetch": {
+      "status": "disallowed",
+      "note": "No approved use or permission established for this capture route; do not fetch."
+    },
+    "retain": {
+      "status": "disallowed",
+      "note": "No retention beyond approved use; none established here."
+    },
+    "extract": {
+      "status": "disallowed",
+      "note": "No approved extraction use established."
+    },
+    "embed": {
+      "status": "disallowed",
+      "note": "No approved embedding use established; training requires rightsholder permission."
+    },
+    "export": {
+      "status": "disallowed",
+      "note": "No approved export use or redistribution permission established."
+    },
+    "publish": {
+      "status": "disallowed",
+      "note": "No approved publication use or redistribution permission established."
+    }
+  },
+  "rights_evidence": [
+    {
+      "source_type": "api_terms",
+      "url": "https://redditinc.com/policies/data-api-terms",
+      "checked": "2026-12-12"
+    },
+    {
+      "source_type": "terms_page",
+      "url": "https://redditinc.com/policies/developer-terms",
+      "checked": "2026-12-12"
+    }
+  ],
+  "notes": "Blocked is scoped to this proposed pipeline, not a universal claim about every Reddit app. Reopen only with documented applicable approval, terms and item rights; do not bypass through scraping.",
+  "terms_url": "https://redditinc.com/policies/data-api-terms",
+  "blocked_by": "terms"
+}

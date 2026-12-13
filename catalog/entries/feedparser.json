@@ -1,0 +1,67 @@
+{
+  "format_version": "0.4",
+  "id": "feedparser",
+  "name": "feedparser",
+  "kind": "library",
+  "layers": [
+    "source-capture"
+  ],
+  "does": "Parses RSS and Atom syndication feeds.",
+  "pieces": [
+    {
+      "piece": "Local feedparser library or runtime",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-2-Clause",
+    "class": "osi-open-source",
+    "notes": "Software license only; dependencies, weights and captured content have separate terms."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Software distribution; compute, hosting, optional external services and dependencies are separate."
+  },
+  "version": {
+    "latest": "6.0.14",
+    "released": "2026-07-30",
+    "source": "https://pypi.org/project/feedparser/6.0.14/"
+  },
+  "links": {
+    "official": "https://pypi.org/project/feedparser/6.0.14/",
+    "docs": "https://pypi.org/project/feedparser/6.0.14/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release listed by upstream within six months of the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://pypi.org/project/feedparser/6.0.14/",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-release",
+        "marker": "feedparser 6.0.14",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://pypi.org/project/feedparser/6.0.14/",
+        "accessed": "2026-12-12 22:00 Pacific",
+        "type": "official-docs",
+        "marker": "BSD-2-Clause",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-12",
+  "capture_role": "parser",
+  "notes": "Pass already-authorized bytes to the parser; linked pages and enclosures need separate admission. Feed availability does not confer republication rights."
+}
