@@ -1,0 +1,57 @@
+{
+  "format_version": "0.4",
+  "id": "opentraderworld",
+  "name": "OpenTraderWorld",
+  "kind": "product",
+  "layers": [
+    "trading-interface",
+    "trading-charting",
+    "trading-broker-gateway"
+  ],
+  "does": "Self-hostable trading workspace with charting, market data, portfolio and broker integration.",
+  "pieces": [
+    {
+      "piece": "Workspace and server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "FSL-1.1-MIT",
+    "class": "source-available",
+    "notes": "Repository describes competing-use restrictions and conversion to MIT after two years."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Source availability does not establish total hosting, provider or data cost."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release history and operational maturity not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/G-OTW/OpenTraderWorld",
+    "repo": "https://github.com/G-OTW/OpenTraderWorld"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/G-OTW/OpenTraderWorld",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-repo",
+        "marker": "OpenTraderWorld",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Documented brokerage order capability; experimental chart trading. Broker and market-data entitlements vary. No installation, account operation or independent testing performed.",
+  "checked": "2026-12-12",
+  "acts_on_accounts": true
+}

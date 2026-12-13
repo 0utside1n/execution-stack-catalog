@@ -1,0 +1,51 @@
+{
+  "format_version": "0.4",
+  "id": "tradermemos",
+  "name": "TraderMemos",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Self-hosted trading journal with playbooks, CSV import, broker statement import, review and optional AI features.",
+  "pieces": [
+    {
+      "piece": "Journal application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source",
+    "notes": "Repository license declaration; full license not independently audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Source availability does not establish total hosting, provider or data cost."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release history and operational maturity not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/sinhong2011/TraderMemos",
+    "repo": "https://github.com/sinhong2011/TraderMemos"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/sinhong2011/TraderMemos",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-repo",
+        "marker": "TraderMemos",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Documentation also describes paper replay and risk webhooks. These are product capabilities, not evidence of live broker order execution. Provider and import rights not independently verified.",
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "tradenote",
+  "name": "TradeNote",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Self-hosted trade journal and review application using Node.js and MongoDB, with Docker deployment documented.",
+  "pieces": [
+    {
+      "piece": "TradeNote",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Not established",
+    "class": "unknown",
+    "notes": "Exact license not established by the reviewed source excerpt."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Total hosting, service and data costs not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Operational maturity and release history not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/Eleven-Trading/TradeNote",
+    "repo": "https://github.com/Eleven-Trading/TradeNote"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Eleven-Trading/TradeNote/blob/56eb096631f95c1cdf5d9ef416e7d0115c56465e/README.md",
+        "accessed": "2026-12-12 21:10 Pacific",
+        "type": "official-repo",
+        "marker": "Installation",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Import formats, license scope, backups and operational behavior require independent verification.",
+  "checked": "2026-12-12"
+}

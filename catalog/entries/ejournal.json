@@ -1,0 +1,51 @@
+{
+  "format_version": "0.4",
+  "id": "ejournal",
+  "name": "eJournal",
+  "kind": "product",
+  "layers": [
+    "trading-journal"
+  ],
+  "does": "Desktop trading journal with CSV and supported read-only trade imports and FIFO-based reporting.",
+  "pieces": [
+    {
+      "piece": "Desktop application",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "Repository license declaration; full license not independently audited."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Source availability does not establish total hosting, provider or data cost."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release history and operational maturity not independently verified."
+  },
+  "links": {
+    "official": "https://github.com/earlisreal/eJournal",
+    "repo": "https://github.com/earlisreal/eJournal"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/earlisreal/eJournal",
+        "accessed": "2026-12-12 19:49 Pacific",
+        "type": "official-repo",
+        "marker": "eJournal",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Windows packages documented as unsigned; Linux/macOS packaging inactive. Documented stock imports do not establish futures or options support. Market data and import rights not independently verified.",
+  "checked": "2026-12-12"
+}
