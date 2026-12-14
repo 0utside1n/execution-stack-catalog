@@ -33,6 +33,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+[hidden]{display:none!important}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;border-bottom:1px solid var(--line)}
+.tabs [role=tab]{border-radius:6px 6px 0 0;border-bottom:0;background:var(--bg)}
+.tabs [role=tab][aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.vcard{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0;background:var(--bg)}
+.vlayer{border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
+.flag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;font-size:.8rem;font-weight:600}
+.edit{font-size:.85rem;padding:2px 8px;margin-left:8px}
 </style>
 </head>
 <body>
@@ -41,9 +49,16 @@ ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 <p class="small mut">An Outside In project · catalog preview</p>
 <p class="mut">Loads catalog data from the local server or a static build. Nothing is ranked or hidden by a lens; only the filters you set narrow the catalog list, and every layer can use every non-retired entry. The stack spec records choices only: nothing is installed, tested, paid for or approved by it.</p>
 <p id="load-status" role="status">Loading repository data…</p>
+<nav aria-label="Views"><div class="tabs" role="tablist" aria-label="Views of the same stack">
+<button type="button" role="tab" id="tab-builder" aria-controls="view-builder" aria-selected="true">Builder</button>
+<button type="button" role="tab" id="tab-architecture" aria-controls="view-architecture" aria-selected="false" tabindex="-1">Architecture</button>
+<button type="button" role="tab" id="tab-readiness" aria-controls="view-readiness" aria-selected="false" tabindex="-1">Readiness</button>
+</div></nav>
+<p class="small mut">Builder is where you make and change choices. Architecture and Readiness are read-only views of the last prepared snapshot; they never change your choices or downloads.</p>
 </header>
 
-<main class="cols">
+<main id="views">
+<div class="cols" id="view-builder" role="tabpanel" aria-labelledby="tab-builder">
 <section aria-labelledby="builder-h">
 <h2 id="builder-h">Your choices</h2>
 <div class="grid">
@@ -99,6 +114,19 @@ ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 <p id="catalog-count" role="status" aria-live="polite" class="small"></p>
 <div id="lens-panel"></div>
 <div id="catalog"></div>
+</section>
+</div>
+<section id="view-architecture" role="tabpanel" aria-labelledby="tab-architecture" hidden>
+<h2 id="arch-h" tabindex="-1">Architecture</h2>
+<p class="small mut">What the prepared stack contains, layer by layer: chosen entries, the pieces and hosting modes they use, shared copies, recorded relations and build order. Read-only; use Edit in builder to change a choice.</p>
+<p id="arch-status" role="status"></p>
+<div id="arch-body"></div>
+</section>
+<section id="view-readiness" role="tabpanel" aria-labelledby="tab-readiness" hidden>
+<h2 id="ready-h" tabindex="-1">Readiness</h2>
+<p class="small mut">What still blocks, needs attention or is unknown in the prepared stack, from catalog facts only. None of this is a test, an approval or proof that anything is installed. Read-only; use Edit in builder to change a choice.</p>
+<p id="ready-status" role="status"></p>
+<div id="ready-body"></div>
 </section>
 </main>
 
@@ -365,6 +393,7 @@ function validateC(rows, assetCatalog) {
     if (!m) continue;
     const label = `${r.layer}/${r.entry}`;
     if (!valid(m.approval_tier, ['', 'A', 'B', 'C'])) blockers.push(`${label}: invalid approval tier`);
+    else if (m.approval_tier !== '' && m.approval_tier !== 'C' && entryById(r.entry)?.acts_on_accounts === true) blockers.push(`${label}: this entry can act on accounts, so its approval tier must be C or left blank (the stack checker rejects A or B here)`);
     if (!valid(m.when, ['', 'core', 'optional', 'later'])) blockers.push(`${label}: invalid timing`);
     if (!Array.isArray(m.build_after)) blockers.push(`${label}: invalid build_after`);
     else {
@@ -809,12 +838,41 @@ function renderFacets(parent, e) {
   parent.append(el('p','Last catalog check: '+(str(e.checked)||'unknown')+'. The recheck window is not a live freshness check or automatic refresh.','small mut'));
 }
 
+// Optional entry-format 0.3 facts: trading safety facts, asset classes, market-data feed and version floors.
+function renderFloors(parent, e) {
+  if (typeof e.acts_on_accounts === 'boolean' || typeof e.deterministic === 'boolean' || e.llm_role) {
+    parent.append(el('h4', 'Trading safety facts'));
+    fact(parent, 'Can act on accounts (orders, paper included)', typeof e.acts_on_accounts === 'boolean' ? (e.acts_on_accounts ? 'yes: setting it up and switching it on is Tier C, the user\'s own action' : 'no') : 'unknown (not recorded)');
+    fact(parent, 'Deterministic', typeof e.deterministic === 'boolean' ? (e.deterministic ? 'yes' : 'no') : 'unknown (not recorded)');
+    fact(parent, 'Language model role', str(e.llm_role) || 'unknown (not recorded)');
+  }
+  if (arr(e.asset_classes).length) fact(parent, 'Asset classes', arr(e.asset_classes).join(', '));
+  if (e.feed && typeof e.feed === 'object') {
+    const f = e.feed, yn = v => typeof v === 'boolean' ? (v ? 'yes' : 'no') : 'unknown';
+    parent.append(el('h4', 'Market-data feed (as stated by the source; prices go stale)'));
+    fact(parent, 'Granularity', arr(f.granularity).join(', ') || 'unknown');
+    fact(parent, 'History', str(f.historical) || 'unknown'); fact(parent, 'Live', str(f.live) || 'unknown');
+    fact(parent, 'Delivery', str(f.delivery) || 'unknown'); fact(parent, 'Feed cost as stated', str(f.cost) || 'unknown'); fact(parent, 'Terms', str(f.terms) || 'unknown');
+    fact(parent, 'Prices / option history / adjusted / point in time / delisted', [f.prices, f.option_history, f.adjusted, f.point_in_time, f.delisted].map(yn).join(' / '));
+  }
+  const floors = arr(e.floors);
+  if (!floors.length) return;
+  parent.append(el('h4', `Version floors (${floors.length})`));
+  parent.append(el('p','A floor is the lowest version that meets its reason. It is not a check that your installed version meets it.','small mut'));
+  for (const f of floors) {
+    const s = f && typeof f.source === 'object' && f.source ? f.source : {};
+    const p = el('p', `${f && f.piece ? str(f.piece)+': ' : ''}at least ${str(f && f.min) || 'unknown'} — ${str(f && f.reason) || 'reason not recorded'} · check: ${str(f && f.check) || 'not recorded'} · ${str(s.type) || 'source'}, accessed ${str(s.accessed) || 'not stated'} · `, 'small');
+    if (!safeLink(p, 'open', s.url)) p.append(str(s.url));
+    parent.append(p);
+  }
+}
+
 function inspectHistoryText(text) {
   const spec=JSON.parse(text);
   if (!spec || typeof spec!=='object' || Array.isArray(spec) ||
-      (spec.format_version!==undefined && !['0.1','0.2'].includes(spec.format_version)) ||
+      (spec.format_version!==undefined && !['0.1','0.2','0.3'].includes(spec.format_version)) ||
       !Array.isArray(spec.choices) || (spec.instances!==undefined && !Array.isArray(spec.instances)))
-    throw Error('Not a supported stack-spec JSON shape (0.1 or 0.2).');
+    throw Error('Not a supported stack-spec JSON shape (0.1, 0.2 or 0.3).');
   const warnings=[];
   function reference(id, context, active) {
     if(typeof id!=='string'||!id) return;
@@ -881,6 +939,7 @@ function renderCatalog() {
     const det = el('details'); det.append(el('summary', 'All facts, sources and relations'));
     const c = e.cost || {}, pr = e.provider || {}, pv = e.privacy || {}, mt = e.maturity || {}, cw = e.custom_work_left || {}, v = e.version || {};
     renderFacets(det,e);
+    renderFloors(det,e);
     fact(det, 'Kind', e.kind); fact(det, 'Free tier', c.free_tier); fact(det, 'Paid from', c.paid_from); fact(det, 'Trial', c.trial); fact(det, 'Limits', c.limits); fact(det, 'Self-host cost', c.self_host_cost_note);
     fact(det, 'Regions', pr.regions); fact(det, 'Sign-up needs', pr.sign_up); fact(det, 'Moving off', pr.move_off);
     fact(det, 'Data location', pv.data_location); fact(det, 'Self-hostable', pv.self_hostable); fact(det, 'Privacy notes', pv.notes);
@@ -1396,6 +1455,163 @@ async function openEditableDraft(file){
   finally{if(request===draftRequest)$('draft-file').value='';}
 }
 
+/* ---------- read-only views (Architecture, Readiness) ----------
+   Views read only the prepared snapshot (S.prepared.spec) while its revision is current.
+   They keep view-local display state only and never change choices, metadata or downloads. */
+const VIEWS = ['builder', 'architecture', 'readiness'];
+let currentView = 'builder';
+function currentSnapshot() { return S.prepared && S.prepared.revision === revision ? S.prepared.spec : null; }
+function editInBuilder(layerId, entryId) {
+  const c = entryId ? activeRowForEntry(layerId, entryId) : null;
+  showView('builder', false);
+  renderLayers(layerId);
+  const target = (c && $(`select-${c.rowId}`)) || $(`status-${layerId}`);
+  if ($(`layer-${layerId}`)) $(`layer-${layerId}`).scrollIntoView({block: 'start'});
+  if (target) target.focus();
+}
+function editButton(layerId, entryId, label) {
+  const b = el('button', 'Edit in builder', 'edit'); b.type = 'button';
+  b.setAttribute('aria-label', `Edit in builder: ${label}`);
+  b.addEventListener('click', () => editInBuilder(layerId, entryId));
+  return b;
+}
+function flag(parent, text, cls) { parent.append(el('span', text, `flag ${cls || ''}`.trim())); }
+function snapshotMissing(statusId, bodyId) {
+  $(bodyId).replaceChildren();
+  $(statusId).textContent = 'No current prepared snapshot. Go to Builder and press Prepare matching downloads (again, if you changed any choice since you last prepared); this view then shows that snapshot.';
+}
+function snapshotHeader(spec, statusId) {
+  $(statusId).textContent = `Showing prepared snapshot ${spec.spec_id} (${spec.title}), catalog ${String(spec.catalog_ref).slice(0, 12)}, created ${spec.created}. Choices only: nothing here is installed, tested, paid for or approved.`;
+}
+function layerOrder() {
+  const top = D.layers.filter(L => !L.parent || !layerById(L.parent));
+  return top.flatMap(L => [L, ...D.layers.filter(c => c.parent === L.id)]);
+}
+function renderArchitecture() {
+  const spec = currentSnapshot(), body = $('arch-body');
+  if (!spec) return snapshotMissing('arch-status', 'arch-body');
+  snapshotHeader(spec, 'arch-status'); body.replaceChildren();
+  const byLayer = new Map();
+  for (const c of spec.choices) { if (!byLayer.has(c.layer)) byLayer.set(c.layer, []); byLayer.get(c.layer).push(c); }
+  const inst = new Map(arr(spec.instances).map(i => [i.id, i]));
+  const useCount = new Map();
+  for (const c of spec.choices) for (const pm of arr(c.piece_modes)) if (pm.instance) useCount.set(pm.instance, (useCount.get(pm.instance) || new Set()).add(c.layer));
+  const chosenIds = new Set(spec.choices.filter(c => c.status === 'chosen').map(c => c.entry));
+  for (const L of layerOrder()) {
+    const cs = byLayer.get(L.id) || [];
+    const sec = el('section', null, 'vlayer'); sec.setAttribute('aria-label', L.name);
+    const h = el(L.parent ? 'h4' : 'h3', L.name);
+    if (L.parent) h.append(el('span', ` (under ${layerName(L.parent)})`, 'small mut'));
+    sec.append(h);
+    const chosen = cs.filter(c => c.status === 'chosen');
+    if (!chosen.length) {
+      const st = cs[0]?.status || 'undecided';
+      const p = el('p', st === 'skipped' ? 'Skipped.' : 'Undecided: no entry chosen.', 'small mut');
+      if (L.optional === false && st !== 'skipped') { p.className = 'small bad'; p.textContent += ' This layer is required.'; }
+      sec.append(p);
+      if (cs[0]?.why) sec.append(el('p', `Reason: ${cs[0].why}`, 'small'));
+      body.append(sec); continue;
+    }
+    for (const c of chosen) {
+      const e = entryById(c.entry) || {id: c.entry, name: c.entry};
+      const card = el('div', null, 'vcard');
+      const t = el('p'); t.append(el('strong', e.name || e.id), el('span', ` (${e.id})`, 'small mut'));
+      if (fitOf(e, L.id) === 'other') flag(t, 'untagged for this layer', 'warn');
+      if (e.acts_on_accounts === true) flag(t, 'can act on accounts: tier C', 'warn');
+      if (retiredEntry(e)) flag(t, 'retired', 'bad');
+      t.append(editButton(L.id, c.entry, `${L.name}: ${e.name || e.id}`)); card.append(t);
+      const used = arr(c.piece_modes).map(pm => {
+        const layers = useCount.get(pm.instance), shared = pm.instance && layers && layers.size > 1, i = inst.get(pm.instance);
+        const copy = pm.instance ? ` · copy ${pm.instance}${shared ? ' (shared with ' + [...layers].filter(x => x !== L.id).map(layerName).join(', ') + ')' : ''}` : ' · copy not settled';
+        return `${pm.piece}: ${modeName(pm.mode)}${copy}${i && i.environment !== undefined ? ` · environment ${i.environment}` : ''}${i && i.count !== undefined ? ` · count ${i.count}` : ''}`;
+      });
+      if (used.length) { card.append(el('p', 'Uses', 'small')); list(card, used, 'small'); }
+      if (arr(c.excluded_pieces).length) card.append(el('p', `Not used: ${c.excluded_pieces.map(x => x.piece).join('; ')}`, 'small mut'));
+      if (arr(c.pending_pieces).length) card.append(el('p', `Still open: ${c.pending_pieces.map(x => `${x.piece} (${x.need === 'mode' ? 'no hosting mode' : 'needs decision'})`).join('; ')}`, 'small warn'));
+      const meta = [c.build_after ? `build after ${c.build_after.map(layerName).join(', ')}` : '',
+        c.approval_tier ? `approval tier ${c.approval_tier} (choice, not approval)` : '', c.when ? `when ${c.when}` : '',
+        c.assets ? `assets ${c.assets.map(a => `${a.asset}: ${a.enable}`).join('; ')} (gates apply)` : ''].filter(Boolean);
+      if (meta.length) card.append(el('p', meta.join(' · '), 'small'));
+      const rel = [];
+      for (const k of ['connects_to', 'replaces', 'overlaps']) for (const id of arr((e.relations || {})[k])) if (chosenIds.has(id)) rel.push(`${k.replace('_', ' ')} ${(entryById(id) || {}).name || id}`);
+      card.append(el('p', rel.length ? `Recorded relations to other chosen entries: ${rel.join('; ')}` : 'No recorded relation to other chosen entries (unknown, not missing).', 'small mut'));
+      if (c.why) card.append(el('p', `Reason: ${c.why}`, 'small'));
+      sec.append(card);
+    }
+    body.append(sec);
+  }
+  if (arr(spec.environments).length) {
+    const sec = el('section', null, 'vlayer'); sec.append(el('h3', 'Environments'));
+    list(sec, spec.environments.map(e => `${e.id}: ${modeName(e.mode)}, ${e.role}, order ${e.order}${e.note ? `; ${e.note}` : ''}`), 'small'); body.append(sec);
+  }
+  const edges = spec.choices.filter(c => c.build_after).flatMap(c => c.build_after.map(a => `${layerName(c.layer)} after ${layerName(a)}`));
+  const sec = el('section', null, 'vlayer'); sec.append(el('h3', 'Build order you recorded'));
+  if (edges.length) list(sec, edges, 'small'); else sec.append(el('p', 'None recorded. No order is implied.', 'small mut'));
+  body.append(sec);
+}
+function readinessGroup(body, title, items, cls, openByDefault) {
+  const d = el('details', null, 'box'); d.open = openByDefault;
+  const s = el('summary', `${title} (${items.length})`); if (cls && items.length) s.className = cls; d.append(s);
+  if (!items.length) d.append(el('p', 'None.', 'small mut'));
+  for (const it of items) { const p = el('p', it.text, 'small'); if (it.layer) p.append(editButton(it.layer, it.entry, it.label || it.text.slice(0, 60))); d.append(p); }
+  body.append(d);
+}
+function renderReadiness() {
+  const spec = currentSnapshot(), body = $('ready-body');
+  if (!spec) return snapshotMissing('ready-status', 'ready-body');
+  snapshotHeader(spec, 'ready-status'); body.replaceChildren();
+  const firstLayer = id => spec.choices.find(c => c.status === 'chosen' && c.entry === id)?.layer;
+  const checkItems = r => spec.checks.filter(c => c.result === r).map(c => {
+    const e0 = arr(c.entries)[0];
+    return {text: `${c.check}: ${c.detail}${arr(c.entries).length ? ` (entries: ${c.entries.join(', ')})` : ''}`, layer: e0 ? firstLayer(e0) : null, entry: e0 || null};
+  });
+  const fails = checkItems('fail'), warns = checkItems('warn'), unknowns = checkItems('unknown'), oks = checkItems('ok');
+  const open = [];
+  for (const c of spec.choices) {
+    if (c.status === 'chosen') for (const p of arr(c.pending_pieces)) open.push({text: `${layerName(c.layer)} / ${c.entry} / ${p.piece}: ${p.need === 'mode' ? 'used, but no hosting mode picked' : 'needs a decision (use or not)'}`, layer: c.layer, entry: c.entry});
+    else if (c.status === 'undecided') { const L = layerById(c.layer); if (L && L.optional === false) open.push({text: `${L.name}: required layer has no chosen entry`, layer: c.layer, entry: null}); }
+  }
+  const gaps = spec.gaps.map(g => ({text: `${g.kind}: ${g.what}${arr(g.between).length ? ` (between: ${g.between.join(', ')})` : ''}`, layer: null}));
+  const acct = spec.choices.filter(c => c.status === 'chosen' && entryById(c.entry)?.acts_on_accounts === true).map(c => ({text: `${layerName(c.layer)} / ${c.entry}: can act on accounts; setting it up and switching it on is Tier C, your own action. Recorded tier: ${c.approval_tier || 'not specified'}.`, layer: c.layer, entry: c.entry}));
+  const lines = spec.for_implementer.filter(l => /^(UNTAGGED|PARENT|SHARING|SHARING-CHECK|MULTI-MODE|BUILD-AFTER|ASSET|EXCLUDED|UNDECIDED|NO MODE):/.test(l)).map(l => ({text: l, layer: null}));
+  const sum = el('p');
+  sum.append(el('strong', `${fails.length} failing, ${warns.length} warning, ${unknowns.length} unknown checks; ${open.length} open decisions; ${gaps.length} gaps.`));
+  sum.append(el('span', ' Worked out from catalog facts when you prepared; none of these is a test.', 'small mut'));
+  body.append(sum);
+  readinessGroup(body, 'Failing checks: a required part is missing', fails, 'bad', true);
+  readinessGroup(body, 'Open decisions', open, 'warn', true);
+  readinessGroup(body, 'Warnings: a catalog fact needs your attention', warns, 'warn', true);
+  readinessGroup(body, 'Unknown: the catalog has no fact on it', unknowns, '', true);
+  readinessGroup(body, 'Entries that can act on accounts', acct, 'warn', acct.length > 0);
+  readinessGroup(body, 'Gaps', gaps, '', gaps.length > 0);
+  readinessGroup(body, 'Notes for the implementer', lines, '', false);
+  readinessGroup(body, 'Custom work named by the chosen entries', spec.custom_work.map(w => ({text: w, layer: null})), '', false);
+  readinessGroup(body, 'Checks the catalog facts support (ok)', oks, '', false);
+}
+function showView(v, fromHash) {
+  if (!VIEWS.includes(v)) v = 'builder';
+  currentView = v;
+  for (const x of VIEWS) { const t = $(`tab-${x}`), on = x === v; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $(`view-${x}`).hidden = !on; }
+  if (v === 'architecture') renderArchitecture();
+  if (v === 'readiness') renderReadiness();
+  if (!fromHash) { try { history.replaceState(null, '', v === 'builder' ? location.pathname + location.search : `#view=${v}`); } catch (e) { /* the view still switches */ } }
+}
+function initViews() {
+  const tabs = VIEWS.map(v => $(`tab-${v}`));
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showView(VIEWS[i], false));
+    t.addEventListener('keydown', ev => {
+      const k = ev.key; let j = null;
+      if (k === 'ArrowRight') j = (i + 1) % tabs.length; else if (k === 'ArrowLeft') j = (i + tabs.length - 1) % tabs.length;
+      else if (k === 'Home') j = 0; else if (k === 'End') j = tabs.length - 1;
+      if (j === null) return;
+      ev.preventDefault(); showView(VIEWS[j], false); tabs[j].focus();
+    });
+  });
+  const m = /^#view=(\w+)$/.exec(location.hash);
+  showView(m ? m[1] : 'builder', true);
+}
+
 async function start(d) {
   if (!Array.isArray(d.layers) || !d.layers.length || !Array.isArray(d.modes) || !Array.isArray(d.entries) || !Array.isArray(d.lenses)) throw new Error('data.json is missing layers, modes, entries or lenses');
   D = { layers: d.layers, modes: d.modes, entries: d.entries, lenses: d.lenses, assetCatalog: d.assetCatalog && Array.isArray(d.assetCatalog.items) ? d.assetCatalog : {available:false,items:[]}, commit: typeof d.commit === 'string' && /^[0-9a-f]{40}$/.test(d.commit) ? d.commit : null };
@@ -1430,6 +1646,7 @@ async function start(d) {
 
   $('load-status').textContent = `Loaded ${D.entries.length} entries, ${D.layers.length} layers, ${D.lenses.length} lenses${D.commit ? ` at commit ${D.commit.slice(0, 7)}` : ''}.`;
   renderLayers(); renderSharing(); renderEnvironments(); renderInstanceEdits(); renderLensPanel(); renderCatalog(); renderEval();
+  initViews();
 }
 
 const dataMode=document.querySelector('meta[name="esc-data-mode"]')?.content;
