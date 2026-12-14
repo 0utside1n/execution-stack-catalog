@@ -1,5 +1,9 @@
 # Changelog
 
+## Viewer: approval tier for entries that can act on accounts
+
+- The stack builder now blocks preparation when an entry that can act on accounts has approval tier A or B, the same rule `checks/esc_check.py` applies. C or blank is accepted; the page never sets a tier itself.
+
 ## Guide template and catalog formats 0.4
 
 - Source capture and operation-specific rights, component hosts, runtime range checks, trading flow and admission gates, M0 move readiness, evidence-linked tracking and contract examples. The template is 0.4.0; no real build or runtime guard activation is claimed.
