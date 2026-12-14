@@ -1,5 +1,9 @@
 # Changelog
 
+## Viewer: Architecture and Readiness views
+
+- The stack builder gains two read-only tabs over the last prepared snapshot: Architecture (layers, entries, pieces and modes, shared copies, recorded relations and build order) and Readiness (failing, warning and unknown checks, open decisions, gaps, entries that can act on accounts). Builder stays the default and the only place that changes choices or downloads; exported files are unchanged.
+
 ## Viewer: approval tier for entries that can act on accounts
 
 - The stack builder now blocks preparation when an entry that can act on accounts has approval tier A or B, the same rule `checks/esc_check.py` applies. C or blank is accepted; the page never sets a tier itself.
