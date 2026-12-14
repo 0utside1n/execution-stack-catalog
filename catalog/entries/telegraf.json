@@ -1,0 +1,113 @@
+{
+  "format_version": "0.1",
+  "id": "telegraf",
+  "name": "Telegraf",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Plugin-driven agent that collects, processes and writes metrics, logs and other data; has Windows event-log, Windows performance-counter and OpenTelemetry inputs.",
+  "pieces": [
+    {
+      "piece": "Telegraf agent",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Compute, local buffer storage and the chosen output backend are separate."
+  },
+  "version": {
+    "latest": "1.40.4",
+    "released": "2026-11-23",
+    "source": "https://github.com/influxdata/telegraf/releases/tag/v1.40.4"
+  },
+  "links": {
+    "official": "https://docs.influxdata.com/telegraf/v1/",
+    "repo": "https://github.com/influxdata/telegraf"
+  },
+  "relations": {
+    "overlaps": [
+      "opentelemetry-collector-contrib",
+      "grafana-alloy",
+      "fluent-bit"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v1.40.4 on 2026-11-23; repository pushed 2026-12-14."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/influxdata/telegraf",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "MIT license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/influxdata/telegraf/releases/tag/v1.40.4",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "v1.40.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/influxdata/telegraf/blob/master/plugins/inputs/win_eventlog/README.md",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "Windows Eventlog Input Plugin",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.influxdata.com/telegraf/v1/input-plugins/opentelemetry/",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Schema",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.influxdata.com/telegraf/v1/input-plugins/win_perf_counters/",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "win_perf_counters",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.influxdata.com/telegraf/v1/configuration/filtering/",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "Metric filters",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Configured local agent, buffer and outputs.",
+    "notes": "Some event channels need Administrator permissions to subscribe. The OpenTelemetry input maps traces, logs and metrics into Telegraf measurements; check field fidelity and allowlists before relying on it."
+  },
+  "falsifiers": [
+    "OpenTelemetry input documented as a lossless OTLP proxy.",
+    "Windows event-log input removed."
+  ],
+  "notes": "Windows event-log input works on Windows Vista and later and only on Windows; from_beginning controls whether past events are read. OpenTelemetry input documents gRPC for traces, metrics, logs and profiles; spans go to a spans measurement and logs to a logs measurement. Metric-centred data model, not an OTel collector.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure inputs and outputs, verify data-model fidelity, buffer limits, least privilege and outbound validation."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format_version": "0.1",
+  "id": "wazuh",
+  "name": "Wazuh",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Open-source security platform: an endpoint agent plus a central server, indexer and dashboard for security monitoring, file integrity, inventory and vulnerability detection.",
+  "pieces": [
+    {
+      "piece": "Wazuh agent",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Central server, indexer and dashboard",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0 (most code); engine AGPL-3.0-or-later; some shared libraries GPL-2.0-only OR AGPL-3.0-or-later",
+    "class": "osi-open-source",
+    "notes": "Per the repository LICENSE file; indexer and dashboard are separate repositories whose licences were not read."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Central components need their own Linux host; a paid cloud offering exists (pricing not read)."
+  },
+  "version": {
+    "latest": "4.14.11",
+    "released": "2026-11-25",
+    "source": "https://github.com/wazuh/wazuh/releases/tag/v4.14.11"
+  },
+  "links": {
+    "official": "https://wazuh.com/",
+    "docs": "https://documentation.wazuh.com/current/",
+    "repo": "https://github.com/wazuh/wazuh"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Wazuh v4.14.11 released 2026-11-25."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/wazuh/wazuh/blob/main/LICENSE",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "Wazuh is distributed under two licenses",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/wazuh/wazuh/releases/tag/v4.14.11",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "Wazuh v4.14.11",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://documentation.wazuh.com/current/quickstart.html",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Hardware requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/how-it-works.html",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "How it works",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Agent data indexed on the central components chosen by the user.",
+    "notes": "Central indexing stores security events and alerts; plan access, retention and backup. Active response features can act on endpoints; leave them off until separately reviewed."
+  },
+  "falsifiers": [
+    "Quickstart hardware figures change."
+  ],
+  "notes": "Quickstart lists 4 vCPU, 8 GiB RAM and 50 GB storage (90 days of alerts) for 1 to 25 agents, on 64-bit Linux hosts; a vendor recommendation, not a measured minimum. Can ingest Sysmon events from the Windows agent.",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Stand up and secure the central stack, enrol agents, tune rules and retention, keep active response disabled until reviewed."
+  }
+}

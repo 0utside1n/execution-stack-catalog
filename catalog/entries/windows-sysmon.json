@@ -1,0 +1,85 @@
+{
+  "format_version": "0.1",
+  "id": "windows-sysmon",
+  "name": "Sysmon (System Monitor)",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Windows system service and device driver that logs process, network and file activity to the Windows event log; also offered as a built-in optional Windows feature.",
+  "pieces": [
+    {
+      "piece": "Sysmon service and driver",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Microsoft Sysinternals EULA (accepted at install)",
+    "class": "proprietary-free",
+    "notes": "Download page names an EULA accepted with -accepteula; exact terms text not read. Built-in feature follows the Windows licence."
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "15.3",
+    "released": "2026-12-09",
+    "source": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+  },
+  "links": {
+    "official": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+    "docs": "https://learn.microsoft.com/windows/security/operating-system-security/sysmon/how-to-enable-sysmon"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Sysmon v15.3 published December 9, 2026 on the vendor page."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Sysmon v15.3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/security/operating-system-security/sysmon/how-to-enable-sysmon",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Prerequisites",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/security/operating-system-security/sysmon/how-to-enable-sysmon",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Check for existing installs",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local Windows event log channel Microsoft-Windows-Sysmon/Operational.",
+    "notes": "Process events can carry full command lines and parent command lines, which may contain sensitive arguments; filtering chooses events, it does not strip fields. Installing needs administrator rights."
+  },
+  "falsifiers": [
+    "Vendor page lists a different current version or supported client.",
+    "Built-in and standalone Sysmon are documented as able to coexist."
+  ],
+  "notes": "Runs on Windows 11 and later clients and Windows Server 2019 and later (standalone page). The built-in optional feature is disabled by default, needs administrator rights, and does not support coexistence with standalone Sysmon: uninstall one before enabling the other. Event coverage depends on the configuration file. Sensor data is evidence, not prevention.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose built-in or standalone route, write and test an event filter configuration, set log size and retention, and plan removal."
+  }
+}

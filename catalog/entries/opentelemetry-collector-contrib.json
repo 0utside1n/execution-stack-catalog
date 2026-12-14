@@ -1,0 +1,121 @@
+{
+  "format_version": "0.1",
+  "id": "opentelemetry-collector-contrib",
+  "name": "OpenTelemetry Collector Contrib",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Receives, processes and exports telemetry; the Contrib distribution includes Windows event-log and Windows performance-counter receivers.",
+  "pieces": [
+    {
+      "piece": "Collector agent",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Compute, local storage, transport and any downstream backend are separate."
+  },
+  "version": {
+    "latest": "0.167.0",
+    "released": "2026-12-10",
+    "source": "https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.167.0"
+  },
+  "links": {
+    "official": "https://opentelemetry.io/docs/collector/",
+    "docs": "https://opentelemetry.io/docs/collector/install/binary/windows/",
+    "repo": "https://github.com/open-telemetry/opentelemetry-collector-contrib"
+  },
+  "relations": {
+    "overlaps": [
+      "grafana-alloy",
+      "telegraf",
+      "fluent-bit"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v0.167.0 on 2026-12-10; repository pushed 2026-12-14."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "Apache-2.0 license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.167.0",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "v1.6.0/v0.167.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/windowseventlogreceiver/README.md",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "storage",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/windowsperfcountersreceiver/README.md",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "windows_perf_counters",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opentelemetry.io/docs/collector/install/binary/windows/",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "MSI installation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opentelemetry.io/docs/collector/resiliency/",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "Use Persistent Storage (WAL)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://opentelemetry.io/docs/security/handling-sensitive-data/",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "Delete attributes with redaction processor",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Configured local collector, its storage extension and chosen destinations.",
+    "notes": "Windows event-log receiver keeps bookmarks in memory unless a storage extension is set; persistent queues can hold telemetry on disk. Redaction is configuration, not a default. Some channels (for example Security) need elevated rights to read."
+  },
+  "falsifiers": [
+    "Windows event-log or performance-counter receiver leaves the Contrib distribution or changes stability.",
+    "A synthetic test shows data loss across restart with a storage extension configured."
+  ],
+  "notes": "Both Windows receivers are beta stability and listed for the contrib distribution only (not darwin or linux). The Windows install page offers an MSI that installs a Windows service and a tarball; it does not say which distribution each Windows build is. Not a policy gate, database or AI agent.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Pick and pin a Contrib build, configure receivers, filtering, storage extension and exporter queue, and qualify permissions, loss behaviour and removal."
+  }
+}

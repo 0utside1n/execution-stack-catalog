@@ -1,0 +1,94 @@
+{
+  "format_version": "0.1",
+  "id": "velociraptor",
+  "name": "Velociraptor",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Endpoint visibility and digital forensics tool: clients run VQL queries, including never-ending event queries streamed to a server.",
+  "pieces": [
+    {
+      "piece": "Velociraptor client",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Velociraptor server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "0.77.4",
+    "released": "2026-11-23",
+    "source": "https://github.com/Velocidex/velociraptor/releases/tag/v0.77.4"
+  },
+  "links": {
+    "official": "https://docs.velociraptor.app/",
+    "repo": "https://github.com/Velocidex/velociraptor"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release 0.77.4 on 2026-11-23."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Velocidex/velociraptor/blob/master/LICENSE",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Velocidex/velociraptor/releases/tag/v0.77.4",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "Release 0.77.4",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.velociraptor.app/docs/clients/monitoring/",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Client side buffering",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Event rows stored on the user's Velociraptor server; queued locally while offline.",
+    "notes": "Queries can collect broad endpoint data and the platform supports powerful remote collection; scope queries and server access tightly."
+  },
+  "falsifiers": [
+    "Client-side buffering removed."
+  ],
+  "notes": "Event queries keep running offline from the client's writeback file and results queue in a local buffer (Client.local_buffer) until reconnect. An investigation tool more than a passive monitor.",
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Deploy server and clients, restrict artifacts and users, set buffers and retention."
+  }
+}
