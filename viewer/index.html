@@ -364,6 +364,7 @@ function validateC(rows, assetCatalog) {
     if (!m) continue;
     const label = `${r.layer}/${r.entry}`;
     if (!valid(m.approval_tier, ['', 'A', 'B', 'C'])) blockers.push(`${label}: invalid approval tier`);
+    else if (m.approval_tier !== '' && m.approval_tier !== 'C' && entryById(r.entry)?.acts_on_accounts === true) blockers.push(`${label}: this entry can act on accounts, so its approval tier must be C or left blank (the stack checker rejects A or B here)`);
     if (!valid(m.when, ['', 'core', 'optional', 'later'])) blockers.push(`${label}: invalid timing`);
     if (!Array.isArray(m.build_after)) blockers.push(`${label}: invalid build_after`);
     else {
