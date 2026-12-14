@@ -1,0 +1,84 @@
+{
+  "format_version": "0.1",
+  "id": "meshcentral",
+  "name": "MeshCentral",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Self-hosted web-based remote management: remote desktop, terminal and file management through an agent on each computer.",
+  "pieces": [
+    {
+      "piece": "MeshCentral server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Mesh agent",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "1.3.2",
+    "released": "2026-11-25",
+    "source": "https://github.com/Ylianst/MeshCentral/releases/tag/1.3.2"
+  },
+  "links": {
+    "official": "https://meshcentral.com/",
+    "repo": "https://github.com/Ylianst/MeshCentral"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release 1.3.2 on 2026-11-25; repository pushed 2026-12-14."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Ylianst/MeshCentral",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "Apache-2.0 license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Ylianst/MeshCentral/releases/tag/1.3.2",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "1.3.2",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "User's own MeshCentral server.",
+    "notes": "Grants interactive remote control of the agent's computer; it is a separate authority path, not read-only monitoring."
+  },
+  "falsifiers": [
+    "Licence changes from Apache-2.0."
+  ],
+  "notes": "Remote management, not monitoring alone. Not needed for read-only monitoring; adds an always-on remote-control route that needs its own access review.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Host and secure the server, decide which machines get agents, set user rights and audit."
+  }
+}

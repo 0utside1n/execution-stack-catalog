@@ -1,0 +1,93 @@
+{
+  "format_version": "0.1",
+  "id": "windows-exporter",
+  "name": "windows_exporter",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Prometheus exporter that exposes Windows system and application metrics over HTTP.",
+  "pieces": [
+    {
+      "piece": "Exporter service",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "version": {
+    "latest": "0.32.2",
+    "released": "2026-12-01",
+    "source": "https://github.com/prometheus-community/windows_exporter/releases/tag/v0.32.2"
+  },
+  "links": {
+    "official": "https://github.com/prometheus-community/windows_exporter",
+    "repo": "https://github.com/prometheus-community/windows_exporter"
+  },
+  "relations": {
+    "connects_to": [
+      "prometheus",
+      "victoriametrics"
+    ],
+    "overlaps": [
+      "grafana-alloy"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v0.32.2 on 2026-12-01."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/prometheus-community/windows_exporter",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "A Prometheus exporter",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/prometheus-community/windows_exporter/releases/tag/v0.32.2",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "v0.32.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/prometheus-community/windows_exporter/blob/main/docs/permissions.md",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-repo",
+        "marker": "SERVICE_ACCOUNT",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Metrics served from the local machine to whoever can reach the listener.",
+    "notes": "Default listener is port 9182 on all local addresses and the MSI may add a firewall exception; restrict the listen address and access before use."
+  },
+  "falsifiers": [
+    "Default listen address or port changes.",
+    "Supported Windows versions change."
+  ],
+  "notes": "MSI installs a Windows service. Supports Windows Server 2016 and later and Windows 10 and 11 (21H2 or later). Grafana Alloy embeds a Windows exporter component; running both is usually redundant.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose collectors, bind to loopback or a private address, set service account rights and a scrape target."
+  }
+}

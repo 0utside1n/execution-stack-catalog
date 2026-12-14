@@ -1,0 +1,110 @@
+{
+  "format_version": "0.1",
+  "id": "grafana-alloy",
+  "name": "Grafana Alloy",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "OpenTelemetry Collector distribution with programmable pipelines; includes a Windows Event Log source and an integrated Windows metrics exporter.",
+  "pieces": [
+    {
+      "piece": "Alloy agent",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Compute, storage and any backend (self-hosted or paid) are separate; Grafana Cloud is not required."
+  },
+  "version": {
+    "latest": "1.23.0",
+    "released": "2026-12-14",
+    "source": "https://github.com/grafana/alloy/releases/tag/v1.23.0"
+  },
+  "links": {
+    "official": "https://grafana.com/docs/alloy/latest/",
+    "repo": "https://github.com/grafana/alloy"
+  },
+  "relations": {
+    "overlaps": [
+      "opentelemetry-collector-contrib",
+      "telegraf",
+      "fluent-bit",
+      "windows-exporter"
+    ],
+    "connects_to": [
+      "prometheus",
+      "grafana"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release v1.23.0 on 2026-12-14."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/grafana/alloy",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "Apache-2.0 license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/grafana/alloy/releases/tag/v1.23.0",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "v1.23.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.windowsevent/",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "loki.source.windowsevent",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/grafana/alloy/blob/main/docs/sources/reference/components/prometheus/prometheus.exporter.windows.md",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-repo",
+        "marker": "prometheus.exporter.windows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.storage.file/",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "otelcol.storage.file",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Configured local agent, bookmark file and chosen destinations.",
+    "notes": "Windows event source keeps its position in a bookmark file (default under the data path). Event-log access and backend credentials need least-privilege design."
+  },
+  "falsifiers": [
+    "Windows event source or Windows exporter component removed or no longer generally available."
+  ],
+  "notes": "The Windows event source is a loki.* component (GA) that forwards to other loki.* components; reaching an OpenTelemetry or other route needs an explicit pipeline, not assumed interchangeability. One collector is usually enough; do not stack it with other collectors by default.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Pin a Windows build, wire Loki, Prometheus and OTel pipeline paths and a backend, verify queue and bookmark behaviour and privacy."
+  }
+}

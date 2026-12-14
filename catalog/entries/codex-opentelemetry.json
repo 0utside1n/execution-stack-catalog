@@ -1,0 +1,109 @@
+{
+  "format_version": "0.1",
+  "id": "codex-opentelemetry",
+  "name": "Codex OpenTelemetry",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Codex configuration feature for exporting OpenTelemetry logs, traces and metrics, with opt-in prompt and response logging.",
+  "pieces": [
+    {
+      "piece": "Codex telemetry emitter",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    },
+    {
+      "piece": "Configured collector/backend",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 (Codex CLI repository); OpenAI account and service terms for model use",
+    "class": "mixed",
+    "notes": "Feature of the parent client; no separate telemetry licence."
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "No separate telemetry tariff found; parent account usage and backend costs separate."
+  },
+  "version": {
+    "latest": "0.177.4",
+    "released": "2026-12-12",
+    "source": "https://github.com/openai/codex/releases/tag/rust-v0.177.4"
+  },
+  "links": {
+    "official": "https://learn.chatgpt.com/docs/config-file/config-reference",
+    "repo": "https://github.com/openai/codex"
+  },
+  "relations": {
+    "overlaps": [
+      "claude-code-opentelemetry"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Parent client release 0.177.4 on 2026-12-12."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/config-file/config-reference.md",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "otel.metrics_exporter",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/config-file/config-reference.md",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "otel.log_user_prompt",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openai/codex",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "Apache-2.0 license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "0.177.4",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local emitter exports to the configured OTLP endpoint; the default metrics exporter is the vendor's own.",
+    "notes": "otel.metrics_exporter defaults to statsig (vendor-bound); set it to none or an explicit exporter. Raw prompt export is opt-in (otel.log_user_prompt); otel.log_agent_responses and otel.log_guardian_assessments default false; tool results are capped by otel.tool_result.max_bytes (default 2048). Project-local config cannot set otel keys."
+  },
+  "falsifiers": [
+    "Default metrics exporter changes.",
+    "Project-local config can route telemetry."
+  ],
+  "notes": "Client-emitted telemetry is the agent's own account of its actions, not independent evidence; correlate with operating-system observation. Separate from ccusage, which analyses usage files.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Set user-level otel exporters and endpoint, keep prompt and response logging off, verify emitted fields against an allowlist."
+  }
+}

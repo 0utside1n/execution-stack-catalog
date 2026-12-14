@@ -1,0 +1,86 @@
+{
+  "format_version": "0.1",
+  "id": "osquery",
+  "name": "osquery",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Exposes the operating system as SQL tables for inventory and monitoring queries, with optional evented tables such as Windows Event Log subscriptions.",
+  "pieces": [
+    {
+      "piece": "osquery agent (osqueryd / osqueryi)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 OR GPL-2.0-only",
+    "class": "osi-open-source",
+    "notes": "Users may choose either licence."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "A fleet manager (for example Fleet) is a separate, optional choice."
+  },
+  "version": {
+    "latest": "5.24.1",
+    "released": "2026-10-29",
+    "source": "https://github.com/osquery/osquery/releases/tag/5.24.1"
+  },
+  "links": {
+    "official": "https://osquery.io/",
+    "docs": "https://osquery.readthedocs.io/en/stable/",
+    "repo": "https://github.com/osquery/osquery"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release 5.24.1 on 2026-10-29; repository pushed 2026-12-14."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/osquery/osquery/blob/master/LICENSE",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-only",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/osquery/osquery/releases/tag/5.24.1",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "5.24.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://osquery.readthedocs.io/en/stable/installation/cli-flags/",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Windows-only events control flags",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local agent; query results go where the user configures logging.",
+    "notes": "Event publishers are disabled by default and evented tables stay empty until enabled; a snapshot query is not a complete history."
+  },
+  "falsifiers": [
+    "Windows event publisher flags removed or enabled by default."
+  ],
+  "notes": "Windows event channels are chosen with --windows_event_channels; publishers and subscribers each need enabling and --disable_events=false.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Choose tables and schedules, enable only needed event publishers, set logging destination and retention."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "format_version": "0.1",
+  "id": "fluent-bit",
+  "name": "Fluent Bit",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Lightweight logs, metrics and traces processor and forwarder for Linux, BSD, macOS and Windows; reads Windows event logs and Windows metrics.",
+  "pieces": [
+    {
+      "piece": "Fluent Bit agent",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Compute, buffer storage and destinations are separate."
+  },
+  "version": {
+    "latest": "5.2.1",
+    "released": "2026-11-25",
+    "source": "https://github.com/fluent/fluent-bit/releases/tag/v5.2.1"
+  },
+  "links": {
+    "official": "https://docs.fluentbit.io/manual",
+    "repo": "https://github.com/fluent/fluent-bit"
+  },
+  "relations": {
+    "overlaps": [
+      "opentelemetry-collector-contrib",
+      "grafana-alloy",
+      "telegraf"
+    ]
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Fluent Bit 5.2.1 released 2026-11-25."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/fluent/fluent-bit",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-repo",
+        "marker": "Apache-2.0 license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/fluent/fluent-bit/releases/tag/v5.2.1",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-release",
+        "marker": "Fluent Bit 5.2.1",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.fluentbit.io/manual/data-pipeline/inputs/windows-event-log-winevtlog",
+        "accessed": "2026-12-14 14:56 Pacific",
+        "type": "official-docs",
+        "marker": "Event_Query",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.fluentbit.io/manual/data-pipeline/inputs/windows-exporter-metrics",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "Windows exporter metrics",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.fluentbit.io/manual/data-pipeline/buffering.md",
+        "accessed": "2026-12-14 14:13 Pacific",
+        "type": "official-docs",
+        "marker": "Buffering",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-14",
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Configured local agent, optional offset database and outputs.",
+    "notes": "Reading some channels such as Security needs administrator rights. Without the DB option the input re-tails channels on each start."
+  },
+  "falsifiers": [
+    "Windows event-log input removed or no longer supports XPath/XML queries."
+  ],
+  "notes": "winevtlog input reads channels through the winevt.h API with an optional XML query filter and an optional offset database. Treat as one alternative collector, not an extra layer on top of another collector.",
+  "custom_work_left": {
+    "level": "config",
+    "what": "Configure channels, query filter, offset database, buffering caps and output; verify loss behaviour and privacy."
+  }
+}
