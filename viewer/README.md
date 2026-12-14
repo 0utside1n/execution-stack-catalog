@@ -22,6 +22,16 @@ Keep downloaded specs and editable drafts outside the public repository. To vali
 - Chosen entries within one layer form a set: all are selected. Use Add another entry to this layer for a different entry. An open choice between alternatives stays one Undecided row; record alternatives in its reason. An incomplete chosen row blocks preparation.
 - Each chosen row has its own reason, piece decisions and optional metadata. Switching its entry and switching back restores the exact earlier draft. Switching a whole layer to Undecided or Skipped hides its chosen drafts; explicitly return to Chosen to restore the set. Removing a row discards that row. A catalog card adds or focuses an entry; on an Undecided or Skipped layer that remembers a different entry, it asks you to set Decision to Chosen first and never replaces the remembered entry.
 
+## Views
+
+Three tabs at the top show the same stack:
+
+- **Builder** (default) is the page described above. It is the only place where choices change and the only place with downloads.
+- **Architecture** shows the last prepared snapshot layer by layer: chosen entries, the pieces and hosting modes they use, which running copies are shared between layers, environments, the relations the catalog records between chosen entries, and the build order you recorded. Entries used in a layer they are not tagged for, entries that can act on accounts and retired entries are flagged.
+- **Readiness** shows what the prepared snapshot still has open: failing, warning and unknown checks, pieces that need a decision or a hosting mode, required layers with no entry, gaps, entries that can act on accounts, notes for the implementer and custom work.
+
+Architecture and Readiness are read-only. They read only the prepared snapshot, and only while it is current: after any change in Builder they say so and show nothing until you press Prepare matching downloads again. They never change choices, metadata or the downloads, and they add nothing to the exported files. Edit in builder switches to Builder and focuses the row it came from. The tab you are on is kept in the page address (`#view=architecture`, `#view=readiness`) and nowhere else. Arrow keys, Home and End move between tabs.
+
 ## What the exported spec holds (format 0.2)
 
 Every piece of each chosen entry ends up in exactly one typed place. The text lines repeat it for human readers.
