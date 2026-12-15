@@ -1,0 +1,100 @@
+{
+  "format_version": "0.4",
+  "id": "jackett",
+  "name": "Jackett",
+  "kind": "product",
+  "layers": [
+    "torrent-search"
+  ],
+  "does": "Proxy server that turns searches from other apps into queries for individual tracker sites and returns the results.",
+  "pieces": [
+    {
+      "piece": "Jackett server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "0.25.176",
+    "released": "2026-12-15",
+    "source": "https://api.github.com/repos/Jackett/Jackett/releases/latest"
+  },
+  "links": {
+    "official": "https://github.com/Jackett/Jackett",
+    "repo": "https://github.com/Jackett/Jackett"
+  },
+  "relations": {
+    "connects_to": [
+      "qbittorrent"
+    ],
+    "overlaps": [
+      "prowlarr"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Set an admin password, choose indexers, copy the API key into the client, keep the page on this computer."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v0.25.176 released 2026-12-15."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/Jackett/Jackett/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Some indexers are protected by Cloudflare or similar services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Jackett/Jackett/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v0.25.176",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-142293",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "cross-site scripting vulnerability",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Jackett/Jackett",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"Jackett/Jackett\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings and any tracker logins in its configuration folder.",
+    "notes": "Each chosen indexer sees the search words and the network address used."
+  },
+  "falsifiers": [
+    "NVD or the project names the version that fixes CVE-2026-142293."
+  ],
+  "checked": "2026-12-15",
+  "notes": "NVD lists CVE-2026-142293, script injection through a malicious release description, versions through 0.25.77. The fixed version was not stated when read."
+}

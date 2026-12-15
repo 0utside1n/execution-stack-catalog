@@ -1,0 +1,60 @@
+{
+  "format_version": "0.4",
+  "id": "block-home-network-from-app",
+  "name": "Block the home network from an internet-facing app",
+  "kind": "pattern",
+  "layers": [
+    "torrent-client",
+    "private-network"
+  ],
+  "does": "An app that talks to strangers can reach the internet but not the router, other computers or private address ranges.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "relations": {
+    "connects_to": [
+      "libtorrent-rasterbar",
+      "segmented-service-networking"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Choose where the block is enforced (for example a small firewall container the app shares), then test that private addresses fail and the internet works."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Proposed design; enforcement on the intended host was not tested."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://libtorrent.org/security-audit.html",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Server-Side Request Forgery",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-15",
+  "notes": "The torrent engine's published audit discusses torrents that make a client send requests to local addresses. A rule written but not enforced does not count as a block."
+}

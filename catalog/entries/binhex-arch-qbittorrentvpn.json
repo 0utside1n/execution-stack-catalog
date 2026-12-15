@@ -1,0 +1,85 @@
+{
+  "format_version": "0.4",
+  "id": "binhex-arch-qbittorrentvpn",
+  "name": "binhex arch-qbittorrentvpn",
+  "kind": "product",
+  "layers": [
+    "torrent-client",
+    "vpn-gateway"
+  ],
+  "does": "Container image with qBittorrent, Privoxy, OpenVPN and WireGuard in one container. Retired by its author.",
+  "pieces": [
+    {
+      "piece": "Container image",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "links": {
+    "official": "https://github.com/binhex/arch-qbittorrentvpn",
+    "repo": "https://github.com/binhex/arch-qbittorrentvpn"
+  },
+  "relations": {
+    "overlaps": [
+      "gluetun",
+      "hotio-qbittorrent"
+    ]
+  },
+  "maturity": {
+    "project_status": "dormant",
+    "basis": "Repository archived; the README says the image is being retired."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/binhex/arch-qbittorrentvpn/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "This image is being retired.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/binhex/documentation/blob/master/docker/various/ARCHIVE.md",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Do not leave the VPN images running indefinitely.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/binhex/arch-qbittorrentvpn",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"binhex/arch-qbittorrentvpn\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true
+  },
+  "falsifiers": [
+    "The repository is unarchived."
+  ],
+  "lifecycle": {
+    "status": "shut-down",
+    "date": "2027-03-01"
+  },
+  "checked": "2026-12-15",
+  "notes": "Kept as a record because many older guides name it. The author says the images will be removed on 1 March 2027."
+}

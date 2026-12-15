@@ -1,0 +1,88 @@
+{
+  "format_version": "0.4",
+  "id": "biglybt",
+  "name": "BiglyBT",
+  "kind": "product",
+  "layers": [
+    "torrent-client"
+  ],
+  "does": "Feature-rich, ad-free open-source BitTorrent client, a fork continued by two of the original project's developers.",
+  "pieces": [
+    {
+      "piece": "BiglyBT desktop app",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "4.2.0.0",
+    "released": "2026-11-18",
+    "source": "https://raw.githubusercontent.com/BiglySoftware/BiglyBT/master/ChangeLog.txt"
+  },
+  "links": {
+    "official": "https://www.biglybt.com/",
+    "repo": "https://github.com/BiglySoftware/BiglyBT"
+  },
+  "relations": {
+    "overlaps": [
+      "qbittorrent",
+      "transmission"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Set folders, limits and any network binding."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "4.2 released 2026-11-18."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/BiglySoftware/BiglyBT/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Source for BiglyBT, a feature filled, open source, ad-free",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BiglySoftware/BiglyBT/master/ChangeLog.txt",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-release",
+        "marker": "2026.11.18 | BiglyBT 4.2.0.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/BiglySoftware/BiglyBT",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"BiglySoftware/BiglyBT\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, resume data and downloads on the computer that runs it.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers."
+  },
+  "falsifiers": [
+    "The project changes licence or stops releasing."
+  ],
+  "checked": "2026-12-15",
+  "notes": "Anonymous-network modes were not checked."
+}

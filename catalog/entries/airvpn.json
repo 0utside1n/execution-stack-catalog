@@ -1,0 +1,99 @@
+{
+  "format_version": "0.4",
+  "id": "airvpn",
+  "name": "AirVPN",
+  "kind": "service",
+  "layers": [
+    "vpn-service"
+  ],
+  "does": "Commercial VPN service with user-chosen forwarded ports and short plans.",
+  "pieces": [
+    {
+      "piece": "VPN service account and apps",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "Commercial service terms",
+    "class": "service-terms",
+    "notes": "Service terms not read in full."
+  },
+  "cost": {
+    "model": "subscription",
+    "paid_from": "EUR 7 for one month, as stated in a vendor post of 2026-09-11; current plan table not readable when checked.",
+    "limits": "Five simultaneous connections; up to five forwarded ports."
+  },
+  "links": {
+    "official": "https://airvpn.org/",
+    "pricing": "https://airvpn.org/plans"
+  },
+  "relations": {
+    "connects_to": [
+      "gluetun"
+    ],
+    "overlaps": [
+      "proton-vpn",
+      "private-internet-access",
+      "mullvad-vpn",
+      "nordvpn",
+      "windscribe"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The user creates and pays for the account, makes a key or configuration for the gateway, and tests for leaks."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official pages current on the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://airvpn.org/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Surf Anonymously",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://airvpn.org/faq/port_forwarding/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "You provide Remote Port Forwarding, what is it?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://airvpn.org/forums/topic/81429-ended-end-of-season-sale",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-pricing",
+        "marker": "70% discount",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://airvpn.org/plans",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-pricing",
+        "marker": "Access Plans - AirVPN",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "The vendor states it follows the European Union legal framework.",
+    "notes": "The provider can see the subscriber's network address and connection while the tunnel is up; a no-logs statement or audit covers its stated scope only."
+  },
+  "falsifiers": [
+    "The plan table shows a different monthly price, or no short plan."
+  ],
+  "stale_after": "P30D",
+  "checked": "2026-12-15",
+  "notes": "A short three-day plan was named in a 2017 vendor post; whether it is still sold, and its price, must be read at checkout. Forwarded ports are 2048 or higher. Gluetun lists it as supported; forwarded ports are set on the vendor's site."
+}

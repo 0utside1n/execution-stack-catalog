@@ -1,0 +1,60 @@
+{
+  "format_version": "0.4",
+  "id": "app-through-vpn-network",
+  "name": "App network shared with a VPN container",
+  "kind": "pattern",
+  "layers": [
+    "vpn-gateway"
+  ],
+  "does": "The app has no network of its own; it shares the VPN container's network, so when the tunnel is down the app has no route out.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "relations": {
+    "connects_to": [
+      "gluetun",
+      "qbittorrent",
+      "transmission"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Attach the app to the gateway, publish the web page through the gateway on this computer only, then test with the tunnel up, down and restarting."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Documented by the gateway project; not tested here."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Container in the same docker-compose.yml",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-15",
+  "notes": "Start-up and disconnect are the moments to test: the gateway's own notes describe a past brief leak on disconnect."
+}

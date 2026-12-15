@@ -1,0 +1,52 @@
+{
+  "format_version": "0.4",
+  "id": "quarantine-check-release",
+  "name": "Quarantine, check, then release",
+  "kind": "pattern",
+  "layers": [
+    "file-check"
+  ],
+  "does": "Downloads land in an isolated folder. A separate step with no internet checks size, links, archives, publisher checksum and malware, then copies only passing files to a cleared folder.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "relations": {
+    "connects_to": [
+      "clamav",
+      "qbittorrent",
+      "transmission"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Write one small check script: copy first, scan the copy, block password-protected archives, links and unfinished files, and require a publisher checksum above the scanner's size limit."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Written design. An unpublished first script behaved as intended in 11 made-up cases; it still let password-protected archives through and scanned before copying. No containers were started."
+  },
+  "evidence": {
+    "grade": "unchecked",
+    "sources": []
+  },
+  "checked": "2026-12-15",
+  "notes": "A torrent's own hash shows that the pieces match the listing, not that the file is safe. The strongest evidence is a checksum or signature from the publisher's own site. Files released through a container can lose the Windows downloaded-from-the-internet warning."
+}

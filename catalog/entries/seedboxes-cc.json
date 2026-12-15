@@ -1,0 +1,77 @@
+{
+  "format_version": "0.4",
+  "id": "seedboxes-cc",
+  "name": "Seedboxes.cc",
+  "kind": "provider",
+  "layers": [
+    "torrent-seedbox"
+  ],
+  "does": "Managed seedbox service with one-click apps and a WireGuard VPN included.",
+  "pieces": [
+    {
+      "piece": "Rented torrent server or slot",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Provider terms",
+    "class": "service-terms",
+    "notes": "Terms not read in full."
+  },
+  "cost": {
+    "model": "subscription",
+    "paid_from": "EUR 14.35 per month (2 TB)",
+    "limits": "10 TB upload per month on the lowest plan; downloads unlimited."
+  },
+  "links": {
+    "official": "https://www.seedboxes.cc/",
+    "pricing": "https://www.seedboxes.cc/"
+  },
+  "relations": {
+    "connects_to": [
+      "quarantine-check-release"
+    ],
+    "overlaps": [
+      "ultra-cc",
+      "whatbox",
+      "rapidseedbox",
+      "dediseedbox"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The user orders and pays. Then set the web login, copy files off over an encrypted connection, and check them at home."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Plans on sale on the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.seedboxes.cc/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-pricing",
+        "marker": "Choose Your Plan",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Provider's server.",
+    "notes": "The provider can reach the files on its servers. Keep no private files or reused passwords there."
+  },
+  "falsifiers": [
+    "The plan page shows different prices or limits."
+  ],
+  "stale_after": "P30D",
+  "checked": "2026-12-15",
+  "notes": "Refund offered during the first week. Shell and root access were not found."
+}

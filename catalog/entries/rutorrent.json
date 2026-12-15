@@ -1,0 +1,93 @@
+{
+  "format_version": "0.4",
+  "id": "rutorrent",
+  "name": "ruTorrent",
+  "kind": "product",
+  "layers": [
+    "torrent-client"
+  ],
+  "does": "Browser front end for rTorrent with plugins. It is not a torrent client by itself.",
+  "pieces": [
+    {
+      "piece": "ruTorrent web page",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0-or-later",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "5.3.29",
+    "released": "2026-12-14",
+    "source": "https://api.github.com/repos/Novik/ruTorrent/releases/latest"
+  },
+  "links": {
+    "official": "https://github.com/Novik/ruTorrent",
+    "repo": "https://github.com/Novik/ruTorrent",
+    "docs": "https://github.com/Novik/ruTorrent/wiki"
+  },
+  "relations": {
+    "connects_to": [
+      "rtorrent"
+    ],
+    "depends_on": [
+      "rtorrent"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Set up a web server with PHP and a login, and move the profile folder outside the web root."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v5.3.29 released 2026-12-14."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/Novik/ruTorrent/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "ruTorrent is a front-end for the popular Bittorrent client",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Novik/ruTorrent/master/LICENSE.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "either version 3 of the License, or",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Novik/ruTorrent/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v5.3.29",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "The share folder holds settings, stored torrents and tracker logins.",
+    "notes": "The share folder sits under the web root by default; the README asks users to move it."
+  },
+  "falsifiers": [
+    "A release moves the profile folder out of the web root by default."
+  ],
+  "checked": "2026-12-15"
+}

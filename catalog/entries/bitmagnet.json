@@ -1,0 +1,107 @@
+{
+  "format_version": "0.4",
+  "id": "bitmagnet",
+  "name": "bitmagnet",
+  "kind": "product",
+  "layers": [
+    "torrent-search"
+  ],
+  "does": "Self-hosted torrent search engine that builds its own index by crawling the BitTorrent DHT network, with a web page and GraphQL API.",
+  "pieces": [
+    {
+      "piece": "bitmagnet server and PostgreSQL index",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "0.10.0",
+    "released": "2025-03-02",
+    "source": "https://api.github.com/repos/bitmagnet-io/bitmagnet/releases/latest"
+  },
+  "links": {
+    "official": "https://bitmagnet.io/",
+    "repo": "https://github.com/bitmagnet-io/bitmagnet"
+  },
+  "relations": {
+    "connects_to": [
+      "gluetun"
+    ],
+    "overlaps": [
+      "prowlarr"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Run a database, keep the page private because it has no login, plan disk growth and filters."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Commits in August 2026; latest release v0.10.0 is dated 2025-03-02."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/bitmagnet-io/bitmagnet/main/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "A self-hosted BitTorrent indexer, DHT crawler, content classifier",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/bitmagnet-io/bitmagnet/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v0.10.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://bitmagnet.io/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Currently implemented features",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://bitmagnet.io/setup/installation.html",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "The quickest way to get up-and-running with bitmagnet is with Docker Compose.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/bitmagnet-io/bitmagnet",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"bitmagnet-io/bitmagnet\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "PostgreSQL database on the machine that runs it.",
+    "notes": "Crawling the DHT makes the machine visible to other DHT nodes. The index can hold names of any content found."
+  },
+  "falsifiers": [
+    "A release adds a login."
+  ],
+  "checked": "2026-12-15",
+  "notes": "The site lists a login as a feature not yet built."
+}

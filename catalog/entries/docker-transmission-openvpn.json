@@ -1,0 +1,101 @@
+{
+  "format_version": "0.4",
+  "id": "docker-transmission-openvpn",
+  "name": "docker-transmission-openvpn",
+  "kind": "product",
+  "layers": [
+    "torrent-client",
+    "vpn-gateway"
+  ],
+  "does": "Container image that runs Transmission only while its built-in OpenVPN tunnel is active, with settings for many VPN providers.",
+  "pieces": [
+    {
+      "piece": "Container image",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "5.5.2",
+    "released": "2026-08-17",
+    "source": "https://api.github.com/repos/haugene/docker-transmission-openvpn/releases/latest"
+  },
+  "links": {
+    "official": "https://haugene.github.io/docker-transmission-openvpn/",
+    "repo": "https://github.com/haugene/docker-transmission-openvpn"
+  },
+  "relations": {
+    "connects_to": [
+      "private-internet-access"
+    ],
+    "overlaps": [
+      "gluetun",
+      "transmission"
+    ],
+    "runs_inside": [
+      "docker-engine"
+    ],
+    "depends_on": [
+      "transmission"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Supply provider name and login, grant NET_ADMIN, set the local network range, then test for leaks."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v5.5.2 released 2026-08-17."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/haugene/docker-transmission-openvpn/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "where Transmission is running only when OpenVPN has an active tunnel.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/haugene/docker-transmission-openvpn/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v5.5.2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/haugene/docker-transmission-openvpn",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"haugene/docker-transmission-openvpn\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, VPN login and downloads on the host.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers."
+  },
+  "falsifiers": [
+    "The image adds WireGuard."
+  ],
+  "checked": "2026-12-15",
+  "notes": "OpenVPN only. Its Podman example runs the container as privileged and warns that this gives full access to the host."
+}

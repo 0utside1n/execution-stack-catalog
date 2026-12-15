@@ -21,7 +21,7 @@ This folder turns an ESC stack spec into a staged build guide for one user's sta
 | `steps/move/` | M1 provision, M2 rebuild, M3 cut over |
 | `steps/upkeep/` | U1 keep it healthy |
 | `steps/common/` | Decide a layer, glue, custom work, enable an asset |
-| `steps/layers/` | One step for each of the 26 layers in `formats/layers.json` |
+| `steps/layers/` | One step for each layer in `formats/layers.json` |
 
 ## Making a guide (by hand)
 

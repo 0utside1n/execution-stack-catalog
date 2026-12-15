@@ -266,6 +266,60 @@
       "name": "Source capture and normalization",
       "does": "Capture and normalize explicitly admitted sources with recorded operation-specific rights and bounded data flow.",
       "optional": true
+    },
+    {
+      "id": "vpn-service",
+      "parent": "hosting",
+      "name": "Commercial VPN services",
+      "does": "Paid or free VPN accounts that carry outbound traffic to the internet. Reaching your own services is the private-network layer.",
+      "optional": true,
+      "added": "2026-12-15 (PROPOSED, not approved)"
+    },
+    {
+      "id": "vpn-gateway",
+      "parent": "hosting",
+      "name": "VPN gateways for apps",
+      "does": "Containers and network layouts that send one app's traffic only through a VPN and stop it when the VPN is down.",
+      "optional": true,
+      "added": "2026-12-15 (PROPOSED, not approved)"
+    },
+    {
+      "id": "file-check",
+      "name": "File checks and release",
+      "does": "Isolate incoming files, verify publisher checksums, scan for malware and release only what passes.",
+      "optional": true,
+      "added": "2026-12-15 (PROPOSED, not approved)"
+    },
+    {
+      "id": "torrent",
+      "name": "Torrent retrieval",
+      "does": "Parts of a personal torrent setup: clients, search, rented servers. File checks and VPN layers are shared with other stacks.",
+      "optional": true,
+      "added": "2026-12-15 (PROPOSED, not approved)"
+    },
+    {
+      "id": "torrent-client",
+      "parent": "torrent",
+      "name": "Torrent clients and engines",
+      "does": "Programs that download, seed and manage torrents.",
+      "optional": true,
+      "added": "2026-12-15 (PROPOSED, not approved)"
+    },
+    {
+      "id": "torrent-search",
+      "parent": "torrent",
+      "name": "Torrent search and sources",
+      "does": "Ways to find a torrent: publisher pages, indexer managers and self-built indexes.",
+      "optional": true,
+      "added": "2026-12-15 (PROPOSED, not approved)"
+    },
+    {
+      "id": "torrent-seedbox",
+      "parent": "torrent",
+      "name": "Seedboxes",
+      "does": "Rented servers that download and seed torrents away from home.",
+      "optional": true,
+      "added": "2026-12-15 (PROPOSED, not approved)"
     }
   ],
   "flow": [
@@ -278,6 +332,16 @@
       "from": "trading-rules",
       "to": "trading-backtest",
       "direction": "outbound"
+    },
+    {
+      "from": "torrent-search",
+      "to": "torrent-client",
+      "direction": "outbound"
+    },
+    {
+      "from": "torrent-client",
+      "to": "file-check",
+      "direction": "outbound"
     }
   ],
   "domains": [
@@ -288,6 +352,13 @@
         "trading-rules",
         "trading-backtest",
         "trading-interface"
+      ]
+    },
+    {
+      "id": "torrent",
+      "required_layers": [
+        "torrent-client",
+        "file-check"
       ]
     }
   ]

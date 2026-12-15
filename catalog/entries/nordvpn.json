@@ -1,0 +1,93 @@
+{
+  "format_version": "0.4",
+  "id": "nordvpn",
+  "name": "NordVPN",
+  "kind": "service",
+  "layers": [
+    "vpn-service"
+  ],
+  "does": "Commercial VPN service. Torrent traffic is allowed on all standard servers; port forwarding only with a paid dedicated-server add-on.",
+  "pieces": [
+    {
+      "piece": "VPN service account and apps",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "Commercial service terms",
+    "class": "service-terms",
+    "notes": "Service terms not read in full."
+  },
+  "cost": {
+    "model": "subscription",
+    "paid_from": "USD 2.99 per month for the first 27 months (USD 80.73 up front), then USD 139.08 per year, Basic plan.",
+    "limits": "10 devices."
+  },
+  "links": {
+    "official": "https://nordvpn.com/",
+    "pricing": "https://nordvpn.com/pricing/",
+    "docs": "https://support.nordvpn.com/"
+  },
+  "relations": {
+    "connects_to": [
+      "gluetun"
+    ],
+    "overlaps": [
+      "proton-vpn",
+      "private-internet-access",
+      "airvpn",
+      "mullvad-vpn",
+      "windscribe"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The user creates and pays for the account, makes a key or configuration for the gateway, and tests for leaks."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official pages current on the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://nordvpn.com/pricing/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-pricing",
+        "marker": "Choose a VPN price and plan that fits you",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.nordvpn.com/hc/en-us/articles/19684449567121-What-open-ports-does-NordVPN-offer",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "What open ports does NordVPN offer?",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.nordvpn.com/hc/en-us/articles/45840292778897-I-can-t-find-NordVPN-P2P-servers",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "P2P Support on standard NordVPN Servers",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Not checked.",
+    "notes": "The provider can see the subscriber's network address and connection while the tunnel is up; a no-logs statement or audit covers its stated scope only."
+  },
+  "falsifiers": [
+    "Standard servers gain port forwarding."
+  ],
+  "stale_after": "P30D",
+  "checked": "2026-12-15",
+  "notes": "30-day money-back guarantee. The one-month price was not readable when checked."
+}

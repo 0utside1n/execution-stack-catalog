@@ -1,0 +1,162 @@
+{
+  "format_version": "0.4",
+  "id": "qbittorrent",
+  "name": "qBittorrent",
+  "kind": "product",
+  "layers": [
+    "torrent-client"
+  ],
+  "does": "BitTorrent client with desktop and browser interfaces, built-in search plugins, categories, bandwidth limits and a web API. Uses the libtorrent-rasterbar engine.",
+  "pieces": [
+    {
+      "piece": "qBittorrent app or headless server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Desktop app for Windows, macOS and Linux, or a container."
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "LinuxServer container image",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Web page on port 8080; prints a temporary admin password to the log at first start."
+        },
+        {
+          "mode": "vps",
+          "notes": "Same image."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0-or-later (source); GPL-3.0-or-later (binaries)",
+    "class": "osi-open-source",
+    "notes": "With an OpenSSL linking exception. The container image is packaged separately by LinuxServer.io."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "5.3.1",
+    "released": "2026-11-24",
+    "source": "https://raw.githubusercontent.com/qbittorrent/qBittorrent/v5_3_x/Changelog"
+  },
+  "links": {
+    "official": "https://www.qbittorrent.org/",
+    "repo": "https://github.com/qbittorrent/qBittorrent",
+    "docs": "https://github.com/qbittorrent/qBittorrent/wiki"
+  },
+  "relations": {
+    "connects_to": [
+      "prowlarr",
+      "jackett",
+      "gluetun"
+    ],
+    "overlaps": [
+      "transmission",
+      "deluge",
+      "biglybt",
+      "rqbit",
+      "rtorrent"
+    ],
+    "depends_on": [
+      "libtorrent-rasterbar"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Change the web password, bind the web page to this computer, set the download folder and limits, keep the run-external-program feature off, and add a separate file check."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v5.3.1 released 2026-11-24; commits in December 2026."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/COPYING",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "General Public License, version 2 or (at your option) any later version",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/qbittorrent/qBittorrent/v5_3_x/Changelog",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-release",
+        "marker": "Fix authentication bypass via X-Forwarded-For spoofing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.qbittorrent.org/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "About qBittorrent",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/linuxserver/docker-qbittorrent/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Non-Root Operation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2023-30801",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Use of Default Credentials",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, resume data and downloads on the machine that runs it.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers. Search plugins are third-party code that runs inside the client."
+  },
+  "falsifiers": [
+    "A later release changes the licence, the default login or the engine.",
+    "The container image stops supporting non-root or read-only running."
+  ],
+  "floors": [
+    {
+      "piece": "qBittorrent app or headless server",
+      "min": "5.3.0",
+      "reason": "Older versions lack the fix for the web login bypass through a spoofed X-Forwarded-For header.",
+      "check": "Read the version in Help > About, or the web page footer.",
+      "source": {
+        "url": "https://raw.githubusercontent.com/qbittorrent/qBittorrent/v5_3_x/Changelog",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-release",
+        "marker": "Fix authentication bypass via X-Forwarded-For spoofing",
+        "read": "excerpt-only"
+      }
+    },
+    {
+      "piece": "LinuxServer container image",
+      "min": "5.3.0",
+      "reason": "Older versions lack the fix for the web login bypass through a spoofed X-Forwarded-For header.",
+      "check": "Read the version in Help > About, or the web page footer.",
+      "source": {
+        "url": "https://raw.githubusercontent.com/qbittorrent/qBittorrent/v5_3_x/Changelog",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-release",
+        "marker": "Fix authentication bypass via X-Forwarded-For spoofing",
+        "read": "excerpt-only"
+      }
+    }
+  ],
+  "checked": "2026-12-15",
+  "notes": "Security history read from official and NVD pages: default web login exploited in 2023 (CVE-2023-30801, versions through 4.5.5); SSL errors no longer ignored from 5.0.1; a login bypass through a spoofed forwarding header fixed in 5.3.0. The image offers tags for libtorrent v2 (latest) and v1."
+}

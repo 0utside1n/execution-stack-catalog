@@ -1,0 +1,101 @@
+{
+  "format_version": "0.4",
+  "id": "deluge",
+  "name": "Deluge",
+  "kind": "product",
+  "layers": [
+    "torrent-client"
+  ],
+  "does": "Cross-platform BitTorrent client with a daemon, desktop, web and console interfaces, and plugins. Uses the libtorrent-rasterbar engine.",
+  "pieces": [
+    {
+      "piece": "Deluge daemon and interfaces",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0 with OpenSSL exception",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "2.2.0",
+    "released": "2025-04-28",
+    "source": "https://raw.githubusercontent.com/deluge-torrent/deluge/develop/CHANGELOG.md"
+  },
+  "links": {
+    "official": "https://deluge-torrent.org/",
+    "repo": "https://github.com/deluge-torrent/deluge"
+  },
+  "relations": {
+    "overlaps": [
+      "qbittorrent",
+      "transmission"
+    ],
+    "depends_on": [
+      "libtorrent-rasterbar"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Change the web password, limit who can reach the web page, set folders and limits."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Commits on 2026-12-15; latest release 2.2.0 dated 2025-04-28."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/deluge-torrent/deluge/develop/LICENSE",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Deluge is licensed under the GNU General Public License version 3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/deluge-torrent/deluge/develop/CHANGELOG.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-release",
+        "marker": "## 2.2.0 (2025-04-28)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-144676",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Awaiting Enrichment",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/deluge-torrent/deluge",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"deluge-torrent/deluge\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, resume data and downloads on the machine that runs it.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers."
+  },
+  "falsifiers": [
+    "A release after 2.2.0 fixes CVE-2026-144676."
+  ],
+  "checked": "2026-12-15",
+  "notes": "NVD lists CVE-2026-144676: stored script injection in the web page through a malicious tracker's status message, versions 2.1.0 through 2.2.0, no fixed version stated when read. The unreleased changelog requires a login for web file uploads and changes password storage."
+}

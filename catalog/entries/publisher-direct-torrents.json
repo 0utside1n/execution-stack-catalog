@@ -1,0 +1,58 @@
+{
+  "format_version": "0.4",
+  "id": "publisher-direct-torrents",
+  "name": "Torrents from the publisher's own site",
+  "kind": "pattern",
+  "layers": [
+    "torrent-search"
+  ],
+  "does": "Get the torrent or magnet link from the publisher's own page instead of a search index, and check the file against the publisher's checksum or signature.",
+  "pieces": [
+    {
+      "piece": "Design practice",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "n/a (practice)",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "No separate charge for the design practice; implementation costs vary."
+  },
+  "relations": {
+    "connects_to": [
+      "quarantine-check-release"
+    ]
+  },
+  "custom_work_left": {
+    "level": "none",
+    "what": "No software needed."
+  },
+  "maturity": {
+    "custom_level": "designed",
+    "basis": "Common practice; Debian's page is one example. Not tested here."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.debian.org/CD/torrent-cd/",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Official torrents for the stable release",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-15",
+  "notes": "Debian lists official torrents for its stable release. A Linux installer is a small, checkable first test for a new setup."
+}

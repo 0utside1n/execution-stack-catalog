@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.3",
   "id": "docker-engine",
   "name": "Docker Engine and Docker Desktop",
   "kind": "product",
@@ -268,6 +268,13 @@
         "type": "official-pricing",
         "marker": "Price per user per month (annual plan)",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.docker.com/desktop/release-notes/",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-release",
+        "marker": "where a container on the WSL 2 backend could bypass",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -283,5 +290,20 @@
     "Desktop startup or usage statistics default changes; billing currency/plan changes."
   ],
   "checked": "2026-11-24",
-  "notes": "Standalone Engine is Apache-2.0; Desktop has separate subscription terms. Rootless mode constrains daemon and container authority to the launching user namespace, not zero host access. Rootful daemon/socket control must be treated as privileged. Docker Desktop is a host app with Linux VM/host sharing boundaries. Engine release is distinct from Desktop, Compose and embedded component releases. Desktop release notes show 4.100.1 (2026-11-23), separate from Engine. Desktop settings document usage statistics enabled by default, sending diagnostic, crash and usage data; actual telemetry/retention unverified. Desktop startup at sign-in is configurable, not a universal Windows container startup rule."
+  "notes": "Standalone Engine is Apache-2.0; Desktop has separate subscription terms. Rootless mode constrains daemon and container authority to the launching user namespace, not zero host access. Rootful daemon/socket control must be treated as privileged. Docker Desktop is a host app with Linux VM/host sharing boundaries. Engine release is distinct from Desktop, Compose and embedded component releases. Desktop release notes show 4.100.1 (2026-11-23), separate from Engine. Desktop settings document usage statistics enabled by default, sending diagnostic, crash and usage data; actual telemetry/retention unverified. Desktop startup at sign-in is configurable, not a universal Windows container startup rule.",
+  "floors": [
+    {
+      "piece": "Docker Desktop",
+      "min": "4.98.0",
+      "reason": "On Windows with WSL 2, older versions lack the fix for CVE-2026-112917 (a container could bypass a host restriction). The fix also needs WSL 3.0.3 or later.",
+      "check": "docker version, and wsl --version on Windows",
+      "source": {
+        "url": "https://docs.docker.com/desktop/release-notes/",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-release",
+        "marker": "where a container on the WSL 2 backend could bypass",
+        "read": "excerpt-only"
+      }
+    }
+  ]
 }

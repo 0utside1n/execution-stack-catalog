@@ -1,0 +1,100 @@
+{
+  "format_version": "0.4",
+  "id": "rqbit",
+  "name": "rqbit",
+  "kind": "product",
+  "layers": [
+    "torrent-client"
+  ],
+  "does": "BitTorrent client and library written in Rust, with a command line, web page, HTTP API, desktop app and media streaming.",
+  "pieces": [
+    {
+      "piece": "rqbit server and web page",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Desktop app",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "9.1.0",
+    "released": "2026-10-29",
+    "source": "https://api.github.com/repos/ikatson/rqbit/releases/latest"
+  },
+  "links": {
+    "official": "https://github.com/ikatson/rqbit",
+    "repo": "https://github.com/ikatson/rqbit"
+  },
+  "relations": {
+    "overlaps": [
+      "qbittorrent",
+      "transmission"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Set a web login through the documented environment variable, choose folders and limits."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v9.1.0 released 2026-10-29."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/ikatson/rqbit/main/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "For HTTP API basic authentication set RQBIT_HTTP_BASIC_AUTH_USERPASS",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ikatson/rqbit/main/LICENSE",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Licensed under the Apache License, Version 2.0",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/ikatson/rqbit/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v9.1.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Session state and downloads on the machine that runs it.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers. Can ask the router to open a port (UPnP)."
+  },
+  "falsifiers": [
+    "The README adds BitTorrent v2 (BEP 52) to its supported list."
+  ],
+  "checked": "2026-12-15",
+  "notes": "The README's supported list includes DHT, magnet links, peer exchange and private torrents. BEP 52 (BitTorrent v2) is not on that list."
+}
