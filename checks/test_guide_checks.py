@@ -943,7 +943,14 @@ class CommandLine(unittest.TestCase):
         n_files = len([f for f in (REPO / "guides/template/steps").rglob("*") if f.is_file()])
         self.assertIn(f'"guide_steps": {n_files}', out)
         self.assertIn("guide plans (none given with --plan)", out)
-        self.assertIn('"stack_specs": 0', out)  # no personal examples in this distribution
+        # Only explicitly approved public examples belong in this distribution.
+        allowed_specs = {"guides/examples/manual-trading-research/stack-spec.json"}
+        paths = list((REPO / "stacks").rglob("*.json"))
+        paths.extend((REPO / "guides").rglob("stack-spec.json"))
+        repo_specs = {p.relative_to(REPO).as_posix() for p in paths}
+        self.assertEqual(repo_specs, allowed_specs)
+        report = json.loads(out.rsplit("\nPASS", 1)[0])
+        self.assertEqual(report["checked"]["stack_specs"], len(allowed_specs))
 
     def test_good_plan_passes_and_each_broken_plan_stops(self):
         version = (REPO / "guides/template/TEMPLATE_VERSION").read_text(encoding="utf-8").strip()
@@ -999,12 +1006,18 @@ class CommandLine(unittest.TestCase):
 
     def test_spec_named_by_a_plan_is_format_checked(self):
         """The spec a --plan names sits in a build repo outside the ESC repo; a broken one stops, a good one passes."""
+        baseline_code, baseline_out = run_cli(str(REPO))
+        self.assertEqual(baseline_code, 0, baseline_out[-600:])
+        baseline = json.loads(baseline_out.rsplit("\nPASS", 1)[0])
+        expected_total = baseline["checked"]["stack_specs"] + 1
         version = (REPO / "guides/template/TEMPLATE_VERSION").read_text(encoding="utf-8").strip()
         with tempfile.TemporaryDirectory() as tmp:
             good = build_dir(Path(tmp) / "good", rows=REAL_PLAN, plan_kw=dict(version=version), spec_extra=VALID_SPEC,
                              checkpoints=checkpoints_text(REAL_PLAN).replace("Title ", "Step "))
             code, out = run_cli(str(REPO), "--plan", str(good))
             self.assertEqual(code, 0, out[-600:])
+            report = json.loads(out.rsplit("\nPASS", 1)[0])
+            self.assertEqual(report["checked"]["stack_specs"], expected_total)
             broken = {"format_version": "0.2", **{**VALID_SPEC, "created": CANARY}}
             broken_spec = json.dumps(broken).encode("utf-8")
             bad = build_dir(Path(tmp) / "bad", rows=REAL_PLAN, plan_kw=dict(version=version), spec_extra=VALID_SPEC,
@@ -1019,7 +1032,13 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(out.strip().splitlines()[-1], "STOP")
             self.assertIn("stack-spec.json", out)
             self.assertIn("created", out)  # the schema message names the field, not the value
-            self.assertIn('"stack_specs": 1', out)  # explicit external plan spec
+            report = json.loads(out.rsplit("\nSTOP", 1)[0])
+            self.assertEqual(report["checked"]["stack_specs"], expected_total)
+            self.assertTrue(any(
+                Path(error["file"]).resolve() == (Path(tmp) / "bad" / "stack-spec.json").resolve()
+                and "$.created" in error["problem"]
+                for error in report["errors"]
+            ), report["errors"])
             self.assertNotIn("hash differs", out)
             self.assertNotIn(CANARY.lower(), out.lower())
 
