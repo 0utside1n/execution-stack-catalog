@@ -1,0 +1,92 @@
+{
+  "format_version": "0.4",
+  "id": "ultra-cc",
+  "name": "Ultra.cc",
+  "kind": "provider",
+  "layers": [
+    "torrent-seedbox"
+  ],
+  "does": "Managed app and torrent hosting on shared servers, with many apps installed from a control page.",
+  "pieces": [
+    {
+      "piece": "Rented torrent server or slot",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Provider terms",
+    "class": "service-terms",
+    "notes": "Terms not read in full."
+  },
+  "cost": {
+    "model": "subscription",
+    "paid_from": "EUR 6.50 per month",
+    "limits": "Storage and traffic depend on the plan and were not shown on the page read."
+  },
+  "links": {
+    "official": "https://ultra.cc/",
+    "docs": "https://docs.ultra.cc/",
+    "pricing": "https://ultra.cc/"
+  },
+  "relations": {
+    "connects_to": [
+      "quarantine-check-release"
+    ],
+    "overlaps": [
+      "whatbox",
+      "rapidseedbox",
+      "dediseedbox",
+      "seedboxes-cc"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The user orders and pays. Then set the web login, copy files off over an encrypted connection, and check them at home."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Plans on sale on the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://ultra.cc/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-pricing",
+        "marker": "Specialized Apps Hosting",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ultra.cc/terms-of-service",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Ultra.cc Terms of Service",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.ultra.cc/unofficial-application-installers/generic-software-installation",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Generic Software Installation",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Provider's server.",
+    "notes": "The provider can reach the files on its servers. Keep no private files or reused passwords there."
+  },
+  "falsifiers": [
+    "The plan page shows different prices or limits."
+  ],
+  "stale_after": "P30D",
+  "checked": "2026-12-15",
+  "notes": "Shell access without root; Docker images cannot be installed. Refund within 7 days of purchase. The terms make the customer responsible for backups."
+}

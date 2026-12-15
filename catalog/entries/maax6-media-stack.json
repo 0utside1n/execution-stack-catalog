@@ -1,0 +1,76 @@
+{
+  "format_version": "0.4",
+  "id": "maax6-media-stack",
+  "name": "media-stack (maax6)",
+  "kind": "template",
+  "layers": [
+    "torrent",
+    "torrent-search",
+    "torrent-client",
+    "vpn-gateway"
+  ],
+  "does": "Docker Compose stack: Transmission behind a Gluetun kill switch, with Prowlarr, Sonarr, Radarr and Bazarr.",
+  "pieces": [
+    {
+      "piece": "Compose stack or installer",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source",
+    "notes": "As summarised from the repository page."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "links": {
+    "official": "https://github.com/maax6/media-stack",
+    "repo": "https://github.com/maax6/media-stack"
+  },
+  "relations": {
+    "connects_to": [
+      "transmission",
+      "prowlarr",
+      "gluetun"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Read the installer before running it, pin versions, set logins, choose folders, and add a file check."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Dates not read."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/maax6/media-stack",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "Torrent automation stack for Docker Compose",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings and downloads on the host."
+  },
+  "falsifiers": [
+    "The project's component list changes."
+  ],
+  "checked": "2026-12-15",
+  "notes": "Described for macOS and Linux hosts. The pages read do not describe quarantining or scanning downloads."
+}

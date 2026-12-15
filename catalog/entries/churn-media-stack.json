@@ -1,0 +1,88 @@
+{
+  "format_version": "0.4",
+  "id": "churn-media-stack",
+  "name": "Churn",
+  "kind": "template",
+  "layers": [
+    "torrent",
+    "torrent-search",
+    "torrent-client",
+    "vpn-gateway"
+  ],
+  "does": "Self-installing media stack: Jellyfin, Sonarr, Radarr and a dashboard, plus qBittorrent, Prowlarr and FlareSolverr in a VPN-only container group.",
+  "pieces": [
+    {
+      "piece": "Compose stack or installer",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "links": {
+    "official": "https://github.com/Git-Monke/churn",
+    "repo": "https://github.com/Git-Monke/churn"
+  },
+  "relations": {
+    "connects_to": [
+      "prowlarr",
+      "qbittorrent"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Read the installer before running it, pin versions, set logins, choose folders, and add a file check."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository pushed 2026-12-14."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/Git-Monke/churn/main/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Four layers of VPN leak protection",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Git-Monke/churn/main/LICENSE",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Git-Monke/churn",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"Git-Monke/churn\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings and downloads on the host."
+  },
+  "falsifiers": [
+    "The project's component list changes."
+  ],
+  "checked": "2026-12-15",
+  "notes": "Install needs root on a Linux machine. The user brings a VPN. The pages read do not describe quarantining or scanning downloads."
+}

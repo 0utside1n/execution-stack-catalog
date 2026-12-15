@@ -1,0 +1,112 @@
+{
+  "format_version": "0.4",
+  "id": "prowlarr",
+  "name": "Prowlarr",
+  "kind": "product",
+  "layers": [
+    "torrent-search"
+  ],
+  "does": "Indexer manager: one page and API to search many torrent trackers and Usenet indexers and send results to a download client.",
+  "pieces": [
+    {
+      "piece": "Prowlarr server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "3.1.0.5799",
+    "released": "2026-11-23",
+    "source": "https://api.github.com/repos/Prowlarr/Prowlarr/releases/latest"
+  },
+  "links": {
+    "official": "https://prowlarr.com/",
+    "repo": "https://github.com/Prowlarr/Prowlarr",
+    "docs": "https://wiki.servarr.com/prowlarr"
+  },
+  "relations": {
+    "connects_to": [
+      "qbittorrent",
+      "transmission",
+      "deluge",
+      "gluetun"
+    ],
+    "overlaps": [
+      "jackett",
+      "bitmagnet"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Set a login, choose indexers, connect one download client, keep the page on this computer."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v3.1.0.5799 released 2026-11-23."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Torrent support for over 500 trackers with more added all the time",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Prowlarr/Prowlarr/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v3.1.0.5799",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://wiki.servarr.com/prowlarr",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Prowlarr Wiki Home",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/linuxserver/docker-prowlarr/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Read-Only Operation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Prowlarr/Prowlarr",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"Prowlarr/Prowlarr\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, history and any tracker logins in its application data folder.",
+    "notes": "Each chosen indexer sees the search words and the network address used."
+  },
+  "falsifiers": [
+    "The project changes licence or requires an account."
+  ],
+  "checked": "2026-12-15",
+  "notes": "A result only says where a torrent is listed. It does not show that the file is safe."
+}

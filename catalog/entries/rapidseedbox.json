@@ -1,0 +1,77 @@
+{
+  "format_version": "0.4",
+  "id": "rapidseedbox",
+  "name": "RapidSeedbox",
+  "kind": "provider",
+  "layers": [
+    "torrent-seedbox"
+  ],
+  "does": "Rented seedbox servers; the plan page advertises SSH access with root login.",
+  "pieces": [
+    {
+      "piece": "Rented torrent server or slot",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Provider terms",
+    "class": "service-terms",
+    "notes": "Terms not read in full."
+  },
+  "cost": {
+    "model": "subscription",
+    "paid_from": "USD 19 per month (1.2 TB)",
+    "limits": "Traffic advertised as unlimited."
+  },
+  "links": {
+    "official": "https://www.rapidseedbox.com/",
+    "pricing": "https://www.rapidseedbox.com/"
+  },
+  "relations": {
+    "connects_to": [
+      "quarantine-check-release"
+    ],
+    "overlaps": [
+      "ultra-cc",
+      "whatbox",
+      "dediseedbox",
+      "seedboxes-cc"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The user orders and pays. Then set the web login, copy files off over an encrypted connection, and check them at home."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Plans on sale on the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.rapidseedbox.com/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-pricing",
+        "marker": "High-performance & Anonymous Seedbox that works for you.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Provider's server.",
+    "notes": "The provider can reach the files on its servers. Keep no private files or reused passwords there."
+  },
+  "falsifiers": [
+    "The plan page shows different prices or limits."
+  ],
+  "stale_after": "P30D",
+  "checked": "2026-12-15",
+  "notes": "14-day refund shown. Root access means the user also looks after the server's security."
+}

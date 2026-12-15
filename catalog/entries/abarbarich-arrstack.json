@@ -1,0 +1,89 @@
+{
+  "format_version": "0.4",
+  "id": "abarbarich-arrstack",
+  "name": "ArrStack (abarbarich)",
+  "kind": "template",
+  "layers": [
+    "torrent",
+    "torrent-search",
+    "torrent-client",
+    "vpn-gateway"
+  ],
+  "does": "Compose project and Proxmox installer: Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qBittorrent, FlareSolverr and Jellyseerr, with an optional VPN kill switch.",
+  "pieces": [
+    {
+      "piece": "Compose stack or installer",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "links": {
+    "official": "https://github.com/abarbarich/arrstack",
+    "repo": "https://github.com/abarbarich/arrstack"
+  },
+  "relations": {
+    "connects_to": [
+      "prowlarr",
+      "qbittorrent",
+      "gluetun"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Read the installer before running it, pin versions, set logins, choose folders, and add a file check."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository pushed 2026-08-10."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/abarbarich/arrstack/main/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "with an optional VPN kill-switch for the torrent client",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/abarbarich/arrstack/main/LICENSE",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/abarbarich/arrstack",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"abarbarich/arrstack\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings and downloads on the host."
+  },
+  "falsifiers": [
+    "The project's component list changes."
+  ],
+  "checked": "2026-12-15",
+  "notes": "The Proxmox route is a script run as root on the host. The pages read do not describe quarantining or scanning downloads."
+}

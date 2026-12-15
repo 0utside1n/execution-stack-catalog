@@ -1,0 +1,101 @@
+{
+  "format_version": "0.4",
+  "id": "rtorrent",
+  "name": "rTorrent",
+  "kind": "product",
+  "layers": [
+    "torrent-client"
+  ],
+  "does": "Text-mode BitTorrent client for the terminal, controlled by keyboard, a configuration file or an XML-RPC interface.",
+  "pieces": [
+    {
+      "piece": "rTorrent client",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "0.16.29",
+    "released": "2026-11-26",
+    "source": "https://api.github.com/repos/rakshasa/rtorrent/releases/latest"
+  },
+  "links": {
+    "official": "https://github.com/rakshasa/rtorrent/wiki",
+    "repo": "https://github.com/rakshasa/rtorrent"
+  },
+  "relations": {
+    "connects_to": [
+      "rutorrent"
+    ],
+    "overlaps": [
+      "qbittorrent",
+      "transmission"
+    ]
+  },
+  "custom_work_left": {
+    "level": "significant",
+    "what": "Write the configuration file, protect the control socket, and add a separate web page if one is wanted."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "0.16.29 released 2026-11-26."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/rakshasa/rtorrent/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "A ncurses-based command line torrent client for high performance.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/rakshasa/rtorrent/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v0.16.29",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/rakshasa/rtorrent/wiki/RPC-Setup-XMLRPC",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Security concerns regarding exposing the",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/rakshasa/rtorrent",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"rakshasa/rtorrent\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Session folder and downloads on the machine that runs it.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers."
+  },
+  "falsifiers": [
+    "The wiki withdraws its warning about exposing the control interface."
+  ],
+  "checked": "2026-12-15",
+  "notes": "The project's wiki has a section on security concerns about exposing the XML-RPC interface; keep it on a local socket."
+}

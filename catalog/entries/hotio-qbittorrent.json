@@ -1,0 +1,86 @@
+{
+  "format_version": "0.4",
+  "id": "hotio-qbittorrent",
+  "name": "hotio qBittorrent image",
+  "kind": "product",
+  "layers": [
+    "torrent-client",
+    "vpn-gateway"
+  ],
+  "does": "Container image with qBittorrent and an optional built-in WireGuard VPN connection in one container.",
+  "pieces": [
+    {
+      "piece": "Container image",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "links": {
+    "official": "https://hotio.dev/containers/qbittorrent/",
+    "repo": "https://github.com/hotio/qbittorrent"
+  },
+  "relations": {
+    "overlaps": [
+      "gluetun",
+      "qbittorrent"
+    ],
+    "runs_inside": [
+      "docker-engine"
+    ],
+    "depends_on": [
+      "qbittorrent"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Supply a WireGuard configuration, grant NET_ADMIN, set the web login, then test for leaks."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository pushed on 2026-12-15."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://hotio.dev/containers/qbittorrent/",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "hotio/qbittorrent - hotio.dev",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/hotio/qbittorrent",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"hotio/qbittorrent\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, VPN key and downloads on the host.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers."
+  },
+  "falsifiers": [
+    "The page adds OpenVPN support."
+  ],
+  "checked": "2026-12-15",
+  "notes": "WireGuard is the only VPN protocol its page describes. One container holds both the VPN key and the torrent client."
+}

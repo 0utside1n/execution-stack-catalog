@@ -1,0 +1,123 @@
+{
+  "format_version": "0.4",
+  "id": "gluetun",
+  "name": "Gluetun",
+  "kind": "product",
+  "layers": [
+    "vpn-gateway"
+  ],
+  "does": "VPN client in a container for many VPN providers, with a built-in firewall kill switch. Other containers can share its network so their traffic leaves only through the VPN.",
+  "pieces": [
+    {
+      "piece": "Gluetun container",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Needs the NET_ADMIN capability and a tunnel device."
+        },
+        {
+          "mode": "vps",
+          "notes": "Same requirements."
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "3.41.3",
+    "released": "2026-07-30",
+    "source": "https://api.github.com/repos/passteque/gluetun/releases/latest"
+  },
+  "links": {
+    "official": "https://github.com/passteque/gluetun",
+    "repo": "https://github.com/passteque/gluetun",
+    "docs": "https://github.com/qdm12/gluetun-wiki"
+  },
+  "relations": {
+    "connects_to": [
+      "proton-vpn",
+      "private-internet-access",
+      "airvpn",
+      "mullvad-vpn",
+      "nordvpn",
+      "windscribe",
+      "qbittorrent",
+      "transmission",
+      "prowlarr"
+    ],
+    "overlaps": [
+      "hotio-qbittorrent",
+      "docker-transmission-openvpn"
+    ],
+    "runs_inside": [
+      "docker-engine"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Add provider settings and key in a private file, attach the apps to its network, then test for leaks with the tunnel up and down."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v3.41.3 released 2026-07-30; pre-release v3.41.4-rc2 on 2026-11-20."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/passteque/gluetun/master/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Built in firewall kill switch that only allows traffic through the VPN",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/passteque/gluetun/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "v3.41.3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/passteque/gluetun/releases/tag/v3.41.4-rc2",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-release",
+        "marker": "No transient traffic leaking when the tunnel goes down",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "Container in the same docker-compose.yml",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/qdm12/gluetun-wiki/blob/main/setup/advanced/vpn-port-forwarding.md",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "VPN server port forwarding",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "VPN credentials in the container's environment or files on the host.",
+    "notes": "The VPN provider still sees the connection. Kill-switch behaviour must be tested on the actual host."
+  },
+  "falsifiers": [
+    "v3.41.4 final is released.",
+    "The provider list or built-in port forwarding list changes."
+  ],
+  "checked": "2026-12-15",
+  "notes": "Built-in port forwarding: Private Internet Access, ProtonVPN, Perfect Privacy and PrivateVPN. The pre-release notes for 3.41.4 describe a fix for brief unencrypted traffic when a WireGuard tunnel goes down. The repository moved to the passteque account; the wiki is still under qdm12."
+}

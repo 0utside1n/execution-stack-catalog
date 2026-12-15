@@ -1,0 +1,72 @@
+{
+  "format_version": "0.4",
+  "id": "yams-media-server",
+  "name": "YAMS (Yet Another Media Server)",
+  "kind": "template",
+  "layers": [
+    "torrent"
+  ],
+  "does": "Shell-script installer for a personal media server.",
+  "pieces": [
+    {
+      "piece": "Compose stack or installer",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "links": {
+    "official": "https://github.com/rogsme/yams",
+    "repo": "https://github.com/rogsme/yams"
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Read the installer before running it, pin versions, set logins, choose folders, and add a file check."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Mirror repository pushed 2026-11-19."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://api.github.com/repos/rogsme/yams",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"rogsme/yams\"",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://yams.media/",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "YAMS - Yet Another Media Server",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings and downloads on the host."
+  },
+  "falsifiers": [
+    "The project's component list changes."
+  ],
+  "checked": "2026-12-15",
+  "notes": "The GitHub repository is a mirror. The component list was not read. The pages read do not describe quarantining or scanning downloads."
+}

@@ -1,0 +1,98 @@
+{
+  "format_version": "0.4",
+  "id": "clamav",
+  "name": "ClamAV",
+  "kind": "product",
+  "layers": [
+    "file-check"
+  ],
+  "does": "Open-source antivirus engine with a command-line scanner, a background service and a signature updater.",
+  "pieces": [
+    {
+      "piece": "Scanner and signature updater",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Official container image, or packages for the operating system."
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "1.5.5",
+    "released": "2026-11-18",
+    "source": "https://api.github.com/repos/Cisco-Talos/clamav/releases/latest"
+  },
+  "links": {
+    "official": "https://www.clamav.net/",
+    "repo": "https://github.com/Cisco-Talos/clamav",
+    "docs": "https://docs.clamav.net/"
+  },
+  "relations": {
+    "connects_to": [
+      "quarantine-check-release"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Set size limits and the over-limit and encrypted-file alerts, update signatures before each check, and stop on any non-zero exit."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "1.5.5 released 2026-11-18."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/Cisco-Talos/clamav/main/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "is an open source antivirus engine for detecting trojans, viruses,",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/Cisco-Talos/clamav/releases/latest",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-release",
+        "marker": "clamav-1.5.5",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.clamav.net/manual/Installing/Docker.html",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Memory (RAM) Requirements",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://manpages.debian.org/testing/clamav/clamscan.1.en.html",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "RETURN CODES",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Files are scanned locally; signatures are downloaded from the project."
+  },
+  "falsifiers": [
+    "A release changes exit codes or the default size limits."
+  ],
+  "checked": "2026-12-15",
+  "notes": "A clean scan does not prove a file is safe. Observed in a throwaway sandbox on 2026-12-15 with version 1.5.5 and a dummy signature: with default limits, 120 MB and 2.1 GB files exited 0 with nothing scanned; with raised limits and --alert-exceeds-max the 2.1 GB file was flagged; a password-protected archive passed unless --alert-encrypted=yes was set. Real malware detection was not tested. The container documentation asks for at least 3 GiB of memory, 4 preferred."
+}

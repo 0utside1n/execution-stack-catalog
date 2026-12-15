@@ -1,0 +1,97 @@
+{
+  "format_version": "0.4",
+  "id": "windscribe",
+  "name": "Windscribe",
+  "kind": "service",
+  "layers": [
+    "vpn-service"
+  ],
+  "does": "Commercial VPN service with a free plan. Torrent traffic works on paid locations only; Pro includes temporary port forwarding.",
+  "pieces": [
+    {
+      "piece": "VPN service account and apps",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        },
+        {
+          "mode": "free-service",
+          "notes": "Free plan; torrent traffic is disabled."
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "Commercial service terms",
+    "class": "service-terms",
+    "notes": "Service terms not read in full."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "10 GB per month with a confirmed email; torrent traffic disabled.",
+    "paid_from": "USD 9 per month or USD 69 per year (Pro). Build A Plan: USD 1 per location per month."
+  },
+  "links": {
+    "official": "https://windscribe.com/",
+    "pricing": "https://windscribe.com/upgrade",
+    "docs": "https://windscribe.com/knowledge-base"
+  },
+  "relations": {
+    "connects_to": [
+      "gluetun"
+    ],
+    "overlaps": [
+      "proton-vpn",
+      "private-internet-access",
+      "airvpn",
+      "mullvad-vpn",
+      "nordvpn"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The user creates and pays for the account, makes a key or configuration for the gateway, and tests for leaks."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official pages current on the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://windscribe.com/upgrade",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-pricing",
+        "marker": "Unlimited Privacy",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://windscribe.com/features/port-forwarding",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "VPN Port Forwarding",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-allow-peer-to-peer-p2p-traffic?_lang=eng",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "P2P is disabled on our free servers at this time",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Not checked.",
+    "notes": "The provider can see the subscriber's network address and connection while the tunnel is up; a no-logs statement or audit covers its stated scope only."
+  },
+  "falsifiers": [
+    "Torrent traffic is enabled on free servers."
+  ],
+  "stale_after": "P30D",
+  "checked": "2026-12-15",
+  "notes": "Temporary forwarded ports last seven days; a permanent one needs a static address add-on. Some locations, including some in North America, do not allow torrent traffic."
+}

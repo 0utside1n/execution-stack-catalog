@@ -1,0 +1,140 @@
+{
+  "format_version": "0.4",
+  "id": "transmission",
+  "name": "Transmission",
+  "kind": "product",
+  "layers": [
+    "torrent-client"
+  ],
+  "does": "BitTorrent client with macOS, GTK, Qt and Windows apps, a headless daemon, a web page and a command-line remote.",
+  "pieces": [
+    {
+      "piece": "Desktop app",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Headless daemon with web page",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-2.0 or GPL-3.0",
+    "class": "osi-open-source",
+    "notes": "COPYING also allows any future licence endorsed by Mnemosyne LLC; some source files are more permissive."
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "version": {
+    "latest": "4.1.5",
+    "released": "2026-12-08",
+    "source": "https://github.com/transmission/transmission/releases/tag/4.1.5"
+  },
+  "links": {
+    "official": "https://transmissionbt.com/",
+    "repo": "https://github.com/transmission/transmission"
+  },
+  "relations": {
+    "connects_to": [
+      "prowlarr",
+      "gluetun"
+    ],
+    "overlaps": [
+      "qbittorrent",
+      "deluge"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Turn on the web login, set the address allow-list, download folder and limits. It has no built-in search."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "4.1.5 released 2026-12-08."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/transmission/transmission/main/COPYING",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Transmission can be redistributed and/or modified under the terms of",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/transmission/transmission/main/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "A headless daemon for servers and routers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/transmission/transmission/main/docs/Editing-Configuration-Files.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "rpc_authentication_required",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/transmission/transmission/releases/tag/4.1.5",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-release",
+        "marker": "security and bugfix release",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, resume data and downloads on the machine that runs it.",
+    "notes": "Peers in a public swarm can see the network address the client announces. Seeding uploads the files to other peers."
+  },
+  "falsifiers": [
+    "A release changes the default for web login or listening address."
+  ],
+  "floors": [
+    {
+      "piece": "Desktop app",
+      "min": "4.1.5",
+      "reason": "4.1.5 is a security release that fixes memory corruption and crashes from crafted peer traffic.",
+      "check": "transmission-daemon --version, or About in the app.",
+      "source": {
+        "url": "https://github.com/transmission/transmission/releases/tag/4.1.5",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-release",
+        "marker": "security and bugfix release",
+        "read": "excerpt-only"
+      }
+    },
+    {
+      "piece": "Headless daemon with web page",
+      "min": "4.1.5",
+      "reason": "4.1.5 is a security release that fixes memory corruption and crashes from crafted peer traffic.",
+      "check": "transmission-daemon --version, or About in the app.",
+      "source": {
+        "url": "https://github.com/transmission/transmission/releases/tag/4.1.5",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-release",
+        "marker": "security and bugfix release",
+        "read": "excerpt-only"
+      }
+    }
+  ],
+  "checked": "2026-12-15",
+  "notes": "Documented defaults: the control port listens on all addresses (9091), login is off, and an address allow-list limited to the same machine is on. 4.1.5 fixes crashes from crafted peer traffic and a memory-corruption flaw."
+}

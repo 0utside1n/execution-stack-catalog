@@ -1,0 +1,82 @@
+{
+  "format_version": "0.4",
+  "id": "prowlarr-stack",
+  "name": "prowlarr-stack (Media Centaur)",
+  "kind": "template",
+  "layers": [
+    "torrent",
+    "torrent-search",
+    "torrent-client",
+    "vpn-gateway"
+  ],
+  "does": "Docker Compose stack for searching and downloading: Prowlarr, qBittorrent, SABnzbd, byparr and Gluetun, with install, update and remove scripts.",
+  "pieces": [
+    {
+      "piece": "Compose stack or installer",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "No licence file found",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine, storage and network costs separate."
+  },
+  "links": {
+    "official": "https://github.com/media-centaur/prowlarr-stack",
+    "repo": "https://github.com/media-centaur/prowlarr-stack"
+  },
+  "relations": {
+    "connects_to": [
+      "prowlarr",
+      "qbittorrent",
+      "gluetun"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Read the installer before running it, pin versions, set logins, choose folders, and add a file check."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository pushed 2026-11-20."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/media-centaur/prowlarr-stack/main/README.md",
+        "accessed": "2026-12-15 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "A self-hosted stack for discovering and downloading torrents on your home server.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://api.github.com/repos/media-centaur/prowlarr-stack",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-repo",
+        "marker": "\"full_name\": \"media-centaur/prowlarr-stack\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings and downloads on the host."
+  },
+  "falsifiers": [
+    "The project's component list changes."
+  ],
+  "checked": "2026-12-15",
+  "notes": "Needs a Linux host. By default the torrent client runs outside the VPN; tunnelled mode is opt-in. The README says both that a VPN is optional and that one is required. The pages read do not describe quarantining or scanning downloads."
+}

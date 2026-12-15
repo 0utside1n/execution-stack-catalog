@@ -1,0 +1,113 @@
+{
+  "format_version": "0.4",
+  "id": "proton-vpn",
+  "name": "Proton VPN",
+  "kind": "service",
+  "layers": [
+    "vpn-service"
+  ],
+  "does": "Commercial VPN service with a free plan. Torrent traffic and port forwarding are offered on paid plans.",
+  "pieces": [
+    {
+      "piece": "VPN service account and apps",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        },
+        {
+          "mode": "free-service",
+          "notes": "Free plan; torrent servers are not included."
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "Commercial service terms",
+    "class": "service-terms",
+    "notes": "Service terms not read in full."
+  },
+  "cost": {
+    "model": "free-tier",
+    "free_tier": "Free plan: one device, servers in 10 countries chosen at random. P2P support is documented for paid plans.",
+    "paid_from": "USD 9.99 for one month; USD 2.99 per month on the 24-month plan (USD 71.76 up front, then USD 83.88 per 12 months), before tax.",
+    "limits": "Paid plans: up to 10 devices."
+  },
+  "links": {
+    "official": "https://protonvpn.com/",
+    "pricing": "https://protonvpn.com/pricing",
+    "docs": "https://protonvpn.com/support/"
+  },
+  "relations": {
+    "connects_to": [
+      "gluetun"
+    ],
+    "overlaps": [
+      "private-internet-access",
+      "airvpn",
+      "mullvad-vpn",
+      "nordvpn",
+      "windscribe"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "The user creates and pays for the account, makes a key or configuration for the gateway, and tests for leaks."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Official pages current on the check date."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://account.protonvpn.com/pricing?currency=USD&hfp=true",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-pricing",
+        "marker": "Use on up to 10 devices at once",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://protonvpn.com/pricing",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-pricing",
+        "marker": "Compare plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://protonvpn.com/support/port-forwarding",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Port forwarding",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://protonvpn.com/support/bittorrent-vpn",
+        "accessed": "2026-12-15 16:21 Pacific",
+        "type": "official-docs",
+        "marker": "All paid Proton VPN plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://protonvpn.com/blog/no-logs-audit",
+        "accessed": "2026-12-15 16:19 Pacific",
+        "type": "official-docs",
+        "marker": "Trust through transparency",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": false,
+    "data_location": "Provider based in Switzerland.",
+    "notes": "The provider can see the subscriber's network address and connection while the tunnel is up; a no-logs statement or audit covers its stated scope only."
+  },
+  "falsifiers": [
+    "Pricing or plan rules change.",
+    "The free plan page states that torrent traffic is allowed."
+  ],
+  "stale_after": "P30D",
+  "checked": "2026-12-15",
+  "notes": "30-day money-back guarantee. The vendor reports a fifth yearly no-logs audit by Securitum in 2026. Works with Gluetun over OpenVPN or WireGuard; Gluetun has built-in support for its port forwarding."
+}

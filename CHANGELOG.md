@@ -1,5 +1,12 @@
 # Changelog
 
+## Torrent and VPN layers, entries
+
+- Seven new layers: `vpn-service`, `vpn-gateway`, `file-check` and `torrent` with `torrent-client`, `torrent-search` and `torrent-seedbox`. Each has a library guide step. A `torrent` domain links search, client and file check.
+- 37 new fact-only entries: torrent clients and their engine, search tools, VPN gateways, commercial VPN services, seedbox providers, ready-made stacks, the ClamAV scanner and four design patterns. Prices and plan rules carry a 30-day recheck window.
+- `docker-engine`: version floor for Docker Desktop on Windows (4.98.0, with WSL 3.0.3).
+- The default layer order in the selection rules now places the new layers. Nothing here is installed or recommended.
+
 ## Catalog: Sysmon version update
 
 - `windows-sysmon`: latest standalone release is now v15.31 (2026-12-15); dated recheck of the vendor page added. Earlier v15.3 source kept.
