@@ -1,0 +1,198 @@
+{
+  "format_version": "0.4",
+  "spec_id": "example-manual-trading-research",
+  "title": "Illustrative manual trading research workspace",
+  "catalog_ref": "ca2484d8ef21a86347d62736742ec836d078559b",
+  "created": "2026-12-15",
+  "domain": "trading",
+  "choices": [
+    {
+      "layer": "trading-charting",
+      "status": "chosen",
+      "entry": "tradingview-platform",
+      "piece_modes": [
+        {
+          "piece": "Native charting and analysis service",
+          "mode": "vendor-app"
+        }
+      ],
+      "excluded_pieces": [
+        {
+          "piece": "Display widgets",
+          "why": "Not needed in this illustration."
+        }
+      ],
+      "why": "Illustrative native human-readable charting only."
+    },
+    {
+      "layer": "trading-rules",
+      "status": "chosen",
+      "entry": "pine",
+      "piece_modes": [
+        {
+          "piece": "Pine Script library (reference)",
+          "mode": "vendor-app"
+        }
+      ],
+      "why": "Native rules and observation research."
+    },
+    {
+      "layer": "trading-backtest",
+      "status": "chosen",
+      "entry": "tradingview-platform",
+      "piece_modes": [
+        {
+          "piece": "Native charting and analysis service",
+          "mode": "vendor-app"
+        }
+      ],
+      "excluded_pieces": [
+        {
+          "piece": "Display widgets",
+          "why": "Not needed for native backtests."
+        }
+      ],
+      "why": "Same illustrative vendor service, not a second deployment."
+    },
+    {
+      "layer": "trading-interface",
+      "status": "undecided",
+      "entry": "opentraderworld",
+      "why": "Candidate only; mode, license and capability boundaries need evaluation."
+    },
+    {
+      "layer": "workflow-automation",
+      "status": "undecided",
+      "entry": "n8n",
+      "why": "Candidate for non-order workflows only; no activation."
+    },
+    {
+      "layer": "trading-market-data",
+      "status": "undecided"
+    },
+    {
+      "layer": "trading-journal",
+      "status": "undecided"
+    },
+    {
+      "layer": "trading-signal-record",
+      "status": "undecided"
+    },
+    {
+      "layer": "storage-db",
+      "status": "undecided"
+    },
+    {
+      "layer": "knowledge-rag",
+      "status": "undecided"
+    },
+    {
+      "layer": "approvals",
+      "status": "undecided"
+    },
+    {
+      "layer": "credentials",
+      "status": "undecided"
+    },
+    {
+      "layer": "backup",
+      "status": "undecided"
+    },
+    {
+      "layer": "hosting",
+      "status": "undecided"
+    },
+    {
+      "layer": "monitoring",
+      "status": "undecided"
+    },
+    {
+      "layer": "context-delivery",
+      "status": "undecided"
+    },
+    {
+      "layer": "trading-broker-gateway",
+      "status": "skipped",
+      "why": "Manual operation outside this example; no programmatic broker access."
+    }
+  ],
+  "checks": [
+    {
+      "check": "mode-supported",
+      "result": "ok",
+      "entries": [
+        "tradingview-platform",
+        "pine"
+      ],
+      "detail": "The illustrated pieces list vendor-app in the pinned entries."
+    },
+    {
+      "check": "flow-incomplete",
+      "result": "warn",
+      "detail": "Independent market-data endpoint remains undecided."
+    },
+    {
+      "check": "approvals-present",
+      "result": "warn",
+      "detail": "No approval or execution authority is conveyed by this example."
+    },
+    {
+      "check": "backup-present",
+      "result": "unknown",
+      "detail": "No backup implementation selected."
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "rights-unknown",
+      "what": "Independent data-source operations and entitlements must be qualified; vendor charting remains human-readable native use.",
+      "between": [
+        "trading-market-data",
+        "tradingview-platform"
+      ]
+    },
+    {
+      "kind": "layer-unfilled",
+      "what": "Independent data, journal, storage and retrieval remain undecided."
+    },
+    {
+      "kind": "glue-missing",
+      "what": "A research snapshot producer and consumer contract must be versioned and tested; no peer link asserted."
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "Candidate workspace journal/backtest layer coverage and account-capable paths require verification.",
+      "between": [
+        "opentraderworld",
+        "trading-journal",
+        "trading-backtest"
+      ]
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "Application release, exact deployment, cost, resource, backup and authority qualification unrun."
+    }
+  ],
+  "never_store": [
+    "credentials in source control",
+    "market data without applicable retention rights",
+    "personal trading records in public artifacts"
+  ],
+  "egress_allow": [],
+  "policy_enforcement": {
+    "never_store": {
+      "enforced_by": "written-only"
+    },
+    "egress_allow": {
+      "enforced_by": "written-only"
+    }
+  },
+  "for_implementer": [
+    "Illustration only, not a user configuration or deployment manifest. Do not install or connect anything.",
+    "Keep charting and native analysis human-readable; use independently licensed data for external machine research, after operation-specific permission.",
+    "No automated order, paper order, broker credential use or account access. Any later runtime requires separate authorization and negative bypass tests.",
+    "Keep the source of research evidence authoritative; consume reviewed snapshots read-only, check version, hashes, permissions and retractions before retrieval.",
+    "A derived lexical or vector index must be rebuildable from permitted canonical revisions. No automatic cloud fallback.",
+    "Do not infer rights or actual enforcement from passing catalog fitness checks."
+  ]
+}
