@@ -1,0 +1,263 @@
+{
+  "format_version": "0.4",
+  "spec_id": "example-torrent-retrieval",
+  "title": "Illustrative torrent retrieval with file checks and an optional VPN",
+  "catalog_ref": "ef1760fed18d5c0218ee944321f7dbb382149e0e",
+  "created": "2026-12-15",
+  "domain": "torrent",
+  "environments": [
+    {
+      "id": "own-pc",
+      "mode": "own-computer",
+      "role": "rehearse",
+      "order": 1
+    }
+  ],
+  "choices": [
+    {
+      "layer": "container-runtime",
+      "status": "chosen",
+      "entry": "docker-engine",
+      "piece_modes": [
+        {
+          "piece": "Docker Desktop",
+          "mode": "own-computer"
+        }
+      ],
+      "excluded_pieces": [
+        {
+          "piece": "Docker Engine + Compose plugin",
+          "why": "Docker Desktop includes the engine on this computer."
+        }
+      ],
+      "why": "Keeps each part apart on a Windows computer with WSL 2."
+    },
+    {
+      "layer": "file-check",
+      "status": "chosen",
+      "entry": "clamav",
+      "piece_modes": [
+        {
+          "piece": "Scanner and signature updater",
+          "mode": "own-computer"
+        }
+      ],
+      "build_after": [
+        "container-runtime"
+      ],
+      "why": "Scans before release; built before anything downloads."
+    },
+    {
+      "layer": "file-check",
+      "status": "chosen",
+      "entry": "quarantine-check-release",
+      "piece_modes": [
+        {
+          "piece": "Design practice",
+          "mode": "own-computer"
+        }
+      ],
+      "why": "Isolated incoming folder, offline check, separate cleared folder."
+    },
+    {
+      "layer": "vpn-service",
+      "status": "undecided",
+      "why": "The user decides whether to pay for a VPN. Without one, other peers see the home address."
+    },
+    {
+      "layer": "vpn-gateway",
+      "status": "chosen",
+      "entry": "gluetun",
+      "piece_modes": [
+        {
+          "piece": "Gluetun container",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "optional",
+      "build_after": [
+        "container-runtime",
+        "vpn-service"
+      ],
+      "why": "Used only if a VPN service is chosen."
+    },
+    {
+      "layer": "vpn-gateway",
+      "status": "chosen",
+      "entry": "app-through-vpn-network",
+      "piece_modes": [
+        {
+          "piece": "Design practice",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "optional",
+      "why": "Client has no route out when the tunnel is down."
+    },
+    {
+      "layer": "torrent-client",
+      "status": "chosen",
+      "entry": "qbittorrent",
+      "piece_modes": [
+        {
+          "piece": "LinuxServer container image",
+          "mode": "own-computer"
+        }
+      ],
+      "excluded_pieces": [
+        {
+          "piece": "qBittorrent app or headless server",
+          "why": "The container image packages it."
+        }
+      ],
+      "build_after": [
+        "file-check"
+      ],
+      "why": "Illustrative client with built-in limits, search and a web page."
+    },
+    {
+      "layer": "torrent-client",
+      "status": "chosen",
+      "entry": "block-home-network-from-app",
+      "piece_modes": [
+        {
+          "piece": "Design practice",
+          "mode": "own-computer"
+        }
+      ],
+      "why": "The client must not reach other devices at home."
+    },
+    {
+      "layer": "torrent-search",
+      "status": "chosen",
+      "entry": "publisher-direct-torrents",
+      "piece_modes": [
+        {
+          "piece": "Design practice",
+          "mode": "own-computer"
+        }
+      ],
+      "build_after": [
+        "torrent-client"
+      ],
+      "why": "First source: the publisher's own page, with its checksum."
+    },
+    {
+      "layer": "torrent-search",
+      "status": "chosen",
+      "entry": "prowlarr",
+      "piece_modes": [
+        {
+          "piece": "Prowlarr server",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "optional",
+      "why": "Only if publisher pages are not enough."
+    },
+    {
+      "layer": "torrent-seedbox",
+      "status": "skipped",
+      "why": "Paid extra; not needed for a home setup."
+    },
+    {
+      "layer": "credentials",
+      "status": "undecided",
+      "why": "Where the VPN key and web passwords are kept."
+    },
+    {
+      "layer": "backup",
+      "status": "undecided",
+      "why": "Settings need a backup; downloads can be fetched again."
+    },
+    {
+      "layer": "monitoring",
+      "status": "undecided",
+      "why": "Version notices and disk space."
+    },
+    {
+      "layer": "approvals",
+      "status": "undecided",
+      "why": "Who may start a download when an agent helps."
+    }
+  ],
+  "checks": [
+    {
+      "check": "mode-supported",
+      "result": "ok",
+      "entries": [
+        "docker-engine",
+        "clamav",
+        "gluetun",
+        "qbittorrent",
+        "prowlarr"
+      ],
+      "detail": "Each chosen piece lists own-computer in its entry."
+    },
+    {
+      "check": "flow-incomplete",
+      "result": "ok",
+      "detail": "Search, client and file check each have a chosen entry."
+    },
+    {
+      "check": "cost-known",
+      "result": "warn",
+      "detail": "Software is free. A VPN costs money and is undecided."
+    },
+    {
+      "check": "credentials-present",
+      "result": "warn",
+      "detail": "No place for the VPN key is chosen."
+    },
+    {
+      "check": "backup-present",
+      "result": "warn",
+      "detail": "No backup is chosen."
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "custom-work",
+      "what": "Check-and-release script: copy first, scan the copy, block password-protected archives, links and unfinished files, require a publisher checksum above the scanner's limit.",
+      "between": [
+        "qbittorrent",
+        "clamav"
+      ]
+    },
+    {
+      "kind": "custom-work",
+      "what": "Home-network block for the client and search tool, enforced and tested on the actual host."
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "Image fingerprints, image scan results and the smallest set of container privileges are not recorded."
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "Whether the Windows downloaded-from-the-internet warning can be restored on released files."
+    },
+    {
+      "kind": "layer-unfilled",
+      "what": "VPN service, credentials, backup, monitoring and approvals are undecided."
+    }
+  ],
+  "never_store": [
+    "VPN keys or passwords in source control",
+    "downloaded files in source control"
+  ],
+  "policy_enforcement": {
+    "never_store": {
+      "enforced_by": "written-only"
+    }
+  },
+  "for_implementer": [
+    "Illustration only. Do not install, buy or connect anything from this file.",
+    "Build order: runtime, file check, VPN gateway if used, client, search.",
+    "Check the version floors of docker-engine and qbittorrent before starting.",
+    "Pin every image by fingerprint and scan it before first start.",
+    "Publish web pages on this computer only. Keep the client's run-external-program feature off.",
+    "Use a Gluetun release that includes the fix for traffic leaking when a WireGuard tunnel goes down.",
+    "First real download: one official Linux installer from its publisher's page.",
+    "Write a result for every acceptance test; an unrun test is not a pass."
+  ]
+}

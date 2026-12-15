@@ -944,7 +944,8 @@ class CommandLine(unittest.TestCase):
         self.assertIn(f'"guide_steps": {n_files}', out)
         self.assertIn("guide plans (none given with --plan)", out)
         # Only explicitly approved public examples belong in this distribution.
-        allowed_specs = {"guides/examples/manual-trading-research/stack-spec.json"}
+        allowed_specs = {"guides/examples/manual-trading-research/stack-spec.json",
+                         "guides/examples/torrent-retrieval/stack-spec.json"}
         paths = list((REPO / "stacks").rglob("*.json"))
         paths.extend((REPO / "guides").rglob("stack-spec.json"))
         repo_specs = {p.relative_to(REPO).as_posix() for p in paths}
