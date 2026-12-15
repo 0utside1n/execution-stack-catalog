@@ -1,5 +1,9 @@
 # Changelog
 
+## Catalog: Sysmon version update
+
+- `windows-sysmon`: latest standalone release is now v15.31 (2026-12-15); dated recheck of the vendor page added. Earlier v15.3 source kept.
+
 ## Catalog: Windows endpoint and agent monitoring entries
 
 - New fact-only `monitoring` entries for watching a Windows workstation and the AI agents that run on it: `windows-sysmon`, `opentelemetry-collector-contrib`, `grafana-alloy`, `telegraf`, `fluent-bit`, `windows-exporter`, `osquery`, `wazuh`, `velociraptor`, `meshcentral` and `codex-opentelemetry`. Each carries licence, latest release as of 2026-12-14, official sources with access times and markers, privacy notes and falsifiers. No grade or selection; the four collectors are recorded as overlapping alternatives, not layers to stack. `meshcentral` is remote management and is marked as a separate authority path, not read-only monitoring.
