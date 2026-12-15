@@ -1,5 +1,9 @@
 # Changelog
 
+## Example: torrent retrieval build template
+
+- New illustrative example `guides/examples/torrent-retrieval/` (stack spec and plain-language guide): isolated downloads, an offline file check, an optional VPN and the choices a user can change. It is not a tested installation; its known gaps and unrun acceptance tests are listed. The guide tests accept it as the second approved example.
+
 ## Torrent and VPN layers, entries
 
 - Seven new layers: `vpn-service`, `vpn-gateway`, `file-check` and `torrent` with `torrent-client`, `torrent-search` and `torrent-seedbox`. Each has a library guide step. A `torrent` domain links search, client and file check.
