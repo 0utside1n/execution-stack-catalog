@@ -1,0 +1,96 @@
+{
+  "format_version": "0.1",
+  "id": "zulip",
+  "name": "Zulip",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "workflow-automation",
+    "monitoring"
+  ],
+  "does": "Topic-organized team messaging with a registered event queue and long-poll event API.",
+  "pieces": [
+    {
+      "piece": "Zulip server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Hosted Zulip Cloud",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source",
+    "notes": "Server and web application repository states Apache 2.0; hosted service terms separate."
+  },
+  "cost": {
+    "model": "mixed",
+    "self_host_cost_note": "Self-hosted and cloud plans are documented; exact plan and server costs unverified.",
+    "free_tier": "Vendor documents free cloud and self-hosted plans; cloud history search limited on free plan. Server/operations costs separate."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release or commit recency not independently established unless stated in the notes."
+  },
+  "links": {
+    "official": "https://zulip.com/",
+    "repo": "https://github.com/zulip/zulip",
+    "docs": "https://zulip.com/api/get-events",
+    "pricing": "https://zulip.com/plans/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://zulip.com/api/get-events",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Get events from an event queue",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://zulip.com/self-hosting/",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Self-host Zulip today.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://zulip.com/plans/",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-pricing",
+        "marker": "Self-hosted plans",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/zulip/zulip",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-repo",
+        "marker": "Zulip is distributed under the Apache 2.0 license.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Map topics to scoped conversations and persist application-side cursors, deduplication and recovery."
+  },
+  "notes": "Registered event queue uses a last event ID and supports blocking reads with heartbeat. Garbage-collected queues require reinitialization. Neither this nor a connector listing demonstrates autonomous agent wake. Account-specific quotas, retention and recovery remain unverified.",
+  "checked": "2026-12-15",
+  "privacy": {
+    "self_hostable": true,
+    "notes": "Hosted and self-hosted deployment data boundaries differ."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "discord",
+  "name": "Discord",
+  "kind": "service",
+  "layers": [
+    "chat-client",
+    "workflow-automation",
+    "monitoring"
+  ],
+  "does": "Hosted messaging channels and threads with bot and webhook interfaces for notifications and integrations.",
+  "pieces": [
+    {
+      "piece": "Hosted chat and webhook interface",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hosted service terms; exact applicable terms not checked.",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Plan, message retention and quota fit not checked."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release or commit recency not independently established unless stated in the notes."
+  },
+  "links": {
+    "official": "https://discord.com/",
+    "docs": "https://docs.discord.com/developers/resources/webhook"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.discord.com/developers/resources/webhook",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Execute Webhook",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Configure a scoped message projection or bot bridge; check retries and identities against your own task records."
+  },
+  "notes": "A webhook response can acknowledge a post; it is not an agent start, approval or task completion. No connected account, wake or live integration verified.",
+  "checked": "2026-12-15"
+}
