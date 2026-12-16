@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "templates": [
+    {
+      "id": "torrent-retrieval",
+      "name": "Torrent retrieval with file checks",
+      "purpose": "Download torrents into an isolated folder, check each file without internet, and release only what passes. A VPN is optional.",
+      "tested": "In a sandbox: the check script (21 made-up cases) and the home-network block (8 reach tests).",
+      "not_tested": "The full setup has never been started. Containers, image scans, a VPN, a real torrent and the Windows download warning are untested.",
+      "guide": "stack-spec.md",
+      "setup": "setup/README.md"
+    },
+    {
+      "id": "manual-trading-research",
+      "name": "Manual trading research",
+      "purpose": "Chart, write rules and backtest by hand, with no broker access and no automated orders.",
+      "tested": "Nothing. It is a planning example.",
+      "not_tested": "No part has been built or run. Data rights, storage, backup and the journal are still open.",
+      "guide": "stack-spec.md",
+      "setup": null
+    }
+  ]
+}

@@ -69,6 +69,14 @@ def main():
         if base.is_dir():
             for p in base.glob("*.json"):
                 permitted.add(p.relative_to(root).as_posix())
+    # Template list and listed stack specs. Found here, not by importing viewer code,
+    # so nothing from the candidate runs before its hash is checked.
+    examples = root / "guides/examples"
+    if any(p.is_symlink() for p in (examples, examples.parent)):
+        raise ValueError("symlink in projection input")
+    if (examples / "index.json").exists():
+        permitted.add("guides/examples/index.json")
+        permitted.update(p.relative_to(root).as_posix() for p in examples.glob("*/stack-spec.json"))
     if release:
         permitted.update({"LICENSE.md", "THIRD_PARTY_NOTICES.md"})
         if any(Path(n).suffix == ".json" and n.startswith(("catalog/entries/", "lenses/", "assets/")) and n not in permitted for n in tracked):
@@ -111,6 +119,8 @@ def main():
         raise ValueError("empty required projection")
     if any(p.startswith("assets/") for p in permitted) and not d["assetCatalog"]["available"]:
         raise ValueError("invalid asset projection")
+    if "guides/examples/index.json" in permitted and not d["templates"]["available"]:
+        raise ValueError("invalid template projection")
     encoded = json.dumps(d, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
     encoded = encoded.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     index = (root / "viewer/index.html").read_text(encoding="utf-8")
