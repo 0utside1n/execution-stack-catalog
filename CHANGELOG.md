@@ -1,5 +1,9 @@
 # Changelog
 
+## Templates: two planning-only stacks
+
+- `guides/examples/openclaw-self-hosted/` and `guides/examples/research-evidence-store/` appear in the Templates tab. Both are lists of choices that have never been built; each card says so.
+
 ## Viewer: data, rights and area facts
 
 - Cards, the Builder and Readiness now say which pieces hold your data and need a backup; "not recorded" is shown as such.

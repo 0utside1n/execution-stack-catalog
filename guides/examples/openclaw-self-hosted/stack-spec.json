@@ -1,0 +1,449 @@
+{
+  "format_version": "0.4",
+  "spec_id": "example-openclaw-self-hosted",
+  "title": "Self-hosted OpenClaw assistant (planning only, never built)",
+  "catalog_ref": "f2e84859cdfee73bd28d97c8134e1fe72c1391a7",
+  "created": "2026-12-15",
+  "preferred_modes": [
+    "own-computer",
+    "vps"
+  ],
+  "agent_level_default": 2,
+  "environments": [
+    {
+      "id": "rehearse",
+      "mode": "own-computer",
+      "role": "rehearse",
+      "order": 1,
+      "note": "Build and prove every part on your own computer first."
+    },
+    {
+      "id": "live",
+      "mode": "vps",
+      "role": "live",
+      "order": 2,
+      "note": "The private server you move to once the first copy works."
+    }
+  ],
+  "choices": [
+    {
+      "layer": "agent-workspace",
+      "status": "chosen",
+      "entry": "openclaw",
+      "piece_modes": [
+        {
+          "piece": "OpenClaw gateway/agent",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "OpenClaw gateway/agent",
+          "mode": "vps"
+        }
+      ],
+      "pending_pieces": [
+        {
+          "piece": "Companion apps",
+          "need": "decision"
+        }
+      ],
+      "why": "Start here: an agent you can talk to makes the rest easier to judge."
+    },
+    {
+      "layer": "chat-client",
+      "status": "chosen",
+      "entry": "openclaw",
+      "piece_modes": [
+        {
+          "piece": "OpenClaw gateway/agent",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "OpenClaw gateway/agent",
+          "mode": "vps"
+        }
+      ],
+      "pending_pieces": [
+        {
+          "piece": "Companion apps",
+          "need": "decision"
+        }
+      ],
+      "build_after": [
+        "agent-workspace"
+      ],
+      "why": "You chat through the agent's own dashboard; phone messaging can come later."
+    },
+    {
+      "layer": "container-runtime",
+      "status": "chosen",
+      "entry": "docker-engine",
+      "piece_modes": [
+        {
+          "piece": "Docker Desktop",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Docker Engine + Compose plugin",
+          "mode": "vps"
+        }
+      ],
+      "why": "Runs each service in its own container from a pinned image."
+    },
+    {
+      "layer": "backup",
+      "status": "chosen",
+      "entry": "restic",
+      "piece_modes": [
+        {
+          "piece": "restic CLI",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "restic CLI",
+          "mode": "vps"
+        }
+      ],
+      "pending_pieces": [
+        {
+          "piece": "Backup repository (encrypted backup data and metadata)",
+          "need": "mode"
+        }
+      ],
+      "build_after": [
+        "agent-workspace"
+      ],
+      "why": "Scrambled backups stored somewhere else. Practise a restore early, while there is little to lose."
+    },
+    {
+      "layer": "credentials",
+      "status": "chosen",
+      "entry": "vaultwarden",
+      "piece_modes": [
+        {
+          "piece": "Vaultwarden server",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Vaultwarden server",
+          "mode": "vps"
+        }
+      ],
+      "build_after": [
+        "agent-workspace",
+        "backup"
+      ],
+      "approval_tier": "C",
+      "why": "For your own logins. Wait until a restore has worked, and keep the agent out of it."
+    },
+    {
+      "layer": "storage-db",
+      "status": "chosen",
+      "entry": "postgresql",
+      "piece_modes": [
+        {
+          "piece": "PostgreSQL server",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "PostgreSQL server",
+          "mode": "vps"
+        }
+      ],
+      "build_after": [
+        "agent-workspace",
+        "credentials"
+      ],
+      "why": "A shared database service; every app gets its own login and its own data."
+    },
+    {
+      "layer": "knowledge-rag",
+      "status": "chosen",
+      "entry": "pgvector",
+      "piece_modes": [
+        {
+          "piece": "Extension in Postgres",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Extension in Postgres",
+          "mode": "vps"
+        }
+      ],
+      "build_after": [
+        "storage-db",
+        "model-access"
+      ],
+      "why": "Adds search by meaning to that database. It does not replace the agent's memory."
+    },
+    {
+      "layer": "model-access",
+      "status": "chosen",
+      "entry": "ollama",
+      "piece_modes": [
+        {
+          "piece": "Ollama runtime",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Ollama runtime",
+          "mode": "vps"
+        }
+      ],
+      "pending_pieces": [
+        {
+          "piece": "Ollama cloud models",
+          "need": "decision"
+        }
+      ],
+      "build_after": [
+        "agent-workspace"
+      ],
+      "why": "Runs small models at home, for search and simple jobs. The agent's main model is a separate choice."
+    },
+    {
+      "layer": "approvals",
+      "status": "chosen",
+      "entry": "agent-approval-tiers",
+      "piece_modes": [
+        {
+          "piece": "Pattern",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Pattern",
+          "mode": "vps"
+        }
+      ],
+      "build_after": [
+        "agent-workspace"
+      ],
+      "why": "Written limits on what each running agent may do."
+    },
+    {
+      "layer": "task-graph",
+      "status": "chosen",
+      "entry": "nocodb",
+      "piece_modes": [
+        {
+          "piece": "NocoDB app",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "NocoDB app",
+          "mode": "vps"
+        }
+      ],
+      "excluded_pieces": [
+        {
+          "piece": "Postgres data and metadata (self-hosted or external)",
+          "why": "The database layer already provides it."
+        },
+        {
+          "piece": "NocoDB Cloud service",
+          "why": "This stack is self-hosted."
+        }
+      ],
+      "pending_pieces": [
+        {
+          "piece": "Attachments (local volume or configured object storage)",
+          "need": "decision"
+        }
+      ],
+      "build_after": [
+        "storage-db"
+      ],
+      "why": "Task tables that use the stack's own database."
+    },
+    {
+      "layer": "context-delivery",
+      "status": "chosen",
+      "entry": "agents-md",
+      "piece_modes": [
+        {
+          "piece": "Repository guidance file",
+          "mode": "own-computer"
+        }
+      ],
+      "why": "A single instruction file that every coding session starts from."
+    },
+    {
+      "layer": "private-network",
+      "status": "chosen",
+      "entry": "tailscale",
+      "piece_modes": [
+        {
+          "piece": "Coordination service",
+          "mode": "paid-hosted"
+        },
+        {
+          "piece": "Tailscale client",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Tailscale client",
+          "mode": "vps"
+        }
+      ],
+      "why": "The only way in from your phone and computer. Nothing is public."
+    },
+    {
+      "layer": "workflow-automation",
+      "status": "chosen",
+      "entry": "n8n",
+      "piece_modes": [
+        {
+          "piece": "n8n app",
+          "mode": "vps"
+        }
+      ],
+      "why": "Scheduled and event workflows, on the live server only."
+    },
+    {
+      "layer": "monitoring",
+      "status": "chosen",
+      "entry": "uptime-kuma",
+      "piece_modes": [
+        {
+          "piece": "Uptime Kuma",
+          "mode": "vps"
+        }
+      ],
+      "why": "Uptime checks on the live server. It cannot warn you if that server dies."
+    },
+    {
+      "layer": "notes",
+      "status": "undecided",
+      "why": "Several notes tools fit; nothing else here needs one."
+    },
+    {
+      "layer": "skills-mcp",
+      "status": "undecided",
+      "why": "Decide whether to add skills, and only from sources you trust."
+    },
+    {
+      "layer": "hosting-provider",
+      "status": "undecided",
+      "why": "You pick the provider, region and size."
+    },
+    {
+      "layer": "coding-agent",
+      "status": "undecided",
+      "why": "Having none is a valid answer."
+    },
+    {
+      "layer": "domains",
+      "status": "skipped",
+      "why": "Nothing is public."
+    },
+    {
+      "layer": "voice",
+      "status": "skipped",
+      "why": "Not part of this stack."
+    },
+    {
+      "layer": "serverless",
+      "status": "skipped",
+      "why": "Everything runs on your computer or the live server."
+    },
+    {
+      "layer": "free-service",
+      "status": "skipped",
+      "why": "No free hosted service is used."
+    }
+  ],
+  "checks": [
+    {
+      "check": "connects",
+      "result": "unknown",
+      "detail": "No connection between these parts has been tested."
+    },
+    {
+      "check": "cost-known",
+      "result": "warn",
+      "detail": "Expect to pay for the server and for any online model. Nobody has added up the cost."
+    },
+    {
+      "check": "license",
+      "result": "warn",
+      "entries": [
+        "n8n",
+        "nocodb",
+        "docker-engine",
+        "tailscale"
+      ],
+      "detail": "Read each licence before building; not all of these are plain open source."
+    },
+    {
+      "check": "backup-present",
+      "result": "warn",
+      "entries": [
+        "restic"
+      ],
+      "detail": "restic is chosen, but where the copies live is undecided and no restore has been tested."
+    },
+    {
+      "check": "credentials-present",
+      "result": "ok",
+      "entries": [
+        "vaultwarden"
+      ],
+      "detail": "A password vault is chosen; nothing here proves it is set up safely."
+    },
+    {
+      "check": "approvals-present",
+      "result": "warn",
+      "entries": [
+        "agent-approval-tiers"
+      ],
+      "detail": "A written pattern only; nothing enforces it here."
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "unknown-fact",
+      "what": "Nobody has built this stack from this file. Every part, order and connection is untested."
+    },
+    {
+      "kind": "layer-unfilled",
+      "what": "Where the encrypted backups are kept is not decided.",
+      "between": [
+        "restic"
+      ]
+    },
+    {
+      "kind": "glue-missing",
+      "what": "Nothing here delivers alerts to your phone.",
+      "between": [
+        "uptime-kuma"
+      ]
+    },
+    {
+      "kind": "custom-work",
+      "what": "A router that sends simple requests to a small local model first is an idea only.",
+      "between": [
+        "ollama",
+        "n8n"
+      ]
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "No host safety guard has been proven for this stack; a container is not a full safety boundary for an agent."
+    }
+  ],
+  "never_store": [
+    "passwords, keys or tokens in source control",
+    "the password vault's contents anywhere an agent can read"
+  ],
+  "policy_enforcement": {
+    "never_store": {
+      "enforced_by": "written-only"
+    }
+  },
+  "for_implementer": [
+    "Planning only. Do not install, buy or connect anything from this file.",
+    "The agent and its chat dashboard are one running copy in each environment, not two.",
+    "Prove every part on your own computer, then restore its data on the live server.",
+    "Not chosen here: a reverse proxy, web search and file sync.",
+    "Recheck versions, costs, licences and permissions before any build."
+  ]
+}
