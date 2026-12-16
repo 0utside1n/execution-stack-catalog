@@ -26,3 +26,7 @@ Tested in headless Chromium at 390 and 1280 px wide, from the local server and f
 - The inspector opens both format 0.4 files. No console errors; no sideways scrolling.
 
 Not tested: real phones, screen readers and browsers other than Chromium. Loading a template is not evidence that its stack works.
+
+## Data, rights and area facts
+
+Tested in headless Chromium at 390 and 1280 px wide with the full 593-entry catalog. Exports of both templates were byte-identical to the previous viewer (fixed clock and random seed), and drafts saved in the previous viewer open. Every layer appears once, in three areas plus the layers outside them. Un-choosing a layer an area needs shows a warning. Every card states whether its pieces hold your data, including "not recorded". Not tested: real phones, screen readers and browsers other than Chromium.

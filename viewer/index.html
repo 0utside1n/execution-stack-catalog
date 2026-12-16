@@ -40,6 +40,7 @@ ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 .vcard{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0;background:var(--bg)}
 .vlayer{border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
 .flag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;font-size:.8rem;font-weight:600}
+.area{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:7px;padding:4px 10px;margin:14px 0}.areafacts p{margin:.15rem 0}
 .edit{font-size:.85rem;padding:2px 8px;margin-left:8px}
 </style>
 </head>
@@ -654,8 +655,15 @@ function renderLayers(openLid = null) {
     if (L.id === openLid) g.open = true;
   }
   out.replaceChildren();
-  for (const L of D.layers) {
+  const groups = dict();   // a layer with layers under it gets a section, so an area reads as one block
+  for (const L of layerOrder()) {
     const g = S.choices[L.id];
+    let home = groups[L.parent] || out;
+    const area = areaBox(L, id => S.choices[id].status);
+    if (area) {
+      home = groups[L.id] = el('section', null, 'area'); home.setAttribute('aria-label', `Area: ${L.name}`);
+      home.append(el('h3', L.name), area); out.append(home);
+    }
     const d = el('details',null,'box layer');
     d.id = `layer-${L.id}`; d.open = g.open;
     // Detached old details can fire a queued toggle; ignore them.
@@ -681,7 +689,7 @@ function renderLayers(openLid = null) {
         'small mut'));
       renderWhy(d,L,g.openChoice,L.name);
       // Open and skipped rows carry no build metadata; hidden chosen metadata is never merged.
-      out.append(d); continue;
+      home.append(d); continue;
     }
     d.append(el('p','Chosen entries in this layer form a set: all are choices for the build. For alternatives, leave the layer Undecided and explain them in its reason.','small mut'));
     for (const [n,c] of g.rows.entries()) {
@@ -711,6 +719,7 @@ function renderLayers(openLid = null) {
       if (e && !retiredEntry(e)) {
         if(fitOf(e,L.id)==='other')fsRow.append(el('p',
           `Note: the catalog does not tag ${e.name} for this layer (its layers: ${arr(e.layers).map(layerName).join(', ')}). It can still be chosen; check that it fits.`,'small warn'));
+        blockedNote(fsRow,e);
         lensNote(fsRow,e);
         const pcs=piecesOf(c);
         for(const [i,pc] of arr(e.pieces).entries()) {
@@ -721,6 +730,7 @@ function renderLayers(openLid = null) {
           ds.value=ps.decision;
           ds.addEventListener('change',()=>setPiece(L.id,c.rowId,pc.piece,ds.value));
           box.append(row('This piece',ds));
+          if(ps.decision!=='excluded'&&holdsData(pc)!=='no')box.append(el('p',holdsData(pc)==='yes'?'Holds your data: plan a backup for it.':'Holds your data: not recorded. Check before you skip a backup.',holdsData(pc)==='yes'?'small warn':'small mut'));
           if(ps.decision==='included'){
             const fs=el('fieldset');fs.className='modes';fs.style.border='0';fs.style.padding='0';
             fs.append(el('legend',`${pc.piece}: run it as (one or more)`,'small'));
@@ -751,7 +761,7 @@ function renderLayers(openLid = null) {
     add.disabled=!canAdd(g);
     add.addEventListener('click',()=>addChoice(L.id));d.append(add);
     if(g.rows.some(c=>!c.entry))d.append(el('p','Pick or remove the blank chosen entry before adding another.','small mut'));
-    out.append(d);
+    home.append(d);
   }
 }
 function repeated() {
@@ -810,8 +820,62 @@ function renderLensPanel() {
   out.append(b);
 }
 
+/* ---------- areas: layers that belong together, what an area needs, and the order data moves ---------- */
+let AREAS = {domains: [], flow: []};
+function areaOrder(members) {
+  const edges = arr(AREAS.flow).filter(f => f && layerById(f.from) && layerById(f.to) && (members.has(f.from) || members.has(f.to)));
+  const starts = uniq(edges.map(f => f.from)).filter(id => !edges.some(f => f.to === id)), paths = [];
+  const walk = (id, path) => {
+    const next = edges.filter(f => f.from === id && !path.includes(f.to));
+    if (!next.length) paths.push([...path, id]); else for (const f of next) walk(f.to, [...path, id]);
+  };
+  for (const id of starts) walk(id, []);
+  return paths.map(p => p.map(layerName).join(' → '));
+}
+// statusOf(layerId) gives chosen, undecided or skipped, so the Builder and Architecture can share this.
+function areaBox(L, statusOf) {
+  const kids = D.layers.filter(c => c.parent === L.id); if (!kids.length) return null;
+  const members = new Set([L.id, ...kids.map(c => c.id)]), dom = arr(AREAS.domains).find(d => d && d.id === L.id);
+  const box = el('div', null, 'areafacts'), used = [...members].filter(id => statusOf(id) === 'chosen').length;
+  box.append(el('p', `Area: ${kids.length + 1} layers that belong together. ${used ? `${used} with a choice.` : 'Not used in this stack.'}`, 'small'));
+  const needs = dom ? arr(dom.required_layers).filter(layerById) : [];
+  if (needs.length) {
+    const missing = used ? needs.filter(id => statusOf(id) !== 'chosen') : [];
+    box.append(el('p', `${used ? 'This area needs' : 'If you use this area, it needs'}: ${needs.map(id => used ? `${layerName(id)} (${statusOf(id)})` : layerName(id)).join(', ')}.${missing.length ? ` Not chosen yet: ${missing.map(layerName).join(', ')}.` : ''}`, missing.length ? 'small warn' : 'small'));
+  }
+  const order = areaOrder(members);
+  if (order.length) box.append(el('p', `Order data moves through: ${order.join('; ')}. This is not a build order.`, 'small'));
+  return box;
+}
+
+/* ---------- facts about your data, trials and source rights ---------- */
+function holdsData(p) { return p && typeof p.holds_data === 'boolean' ? (p.holds_data ? 'yes' : 'no') : 'unknown'; }
+function holdsDataLine(parent, e) {
+  const by = k => arr(e.pieces).filter(p => holdsData(p) === k).map(p => p.piece), yes = by('yes'), no = by('no'), unknown = by('unknown');
+  const parts = [yes.length ? `yes, plan a backup: ${yes.join(', ')}` : '', no.length ? `no: ${no.join(', ')}` : '', unknown.length ? (yes.length || no.length ? `not recorded: ${unknown.join(', ')}` : 'not recorded') : ''].filter(Boolean);
+  parent.append(el('p', `Holds your data: ${parts.join(' · ') || 'not recorded'}`, yes.length ? 'small' : 'small mut'));
+}
+function trialText(t) {
+  if (!t || typeof t !== 'object') return str(t);
+  const card = typeof t.card_required === 'boolean' ? (t.card_required ? 'payment card needed' : 'no payment card needed') : 'payment card: not recorded';
+  return [str(t.amount), str(t.expires) ? `ends: ${str(t.expires)}` : '', card].filter(Boolean).join(' · ');
+}
+const BLOCKED_BY = {terms: 'its terms', robots: 'its robots rules', 'tdm-reservation': 'a text-and-data-mining reservation', auth: 'a sign-in requirement'};
+function blockedNote(parent, e) { if (e.status === 'blocked') parent.append(el('p', `Blocked source: do not capture from it. Blocked by ${BLOCKED_BY[e.blocked_by] || 'a reason not recorded'}.`, 'small bad')); }
+const RIGHTS = [['fetch', 'Fetch'], ['retain', 'Keep'], ['extract', 'Extract'], ['embed', 'Embed for AI search'], ['export', 'Export'], ['publish', 'Publish']];
+function renderRights(parent, e) {
+  fact(parent, 'Capture role', e.capture_role);
+  if (!e.rights && !e.access_rights && !e.terms_url) return;
+  parent.append(el('h4', 'What you may do with this source'));
+  parent.append(el('p', 'Recorded from the source\'s published terms. Unknown means check first, not allowed.', 'small mut'));
+  fact(parent, 'Access', e.access_rights);
+  for (const [k, label] of RIGHTS) { const r = (e.rights || {})[k] || {}; parent.append(el('p', `${label}: ${str(r.status) || 'unknown'}${r.note ? ` — ${str(r.note)}` : ''}`, r.status === 'disallowed' ? 'small bad' : 'small')); }
+  if (e.terms_url) { const p = el('p', null, 'small'); if (safeLink(p, 'Terms', e.terms_url)) parent.append(p); }
+  for (const x of arr(e.rights_evidence)) { const p = el('p', `Rights evidence: ${str(x.source_type).replace(/_/g, ' ')}, checked ${str(x.checked) || 'not stated'} · `, 'small'); if (!safeLink(p, 'open', x.url)) p.append(str(x.url)); parent.append(p); }
+}
+
 /* ---------- rendering: catalog ---------- */
-const RELATION_KINDS = ['connects_to', 'replaces', 'overlaps', 'runs_inside', 'depends_on', 'part_of'];
+const RELATION_KINDS = ['connects_to', 'replaces', 'overlaps', 'runs_inside', 'depends_on', 'part_of', 'cross_checks'];
 function incoming(id) { const r = []; for (const e of D.entries) for (const k of RELATION_KINDS) if (arr((e.relations || {})[k]).includes(id)) r.push({ from: e, k }); return r; }
 function strings(v, out) { if (typeof v === 'string') out.push(v); else if (typeof v === 'number' || typeof v === 'boolean') out.push(String(v)); else if (Array.isArray(v)) v.forEach(x => strings(x, out)); else if (v && typeof v === 'object') for (const k of Object.keys(v)) { out.push(k.replace(/_/g, ' '), k); strings(v[k], out); } return out; }
 const searchCache = new Map();
@@ -936,6 +1000,7 @@ function renderCatalog() {
     card.append(el('p', `Layers: ${arr(e.layers).map(layerName).join(', ')}`, 'small mut'));
     card.append(el('p', `Pieces: ${arr(e.pieces).map(p => `${p.piece} (${arr(p.modes).map(m => modeName(m.mode)).join(', ')})`).join(' · ')}`, 'small mut'));
     card.append(el('p', `Licence: ${str((e.license || {}).name) || 'unknown'} · Cost: ${str((e.cost || {}).model) || 'unknown'} · Evidence: ${str((e.evidence || {}).grade) || 'unknown'} · Checked: ${str(e.checked) || 'unknown'}`, 'small mut'));
+    holdsDataLine(card, e); blockedNote(card, e);
     if (retiredEntry(e)) card.append(el('p','Retired '+e.retired+' - historical catalog record; not available for new choices.','small warn'));
     const acts = el('div', null, 'actions');
     for (const lid of arr(e.layers).filter(x => layerById(x))) {
@@ -949,10 +1014,11 @@ function renderCatalog() {
     const c = e.cost || {}, pr = e.provider || {}, pv = e.privacy || {}, mt = e.maturity || {}, cw = e.custom_work_left || {}, v = e.version || {};
     renderFacets(det,e);
     renderFloors(det,e);
-    fact(det, 'Kind', e.kind); fact(det, 'Free tier', c.free_tier); fact(det, 'Paid from', c.paid_from); fact(det, 'Trial', c.trial); fact(det, 'Limits', c.limits); fact(det, 'Self-host cost', c.self_host_cost_note);
+    renderRights(det,e);
+    fact(det, 'Kind', e.kind); fact(det, 'Free tier', c.free_tier); fact(det, 'Paid from', c.paid_from); fact(det, 'Trial', trialText(c.trial)); fact(det, 'Limits', c.limits); fact(det, 'Self-host cost', c.self_host_cost_note);
     fact(det, 'Regions', pr.regions); fact(det, 'Sign-up needs', pr.sign_up); fact(det, 'Moving off', pr.move_off);
     fact(det, 'Data location', pv.data_location); fact(det, 'Self-hostable', pv.self_hostable); fact(det, 'Privacy notes', pv.notes);
-    fact(det, 'Maturity', mt.project_status || mt.custom_level); fact(det, 'Maturity basis', mt.basis); fact(det, 'Lifecycle', e.lifecycle ? `${str(e.lifecycle.status)}${e.lifecycle.date ? ` (${e.lifecycle.date})` : ''}` : '');
+    fact(det, 'Maturity', mt.project_status || mt.custom_level); fact(det, 'Maturity basis', mt.basis); fact(det, 'Lifecycle', e.lifecycle ? `${str(e.lifecycle.status)}${e.lifecycle.date ? ` (${e.lifecycle.date})` : ''}` : ''); fact(det, 'Replaced by', (e.lifecycle || {}).successor); fact(det, 'Python version', (e.runtime || {}).python);
     fact(det, 'Custom work left', cw.level ? `${cw.level}${cw.what ? ` — ${cw.what}` : ''}` : '');
     fact(det, 'Licence class', (e.license || {}).class); fact(det, 'Licence notes', (e.license || {}).notes);
     fact(det, 'Latest version', v.latest ? `${v.latest}${v.released ? ` (${v.released})` : ''}` : ''); fact(det, 'Notes', e.notes);
@@ -1640,6 +1706,8 @@ function renderArchitecture() {
     const h = el(L.parent ? 'h4' : 'h3', L.name);
     if (L.parent) h.append(el('span', ` (under ${layerName(L.parent)})`, 'small mut'));
     sec.append(h);
+    const area = areaBox(L, id => (byLayer.get(id) || []).some(c => c.status === 'chosen') ? 'chosen' : (byLayer.get(id) || [])[0]?.status || 'undecided');
+    if (area) sec.append(area);
     const chosen = cs.filter(c => c.status === 'chosen');
     if (!chosen.length) {
       const st = cs[0]?.status || 'undecided';
@@ -1710,6 +1778,11 @@ function renderReadiness() {
   }
   const gaps = spec.gaps.map(g => ({text: `${g.kind}: ${g.what}${arr(g.between).length ? ` (between: ${g.between.join(', ')})` : ''}`, layer: null}));
   const acct = spec.choices.filter(c => c.status === 'chosen' && entryById(c.entry)?.acts_on_accounts === true).map(c => ({text: `${layerName(c.layer)} / ${c.entry}: can act on accounts; setting it up and switching it on is Tier C, your own action. Recorded tier: ${c.approval_tier || 'not specified'}.`, layer: c.layer, entry: c.entry}));
+  const dataRows = k => spec.choices.filter(c => c.status === 'chosen').flatMap(c => {
+    const e = entryById(c.entry), used = new Set(arr(c.piece_modes).map(p => p.piece).concat(arr(c.pending_pieces).map(p => p.piece)));
+    return arr(e && e.pieces).filter(p => used.has(p.piece) && holdsData(p) === k).map(p => ({text: `${layerName(c.layer)} / ${e.name} / ${p.piece}`, layer: c.layer, entry: c.entry}));
+  });
+  const holds = dataRows('yes'), holdsUnknown = dataRows('unknown');
   const lines = spec.for_implementer.filter(l => /^(UNTAGGED|PARENT|SHARING|SHARING-CHECK|MULTI-MODE|BUILD-AFTER|ASSET|EXCLUDED|UNDECIDED|NO MODE):/.test(l)).map(l => ({text: l, layer: null}));
   const sum = el('p');
   sum.append(el('strong', `${fails.length} failing, ${warns.length} warning, ${unknowns.length} unknown checks; ${open.length} open decisions; ${gaps.length} gaps.`));
@@ -1719,6 +1792,8 @@ function renderReadiness() {
   readinessGroup(body, 'Open decisions', open, 'warn', true);
   readinessGroup(body, 'Warnings: a catalog fact needs your attention', warns, 'warn', true);
   readinessGroup(body, 'Unknown: the catalog has no fact on it', unknowns, '', true);
+  readinessGroup(body, 'Holds your data: plan a backup', holds, 'warn', holds.length > 0);
+  readinessGroup(body, 'Not recorded whether it holds your data: check', holdsUnknown, '', false);
   readinessGroup(body, 'Entries that can act on accounts', acct, 'warn', acct.length > 0);
   readinessGroup(body, 'Gaps', gaps, '', gaps.length > 0);
   readinessGroup(body, 'Notes for the implementer', lines, '', false);
@@ -1752,6 +1827,7 @@ function initViews() {
 async function start(d) {
   if (!Array.isArray(d.layers) || !d.layers.length || !Array.isArray(d.modes) || !Array.isArray(d.entries) || !Array.isArray(d.lenses)) throw new Error('data.json is missing layers, modes, entries or lenses');
   D = { layers: d.layers, modes: d.modes, entries: d.entries, lenses: d.lenses, assetCatalog: d.assetCatalog && Array.isArray(d.assetCatalog.items) ? d.assetCatalog : {available:false,items:[]}, commit: typeof d.commit === 'string' && /^[0-9a-f]{40}$/.test(d.commit) ? d.commit : null };
+  AREAS = {domains: arr((d.areas || {}).domains), flow: arr((d.areas || {}).flow)};
   for(const L of D.layers){
   S.choices[L.id]=newLayerState(L);
   $('f-layer').append(option(L.id,L.name));
