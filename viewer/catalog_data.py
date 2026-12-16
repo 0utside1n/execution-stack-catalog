@@ -135,7 +135,10 @@ def template_data(root):
 
 def data(root, commit):
     f = root / "formats"
-    return {"layers": json.loads((f / "layers.json").read_text(encoding="utf-8"))["layers"],
+    layers = json.loads((f / "layers.json").read_text(encoding="utf-8"))
+    # "areas" is display only and stays outside the catalog data that drafts are tied to.
+    return {"layers": layers["layers"],
+            "areas": {"domains": layers.get("domains", []), "flow": layers.get("flow", [])},
             "modes": json.loads((f / "hosting-modes.json").read_text(encoding="utf-8"))["modes"],
             "entries": read_all(root, "catalog/entries"), "lenses": read_all(root, "lenses"),
             "assetCatalog": asset_data(root), "templates": template_data(root),

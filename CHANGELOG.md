@@ -1,5 +1,11 @@
 # Changelog
 
+## Viewer: data, rights and area facts
+
+- Cards, the Builder and Readiness now say which pieces hold your data and need a backup; "not recorded" is shown as such.
+- Cards also show whether a trial needs a payment card, what you may do with a source, the replacement for a renamed entry, Python versions and cross-checks. Sources marked blocked carry a warning.
+- Layers are grouped into areas, with what each area needs and the order data moves through it. Exports and drafts are unchanged.
+
 ## Viewer: Templates tab
 
 - New **Templates** tab lists the ready-made stacks in `guides/examples/` and loads one into the Builder. `guides/examples/index.json` is the list, including what was and was not tested.
