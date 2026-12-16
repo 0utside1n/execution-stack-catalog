@@ -19,7 +19,7 @@ publisher page or search → client → incoming folder → offline check → cl
 | Containers | `docker-engine` (Docker Desktop) | see layer `container-runtime` |
 | File check | `clamav` with `quarantine-check-release` | — |
 | Client | `qbittorrent` | `transmission`, `deluge`, `rtorrent` with `rutorrent`, `biglybt`, `rqbit` |
-| Search | `publisher-direct-torrents`; `prowlarr` optional | `jackett`, `bitmagnet` |
+| Search | `publisher-direct-torrents`; `prowlarr` optional | `jackett`, `bitmagnet`, or the client's own [built-in search](#built-in-search) |
 | VPN container | `gluetun` with `app-through-vpn-network`, optional | `hotio-qbittorrent`, `docker-transmission-openvpn` |
 | VPN service | undecided | `proton-vpn`, `private-internet-access`, `airvpn`, `mullvad-vpn`, `nordvpn`, `windscribe` |
 | Rented server | skipped | `ultra-cc`, `whatbox`, `rapidseedbox`, `dediseedbox`, `seedboxes-cc` |
@@ -36,6 +36,48 @@ Read these four facts in the entry, then check them on the provider's page:
 4. Support in the VPN container you chose.
 
 A VPN hides the home address from other peers. The VPN company can still see the connection, and a VPN does not check files.
+
+## Built-in search
+
+qBittorrent can search torrent sites from its own Search tab. It is off until you turn it on, and this example does not need it.
+
+**Read this first.** Each search plugin is a Python script written by someone else. The project's [install page](https://github.com/qbittorrent/search-plugins/wiki/Install-search-plugins) says plugins are not guaranteed to be safe and tells you to read the script before installing it. A plugin runs with the client's own rights. In a sandbox test, a harmless test plugin could read the client's settings, read and write the download folder, and start another program.
+
+### Which search to use
+
+| | Publisher's own page | Prowlarr (optional here) | Built-in search |
+|---|---|---|---|
+| Good for | One known file, such as a Linux installer | Searching many sites often | A quick search with nothing extra to run |
+| Runs as | Your browser | Its own container, without access to the download folder | Scripts inside the client, with access to its settings and downloads |
+| Upkeep | None | One app to update | Plugins break when sites or Python change |
+
+### Turn it on
+
+1. Python 3 must be present. The container image used here already includes it. On a desktop install, get it from python.org.
+2. Choose View > Search Engine, then open the Search tab.
+3. Choose Search plugins > Check for updates. That installs the project's default set.
+4. Turn off any site you do not want. Every search contacts the sites behind the plugins that are on.
+
+To add another site, open its script from the [community list](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins) and read it. Stop if it reads files, starts programs, hides its code or contacts an address that is not the site. Then choose Install a new one, and use the link to the raw `.py` file. Avoid bundles that install many scripts at once, because nobody reads them all.
+
+### If search does not work
+
+| Problem | Try | Where this comes from |
+|---|---|---|
+| The plugin list is empty, or every search fails | Update Python, then restart the client | User reports |
+| Still empty | Close the client, rename the `nova3` folder, restart, then Check for updates. This removes every plugin, including ones you added | User reports; removal seen in the sandbox test |
+| Still empty in a container | Copy the project's [default plugin files](https://github.com/qbittorrent/search-plugins/tree/master/nova3/engines) into `nova3/engines`, then restart | One user report on 5.3 in Docker; also worked in the sandbox test |
+| "Not supported", or nothing is added | The saved file may be a web page, not the script. Use the raw link | User reports; a saved web page was refused in the sandbox test |
+| Search stops when a SOCKS proxy is on | Use a current client version. Older ones had proxy faults, and a `#` in the proxy password broke plugins in 5.2.2 | [Issue 24208](https://github.com/qbittorrent/qBittorrent/issues/24208), [issue 24887](https://github.com/qbittorrent/qBittorrent/issues/24887) |
+| A result opens but nothing downloads | The plugin may return a page address instead of a magnet link. Get the link from the site | One user report |
+
+The `nova3` folder is in `%localappdata%\qBittorrent` on Windows, `~/.local/share/qBittorrent` on Linux, and `/config/qBittorrent` in the container image used here.
+
+Files found through search are unknown files. They go through the same check as any other download.
+
+What was tested on 2026-12-16: client version 4.6.3 in a sandbox, without Docker. Not tested: version 5.3.1, the container, the Check for updates button (the sandbox had no route to it) and a real search.
+
+User reports: r/qBittorrent threads [1ar12wh](https://www.reddit.com/r/qBittorrent/comments/1ar12wh/), [1fyidm8](https://www.reddit.com/r/qBittorrent/comments/1fyidm8/) and [1xebicp](https://www.reddit.com/r/qBittorrent/comments/1xebicp/), and r/torrents thread [1n3kfuv](https://www.reddit.com/r/torrents/comments/1n3kfuv/), read 2026-12-16.
 
 ## Settings the builder fills in
 
@@ -72,5 +114,6 @@ The check with harmless samples passed in a sandbox on 2026-12-15 (21 cases, dum
 | VPN on | The client's public address is the VPN's |
 | VPN off or restarting | The client has no internet |
 | First download | An official Linux installer matches the publisher's checksum and reaches the cleared folder |
+| Built-in search, if used | Check for updates fills the plugin list, a search returns results, and the plugins are still there after a restart |
 
 The spec is intentionally incomplete. Catalog checks can validate references and flag missing layers; they cannot show that a block, a VPN or a scan works.

@@ -23,7 +23,7 @@ Status: never started on a real computer. The check script and the firewall rule
 ## Start and use
 
 1. `docker compose up -d`, then open `http://127.0.0.1:8080`. The first password is in the client's log; change it.
-2. Optional search page: `docker compose --profile search up -d`, then `http://127.0.0.1:9696`. Set a login.
+2. Optional search page: `docker compose --profile search up -d`, then `http://127.0.0.1:9696`. Set a login. The client also has its own search; read [Built-in search](../stack-spec.md#built-in-search) before turning it on.
 3. After a download finishes: `./check.ps1 "file name"`, with the publisher's SHA-256 as a second value when there is one.
 4. Use only what is in `cleared`.
 

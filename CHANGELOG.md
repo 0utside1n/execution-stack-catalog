@@ -1,5 +1,9 @@
 # Changelog
 
+## Torrent template: built-in search
+
+- The torrent guide explains qBittorrent's own search: which search to use, how to turn it on, common fixes, and why each plugin script should be read first. The `qbittorrent` entry records the same facts and sources. The setup files are unchanged.
+
 ## Catalog: messaging apps and agent triggers
 
 - Nine new fact-only entries: `slack`, `discord`, `telegram-bot-api`, `mattermost`, `zulip`, `matrix-messaging`, `paperclip`, `chatgpt-mcp-events` and `chatgpt-workspace-agent-trigger`. Sources were read as excerpts on 2026-12-15. None is installed, tested or recommended; a delivered message is not proof that an agent started or finished work.
