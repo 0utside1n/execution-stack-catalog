@@ -1,5 +1,9 @@
 # Changelog
 
+## Catalog: Cleanuparr
+
+- New fact-only entry `cleanuparr`: a queue cleaner for Sonarr, Radarr and similar apps, with its version floor and 2026 security history. It is not part of the torrent template, which does not use those apps.
+
 ## Torrent template: built-in search
 
 - The torrent guide explains qBittorrent's own search: which search to use, how to turn it on, common fixes, and why each plugin script should be read first. The `qbittorrent` entry records the same facts and sources. The setup files are unchanged.

@@ -1,0 +1,147 @@
+{
+  "format_version": "0.4",
+  "id": "cleanuparr",
+  "name": "Cleanuparr",
+  "kind": "product",
+  "layers": [
+    "torrent"
+  ],
+  "does": "Helper for Sonarr, Radarr and similar apps: removes stalled, failed or name-blocked downloads from their queue and the download client, then searches for a replacement.",
+  "pieces": [
+    {
+      "piece": "Cleanuparr server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Container, or an app for Windows, macOS and Linux. Web page on port 11011."
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; machine and network costs separate."
+  },
+  "version": {
+    "latest": "2.11.3",
+    "released": "2026-11-29",
+    "source": "https://github.com/Cleanuparr/Cleanuparr/releases"
+  },
+  "links": {
+    "official": "https://cleanuparr.github.io/Cleanuparr/",
+    "repo": "https://github.com/Cleanuparr/Cleanuparr",
+    "docs": "https://cleanuparr.github.io/Cleanuparr/docs/how_it_works/"
+  },
+  "relations": {
+    "connects_to": [
+      "qbittorrent",
+      "transmission",
+      "deluge",
+      "rtorrent",
+      "prowlarr"
+    ]
+  },
+  "custom_work_left": {
+    "level": "config",
+    "what": "Needs a working Sonarr, Radarr or similar app first. Set a login, keep local sign-in bypass off, choose a block list that fits what you download, and start with Dry Run."
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "v2.11.3 released 2026-11-29; 154 releases listed."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Cleanuparr/Cleanuparr",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-repo",
+        "marker": "Advanced download manager for the Servarr ecosystem",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cleanuparr.github.io/Cleanuparr/docs/how_it_works/",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-docs",
+        "marker": "Process all items in the *arr queue",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cleanuparr.github.io/docs/configuration/malware-blocker/",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-docs",
+        "marker": "Delete if any file is blocked",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://cleanuparr.github.io/docs/configuration/general/",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-docs",
+        "marker": "Disable Auth for Local Addresses",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Cleanuparr/Cleanuparr/releases",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-release",
+        "marker": "v2.11.3",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Cleanuparr/Cleanuparr/security/advisories",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-repo",
+        "marker": "allows remote unauthenticated admin takeover",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44183",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-docs",
+        "marker": "This vulnerability is fixed in 2.9.10",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Cleanuparr/Cleanuparr/main/blacklist",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-repo",
+        "marker": "*.iso",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Settings, history and logins in its config folder.",
+    "notes": "Holds the passwords or API keys of the download client and the connected apps, and can delete downloads. It fetches block lists from the project's site and checks for new versions; the version check can be turned off."
+  },
+  "falsifiers": [
+    "The project starts checking downloads that are not in a Sonarr, Radarr or similar queue.",
+    "It starts scanning file contents instead of matching names."
+  ],
+  "floors": [
+    {
+      "piece": "Cleanuparr server",
+      "min": "2.11.1",
+      "reason": "Older versions accept a half-finished two-step login as a full login and skip certificate checks on secure connections. Versions before 2.9.10 can also give a remote visitor administrator access in some settings.",
+      "check": "Read the version on its web page.",
+      "source": {
+        "url": "https://github.com/Cleanuparr/Cleanuparr/releases",
+        "accessed": "2026-12-16 12:26 Pacific",
+        "type": "official-release",
+        "marker": "Fix temporary login token auth being fully authenticated",
+        "read": "excerpt-only"
+      }
+    }
+  ],
+  "checked": "2026-12-16",
+  "notes": "Its Malware Blocker matches file names; it does not scan contents. The documented jobs work through the queue of a connected app such as Sonarr or Radarr, so it adds little when torrents are added by hand. By default it removes a download only when every file in it is blocked. The project's full block list also covers common files such as .zip, .iso and .pdf, so it can block wanted downloads. Four security advisories were published in 2026 (one critical, one high, two moderate); all four list a fixed version. qBittorrent can skip files by name without this tool: Options > Downloads > Excluded file names. In a sandbox test on client 4.6.3, that setting skipped .lnk and .EXE files in a sample torrent."
+}
