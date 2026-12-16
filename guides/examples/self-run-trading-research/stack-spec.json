@@ -1,0 +1,216 @@
+{
+  "format_version": "0.4",
+  "spec_id": "example-self-run-trading-research",
+  "title": "Self-run trading research stack (planning only, never built)",
+  "catalog_ref": "24e67e695ed6a36d739e0dcb6c152b4a16773015",
+  "created": "2026-12-16",
+  "domain": "trading",
+  "preferred_modes": [
+    "own-computer"
+  ],
+  "agent_level_default": 2,
+  "environments": [
+    {
+      "id": "pc",
+      "mode": "own-computer",
+      "role": "rehearse",
+      "order": 1,
+      "note": "Everything starts on your own computer. A server is a later choice, not part of this plan."
+    }
+  ],
+  "choices": [
+    {
+      "layer": "container-runtime",
+      "status": "chosen",
+      "entry": "compose",
+      "piece_modes": [
+        {
+          "piece": "Docker Compose",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Keeps each part in its own container, so you can swap one without rebuilding the rest."
+    },
+    {
+      "layer": "approvals",
+      "status": "chosen",
+      "entry": "agent-approval-tiers",
+      "piece_modes": [
+        {
+          "piece": "Pattern",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Written limits for any AI helper. Orders, spending, keys and account links stay with you."
+    },
+    {
+      "layer": "trading-market-data",
+      "status": "undecided",
+      "when": "core",
+      "why": "Decide first which markets you study; that narrows everything else. Options include OpenBB, yfinance and Databento. Check each source's terms, fees and history before you keep its data."
+    },
+    {
+      "layer": "trading-rules",
+      "status": "undecided",
+      "when": "core",
+      "why": "Where your rules live as files the engine can read. Options include Pydantic (checked Python settings) and GoRules ZEN (decision tables)."
+    },
+    {
+      "layer": "trading-backtest",
+      "status": "undecided",
+      "when": "core",
+      "why": "Runs your rules on past prices. Options include VectorBT, backtesting.py, QuantConnect LEAN and NautilusTrader. The last two can also place orders, so treat that ability as off limits here."
+    },
+    {
+      "layer": "trading-interface",
+      "status": "undecided",
+      "when": "core",
+      "why": "The screen where you read charts and results. Options include Streamlit, Dash and JupyterLab."
+    },
+    {
+      "layer": "storage-db",
+      "status": "undecided",
+      "when": "core",
+      "why": "Where price history and test results are kept. Options include Parquet files, DuckDB and SQLite; some people use more than one."
+    },
+    {
+      "layer": "backup",
+      "status": "undecided",
+      "when": "core",
+      "why": "Your rules and results are hard to recreate. Pick a tool and a second place for the copies."
+    },
+    {
+      "layer": "credentials",
+      "status": "undecided",
+      "when": "core",
+      "why": "Paid data needs a key. Decide where keys are kept before you get one."
+    },
+    {
+      "layer": "trading-analytics",
+      "status": "undecided",
+      "when": "optional",
+      "why": "Ready-made indicators and result reports. Options include TA-Lib and QuantStats."
+    },
+    {
+      "layer": "trading-research-agents",
+      "status": "undecided",
+      "when": "optional",
+      "why": "AI helpers that suggest ideas. Options include TradingAgents and RD-Agent + Qlib. Having none is a valid answer; test an AI idea like any other."
+    },
+    {
+      "layer": "hosting-provider",
+      "status": "undecided",
+      "when": "later",
+      "why": "Only if you outgrow your own computer."
+    },
+    {
+      "layer": "private-network",
+      "status": "undecided",
+      "when": "later",
+      "why": "Only needed to reach the stack from another device or a server."
+    },
+    {
+      "layer": "trading-broker-gateway",
+      "status": "undecided",
+      "when": "later",
+      "approval_tier": "C",
+      "why": "Optional and last. Research works without it. No broker is suggested, and linking an account is your own step."
+    }
+  ],
+  "checks": [
+    {
+      "check": "flow-incomplete",
+      "result": "warn",
+      "detail": "Price data, rules and the backtest engine are still open, so nothing flows yet."
+    },
+    {
+      "check": "connects",
+      "result": "unknown",
+      "detail": "No connection between any parts has been tested."
+    },
+    {
+      "check": "cost-known",
+      "result": "unknown",
+      "detail": "The cost depends mostly on which price data you pick."
+    },
+    {
+      "check": "backup-present",
+      "result": "fail",
+      "detail": "No backup is chosen."
+    },
+    {
+      "check": "credentials-present",
+      "result": "fail",
+      "detail": "No place for keys is chosen."
+    },
+    {
+      "check": "approvals-present",
+      "result": "warn",
+      "entries": [
+        "agent-approval-tiers"
+      ],
+      "detail": "A written pattern only; nothing enforces it here."
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "unknown-fact",
+      "what": "Nobody has built this stack from this file. Every part and connection is untested."
+    },
+    {
+      "kind": "layer-unfilled",
+      "what": "The screen, rules, backtest engine, price data and storage are all still open.",
+      "between": [
+        "trading-interface",
+        "trading-rules",
+        "trading-backtest",
+        "trading-market-data",
+        "storage-db"
+      ]
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "The markets to study are not stated. Engines and price sources differ in what they cover; check options, futures and crypto first.",
+      "between": [
+        "trading-backtest",
+        "trading-market-data"
+      ]
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "No data source's terms have been checked for keeping, copying or sharing its prices.",
+      "between": [
+        "trading-market-data"
+      ]
+    },
+    {
+      "kind": "glue-missing",
+      "what": "Nothing here moves prices into the engine or results onto the screen yet.",
+      "between": [
+        "trading-market-data",
+        "trading-backtest",
+        "trading-interface"
+      ]
+    }
+  ],
+  "never_store": [
+    "passwords, keys or tokens in source control",
+    "price data that its source does not let you keep",
+    "account statements or personal trades in a public place"
+  ],
+  "policy_enforcement": {
+    "never_store": {
+      "enforced_by": "written-only"
+    }
+  },
+  "for_implementer": [
+    "Planning only. Do not install, buy or connect anything from this file.",
+    "Ask which markets the user studies before offering an engine or a data source.",
+    "No orders, practice (paper) orders included, and no broker or exchange login.",
+    "If the chosen engine can place orders, keep that part unconfigured and prove it cannot reach an account.",
+    "Catalog patterns worth reading first: trading-data-layout, trading-ui-engine-boundary, trading-shared-python-runtime, trading-secret-handling and trading-isolated-broker-gateway.",
+    "Recheck versions, licences, costs and data terms before any build."
+  ]
+}

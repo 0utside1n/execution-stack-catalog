@@ -36,6 +36,15 @@
       "not_tested": "Every part. The evidence store app does not exist yet, and no source is approved.",
       "guide": "stack-spec.md",
       "setup": null
+    },
+    {
+      "id": "self-run-trading-research",
+      "name": "Self-run trading research (planning only)",
+      "purpose": "Plan your own research setup from separate parts: price data, rules, a backtest engine, storage and a screen. A broker connection is optional and comes last. To work only inside TradingView, use Manual trading research instead.",
+      "tested": "Nothing. It is a plan of choices and has never been built.",
+      "not_tested": "Every part. Most tools are still yours to pick, and no data source's terms have been checked.",
+      "guide": "stack-spec.md",
+      "setup": null
     }
   ]
 }

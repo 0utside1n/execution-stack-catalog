@@ -32,3 +32,5 @@ Not tested: real phones, screen readers and browsers other than Chromium. Loadin
 Tested in headless Chromium at 390 and 1280 px wide with the full 593-entry catalog. Exports of both templates were byte-identical to the previous viewer (fixed clock and random seed), and drafts saved in the previous viewer open. Every layer appears once, in three areas plus the layers outside them. Un-choosing a layer an area needs shows a warning. Every card states whether its pieces hold your data, including "not recorded". Not tested: real phones, screen readers and browsers other than Chromium.
 
 The two planning-only templates added later (`openclaw-self-hosted`, `research-evidence-store`) passed the same load, cancel, export and format checks in headless Chromium. That tests the viewer, not the stacks: neither has been built.
+
+The planning-only template `self-run-trading-research` was checked the same way at 390 and 1280 px wide from the local server: it loads, its export keeps the chosen entries and passes the format check, a cancelled load changes nothing, and the other four templates still load and export. The stack itself has not been built.
