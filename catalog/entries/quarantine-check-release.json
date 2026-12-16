@@ -36,12 +36,12 @@
     ]
   },
   "custom_work_left": {
-    "level": "glue",
-    "what": "Write one small check script: copy first, scan the copy, block password-protected archives, links and unfinished files, and require a publisher checksum above the scanner's size limit."
+    "level": "config",
+    "what": "Adapt the example script's folders and limits, then repeat the sample tests on the real host."
   },
   "maturity": {
-    "custom_level": "designed",
-    "basis": "Written design. An unpublished first script behaved as intended in 11 made-up cases; it still let password-protected archives through and scanned before copying. No containers were started."
+    "custom_level": "prototyped",
+    "basis": "The example script in guides/examples/torrent-retrieval/setup passed 21 made-up cases in a sandbox on 2026-12-15 with a dummy signature. Not run in containers or with real malware."
   },
   "evidence": {
     "grade": "unchecked",

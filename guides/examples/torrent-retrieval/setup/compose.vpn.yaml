@@ -1,0 +1,13 @@
+# Optional, needs a paid VPN. The "net" container becomes the VPN: no tunnel, no internet for the apps.
+# Use: docker compose -f compose.yaml -f compose.vpn.yaml up -d
+services:
+  net:
+    entrypoint: !reset null
+    healthcheck: !reset null      # use the image's own check
+    read_only: !reset null
+    init: !reset null
+    cap_drop: !reset null         # the VPN image documents NET_ADMIN on top of Docker's defaults
+    dns: !reset null
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    env_file: [./vpn.env]         # provider settings and key; never share or commit this file
+    volumes: !override ["./vpn-rules.txt:/iptables/post-rules.txt:ro"]

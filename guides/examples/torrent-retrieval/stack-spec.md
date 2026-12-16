@@ -45,20 +45,24 @@ A VPN hides the home address from other peers. The VPN company can still see the
 - File check: size limit, alerts for oversized and password-protected files.
 - VPN: provider, protocol, country, port forwarding on or off. The key stays in a private file.
 
-## Known gaps to close before a build
+## Setup files
 
-1. Block the home network, enforced and tested.
-2. Remove container privileges that are not needed.
-3. Pin every image by fingerprint.
-4. Keep the client's run-external-program feature off.
-5. Scan the images before first start.
-6. Block password-protected archives in the check.
-7. Copy first, then scan the copy.
-8. Restore the Windows download warning on released files, or tell the user it is lost.
+The [setup](setup/README.md) folder holds files that build this example. They have never been started on a real computer.
+
+| Concern | How the files handle it | Evidence |
+|---|---|---|
+| Home network | A guard container blocks private addresses; the client and search page have no network of their own | 8 reach tests passed in a sandbox; not run with Docker |
+| Privileges | All dropped; ordinary user; read-only system | File syntax only |
+| Image versions | Pinned by fingerprint | Read from the registry's public listing 2026-12-15 |
+| Run-external-program feature | Off; start-up refuses if it was turned on | Passed in a sandbox |
+| Known flaws in images | A step before the first start | Not run |
+| Password-protected archives | Blocked | Passed in a sandbox |
+| File changed during the scan | The checked copy is what gets released | Passed in a sandbox |
+| Windows download warning | Put back after release | Not run |
 
 ## Acceptance tests
 
-Result for all of them in this example: not run.
+The check with harmless samples passed in a sandbox on 2026-12-15 (21 cases, dummy signature). All others: not run.
 
 | Test | Pass when |
 |---|---|

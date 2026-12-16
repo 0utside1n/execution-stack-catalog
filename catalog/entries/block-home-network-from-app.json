@@ -36,12 +36,12 @@
     ]
   },
   "custom_work_left": {
-    "level": "significant",
-    "what": "Choose where the block is enforced (for example a small firewall container the app shares), then test that private addresses fail and the internet works."
+    "level": "config",
+    "what": "Use or adapt the example guard container, then test on the real host that private addresses fail and the internet works."
   },
   "maturity": {
-    "custom_level": "designed",
-    "basis": "Proposed design; enforcement on the intended host was not tested."
+    "custom_level": "prototyped",
+    "basis": "The example rules in guides/examples/torrent-retrieval/setup passed 8 reach tests between two network namespaces on 2026-12-15. Not run with Docker or on Windows; the IPv6 refusal was not tested."
   },
   "evidence": {
     "grade": "official-excerpt",
