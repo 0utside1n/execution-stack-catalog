@@ -217,28 +217,28 @@
   ],
   "gaps": [
     {
-      "kind": "custom-work",
-      "what": "Check-and-release script: copy first, scan the copy, block password-protected archives, links and unfinished files, require a publisher checksum above the scanner's limit.",
-      "between": [
-        "qbittorrent",
-        "clamav"
-      ]
-    },
-    {
-      "kind": "custom-work",
-      "what": "Home-network block for the client and search tool, enforced and tested on the actual host."
-    },
-    {
-      "kind": "unknown-fact",
-      "what": "Image fingerprints, image scan results and the smallest set of container privileges are not recorded."
-    },
-    {
-      "kind": "unknown-fact",
-      "what": "Whether the Windows downloaded-from-the-internet warning can be restored on released files."
-    },
-    {
       "kind": "layer-unfilled",
       "what": "VPN service, credentials, backup, monitoring and approvals are undecided."
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "The setup files were never started with Docker; non-root, read-only and dropped privileges are untested."
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "Image scan results are not recorded; scan before the first start."
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "Restoring the Windows download warning is written but untested."
+    },
+    {
+      "kind": "unknown-fact",
+      "what": "VPN leak tests and home-network block are untested on a real host.",
+      "between": [
+        "gluetun",
+        "qbittorrent"
+      ]
     }
   ],
   "never_store": [
@@ -252,6 +252,7 @@
   },
   "for_implementer": [
     "Illustration only. Do not install, buy or connect anything from this file.",
+    "The setup folder next to this file implements the example. Read its README before any start; its untested items are not passes.",
     "Build order: runtime, file check, VPN gateway if used, client, search.",
     "Check the version floors of docker-engine and qbittorrent before starting.",
     "Pin every image by fingerprint and scan it before first start.",

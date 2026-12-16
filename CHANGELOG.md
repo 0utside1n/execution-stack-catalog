@@ -1,5 +1,9 @@
 # Changelog
 
+## Example: torrent setup files
+
+- `guides/examples/torrent-retrieval/setup/`: container files, a home-network guard, a check-and-release script and an optional VPN overlay. Never started on a real computer; sandbox test results and unrun tests are listed. `quarantine-check-release` and `block-home-network-from-app` are now `prototyped` on that evidence.
+
 ## Example: torrent retrieval build template
 
 - New illustrative example `guides/examples/torrent-retrieval/` (stack spec and plain-language guide): isolated downloads, an offline file check, an optional VPN and the choices a user can change. It is not a tested installation; its known gaps and unrun acceptance tests are listed. The guide tests accept it as the second approved example.

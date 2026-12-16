@@ -1,0 +1,95 @@
+# Torrent kit v0.2 - never started yet: read README.md first. Web pages open on this PC only.
+# Start:  docker compose up -d        Check: ./check.ps1 "name of the finished download"
+name: torrent-kit
+
+x-locked: &locked
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: "no"                  # starts only when you start it, so the block is always in place first
+
+x-app: &app
+  <<: *locked
+  user: "1000:1000"
+  read_only: true
+  tmpfs: ["/run:uid=1000,gid=1000,exec", "/tmp:uid=1000,gid=1000"]
+  network_mode: "service:net"    # no network of its own
+  depends_on:
+    net: { condition: service_healthy, restart: true }
+    init: { condition: service_completed_successfully }
+
+services:
+  net:                           # the only container with a network; blocks the home network
+    <<: *locked
+    image: qmcgaw/gluetun:v3.41.4-rc2@sha256:988620c7af8ca65dfd88e018d7dd0b7a7cae1423029462a136b4d8e6cf83f446
+    entrypoint: ["/bin/sh", "/firewall.sh"]
+    cap_add: [NET_ADMIN]
+    read_only: true
+    sysctls: { net.ipv6.conf.all.disable_ipv6: "1" }
+    dns: ["9.9.9.9"]   # Quad9; a home-router DNS address would be blocked
+    volumes: ["./firewall.sh:/firewall.sh:ro"]
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:9696:9696"]
+    healthcheck: { test: ["CMD", "/bin/sh", "/firewall.sh", "verify"], interval: 10s, timeout: 5s, retries: 3 }
+    init: true
+    mem_limit: 256m
+
+  init:
+    <<: *locked
+    image: qmcgaw/gluetun:v3.41.4-rc2@sha256:988620c7af8ca65dfd88e018d7dd0b7a7cae1423029462a136b4d8e6cf83f446
+    entrypoint: ["/bin/sh", "/init.sh"]
+    healthcheck: { disable: true }
+    network_mode: none
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    volumes:
+      - ./init.sh:/init.sh:ro
+      - ./qBittorrent.conf:/qBittorrent.conf:ro
+      - qb-config:/qb
+      - prowlarr-config:/pr
+      - quarantine:/q
+      - staging:/staging
+
+  qbittorrent:
+    <<: *app
+    image: linuxserver/qbittorrent:5.3.1@sha256:28815c59056685ecaa8a5daa56c632912093f834268f29763bb51c48600167fc
+    environment: { TZ: "${TZ:-Etc/UTC}", WEBUI_PORT: "8080" }
+    volumes: ["qb-config:/config", "quarantine:/downloads"]
+    mem_limit: 1g
+    pids_limit: 300
+
+  prowlarr:                      # optional search page: docker compose --profile search up -d
+    <<: *app
+    profiles: [search]
+    image: linuxserver/prowlarr:3.1.0@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67
+    environment: { TZ: "${TZ:-Etc/UTC}" }
+    volumes: ["prowlarr-config:/config"]
+    mem_limit: 512m
+    pids_limit: 300
+
+  signatures:                    # updates virus signatures; the only check part with internet
+    <<: *locked
+    profiles: [check]
+    image: clamav/clamav:1.5.5@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
+    user: clamav
+    entrypoint: ["freshclam", "--stdout"]
+    healthcheck: { disable: true }
+    volumes: ["signatures:/var/lib/clamav"]
+    mem_limit: 2g
+
+  check:                         # no internet; reads downloads, writes only staging and ./cleared
+    <<: *locked
+    profiles: [check]
+    image: clamav/clamav:1.5.5@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
+    user: "1000:1000"
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp:uid=1000,gid=1000,size=3g"]
+    entrypoint: ["sh", "/check.sh"]
+    healthcheck: { disable: true }
+    volumes:
+      - quarantine:/quarantine:ro
+      - signatures:/var/lib/clamav:ro
+      - staging:/staging
+      - ./check.sh:/check.sh:ro
+      - ./cleared:/cleared
+    mem_limit: 6g
+
+volumes: { qb-config: {}, prowlarr-config: {}, quarantine: {}, staging: {}, signatures: {} }
