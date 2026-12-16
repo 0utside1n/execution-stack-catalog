@@ -79,11 +79,42 @@ What was tested on 2026-12-16: client version 4.6.3 in a sandbox, without Docker
 
 User reports: r/qBittorrent threads [1ar12wh](https://www.reddit.com/r/qBittorrent/comments/1ar12wh/), [1fyidm8](https://www.reddit.com/r/qBittorrent/comments/1fyidm8/) and [1xebicp](https://www.reddit.com/r/qBittorrent/comments/1xebicp/), and r/torrents thread [1n3kfuv](https://www.reddit.com/r/torrents/comments/1n3kfuv/), read 2026-12-16.
 
+## Files the client skips
+
+The setup files tell qBittorrent not to download files with these endings:
+
+| Kind | Endings |
+|---|---|
+| Shortcuts | `.lnk`, `.url`, `.pif` |
+| Scripts | `.bat`, `.cmd`, `.ps1`, `.vbs`, `.vbe`, `.jse`, `.wsf`, `.wsh`, `.hta` |
+| Screensavers | `.scr` |
+
+This is an early filter, not a safety check. It looks only at names. A renamed file, or one inside an archive, still gets through, so every download still goes through the file check.
+
+**Not skipped, on purpose**
+
+- Installers, disc images, archives and documents (`.exe`, `.msi`, `.iso`, `.zip`, `.pdf`), because many downloads you want are these.
+- `.js`, because ordinary software and web page downloads contain it.
+- `.com`. In version 5.3.1 a pattern also matches folder names, so `*.com` would skip everything in a folder named after a website.
+
+The file check warns about most of these types when it finds them outside an archive. It does not warn about `.zip` or `.pdf`.
+
+**Change the list:** Options > Downloads > Excluded file names, one pattern per line. Changes apply to torrents you add afterwards. To get one skipped file, open the torrent's Content tab and set its priority to Normal. The setup file is copied only on the first start, so editing it later changes nothing.
+
+**What you will notice**
+
+- Skipping is silent. The torrent still shows as complete.
+- A torrent that holds only a skipped file stays at 0%.
+- A hidden `.parts` file may appear in the incoming folder. It holds leftover pieces shared with skipped files. Leave it while the torrent is active.
+
+What was tested on 2026-12-16: version 4.6.3 in a sandbox, without Docker, with a transfer between two local clients. Skipped files never appeared in the folder, the others arrived, and the file check released them. The setting names and the folder rule for 5.3.1 were read in [its source](https://github.com/qbittorrent/qBittorrent/blob/release-5.3.1/src/base/bittorrent/sessionimpl.cpp); version 5.3.1 was not run.
+
 ## Settings the builder fills in
 
 - Folders: incoming (isolated) and cleared.
 - Web page address: this computer only. Web password: set by the user.
 - Limits: upload, download, disk space, seeding rule.
+- Skipped file endings: start with the [list above](#files-the-client-skips) and edit it.
 - File check: size limit, alerts for oversized and password-protected files.
 - VPN: provider, protocol, country, port forwarding on or off. The key stays in a private file.
 
@@ -98,6 +129,7 @@ The [setup](setup/README.md) folder holds files that build this example. They ha
 | Image versions | Pinned by fingerprint | Read from the registry's public listing 2026-12-15 |
 | Run-external-program feature | Off; start-up refuses if it was turned on | Passed in a sandbox |
 | Known flaws in images | A step before the first start | Not run |
+| Shortcuts, scripts and screensavers | [Skipped by name](#files-the-client-skips) before download | Passed in a sandbox on client 4.6.3; 5.3.1 not run |
 | Password-protected archives | Blocked | Passed in a sandbox |
 | File changed during the scan | The checked copy is what gets released | Passed in a sandbox |
 | Windows download warning | Put back after release | Not run |
@@ -114,6 +146,7 @@ The check with harmless samples passed in a sandbox on 2026-12-15 (21 cases, dum
 | VPN on | The client's public address is the VPN's |
 | VPN off or restarting | The client has no internet |
 | First download | An official Linux installer matches the publisher's checksum and reaches the cleared folder |
+| Skipped files | A torrent with a harmless `.url` file finishes without it, and the list shows in Options |
 | Built-in search, if used | Check for updates fills the plugin list, a search returns results, and the plugins are still there after a restart |
 
 The spec is intentionally incomplete. Catalog checks can validate references and flag missing layers; they cannot show that a block, a VPN or a scan works.

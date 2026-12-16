@@ -5,7 +5,7 @@
       "id": "torrent-retrieval",
       "name": "Torrent retrieval with file checks",
       "purpose": "Download torrents into an isolated folder, check each file without internet, and release only what passes. A VPN is optional.",
-      "tested": "In a sandbox: the check script (21 made-up cases) and the home-network block (8 reach tests).",
+      "tested": "In a sandbox: the check script (21 made-up cases), the home-network block (8 reach tests), and skipping shortcuts and scripts by name (client 4.6.3, not the version used here).",
       "not_tested": "The full setup has never been started. Containers, image scans, a VPN, a real torrent and the Windows download warning are untested.",
       "guide": "stack-spec.md",
       "setup": "setup/README.md"

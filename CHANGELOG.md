@@ -1,5 +1,9 @@
 # Changelog
 
+## Torrent template: skipped file endings
+
+- The torrent setup files (v0.3) tell qBittorrent not to download shortcuts, scripts and screensavers. The guide lists the endings, how to change them, and why installers, `.js` and `.com` are left out. Tested with client 4.6.3 in a sandbox; 5.3.1 was not run.
+
 ## Catalog: Cleanuparr
 
 - New fact-only entry `cleanuparr`: a queue cleaner for Sonarr, Radarr and similar apps, with its version floor and 2026 security history. It is not part of the torrent template, which does not use those apps.
