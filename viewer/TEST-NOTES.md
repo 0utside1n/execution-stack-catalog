@@ -15,3 +15,14 @@ Tested on release-candidate static builds opened from `file://` in headless Chro
 - Historical spec inspection (two acceptance specs and one 0.2 export) and the editable-draft save and reopen gave the same results as the previous viewer.
 
 Not tested: real phones, screen readers, browsers other than Chromium, the public site, and timed use by people other than the owner.
+
+## Templates tab (first release)
+
+Tested in headless Chromium at 390 and 1280 px wide, from the local server and from a static build opened from `file://`, with both templates in `guides/examples/`.
+
+- Each template appears and fills the Builder with exactly the entries its stack spec marks as chosen. The exported spec passes `checks/esc_check.py` and carries the template's untested parts, gaps and never-store list.
+- Cancelling the replace question, or a load that fails part-way, leaves the Builder's saved state identical.
+- A missing entry, a retired entry and a missing piece are each named and left open.
+- The inspector opens both format 0.4 files. No console errors; no sideways scrolling.
+
+Not tested: real phones, screen readers and browsers other than Chromium. Loading a template is not evidence that its stack works.

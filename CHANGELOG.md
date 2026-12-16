@@ -1,5 +1,10 @@
 # Changelog
 
+## Viewer: Templates tab
+
+- New **Templates** tab lists the ready-made stacks in `guides/examples/` and loads one into the Builder. `guides/examples/index.json` is the list, including what was and was not tested.
+- The stack-spec inspector now opens format 0.4, and entry cards show `runs_inside`, `depends_on`, `part_of` and lifecycle.
+
 ## Example: torrent setup files
 
 - `guides/examples/torrent-retrieval/setup/`: container files, a home-network guard, a check-and-release script and an optional VPN overlay. Never started on a real computer; sandbox test results and unrun tests are listed. `quarantine-check-release` and `block-home-network-from-app` are now `prototyped` on that evidence.

@@ -86,11 +86,58 @@ def asset_data(root):
     except (OSError, ValueError, KeyError, TypeError):
         return {"available": False, "items": []}
 
+TEMPLATE_FIELDS = {"id", "name", "purpose", "tested", "not_tested", "guide", "setup"}
+
+
+def template_inputs(root):
+    """Repo paths the template list reads: the list itself and each listed stack spec."""
+    index = root / "guides" / "examples" / "index.json"
+    if not index.exists() and not index.is_symlink():
+        return []
+    paths = ["guides/examples/index.json"]
+    paths += sorted(p.relative_to(root).as_posix() for p in (root / "guides" / "examples").glob("*/stack-spec.json"))
+    return paths
+
+
+def template_data(root):
+    """Pre-built templates for the Templates tab. Any invalid row makes the whole list unavailable."""
+    base = root / "guides" / "examples"
+    try:
+        paths = [root / p for p in template_inputs(root)]
+        if not paths or any(q.is_symlink() for p in paths for q in (p, p.parent)) or base.is_symlink():
+            raise ValueError("template list unavailable")
+        listed = json.loads((base / "index.json").read_text(encoding="utf-8"))
+        if set(listed) != {"format", "templates"} or listed["format"] != 1 or not isinstance(listed["templates"], list):
+            raise ValueError("unknown template list format")
+        items = []
+        for t in listed["templates"]:
+            if set(t) != TEMPLATE_FIELDS or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", t["id"]):
+                raise ValueError("template row invalid")
+            if any(not isinstance(t[k], str) or not t[k].strip() for k in TEMPLATE_FIELDS - {"setup"}):
+                raise ValueError("template text missing")
+            folder = base / t["id"]
+            for k in ("guide", "setup"):
+                if t[k] is None and k == "setup":
+                    continue
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*", t[k]) or not (folder / t[k]).is_file():
+                    raise ValueError("template link invalid")
+            spec = json.loads((folder / "stack-spec.json").read_text(encoding="utf-8"))
+            if not isinstance(spec, dict) or not isinstance(spec.get("choices"), list):
+                raise ValueError("template spec invalid")
+            items.append({**t, "path": f"guides/examples/{t['id']}", "spec": spec})
+        folders = {p.parent.name for p in base.glob("*/stack-spec.json")}
+        if {t["id"] for t in items} != folders or len(items) != len(folders):
+            raise ValueError("template list and example folders differ")
+        return {"available": True, "items": items}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"available": False, "items": []}
+
+
 def data(root, commit):
     f = root / "formats"
     return {"layers": json.loads((f / "layers.json").read_text(encoding="utf-8"))["layers"],
             "modes": json.loads((f / "hosting-modes.json").read_text(encoding="utf-8"))["modes"],
             "entries": read_all(root, "catalog/entries"), "lenses": read_all(root, "lenses"),
-            "assetCatalog": asset_data(root),
+            "assetCatalog": asset_data(root), "templates": template_data(root),
             "commit": commit}
 

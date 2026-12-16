@@ -1453,5 +1453,52 @@ class Fitness04Tests(unittest.TestCase):
         e.errors.clear()
 
 
+class ViewerTemplateList(unittest.TestCase):
+    """guides/examples/index.json feeds the viewer's Templates tab."""
+
+    def setUp(self):
+        sys.path.insert(0, str(REPO / "viewer"))
+        self.addCleanup(sys.path.remove, str(REPO / "viewer"))
+        import catalog_data
+        self.cd = catalog_data
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        shutil.copytree(REPO / "guides/examples", self.tmp / "guides/examples")
+        self.index = self.tmp / "guides/examples/index.json"
+
+    def edit(self, change):
+        d = json.loads(self.index.read_text(encoding="utf-8"))
+        change(d["templates"])
+        self.index.write_text(json.dumps(d), encoding="utf-8")
+        return self.cd.template_data(self.tmp)
+
+    def test_repo_list_is_valid_and_complete(self):
+        t = self.cd.template_data(REPO)
+        self.assertTrue(t["available"])
+        folders = {p.parent.name for p in (REPO / "guides/examples").glob("*/stack-spec.json")}
+        self.assertEqual({x["id"] for x in t["items"]}, folders)
+
+    def test_bad_rows_hide_the_whole_list(self):
+        none = {"available": False, "items": []}
+        changes = {
+            "folder without a row": lambda ts: ts.pop(),
+            "duplicate row": lambda ts: ts.append(dict(ts[0])),
+            "missing guide": lambda ts: ts[0].update(guide="absent.md"),
+            "path leaves the folder": lambda ts: ts[0].update(guide="../index.json"),
+            "id leaves the folder": lambda ts: ts[0].update(id="../examples"),
+            "untested part not stated": lambda ts: ts[0].update(not_tested=" "),
+            "unknown field": lambda ts: ts[0].update(extra="x"),
+        }
+        original = self.index.read_bytes()
+        for name, change in changes.items():
+            with self.subTest(name):
+                self.index.write_bytes(original)
+                self.assertEqual(self.edit(change), none)
+
+    def test_missing_list_is_unavailable(self):
+        self.index.unlink()
+        self.assertEqual(self.cd.template_data(self.tmp), {"available": False, "items": []})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
