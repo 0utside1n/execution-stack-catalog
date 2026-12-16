@@ -18,6 +18,24 @@
       "not_tested": "No part has been built or run. Data rights, storage, backup and the journal are still open.",
       "guide": "stack-spec.md",
       "setup": null
+    },
+    {
+      "id": "openclaw-self-hosted",
+      "name": "Self-hosted OpenClaw assistant (planning only)",
+      "purpose": "A personal AI agent on your own computer first, then a private server, with a database, backups, a password vault, workflows and monitoring.",
+      "tested": "Nothing. It is a plan of choices and has never been built.",
+      "not_tested": "Every part. No safety guard, restore or connection has been proven.",
+      "guide": "stack-spec.md",
+      "setup": null
+    },
+    {
+      "id": "research-evidence-store",
+      "name": "Evidence-first research (planning only)",
+      "purpose": "Collect permitted sources and keep findings with exact citations, starting small with one database file and keyword search.",
+      "tested": "Nothing. It is a plan of choices and has never been built.",
+      "not_tested": "Every part. The evidence store app does not exist yet, and no source is approved.",
+      "guide": "stack-spec.md",
+      "setup": null
     }
   ]
 }

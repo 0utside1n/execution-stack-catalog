@@ -1,0 +1,258 @@
+{
+  "format_version": "0.4",
+  "spec_id": "example-research-evidence-store-plan",
+  "title": "Evidence-first research stack (planning only, never built)",
+  "catalog_ref": "f2e84859cdfee73bd28d97c8134e1fe72c1391a7",
+  "created": "2026-12-15",
+  "preferred_modes": [
+    "own-computer"
+  ],
+  "agent_level_default": 2,
+  "environments": [
+    {
+      "id": "pc",
+      "mode": "own-computer",
+      "role": "rehearse",
+      "order": 1
+    },
+    {
+      "id": "server",
+      "mode": "vps",
+      "role": "live",
+      "order": 2
+    }
+  ],
+  "choices": [
+    {
+      "layer": "storage-db",
+      "status": "chosen",
+      "entry": "sqlite",
+      "piece_modes": [
+        {
+          "piece": "SQLite library and database file",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Canonical store; Postgres only if a measured need appears.",
+      "pending_pieces": [
+        {
+          "piece": "FTS5 full-text index",
+          "need": "decision"
+        }
+      ]
+    },
+    {
+      "layer": "knowledge-rag",
+      "status": "chosen",
+      "entry": "sqlite",
+      "piece_modes": [
+        {
+          "piece": "SQLite library and database file",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Full-text keyword search first; vectors and graph are optional later branches.",
+      "pending_pieces": [
+        {
+          "piece": "FTS5 full-text index",
+          "need": "decision"
+        }
+      ]
+    },
+    {
+      "layer": "knowledge-rag",
+      "status": "undecided",
+      "when": "optional",
+      "why": "Search by meaning is worth adding only if it finds better answers than plain keywords."
+    },
+    {
+      "layer": "model-access",
+      "status": "chosen",
+      "entry": "ollama",
+      "piece_modes": [
+        {
+          "piece": "Ollama runtime",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "optional",
+      "why": "Runs a model at home to pull out findings; a person checks how well it does.",
+      "excluded_pieces": [
+        {
+          "piece": "Ollama cloud models",
+          "why": "Local only unless a source's extract policy allows a provider."
+        }
+      ]
+    },
+    {
+      "layer": "model-routing",
+      "status": "undecided",
+      "when": "later",
+      "why": "LiteLLM only if a cloud model is allowed by the source's extract policy."
+    },
+    {
+      "layer": "workflow-automation",
+      "status": "skipped",
+      "why": "Manual work orders first; OS scheduler or Prefect/Dagster are later branches."
+    },
+    {
+      "layer": "web-search",
+      "status": "skipped",
+      "why": "Sources are collected by adapters, not by open web search."
+    },
+    {
+      "layer": "container-runtime",
+      "status": "chosen",
+      "entry": "compose",
+      "piece_modes": [
+        {
+          "piece": "Docker Compose",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Runs the research app and its tools in containers."
+    },
+    {
+      "layer": "backup",
+      "status": "chosen",
+      "entry": "restic",
+      "piece_modes": [
+        {
+          "piece": "restic CLI",
+          "mode": "own-computer"
+        },
+        {
+          "piece": "Backup repository (encrypted backup data and metadata)",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "why": "Restore drill into a quarantine area."
+    },
+    {
+      "layer": "credentials",
+      "status": "undecided",
+      "why": "Password manager, sops or infisical."
+    },
+    {
+      "layer": "coding-agent",
+      "status": "chosen",
+      "entry": "claude-code",
+      "piece_modes": [
+        {
+          "piece": "Local Claude Code client",
+          "mode": "own-computer"
+        }
+      ],
+      "when": "core",
+      "assets": [
+        {
+          "asset": "claude-code-bash-guard",
+          "enable": "now"
+        },
+        {
+          "asset": "git-secret-scan-hooks",
+          "enable": "now"
+        }
+      ],
+      "why": "Writes and tests the research app with you."
+    },
+    {
+      "layer": "context-delivery",
+      "status": "chosen",
+      "entry": "github-free",
+      "piece_modes": [
+        {
+          "piece": "Repositories",
+          "mode": "free-service"
+        }
+      ],
+      "when": "core",
+      "why": "Keeps the instructions, progress notes and code in one place.",
+      "excluded_pieces": [
+        {
+          "piece": "Actions"
+        },
+        {
+          "piece": "Pages"
+        }
+      ]
+    },
+    {
+      "layer": "hosting-provider",
+      "status": "undecided",
+      "when": "later",
+      "why": "Server move is an optional later branch."
+    },
+    {
+      "layer": "source-capture",
+      "status": "undecided",
+      "why": "Add one permitted source only after the offline test works."
+    }
+  ],
+  "checks": [
+    {
+      "check": "backup-present",
+      "result": "ok",
+      "entries": [
+        "restic"
+      ],
+      "detail": "restic is chosen for backup; no restore has been tested."
+    },
+    {
+      "check": "credentials-present",
+      "result": "fail",
+      "detail": "No secrets home chosen."
+    },
+    {
+      "check": "connects",
+      "result": "unknown",
+      "detail": "No connection between these parts has been tested."
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "unknown-fact",
+      "what": "Nobody has built this stack. No part has been installed or run."
+    },
+    {
+      "kind": "custom-work",
+      "what": "The evidence store app does not exist yet: records, citations, coverage, withdrawals, export and import."
+    },
+    {
+      "kind": "layer-unfilled",
+      "what": "No source is chosen or approved. Each one needs its usage rights checked for every step."
+    },
+    {
+      "kind": "layer-unfilled",
+      "what": "No place for keys and passwords is chosen."
+    },
+    {
+      "kind": "glue-missing",
+      "what": "The read-only handoff of reviewed findings to another stack is not built."
+    }
+  ],
+  "custom_work": [
+    "Evidence store app and its tests on fictional records.",
+    "Snapshot exporter.",
+    "Source collectors under per-operation policy."
+  ],
+  "for_implementer": [
+    "Planning only. Do not install, buy or connect anything from this file.",
+    "Make it reliable with invented records first; real sources and models come after that.",
+    "Send text to an online model only where the source's recorded rights allow it.",
+    "Add vectors, a graph or a cloud model only if it beats plain keyword search on a fixed set of questions."
+  ],
+  "never_store": [
+    "passwords, keys or tokens in source control",
+    "source text that its terms do not let you keep"
+  ],
+  "policy_enforcement": {
+    "never_store": {
+      "enforced_by": "written-only"
+    }
+  }
+}
