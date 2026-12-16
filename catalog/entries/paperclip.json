@@ -1,0 +1,108 @@
+{
+  "format_version": "0.1",
+  "id": "paperclip",
+  "name": "Paperclip",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "workflow-automation",
+    "task-graph",
+    "monitoring"
+  ],
+  "does": "Self-hosted agent orchestration application with work assignments, run monitoring, governance interfaces and adapters for external agents.",
+  "pieces": [
+    {
+      "piece": "Paperclip server and embedded database",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Open-source software; compute, hosting, models and external provider usage separate."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release or commit recency not independently established unless stated in the notes."
+  },
+  "links": {
+    "official": "https://paperclip.ing/",
+    "repo": "https://github.com/paperclipai/paperclip",
+    "docs": "https://docs.paperclip.ing/experimental/external-agents/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/paperclipai/paperclip",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-repo",
+        "marker": "MIT license",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/paperclipai/paperclip",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-repo",
+        "marker": "Open source. Self-hosted.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/paperclipai/paperclip",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-repo",
+        "marker": "Heartbeat Execution",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.paperclip.ing/experimental/external-agents/",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "External agents: Dot, Grok Bot, and Muse",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.paperclip.ing/experimental/external-agents/",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "A Dot's event subscription lasts up to 24 hours",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/paperclipai/paperclip/blob/v2026.1023.0/doc/openai-dot-runner.md",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-repo",
+        "marker": "Dot's own tools and task scope",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Decide who may assign and approve work outside Paperclip; verify HTTPS exposure, renewal, actual costs, permission boundaries and actual components replaced."
+  },
+  "notes": "The repository documents a database-backed wake queue, atomic checkout, dependencies, dashboard and approvals. Dot, Grok Bot and Muse external-agent routes are experimental and require authenticated sign-in and stable public HTTPS; a local-only or tailnet-only address is insufficient. Dot's event subscription expires within 24 hours according to the operator guide; pairing is separate. Vendor-reported synthetic Dot assignment success and manual fallback do not prove unattended execution on another account. Native tools retain their permissions; checkout is not independent authority, revocation is not proof remote work stopped, and external-assistant cost/usage is not visible to Paperclip. No deployment or account access verified.",
+  "checked": "2026-12-15",
+  "relations": {
+    "overlaps": [
+      "openclaw",
+      "github-issues-projects"
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Self-hosted application configuration, database and local file storage; external agent/provider routes can receive scoped data.",
+    "notes": "Retention, restore and cross-provider permissions require qualification."
+  }
+}

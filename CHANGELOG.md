@@ -1,5 +1,9 @@
 # Changelog
 
+## Catalog: messaging apps and agent triggers
+
+- Nine new fact-only entries: `slack`, `discord`, `telegram-bot-api`, `mattermost`, `zulip`, `matrix-messaging`, `paperclip`, `chatgpt-mcp-events` and `chatgpt-workspace-agent-trigger`. Sources were read as excerpts on 2026-12-15. None is installed, tested or recommended; a delivered message is not proof that an agent started or finished work.
+
 ## Templates: two planning-only stacks
 
 - `guides/examples/openclaw-self-hosted/` and `guides/examples/research-evidence-store/` appear in the Templates tab. Both are lists of choices that have never been built; each card says so.

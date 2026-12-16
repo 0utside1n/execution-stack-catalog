@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "slack",
+  "name": "Slack",
+  "kind": "service",
+  "layers": [
+    "chat-client",
+    "workflow-automation",
+    "monitoring"
+  ],
+  "does": "Hosted team messaging with an Events API that can deliver subscribed events through HTTP endpoints or Socket Mode.",
+  "pieces": [
+    {
+      "piece": "Slack workspace and app",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hosted service terms; exact applicable terms not checked.",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Plan limits, retention, app installation and account entitlements not checked."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release or commit recency not independently established unless stated in the notes."
+  },
+  "links": {
+    "official": "https://slack.com/",
+    "docs": "https://docs.slack.dev/apis/events-api/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.slack.dev/apis/events-api/",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "The Events API",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Create scoped event adapter or notification projection; handle retries and check authorization in your own task records."
+  },
+  "notes": "OAuth scopes and subscription choices constrain documented delivery. Delivery is not proof of agent execution; actual installation and runtime not verified.",
+  "checked": "2026-12-15"
+}

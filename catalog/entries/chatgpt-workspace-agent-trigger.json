@@ -1,0 +1,75 @@
+{
+  "format_version": "0.1",
+  "id": "chatgpt-workspace-agent-trigger",
+  "name": "ChatGPT Workspace Agent API trigger",
+  "kind": "service",
+  "layers": [
+    "agent-workspace",
+    "workflow-automation",
+    "skills-mcp"
+  ],
+  "does": "Programmatically queues a run of a published workspace agent. A beta run-status endpoint distinguishes queued, running, suspended, completed and failed runs.",
+  "pieces": [
+    {
+      "piece": "Published ChatGPT Workspace Agent and API channel",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hosted service terms; exact applicable terms not reviewed.",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Workspace credits, plan eligibility, spending controls and actual cost not verified. Insufficient credits can cause refusal."
+  },
+  "links": {
+    "official": "https://developers.openai.com/workspace-agents/trigger-runs",
+    "docs": "https://developers.openai.com/workspace-agents/trigger-runs"
+  },
+  "relations": {
+    "overlaps": [
+      "chatgpt-mcp-events"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Use a separately authorized scoped credential, stable per-event idempotency key and your own record of output and approval; check beta status availability and retry/reconciliation."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Published trigger contract; status polling explicitly beta."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.openai.com/workspace-agents/trigger-runs",
+        "accessed": "2026-12-15 13:20 Pacific",
+        "type": "official-docs",
+        "marker": "Trigger workspace agent runs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/workspace-agents/trigger-runs",
+        "accessed": "2026-12-15 13:20 Pacific",
+        "type": "official-docs",
+        "marker": "Response",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/workspace-agents/trigger-runs",
+        "accessed": "2026-12-15 13:20 Pacific",
+        "type": "official-docs",
+        "marker": "Track run status",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Trigger accepts a published API channel; it is not a generic personal ChatGPT conversation launcher. Acceptance returns a conversation link; optional stable idempotency key deduplicates retries. Beta run ID and status describe provider runtime, not independent verification of result or authorized effects. Agent output is not retrievable through this API. Account entitlement, access, credits, connection and actual operation were not tested.",
+  "checked": "2026-12-15"
+}

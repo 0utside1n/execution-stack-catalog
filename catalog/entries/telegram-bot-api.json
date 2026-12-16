@@ -1,0 +1,82 @@
+{
+  "format_version": "0.1",
+  "id": "telegram-bot-api",
+  "name": "Telegram Bot API",
+  "kind": "service",
+  "layers": [
+    "chat-client",
+    "workflow-automation",
+    "monitoring"
+  ],
+  "does": "Hosted Telegram messaging and HTTP bot API with incoming updates through long polling or HTTPS webhooks.",
+  "pieces": [
+    {
+      "piece": "Telegram messaging and hosted Bot API",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    },
+    {
+      "piece": "Optional self-hosted Bot API server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hosted service terms; exact applicable terms not checked.",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Current plan, rate limits and hosted service terms not fully assessed."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release or commit recency not independently established unless stated in the notes."
+  },
+  "links": {
+    "official": "https://core.telegram.org/bots/api",
+    "docs": "https://core.telegram.org/bots/api",
+    "repo": "https://github.com/tdlib/telegram-bot-api"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://core.telegram.org/bots/api",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Getting updates",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://core.telegram.org/bots/api",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "setWebhook",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://core.telegram.org/bots/api",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Using a Local Bot API Server",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Provide a scoped bot adapter, saved update offset, duplicate handling and your own record of actions taken."
+  },
+  "notes": "Polling and webhook routes are mutually exclusive for the bot. Retried delivery is not an execution receipt. Data exposure, retention and actual agent access remain unverified. The API documents updates retained for at most 24 hours and a local Bot API server option. Local API hosting does not replace the hosted Telegram messaging service.",
+  "checked": "2026-12-15"
+}

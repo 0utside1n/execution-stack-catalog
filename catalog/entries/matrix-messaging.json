@@ -1,0 +1,75 @@
+{
+  "format_version": "0.1",
+  "id": "matrix-messaging",
+  "name": "Matrix messaging ecosystem",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "workflow-automation"
+  ],
+  "does": "Open messaging protocol and ecosystem with clients, homeservers, rooms, event history and federation.",
+  "pieces": [
+    {
+      "piece": "Chosen homeserver implementation",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    },
+    {
+      "piece": "Chosen Matrix client and account",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted account or client service, if selected."
+        },
+        {
+          "mode": "own-computer",
+          "notes": "Local client connecting to chosen homeserver."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Unknown; verify applicable edition or service terms.",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "self_host_cost_note": "Depends on selected homeserver, client and hosting provider."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release or commit recency not independently established unless stated in the notes."
+  },
+  "links": {
+    "official": "https://matrix.org/",
+    "docs": "https://matrix.org/docs/matrix-concepts/elements-of-matrix/"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://matrix.org/docs/matrix-concepts/elements-of-matrix/",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Homeserver",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Choose a concrete implementation; design identity, federation, encryption, event cursor and authorization boundaries."
+  },
+  "notes": "A protocol is not a single software license or service plan. Federation can distribute history to participating servers; evaluate visibility, encryption, deletion and recovery for the actual deployment. No agent integration tested.",
+  "checked": "2026-12-15",
+  "privacy": {
+    "self_hostable": true,
+    "notes": "Self-hosting a homeserver does not imply all room data stays on it."
+  }
+}

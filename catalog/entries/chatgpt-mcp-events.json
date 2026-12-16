@@ -1,0 +1,86 @@
+{
+  "format_version": "0.1",
+  "id": "chatgpt-mcp-events",
+  "name": "ChatGPT MCP Events",
+  "kind": "service",
+  "layers": [
+    "skills-mcp",
+    "workflow-automation",
+    "agent-workspace"
+  ],
+  "does": "Event subscription capability for eligible cloud-running ChatGPT conversations and dots; an MCP server can send subscribed updates by webhook, with supported refresh and cursor-based replay.",
+  "pieces": [
+    {
+      "piece": "Eligible ChatGPT conversation or dot",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    },
+    {
+      "piece": "External MCP event server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Requires an externally reachable authorized route and outbound HTTPS; direct local access not implied."
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Hosted ChatGPT service terms; server implementation license varies.",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Eligible surface, account entitlement, event-triggered task usage and hosting costs must be verified."
+  },
+  "links": {
+    "official": "https://developers.openai.com/plugins/build/mcp-events",
+    "docs": "https://developers.openai.com/plugins/build/mcp-events"
+  },
+  "relations": {
+    "connects_to": [
+      "chatgpt-remote-mcp"
+    ],
+    "overlaps": [
+      "paperclip"
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Implement event listing/subscription, persistent subscription and cursor state, authenticated callbacks, expiry and replay handling; separately reconcile execution, effects and accepted completion."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Published API contract; rollout/actual account eligibility not independently tested."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://developers.openai.com/plugins/build/mcp-events",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Before you start",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.openai.com/plugins/build/mcp-events",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Refresh a subscription",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "privacy": {
+    "notes": "Subscribed event content reaches ChatGPT; scope and data exposure depend on plugin configuration and workspace controls."
+  },
+  "notes": "Documented refresh before expiration, optional non-expiring grant if server permits, cursor replay only if supported. Callback acceptance is not proof of autonomous task start or completion; no account-specific entitlement, actual renewal, wake or runtime test established. This is a transport capability, not a replacement for scoped action authority. Serverless fit and specific hosting limits not established.",
+  "checked": "2026-12-15"
+}

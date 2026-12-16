@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "mattermost",
+  "name": "Mattermost",
+  "kind": "product",
+  "layers": [
+    "chat-client",
+    "workflow-automation",
+    "monitoring"
+  ],
+  "does": "Collaboration platform with self-hosted deployments and incoming webhooks for posting external alerts and updates.",
+  "pieces": [
+    {
+      "piece": "Mattermost server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Open-core and commercial editions; edition-specific license must be checked.",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Edition and feature entitlement vary; exact price and eligibility not established."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release or commit recency not independently established unless stated in the notes."
+  },
+  "links": {
+    "official": "https://mattermost.com/",
+    "docs": "https://docs.mattermost.com/integrations-guide/incoming-webhooks"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.mattermost.com/integrations-guide/incoming-webhooks",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Incoming Webhooks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+        "accessed": "2026-12-15 13:19 Pacific",
+        "type": "official-docs",
+        "marker": "Editions and Offerings",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "custom_work_left": {
+    "level": "glue",
+    "what": "Select edition and deployment; connect a narrow webhook or event adapter and verify permissions, retention and recovery."
+  },
+  "notes": "Incoming webhooks document channel notification, not durable workflow execution. No active account, host or agent wake verified. The editions page confirms self-hosted open-core offerings; an earlier Docker-local-machine documentation URL was unreadable on recheck and is not relied on. Exact installation path remains unverified.",
+  "checked": "2026-12-15"
+}
