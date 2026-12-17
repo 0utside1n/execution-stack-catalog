@@ -32,7 +32,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .lens{border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin:8px 0}
 ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#templates-body .actions{align-items:center;gap:8px 16px}
 [hidden]{display:none!important}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;border-bottom:1px solid var(--line)}
 .tabs [role=tab]{border-radius:6px 6px 0 0;border-bottom:0;background:var(--bg)}
@@ -40,6 +40,7 @@ ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 .vcard{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0;background:var(--bg)}
 .vlayer{border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
 .flag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;font-size:.8rem;font-weight:600}
+.area{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:7px;padding:4px 10px;margin:14px 0}.areafacts p{margin:.15rem 0}
 .edit{font-size:.85rem;padding:2px 8px;margin-left:8px}
 </style>
 </head>
@@ -51,16 +52,19 @@ ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 <p id="load-status" role="status">Loading repository data…</p>
 <nav aria-label="Views"><div class="tabs" role="tablist" aria-label="Views of the same stack">
 <button type="button" role="tab" id="tab-builder" aria-controls="view-builder" aria-selected="true">Builder</button>
+<button type="button" role="tab" id="tab-templates" aria-controls="view-templates" aria-selected="false" tabindex="-1">Templates</button>
 <button type="button" role="tab" id="tab-architecture" aria-controls="view-architecture" aria-selected="false" tabindex="-1">Architecture</button>
 <button type="button" role="tab" id="tab-readiness" aria-controls="view-readiness" aria-selected="false" tabindex="-1">Readiness</button>
 </div></nav>
-<p class="small mut">Builder is where you make and change choices. Architecture and Readiness are read-only views of the last prepared snapshot; they never change your choices or downloads.</p>
+<p class="small mut">Templates are ready-made stacks you can load and change. Builder is where you make and change choices. Architecture and Readiness are read-only views of the last prepared snapshot; they never change your choices or downloads.</p>
 </header>
 
 <main id="views">
 <div class="cols" id="view-builder" role="tabpanel" aria-labelledby="tab-builder">
 <section aria-labelledby="builder-h">
 <h2 id="builder-h">Your choices</h2>
+<div id="template-note" class="box" tabindex="-1" hidden></div>
+<p id="template-hint" class="small">New here? <button type="button" id="open-templates" class="edit" style="margin-left:0">Start from a template</button></p>
 <div class="grid">
 <label class="field" for="spec-title">Spec title<input id="spec-title" value="My assistant stack"></label>
 <div class="field"><span id="ref-label">Catalog revision</span><span id="ref-auto" class="small mut"></span><input id="catalog-ref" aria-labelledby="ref-label" placeholder="40-character commit id"></div>
@@ -116,6 +120,12 @@ ul{margin:.2rem 0 .5rem;padding-left:20px}li{margin:.1rem 0}
 <div id="catalog"></div>
 </section>
 </div>
+<section id="view-templates" role="tabpanel" aria-labelledby="tab-templates" hidden>
+<h2 id="templates-h" tabindex="-1">Templates</h2>
+<p class="small mut">Pre-built stacks from this project. "Use this template" fills in the Builder so you can change anything. It installs nothing.</p>
+<p id="template-status" role="status" class="small"></p>
+<div id="templates-body"></div>
+</section>
 <section id="view-architecture" role="tabpanel" aria-labelledby="tab-architecture" hidden>
 <h2 id="arch-h" tabindex="-1">Architecture</h2>
 <p class="small mut">What the prepared stack contains, layer by layer: chosen entries, the pieces and hosting modes they use, shared copies, recorded relations and build order. Read-only; use Edit in builder to change a choice.</p>
@@ -646,8 +656,15 @@ function renderLayers(openLid = null) {
     if (L.id === openLid) g.open = true;
   }
   out.replaceChildren();
-  for (const L of D.layers) {
+  const groups = dict();   // a layer with layers under it gets a section, so an area reads as one block
+  for (const L of layerOrder()) {
     const g = S.choices[L.id];
+    let home = groups[L.parent] || out;
+    const area = areaBox(L, id => S.choices[id].status);
+    if (area) {
+      home = groups[L.id] = el('section', null, 'area'); home.setAttribute('aria-label', `Area: ${L.name}`);
+      home.append(el('h3', L.name), area); out.append(home);
+    }
     const d = el('details',null,'box layer');
     d.id = `layer-${L.id}`; d.open = g.open;
     // Detached old details can fire a queued toggle; ignore them.
@@ -673,7 +690,7 @@ function renderLayers(openLid = null) {
         'small mut'));
       renderWhy(d,L,g.openChoice,L.name);
       // Open and skipped rows carry no build metadata; hidden chosen metadata is never merged.
-      out.append(d); continue;
+      home.append(d); continue;
     }
     d.append(el('p','Chosen entries in this layer form a set: all are choices for the build. For alternatives, leave the layer Undecided and explain them in its reason.','small mut'));
     for (const [n,c] of g.rows.entries()) {
@@ -703,6 +720,7 @@ function renderLayers(openLid = null) {
       if (e && !retiredEntry(e)) {
         if(fitOf(e,L.id)==='other')fsRow.append(el('p',
           `Note: the catalog does not tag ${e.name} for this layer (its layers: ${arr(e.layers).map(layerName).join(', ')}). It can still be chosen; check that it fits.`,'small warn'));
+        blockedNote(fsRow,e);
         lensNote(fsRow,e);
         const pcs=piecesOf(c);
         for(const [i,pc] of arr(e.pieces).entries()) {
@@ -713,6 +731,7 @@ function renderLayers(openLid = null) {
           ds.value=ps.decision;
           ds.addEventListener('change',()=>setPiece(L.id,c.rowId,pc.piece,ds.value));
           box.append(row('This piece',ds));
+          if(ps.decision!=='excluded'&&holdsData(pc)!=='no')box.append(el('p',holdsData(pc)==='yes'?'Holds your data: plan a backup for it.':'Holds your data: not recorded. Check before you skip a backup.',holdsData(pc)==='yes'?'small warn':'small mut'));
           if(ps.decision==='included'){
             const fs=el('fieldset');fs.className='modes';fs.style.border='0';fs.style.padding='0';
             fs.append(el('legend',`${pc.piece}: run it as (one or more)`,'small'));
@@ -743,7 +762,7 @@ function renderLayers(openLid = null) {
     add.disabled=!canAdd(g);
     add.addEventListener('click',()=>addChoice(L.id));d.append(add);
     if(g.rows.some(c=>!c.entry))d.append(el('p','Pick or remove the blank chosen entry before adding another.','small mut'));
-    out.append(d);
+    home.append(d);
   }
 }
 function repeated() {
@@ -802,8 +821,63 @@ function renderLensPanel() {
   out.append(b);
 }
 
+/* ---------- areas: layers that belong together, what an area needs, and the order data moves ---------- */
+let AREAS = {domains: [], flow: []};
+function areaOrder(members) {
+  const edges = arr(AREAS.flow).filter(f => f && layerById(f.from) && layerById(f.to) && (members.has(f.from) || members.has(f.to)));
+  const starts = uniq(edges.map(f => f.from)).filter(id => !edges.some(f => f.to === id)), paths = [];
+  const walk = (id, path) => {
+    const next = edges.filter(f => f.from === id && !path.includes(f.to));
+    if (!next.length) paths.push([...path, id]); else for (const f of next) walk(f.to, [...path, id]);
+  };
+  for (const id of starts) walk(id, []);
+  return paths.map(p => p.map(layerName).join(' → '));
+}
+// statusOf(layerId) gives chosen, undecided or skipped, so the Builder and Architecture can share this.
+function areaBox(L, statusOf) {
+  const kids = D.layers.filter(c => c.parent === L.id); if (!kids.length) return null;
+  const members = new Set([L.id, ...kids.map(c => c.id)]), dom = arr(AREAS.domains).find(d => d && d.id === L.id);
+  const box = el('div', null, 'areafacts'), used = [...members].filter(id => statusOf(id) === 'chosen').length;
+  box.append(el('p', `Area: ${kids.length + 1} layers that belong together. ${used ? `${used} with a choice.` : 'Not used in this stack.'}`, 'small'));
+  const needs = dom ? arr(dom.required_layers).filter(layerById) : [];
+  if (needs.length) {
+    const missing = used ? needs.filter(id => statusOf(id) !== 'chosen') : [];
+    box.append(el('p', `${used ? 'This area needs' : 'If you use this area, it needs'}: ${needs.map(id => used ? `${layerName(id)} (${statusOf(id)})` : layerName(id)).join(', ')}.${missing.length ? ` Not chosen yet: ${missing.map(layerName).join(', ')}.` : ''}`, missing.length ? 'small warn' : 'small'));
+  }
+  const order = areaOrder(members);
+  if (order.length) box.append(el('p', `Order data moves through: ${order.join('; ')}. This is not a build order.`, 'small'));
+  return box;
+}
+
+/* ---------- facts about your data, trials and source rights ---------- */
+function holdsData(p) { return p && typeof p.holds_data === 'boolean' ? (p.holds_data ? 'yes' : 'no') : 'unknown'; }
+function holdsDataLine(parent, e) {
+  const by = k => arr(e.pieces).filter(p => holdsData(p) === k).map(p => p.piece), yes = by('yes'), no = by('no'), unknown = by('unknown');
+  const parts = [yes.length ? `yes, plan a backup: ${yes.join(', ')}` : '', no.length ? `no: ${no.join(', ')}` : '', unknown.length ? (yes.length || no.length ? `not recorded: ${unknown.join(', ')}` : 'not recorded') : ''].filter(Boolean);
+  parent.append(el('p', `Holds your data: ${parts.join(' · ') || 'not recorded'}`, yes.length ? 'small' : 'small mut'));
+}
+function trialText(t) {
+  if (!t || typeof t !== 'object') return str(t);
+  const card = typeof t.card_required === 'boolean' ? (t.card_required ? 'payment card needed' : 'no payment card needed') : 'payment card: not recorded';
+  return [str(t.amount), str(t.expires) ? `ends: ${str(t.expires)}` : '', card].filter(Boolean).join(' · ');
+}
+const BLOCKED_BY = {terms: 'its terms', robots: 'its robots rules', 'tdm-reservation': 'a text-and-data-mining reservation', auth: 'a sign-in requirement'};
+function blockedNote(parent, e) { if (e.status === 'blocked') parent.append(el('p', `Blocked source: do not capture from it. Blocked by ${BLOCKED_BY[e.blocked_by] || 'a reason not recorded'}.`, 'small bad')); }
+const RIGHTS = [['fetch', 'Fetch'], ['retain', 'Keep'], ['extract', 'Extract'], ['embed', 'Embed for AI search'], ['export', 'Export'], ['publish', 'Publish']];
+function renderRights(parent, e) {
+  fact(parent, 'Capture role', e.capture_role);
+  if (!e.rights && !e.access_rights && !e.terms_url) return;
+  parent.append(el('h4', 'What you may do with this source'));
+  parent.append(el('p', 'Recorded from the source\'s published terms. Unknown means check first, not allowed.', 'small mut'));
+  fact(parent, 'Access', e.access_rights);
+  for (const [k, label] of RIGHTS) { const r = (e.rights || {})[k] || {}; parent.append(el('p', `${label}: ${str(r.status) || 'unknown'}${r.note ? ` — ${str(r.note)}` : ''}`, r.status === 'disallowed' ? 'small bad' : 'small')); }
+  if (e.terms_url) { const p = el('p', null, 'small'); if (safeLink(p, 'Terms', e.terms_url)) parent.append(p); }
+  for (const x of arr(e.rights_evidence)) { const p = el('p', `Rights evidence: ${str(x.source_type).replace(/_/g, ' ')}, checked ${str(x.checked) || 'not stated'} · `, 'small'); if (!safeLink(p, 'open', x.url)) p.append(str(x.url)); parent.append(p); }
+}
+
 /* ---------- rendering: catalog ---------- */
-function incoming(id) { const r = []; for (const e of D.entries) for (const k of ['connects_to', 'replaces', 'overlaps']) if (arr((e.relations || {})[k]).includes(id)) r.push({ from: e, k }); return r; }
+const RELATION_KINDS = ['connects_to', 'replaces', 'overlaps', 'runs_inside', 'depends_on', 'part_of', 'cross_checks'];
+function incoming(id) { const r = []; for (const e of D.entries) for (const k of RELATION_KINDS) if (arr((e.relations || {})[k]).includes(id)) r.push({ from: e, k }); return r; }
 function strings(v, out) { if (typeof v === 'string') out.push(v); else if (typeof v === 'number' || typeof v === 'boolean') out.push(String(v)); else if (Array.isArray(v)) v.forEach(x => strings(x, out)); else if (v && typeof v === 'object') for (const k of Object.keys(v)) { out.push(k.replace(/_/g, ' '), k); strings(v[k], out); } return out; }
 const searchCache = new Map();
 function searchText(e) {
@@ -870,9 +944,9 @@ function renderFloors(parent, e) {
 function inspectHistoryText(text) {
   const spec=JSON.parse(text);
   if (!spec || typeof spec!=='object' || Array.isArray(spec) ||
-      (spec.format_version!==undefined && !['0.1','0.2','0.3'].includes(spec.format_version)) ||
+      (spec.format_version!==undefined && !['0.1','0.2','0.3','0.4'].includes(spec.format_version)) ||
       !Array.isArray(spec.choices) || (spec.instances!==undefined && !Array.isArray(spec.instances)))
-    throw Error('Not a supported stack-spec JSON shape (0.1, 0.2 or 0.3).');
+    throw Error('Not a supported stack-spec JSON shape (0.1, 0.2, 0.3 or 0.4)');
   const warnings=[];
   function reference(id, context, active) {
     if(typeof id!=='string'||!id) return;
@@ -927,6 +1001,7 @@ function renderCatalog() {
     card.append(el('p', `Layers: ${arr(e.layers).map(layerName).join(', ')}`, 'small mut'));
     card.append(el('p', `Pieces: ${arr(e.pieces).map(p => `${p.piece} (${arr(p.modes).map(m => modeName(m.mode)).join(', ')})`).join(' · ')}`, 'small mut'));
     card.append(el('p', `Licence: ${str((e.license || {}).name) || 'unknown'} · Cost: ${str((e.cost || {}).model) || 'unknown'} · Evidence: ${str((e.evidence || {}).grade) || 'unknown'} · Checked: ${str(e.checked) || 'unknown'}`, 'small mut'));
+    holdsDataLine(card, e); blockedNote(card, e);
     if (retiredEntry(e)) card.append(el('p','Retired '+e.retired+' - historical catalog record; not available for new choices.','small warn'));
     const acts = el('div', null, 'actions');
     for (const lid of arr(e.layers).filter(x => layerById(x))) {
@@ -940,10 +1015,11 @@ function renderCatalog() {
     const c = e.cost || {}, pr = e.provider || {}, pv = e.privacy || {}, mt = e.maturity || {}, cw = e.custom_work_left || {}, v = e.version || {};
     renderFacets(det,e);
     renderFloors(det,e);
-    fact(det, 'Kind', e.kind); fact(det, 'Free tier', c.free_tier); fact(det, 'Paid from', c.paid_from); fact(det, 'Trial', c.trial); fact(det, 'Limits', c.limits); fact(det, 'Self-host cost', c.self_host_cost_note);
+    renderRights(det,e);
+    fact(det, 'Kind', e.kind); fact(det, 'Free tier', c.free_tier); fact(det, 'Paid from', c.paid_from); fact(det, 'Trial', trialText(c.trial)); fact(det, 'Limits', c.limits); fact(det, 'Self-host cost', c.self_host_cost_note);
     fact(det, 'Regions', pr.regions); fact(det, 'Sign-up needs', pr.sign_up); fact(det, 'Moving off', pr.move_off);
     fact(det, 'Data location', pv.data_location); fact(det, 'Self-hostable', pv.self_hostable); fact(det, 'Privacy notes', pv.notes);
-    fact(det, 'Maturity', mt.project_status || mt.custom_level); fact(det, 'Maturity basis', mt.basis);
+    fact(det, 'Maturity', mt.project_status || mt.custom_level); fact(det, 'Maturity basis', mt.basis); fact(det, 'Lifecycle', e.lifecycle ? `${str(e.lifecycle.status)}${e.lifecycle.date ? ` (${e.lifecycle.date})` : ''}` : ''); fact(det, 'Replaced by', (e.lifecycle || {}).successor); fact(det, 'Python version', (e.runtime || {}).python);
     fact(det, 'Custom work left', cw.level ? `${cw.level}${cw.what ? ` — ${cw.what}` : ''}` : '');
     fact(det, 'Licence class', (e.license || {}).class); fact(det, 'Licence notes', (e.license || {}).notes);
     fact(det, 'Latest version', v.latest ? `${v.latest}${v.released ? ` (${v.released})` : ''}` : ''); fact(det, 'Notes', e.notes);
@@ -955,7 +1031,7 @@ function renderCatalog() {
     if (arr((e.evidence || {}).prior_reports).length) { det.append(el('h4', 'Earlier research (private locators)')); list(det, arr(e.evidence.prior_reports), 'small'); }
     det.append(el('h4', 'Relations this entry records (one-way)'));
     let anyRel = false;
-    for (const k of ['connects_to', 'replaces', 'overlaps']) { const ids = arr((e.relations || {})[k]); if (ids.length) { anyRel = true; det.append(el('p', `${k}: ${ids.map(i => (entryById(i) || {}).name || i).join(', ')}`, 'small')); } }
+    for (const k of RELATION_KINDS) { const ids = arr((e.relations || {})[k]); if (ids.length) { anyRel = true; det.append(el('p', `${k}: ${ids.map(i => (entryById(i) || {}).name || i).join(', ')}`, 'small')); } }
     if (!anyRel) det.append(el('p', 'None recorded.', 'small mut'));
     const inc = incoming(e.id); det.append(el('h4', `Also referenced by (${inc.length})`));
     if (inc.length) list(det, inc.map(x => `${x.from.name} — ${x.k}`), 'small'); else det.append(el('p', 'No other entry names this one. That does not mean there is no relation.', 'small mut'));
@@ -1170,7 +1246,7 @@ function generate(ev) {
     ...instances.flatMap(i=>i.environment!==undefined||i.count!==undefined?[`INSTANCE: ${i.id}${i.environment!==undefined?`; environment ${i.environment}`:''}${i.count!==undefined?`; count ${i.count}`:''}.`]:[]),
     ...choices.filter(c=>c.status==='chosen').flatMap(c=>{const values=[c.build_after?`build after ${c.build_after.join(', ')}`:'',c.approval_tier?`approval tier ${c.approval_tier} (choice only)`:'',c.when?`when ${c.when}`:'',c.assets?`assets ${c.assets.map(a=>`${a.asset}: ${a.enable}`).join('; ')} (gates apply)`:''].filter(Boolean);return values.length?[`CHOICE: ${c.layer}/${c.entry} — ${values.join('; ')}.`]:[];}),
     ...(CLevel?[`AGENT LEVEL DEFAULT: ${CLevel} (choice only).`]:[]),
-    ...ev.excludedLines,...ev.undecidedPieces.map(x=>`UNDECIDED: ${x} — ask before setting it up.`),...ev.noMode.map(x=>`NO MODE: ${x} — the user wants this piece but picked no hosting mode; ask where it runs.`),...ev.notes,
+    ...ev.excludedLines,...ev.undecidedPieces.map(x=>`UNDECIDED: ${x} — ask before setting it up.`),...ev.noMode.map(x=>`NO MODE: ${x} — the user wants this piece but picked no hosting mode; ask where it runs.`),...ev.notes,...templateNotes(),
     D.commit?(dataMode==='static'?`Catalog revision ${D.commit} is stated in the static build.`:`Catalog commit ${D.commit} was read from the local checkout by the viewer server; uncommitted local edits are not detected.`):'No independently verified catalog revision is available; any typed value is user supplied.',
     'Optional fields record explicit selections only. Missing fields are not specified. Check prerequisites and actual approval, and follow each asset enable gate; the viewer never activates assets.',
     'One piece/mode can reference one instance in each choice. A count does not specify placement in several environments. No guide ordering or deployment is proven.',
@@ -1448,17 +1524,145 @@ async function openEditableDraft(file){
   const request=++draftRequest;if(!file)return;
   try{da(file.size<=DRAFT_MAX,'Draft exceeds 2 MiB');const raw=await file.text();if(request!==draftRequest)return;const result=inspectDraftForOpen(raw,D);
     if(!window.confirm(result.session?'Open as a new migration draft? Original file remains unchanged. Review all migration items before final export. Save existing choices first if needed.':'Replace current editable choices with this draft? Save your current draft first if needed. The selected file will not change.'))return;
-    const old=captureDraft(),backup=decodeDraft(parseDraft(JSON.stringify(old)),D),oldMigration=migrationSession;
-    try{migrationSession=result.session;applyDraft(result.q,freshDraftIdentity());renderMigration();}catch(e){migrationSession=oldMigration;applyDraft(backup,{draft_id:old.draft_id,created:old.created});renderMigration();throw e;}
+    const old=captureDraft(),backup=decodeDraft(parseDraft(JSON.stringify(old)),D),oldMigration=migrationSession,oldOrigin=templateOrigin;
+    try{migrationSession=result.session;templateOrigin=null;applyDraft(result.q,freshDraftIdentity());renderMigration();renderTemplateNote();}catch(e){migrationSession=oldMigration;templateOrigin=oldOrigin;applyDraft(backup,{draft_id:old.draft_id,created:old.created});renderMigration();throw e;}
     $('draft-status').textContent=result.session?'Opened as a new migration draft. Review items before preparing final downloads. Original file unchanged.':'Opened as a new editable draft. Original file unchanged; prepare new final downloads when ready.';
   }catch(e){$('draft-status').textContent='Draft not opened: '+e.message+' No file was modified.';}
   finally{if(request===draftRequest)$('draft-file').value='';}
 }
 
+/* ---------- templates ----------
+   A template is a stack spec kept in guides/examples/. Loading one builds an editable draft and
+   passes it through the same checks as a draft file; nothing is stored or sent. */
+const TEMPLATE_HOME = 'https://github.com/esc-builder/execution-stack-catalog/blob/main/';
+let T = {available: false, items: []};
+let templateOrigin = null;   // the template the current choices started from, for this page session
+function templateDraft(t) {
+  const spec = t.spec, left = [], choices = dict(), cmeta = [], envDrafts = [];
+  let rows = 0, envs = 0;
+  // Own row counter: planning a load must not touch the Builder's counter, so a cancel changes nothing.
+  const blank = status => ({rowId: `r${++rows}`, status, entry: '', why: '', stash: dict(), reasons: dict(), hasSelectedEntry: false});
+  for (const L of D.layers) choices[L.id] = {status: 'undecided', open: L.optional === false, rows: [], openChoice: blank('undecided')};
+  const why = (...xs) => xs.filter(Boolean).join(' ');
+  for (const c of spec.choices) {
+    const g = choices[c.layer], where = `${layerName(c.layer)}${c.entry ? ` / ${c.entry}` : ''}`;
+    if (!g) { left.push(`${c.layer}: this layer is no longer in the catalog.`); continue; }
+    if (c.status !== 'chosen') {
+      if (g.status === 'chosen') { left.push(`${where}: also listed as ${c.status}; the chosen entry was kept.`); continue; }
+      const candidates = uniq([c.entry, ...arr(c.entries)].filter(Boolean)).map(id => (entryById(id) || {}).name || id);
+      g.status = g.openChoice.status = c.status === 'skipped' ? 'skipped' : 'undecided';
+      g.openChoice.why = why(g.openChoice.why, candidates.length ? `Candidates: ${candidates.join(', ')}.` : '', str(c.why));
+      continue;
+    }
+    const e = entryById(c.entry);
+    if (!e || retiredEntry(e) || g.rows.some(r => r.entry === c.entry)) {
+      left.push(`${where}: ${!e ? 'not in the current catalog' : retiredEntry(e) ? 'retired' : 'listed twice'}; not filled in.`);
+      if (!g.rows.length) g.openChoice.why = why(g.openChoice.why, `The template chose ${c.entry}, which could not be filled in.`);
+      continue;
+    }
+    const r = blank('chosen'); r.entry = e.id; r.hasSelectedEntry = true; r.why = str(c.why);
+    const ps = r.stash[e.id] = blankPieces(e);
+    for (const pm of arr(c.piece_modes)) {
+      const p = arr(e.pieces).find(x => x.piece === pm.piece);
+      if (!p || !arr(p.modes).some(m => m.mode === pm.mode)) { left.push(`${where} / ${pm.piece} as ${pm.mode}: no longer listed in the catalog.`); continue; }
+      ps[pm.piece].decision = 'included';
+      if (!ps[pm.piece].modes.includes(pm.mode)) ps[pm.piece].modes.push(pm.mode);
+      if (pm.instance) left.push(`${where} / ${pm.piece}: running-copy link "${pm.instance}". Set sharing in the Builder.`);
+    }
+    for (const x of arr(c.excluded_pieces)) {
+      if (!ps[x.piece]) { left.push(`${where} / ${x.piece}: no longer listed in the catalog.`); continue; }
+      ps[x.piece] = {decision: 'excluded', modes: []};
+      if (x.why) r.why = why(r.why, `Left out ${x.piece}: ${x.why}`);
+    }
+    g.status = 'chosen'; g.rows.push(r);
+    const m = CBlank();
+    m.build_after = uniq(arr(c.build_after)).filter(l => layerById(l) || void left.push(`${where}: build after "${l}" is not in the catalog.`));
+    m.approval_tier = str(c.approval_tier); m.when = str(c.when);
+    const assets = arr(c.assets).filter(a => D.assetCatalog.items.some(x => x.id === a.asset) || void left.push(`${where}: asset "${a.asset}" is not in the catalog.`));
+    cmeta.push([r.rowId, [[e.id, {build_after: m.build_after, approval_tier: m.approval_tier, when: m.when, assets: assets.map(a => [a.asset, a.enable])}]]]);
+  }
+  for (const e of arr(spec.environments)) envDrafts.push({uid: `e${++envs}`, id: str(e.id), mode: str(e.mode), role: str(e.role), orderText: String(e.order ?? ''), note: str(e.note)});
+  if (arr(spec.instances).length) left.push(`${spec.instances.length} running-copy row(s). Set copies and sharing in the Builder.`);
+  for (const [k, label] of [['never_store', 'Never store'], ['egress_allow', 'Allowed outbound addresses']]) if (arr(spec[k]).length) left.push(`${label}: ${spec[k].join('; ')}. The Builder has no field for this; it is added to the exported notes.`);
+  const now = new Date().toISOString();
+  const draft = {draft_format: 1, draft_id: freshDraftIdentity().draft_id, name: t.name, created: now, updated: now, viewer_version: 'template', catalog_ref: D.commit, catalog_digest: draftCatalogDigest,
+    state: {choices, sharing: dict(), envDrafts, instanceEdits: [], cmeta, level: spec.agent_level_default ? String(spec.agent_level_default) : '', counters: {nextRowId: rows, nextEnv: envs},
+      fields: {spec_title: str(spec.title) || t.name, catalog_ref: D.commit || '', preferred_modes: uniq(arr(spec.preferred_modes)).filter(m => D.modes.some(x => x.id === m)), lens: D.lenses.some(l => l.id === spec.lens) ? spec.lens : ''},
+      ui: {filters: {layer: '', mode: '', search: ''}, unmapped: []}}};
+  return {q: decodeDraft(parseDraft(JSON.stringify(draft)), D), left};
+}
+function hasChoices() {
+  return S.envDrafts.length > 0 || CLevel !== '' || D.layers.some(L => { const g = S.choices[L.id]; return g.status !== 'undecided' || g.rows.length || g.openChoice.why.trim(); });
+}
+function templateNotes() {
+  if (!templateOrigin) return [];
+  const s = templateOrigin.spec;
+  return [`TEMPLATE: started from "${templateOrigin.name}" (${templateOrigin.path}); choices may have been changed since. Read its guide and known gaps before building.`,
+    `TEMPLATE NOT TESTED: ${templateOrigin.not_tested}`,
+    ...arr(s.gaps).map(g => `TEMPLATE GAP: ${g.what}`),
+    ...arr(s.never_store).map(x => `NEVER STORE: ${x}`),
+    ...(Array.isArray(s.egress_allow) && s.egress_allow.length ? [`ALLOWED OUTBOUND: ${s.egress_allow.join('; ')}`] : []),
+    ...arr(s.for_implementer).map(x => `TEMPLATE NOTE: ${x}`)];
+}
+function renderTemplateNote(left) {
+  const out = $('template-note'); out.replaceChildren(); out.hidden = !templateOrigin; $('template-hint').hidden = !!templateOrigin;
+  if (!templateOrigin) return;
+  const chosen = D.layers.filter(L => S.choices[L.id].status === 'chosen');
+  out.append(el('h3', `Started from: ${templateOrigin.name}`),
+    el('p', `Filled in: ${chosen.map(L => L.name).join(', ') || 'nothing'}. Open a layer below to change it.`, 'small'),
+    el('p', `Not tested: ${templateOrigin.not_tested}`, 'small warn'),
+    el('p', 'The template\'s known gaps and notes are added to the files you download here. A saved editable draft does not keep them.', 'small mut'));
+  if (arr(left).length) { out.append(el('p', 'Not carried into the Builder fields:', 'small warn')); list(out, left, 'small'); }
+}
+function loadTemplate(t) {
+  const status = $('template-status');
+  try {
+    const next = templateDraft(t);
+    if (hasChoices() && !window.confirm(`Replace your current choices with "${t.name}"? Save an editable draft first if you want to keep them.`)) { status.textContent = 'Nothing changed. Your choices are still in the Builder.'; return; }
+    const old = captureDraft(), backup = decodeDraft(parseDraft(JSON.stringify(old)), D), oldMigration = migrationSession, oldOrigin = templateOrigin;
+    try { migrationSession = null; templateOrigin = t; applyDraft(next.q, freshDraftIdentity()); renderMigration(); renderTemplateNote(next.left); }
+    catch (e) { migrationSession = oldMigration; templateOrigin = oldOrigin; applyDraft(backup, {draft_id: old.draft_id, created: old.created}); renderMigration(); throw e; }
+    status.textContent = `Loaded "${t.name}" into the Builder.`;
+    showView('builder', false); message('');
+    $('template-note').scrollIntoView({block: 'start'}); $('template-note').focus({preventScroll: true});
+  } catch (e) { status.textContent = `Template not loaded: ${e.message} Your choices are unchanged.`; }
+}
+function renderTemplates() {
+  const out = $('templates-body'); out.replaceChildren();
+  if (!T.available) { $('template-status').textContent = 'The template list is unavailable or invalid. Nothing is shown rather than a partial list.'; return; }
+  for (const t of T.items) {
+    const card = el('article', null, 'box'), h = el('h3', t.name); h.id = `template-${t.id}`; card.setAttribute('aria-labelledby', h.id);
+    const of = s => t.spec.choices.filter(c => c.status === s), name = c => (entryById(c.entry) || {}).name || c.entry;
+    const line = (label, cs) => cs.length && card.append(el('p', `${label}: ${uniq(cs).join(', ')}.`, 'small'));
+    card.append(h, el('p', t.purpose));
+    line('Includes', of('chosen').filter(c => c.when !== 'optional').map(name));
+    line('Optional', of('chosen').filter(c => c.when === 'optional').map(name));
+    line('You still decide', of('undecided').map(c => layerName(c.layer)));
+    card.append(el('p', `Tested: ${t.tested}`, 'small'), el('p', `Not tested: ${t.not_tested}`, 'small warn'));
+    const gaps = arr(t.spec.gaps);
+    if (gaps.length) { const d = el('details'); d.append(el('summary', `Known gaps (${gaps.length})`)); list(d, gaps.map(g => g.what), 'small'); card.append(d); }
+    const acts = el('div', null, 'actions'), use = el('button', 'Use this template', 'primary'); use.type = 'button';
+    use.setAttribute('aria-label', `Use this template: ${t.name}`); use.disabled = !draftCatalogDigest;
+    use.addEventListener('click', () => loadTemplate(t)); acts.append(use);
+    safeLink(acts, 'Read the guide', `${TEMPLATE_HOME}${t.path}/${t.guide}`);
+    if (t.setup) safeLink(acts, 'Setup files', `${TEMPLATE_HOME}${t.path}/${t.setup}`);
+    card.append(acts); out.append(card);
+  }
+  const b = el('div', null, 'box'); b.append(el('h3', 'Blank build guide'), el('p', 'Turns any finished stack spec into a step-by-step build guide. Use it after you have made your choices.'));
+  const links = el('div', null, 'actions'); safeLink(links, 'Read the blank guide', `${TEMPLATE_HOME}guides/template/README.md`); b.append(links); out.append(b);
+  const kits = D.entries.filter(e => e.kind === 'template' && !retiredEntry(e));
+  if (kits.length) {
+    const d = el('details', null, 'box'); d.append(el('summary', `Starter kits made by other people (${kits.length})`), el('p', 'These are catalog entries, not templates from this project. They cannot be loaded into the Builder.', 'small mut'));
+    const ul = el('ul', null, 'small');
+    for (const e of kits) { const li = el('li', `${e.name} — ${str(e.does)} `); safeLink(li, 'Open', (e.links || {}).repo || (e.links || {}).official); ul.append(li); }
+    d.append(ul); out.append(d);
+  }
+}
+
 /* ---------- read-only views (Architecture, Readiness) ----------
    Views read only the prepared snapshot (S.prepared.spec) while its revision is current.
    They keep view-local display state only and never change choices, metadata or downloads. */
-const VIEWS = ['builder', 'architecture', 'readiness'];
+const VIEWS = ['builder', 'templates', 'architecture', 'readiness'];
 let currentView = 'builder';
 function currentSnapshot() { return S.prepared && S.prepared.revision === revision ? S.prepared.spec : null; }
 function editInBuilder(layerId, entryId) {
@@ -1503,6 +1707,8 @@ function renderArchitecture() {
     const h = el(L.parent ? 'h4' : 'h3', L.name);
     if (L.parent) h.append(el('span', ` (under ${layerName(L.parent)})`, 'small mut'));
     sec.append(h);
+    const area = areaBox(L, id => (byLayer.get(id) || []).some(c => c.status === 'chosen') ? 'chosen' : (byLayer.get(id) || [])[0]?.status || 'undecided');
+    if (area) sec.append(area);
     const chosen = cs.filter(c => c.status === 'chosen');
     if (!chosen.length) {
       const st = cs[0]?.status || 'undecided';
@@ -1533,7 +1739,7 @@ function renderArchitecture() {
         c.assets ? `assets ${c.assets.map(a => `${a.asset}: ${a.enable}`).join('; ')} (gates apply)` : ''].filter(Boolean);
       if (meta.length) card.append(el('p', meta.join(' · '), 'small'));
       const rel = [];
-      for (const k of ['connects_to', 'replaces', 'overlaps']) for (const id of arr((e.relations || {})[k])) if (chosenIds.has(id)) rel.push(`${k.replace('_', ' ')} ${(entryById(id) || {}).name || id}`);
+      for (const k of RELATION_KINDS) for (const id of arr((e.relations || {})[k])) if (chosenIds.has(id)) rel.push(`${k.replace('_', ' ')} ${(entryById(id) || {}).name || id}`);
       card.append(el('p', rel.length ? `Recorded relations to other chosen entries: ${rel.join('; ')}` : 'No recorded relation to other chosen entries (unknown, not missing).', 'small mut'));
       if (c.why) card.append(el('p', `Reason: ${c.why}`, 'small'));
       sec.append(card);
@@ -1573,6 +1779,11 @@ function renderReadiness() {
   }
   const gaps = spec.gaps.map(g => ({text: `${g.kind}: ${g.what}${arr(g.between).length ? ` (between: ${g.between.join(', ')})` : ''}`, layer: null}));
   const acct = spec.choices.filter(c => c.status === 'chosen' && entryById(c.entry)?.acts_on_accounts === true).map(c => ({text: `${layerName(c.layer)} / ${c.entry}: can act on accounts; setting it up and switching it on is Tier C, your own action. Recorded tier: ${c.approval_tier || 'not specified'}.`, layer: c.layer, entry: c.entry}));
+  const dataRows = k => spec.choices.filter(c => c.status === 'chosen').flatMap(c => {
+    const e = entryById(c.entry), used = new Set(arr(c.piece_modes).map(p => p.piece).concat(arr(c.pending_pieces).map(p => p.piece)));
+    return arr(e && e.pieces).filter(p => used.has(p.piece) && holdsData(p) === k).map(p => ({text: `${layerName(c.layer)} / ${e.name} / ${p.piece}`, layer: c.layer, entry: c.entry}));
+  });
+  const holds = dataRows('yes'), holdsUnknown = dataRows('unknown');
   const lines = spec.for_implementer.filter(l => /^(UNTAGGED|PARENT|SHARING|SHARING-CHECK|MULTI-MODE|BUILD-AFTER|ASSET|EXCLUDED|UNDECIDED|NO MODE):/.test(l)).map(l => ({text: l, layer: null}));
   const sum = el('p');
   sum.append(el('strong', `${fails.length} failing, ${warns.length} warning, ${unknowns.length} unknown checks; ${open.length} open decisions; ${gaps.length} gaps.`));
@@ -1582,6 +1793,8 @@ function renderReadiness() {
   readinessGroup(body, 'Open decisions', open, 'warn', true);
   readinessGroup(body, 'Warnings: a catalog fact needs your attention', warns, 'warn', true);
   readinessGroup(body, 'Unknown: the catalog has no fact on it', unknowns, '', true);
+  readinessGroup(body, 'Holds your data: plan a backup', holds, 'warn', holds.length > 0);
+  readinessGroup(body, 'Not recorded whether it holds your data: check', holdsUnknown, '', false);
   readinessGroup(body, 'Entries that can act on accounts', acct, 'warn', acct.length > 0);
   readinessGroup(body, 'Gaps', gaps, '', gaps.length > 0);
   readinessGroup(body, 'Notes for the implementer', lines, '', false);
@@ -1615,6 +1828,7 @@ function initViews() {
 async function start(d) {
   if (!Array.isArray(d.layers) || !d.layers.length || !Array.isArray(d.modes) || !Array.isArray(d.entries) || !Array.isArray(d.lenses)) throw new Error('data.json is missing layers, modes, entries or lenses');
   D = { layers: d.layers, modes: d.modes, entries: d.entries, lenses: d.lenses, assetCatalog: d.assetCatalog && Array.isArray(d.assetCatalog.items) ? d.assetCatalog : {available:false,items:[]}, commit: typeof d.commit === 'string' && /^[0-9a-f]{40}$/.test(d.commit) ? d.commit : null };
+  AREAS = {domains: arr((d.areas || {}).domains), flow: arr((d.areas || {}).flow)};
   for(const L of D.layers){
   S.choices[L.id]=newLayerState(L);
   $('f-layer').append(option(L.id,L.name));
@@ -1646,6 +1860,9 @@ async function start(d) {
 
   $('load-status').textContent = `Loaded ${D.entries.length} entries, ${D.layers.length} layers, ${D.lenses.length} lenses${D.commit ? ` at commit ${D.commit.slice(0, 7)}` : ''}.`;
   renderLayers(); renderSharing(); renderEnvironments(); renderInstanceEdits(); renderLensPanel(); renderCatalog(); renderEval();
+  T = d.templates && d.templates.available === true && Array.isArray(d.templates.items) ? d.templates : {available: false, items: []};
+  renderTemplates();
+  $('open-templates').addEventListener('click', () => { showView('templates', false); $('templates-h').focus(); });
   initViews();
 }
 
