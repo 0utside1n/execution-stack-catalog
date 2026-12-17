@@ -9,7 +9,7 @@ Open an issue with the entry name, what is wrong, and a link to an official sour
 ## Change or add an entry
 
 1. Read [formats/README.md](formats/README.md). Entries hold facts only: no scores, no "best".
-2. Edit or add one file in `catalog/entries/`. Link an official source for every fact that can change, such as price, license or version, and set the date you checked it.
+2. Edit or add one file in `catalog/entries/`. Link an official source for every fact that can change, such as price, license or version, and set the date you checked it. Tag every layer the thing really does, with a source for each ([rule 4](formats/README.md#rules-for-entries)).
 3. Leave out anything personal: names, emails, account details, local paths and your own stack files.
 4. Run the checks from the repository root:
 
