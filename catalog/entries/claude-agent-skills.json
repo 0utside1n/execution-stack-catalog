@@ -4,7 +4,8 @@
   "name": "Claude Agent Skills",
   "kind": "product",
   "layers": [
-    "skills-mcp"
+    "skills-mcp",
+    "context-delivery"
   ],
   "does": "Claude Code skills use SKILL.md and Claude Code extensions for reusable, on-demand instructions and resources.",
   "pieces": [
@@ -61,6 +62,13 @@
         "type": "official-docs",
         "marker": "Local Claude Code: Data flow and dependencies",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-docs",
+        "marker": "a skill’s body loads only when it’s used",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -69,7 +77,7 @@
     "Current official discovery table or invocation policy contradicts scope notes.",
     "Provider- or plan-specific retention terms supersede stated defaults."
   ],
-  "notes": "Claude Code uses SKILL.md folders with automatic discovery or manual invocation; scopes include enterprise, personal, project, nested/additional directories, plugins, and eligible synced account skills. Local personal skills are not automatically cloud skills. Host-specific invocation, dynamic context and subagent execution are not portable guarantees.",
+  "notes": "Claude Code uses SKILL.md folders with automatic discovery or manual invocation; scopes include enterprise, personal, project, nested/additional directories, plugins, and eligible synced account skills. Local personal skills are not automatically cloud skills. Host-specific invocation, dynamic context and subagent execution are not portable guarantees.\n\n2026-12-17 layer check: also tagged context-delivery: instructions load into a session only when used.",
   "privacy": {
     "notes": "Local execution sends model prompts and outputs over the network. Claude Code data usage documentation describes consumer training opt-in retention of 5 years, otherwise 30 days; commercial standard 30 days with qualified zero-data-retention options. Local transcripts default to 30 days with exceptions. Cloud execution and provider terms differ; GitHub credentials may remain server-side through a proxy."
   }

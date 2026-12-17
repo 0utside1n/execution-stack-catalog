@@ -1,0 +1,89 @@
+{
+  "format_version": "0.1",
+  "id": "contextlattice",
+  "name": "ContextLattice",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "knowledge-rag"
+  ],
+  "does": "Local context layer that reopens a task as one bounded pack: objective, decisions, repository state, risks, proof and next move, with sources and what was left out. Command line first, with HTTP and MCP.",
+  "pieces": [
+    {
+      "piece": "Local stack",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Needs a Compose v2 container runtime; on Windows through WSL2, with a separate installer listed."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "mixed",
+    "free_tier": "The public local version needs no account.",
+    "limits": "Separate paid versions add collaboration and hosted distribution; prices not checked.",
+    "self_host_cost_note": "Own hardware."
+  },
+  "links": {
+    "official": "https://github.com/sheawinkler/ContextLattice"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release tag v5.2.0; default branch commit 2026-12-03."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/sheawinkler/ContextLattice/blob/6cc87ff7fea5/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "It reconstructs the active objective, selects the evidence that matters",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/sheawinkler/ContextLattice/blob/6cc87ff7fea5/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Windows through WSL2",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/sheawinkler/ContextLattice/blob/6cc87ff7fea5/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Paid artifacts add governed collaboration",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/sheawinkler/ContextLattice/blob/6cc87ff7fea5/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "willder-core",
+      "powercontext",
+      "context-harness"
+    ]
+  },
+  "notes": "Search words: context broker, context pack. Nothing run.",
+  "version": {
+    "latest": "v5.2.0"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Own computer."
+  }
+}

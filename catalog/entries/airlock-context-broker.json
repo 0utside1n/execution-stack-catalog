@@ -1,0 +1,74 @@
+{
+  "format_version": "0.1",
+  "id": "airlock-context-broker",
+  "name": "Airlock",
+  "kind": "product",
+  "layers": [
+    "context-delivery"
+  ],
+  "does": "Keeps a source file encrypted and lets an agent ask questions about it. A separate broker checks written policies with a trusted model, returns an answer, a limited view or a refusal, and records what was released.",
+  "pieces": [
+    {
+      "piece": "Broker, dashboard and tools",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Python 3.11+, Node.js 20+ and an OpenAI API key."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "usage",
+    "self_host_cost_note": "OpenAI inference is charged per use; the rest runs locally."
+  },
+  "links": {
+    "official": "https://github.com/Asymptote-Labs/airlock"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit 2026-09-10; no release tags found."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Asymptote-Labs/airlock/blob/28be69f6ea35/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Airlock is an open-source context broker for AI agents.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Asymptote-Labs/airlock/blob/28be69f6ea35/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Its LLM-based policy decisions remain fallible.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Asymptote-Labs/airlock/blob/28be69f6ea35/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "theaios-context-router"
+    ]
+  },
+  "notes": "A demonstration: handles CSV files only, and the policy model sees the full file. Not tagged approvals, because a model, not a person, decides. Nothing run.",
+  "privacy": {
+    "self_hostable": true,
+    "notes": "The decrypted file is sent to the chosen model provider."
+  }
+}

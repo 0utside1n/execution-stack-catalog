@@ -1,0 +1,100 @@
+{
+  "format_version": "0.1",
+  "id": "agentgateway",
+  "name": "agentgateway",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "model-access",
+    "model-routing"
+  ],
+  "does": "Open-source proxy for agent traffic: joins MCP tool servers and OpenAPI backends behind one address, routes model requests with budgets and failover, and carries agent-to-agent calls. Rules decide who may use each tool.",
+  "pieces": [
+    {
+      "piece": "Proxy with built-in UI",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "One program with a YAML file, or a container image."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed server or Kubernetes."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Own hardware; model and tool services are separate."
+  },
+  "links": {
+    "official": "https://github.com/agentgateway/agentgateway",
+    "docs": "https://agentgateway.dev/docs/standalone/latest"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release tag v1.8.1; default branch commit 2026-12-17. A Linux Foundation project."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/agentgateway/agentgateway/blob/d0ab5aba2c43/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Connect LLMs to tools and external data sources via MCP with tool federation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/agentgateway/agentgateway/blob/d0ab5aba2c43/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "budget and spend controls, prompt enrichment, load balancing, and failover",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/agentgateway/agentgateway/blob/d0ab5aba2c43/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "fine-grained RBAC with CEL policy engine",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/agentgateway/agentgateway/blob/d0ab5aba2c43/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://geekflare.com/open-source/mcp-gateway/",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "lead",
+        "marker": "about 0.4 ms added per tool call",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "toolhive-vmcp",
+      "docker-mcp-gateway",
+      "ibm-mcp-context-forge",
+      "bifrost",
+      "mcpjungle"
+    ]
+  },
+  "notes": "Sign-in is off until configured: set it before use. An independent October 2026 test measured about 0.4 ms added per tool call. It decides which tools an agent may reach; it does not supply rules, files or facts, so it is not tagged context-delivery. Search words: MCP gateway, tool broker. Nothing run.",
+  "version": {
+    "latest": "v1.8.1"
+  },
+  "privacy": {
+    "self_hostable": true
+  }
+}

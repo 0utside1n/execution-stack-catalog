@@ -5,7 +5,8 @@
   "kind": "product",
   "layers": [
     "model-access",
-    "model-routing"
+    "model-routing",
+    "skills-mcp"
   ],
   "does": "Self-hostable HTTP AI gateway for unified model access, weighted routing, failover, virtual-key governance, caching and observability; embedded Go SDK. v1.5.0 documents MCP virtual-key tool authorization at execution time.",
   "pieces": [
@@ -154,6 +155,13 @@
         "type": "official-docs",
         "marker": "MCP Clients on All VKs",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.getbifrost.ai/mcp/overview",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-docs",
+        "marker": "Expose Bifrost as an MCP server for Claude Desktop and other clients",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -161,7 +169,8 @@
   "relations": {
     "overlaps": [
       "litellm",
-      "cloudflare-ai-gateway"
+      "cloudflare-ai-gateway",
+      "agentgateway"
     ],
     "connects_to": [
       "ollama"
@@ -181,5 +190,5 @@
     "self_hostable": true,
     "notes": "Content may be logged. Configure log-content and raw capture controls; enterprise private VPC/on-prem available. No guarantee of upstream residency."
   },
-  "notes": "v1.5.0 documents MCP tool authorization; rolling governance docs distinguish OSS single-node budgeting from enterprise clustering. Premium budget fallback is documented, not authorized. Exact deployed edition, upstream cost and enforcement UNRUN. v1.5.0 also documents an opt-in all-virtual-key MCP-client allowance. Explicit auth and global grants must be qualified; anonymous MCP tool scope is unverified here."
+  "notes": "v1.5.0 documents MCP tool authorization; rolling governance docs distinguish OSS single-node budgeting from enterprise clustering. Premium budget fallback is documented, not authorized. Exact deployed edition, upstream cost and enforcement UNRUN. v1.5.0 also documents an opt-in all-virtual-key MCP-client allowance. Explicit auth and global grants must be qualified; anonymous MCP tool scope is unverified here.\n\n2026-12-17 layer check: also tagged skills-mcp: it connects to MCP tool servers and can serve their tools to other clients."
 }

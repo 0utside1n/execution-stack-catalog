@@ -4,7 +4,9 @@
   "name": "ToolHive Desktop and CLI",
   "kind": "product",
   "layers": [
-    "skills-mcp"
+    "skills-mcp",
+    "sandbox",
+    "credentials"
   ],
   "does": "Desktop UI and CLI discover, configure and run local containerized MCP servers and can manage remote MCP proxies. The Kubernetes operator, self-hosted registry and virtual MCP gateway are distinct surfaces.",
   "pieces": [
@@ -117,6 +119,27 @@
         "type": "official-docs",
         "marker": "Add remote MCP servers to Claude Desktop",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-docs",
+        "marker": "runs MCP servers in isolated containers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-cli/secrets-management",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-docs",
+        "marker": "ToolHive provides built-in secrets management features",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-cli/skills-management",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-docs",
+        "marker": "Manage agent skills",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -129,7 +152,7 @@
     "A supported local mode does not use containers for the claimed local workload.",
     "A documented remote-proxy mode does not support the claimed interface."
   ],
-  "notes": "Separate releases: CLI/runtime v0.68.0 (2026-11-23), desktop UI v0.42.0 (2026-11-24). Local vMCP uses the CLI; shared operator deployment is distinct. FAQ states desktop manages its bundled CLI and can conflict with separate standalone CLI; release numbers are not proof of the bundled CLI version. Local runtimes include Docker and Podman; Kubernetes uses cluster runtime. Community and Enterprise are distinct.\n\n2026-12-10 targeted documentary clarification: For Claude Desktop third-party LLM gateway mode, ToolHive applies remote connector configuration. Claude Desktop itself performs OAuth and calls the final absolute HTTPS endpoint (no redirects), without the local ToolHive MCP proxy. This bypass is distinct from hosted Claude custom MCP and ordinary ToolHive local proxy mode; do not count local proxy policies as mediation of this path. Actual configured client and endpoint enforcement unverified.",
+  "notes": "Separate releases: CLI/runtime v0.68.0 (2026-11-23), desktop UI v0.42.0 (2026-11-24). Local vMCP uses the CLI; shared operator deployment is distinct. FAQ states desktop manages its bundled CLI and can conflict with separate standalone CLI; release numbers are not proof of the bundled CLI version. Local runtimes include Docker and Podman; Kubernetes uses cluster runtime. Community and Enterprise are distinct.\n\n2026-12-10 targeted documentary clarification: For Claude Desktop third-party LLM gateway mode, ToolHive applies remote connector configuration. Claude Desktop itself performs OAuth and calls the final absolute HTTPS endpoint (no redirects), without the local ToolHive MCP proxy. This bypass is distinct from hosted Claude custom MCP and ordinary ToolHive local proxy mode; do not count local proxy policies as mediation of this path. Actual configured client and endpoint enforcement unverified.\n\n2026-12-17 layer check: also tagged sandbox (runs each MCP server in an isolated container) and credentials (has its own encrypted secret store). Skill installs stay under skills-mcp.",
   "privacy": {
     "data_location": "Local runtime and chosen remote endpoints; default usage metrics sent to update service.",
     "self_hostable": true,
@@ -139,5 +162,10 @@
     "latest": "v0.68.0",
     "released": "2026-11-23",
     "source": "https://api.github.com/repos/stacklok/toolhive/releases/latest"
+  },
+  "relations": {
+    "overlaps": [
+      "docker-mcp-gateway"
+    ]
   }
 }

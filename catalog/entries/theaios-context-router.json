@@ -1,0 +1,75 @@
+{
+  "format_version": "0.1",
+  "id": "theaios-context-router",
+  "name": "Context Router (theaios)",
+  "kind": "product",
+  "layers": [
+    "context-delivery"
+  ],
+  "does": "Python library and command line that picks context by written rules: sources, routes, per-agent allow and deny lists and a token budget in one YAML file. Ranks and trims what it returns.",
+  "pieces": [
+    {
+      "piece": "Library and CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Own hardware. Optional embedding ranking uses a paid OpenAI key."
+  },
+  "links": {
+    "official": "https://github.com/Cohorte-ai/context-router"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Version 0.2.4; default branch commit 2026-11-09. Small, new project."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Cohorte-ai/context-router/blob/551922d303f1/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Define how AI agents discover and receive context in YAML.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Cohorte-ai/context-router/blob/551922d303f1/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "per-agent allow/deny lists for sources and file paths",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Cohorte-ai/context-router/blob/551922d303f1/pyproject.toml",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "version = \"0.2.4\"",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "hol-cigar",
+      "ctxhelm"
+    ]
+  },
+  "notes": "Search words: context broker, context router. Nothing run.",
+  "version": {
+    "latest": "0.2.4"
+  },
+  "privacy": {
+    "self_hostable": true
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "format_version": "0.1",
+  "id": "powercontext",
+  "name": "PowerContext",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "knowledge-rag"
+  ],
+  "does": "Context service for agents: turns conversations, documents and work records into searchable, traceable knowledge and adds it to an agent's context through hooks, MCP, SDKs or a model gateway. Supports handoffs between agents.",
+  "pieces": [
+    {
+      "piece": "Server and storage",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Windows support is documented as experimental; native gateway packages cover Linux and macOS."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed server; inferred, not a packaged offer."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Own hardware. Automatic extraction needs generation and embedding models, or a supported existing subscription."
+  },
+  "links": {
+    "official": "https://github.com/oceanbase/powercontext",
+    "docs": "https://powercontext.oceanbase.io/en/docs/get-started/quickstart/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Documentation pins release 1.6.3; default branch commits in December 2026."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/oceanbase/powercontext/blob/799d337966bf/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "The open-source context service for AI agents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/oceanbase/powercontext/blob/799d337966bf/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Windows support is experimental",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/oceanbase/powercontext/blob/799d337966bf/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "32.57% fewer tokens",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/oceanbase/powercontext/blob/799d337966bf/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "willder-core",
+      "contextlattice",
+      "mem0",
+      "claude-mem"
+    ]
+  },
+  "notes": "The maintainers report 32.57% fewer tokens on 24 coding tasks in gateway mode; not independently checked, and a basic install does not reproduce that setup. The gateway sits in the model path and injects context, but it is not tagged as a model router. Search words: context broker. Nothing run.",
+  "version": {
+    "latest": "1.6.3"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Own machine when self-hosted."
+  }
+}
