@@ -1,0 +1,22 @@
+name: Wrong or old fact
+description: A price, limit, license, version or link is wrong.
+title: "Fact: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry?
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to an official source
+    validations:
+      required: true

@@ -1,0 +1,15 @@
+name: Problem with the stack builder
+description: Something in the page, checks or templates does not work.
+title: "Bug: "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what happened?
+      description: Leave out private details from your own stack.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device

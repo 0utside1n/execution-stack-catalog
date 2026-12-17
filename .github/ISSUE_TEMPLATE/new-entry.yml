@@ -1,0 +1,22 @@
+name: Suggest an entry
+description: A tool, service or practice the catalog should have.
+title: "Entry: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Official link
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it do, and which layer does it fit?
+    validations:
+      required: true

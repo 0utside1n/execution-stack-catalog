@@ -1,5 +1,10 @@
 # Changelog
 
+## New home and project page
+
+- The project now lives at `esc-builder/execution-stack-catalog`. Old repository links redirect; the old site address does not.
+- New README, contributing guide, security policy, and issue and pull request forms.
+
 ## Templates: self-run trading research
 
 - `guides/examples/self-run-trading-research/` appears in the Templates tab: a planning-only stack for running your own data, rules, backtests and screen. Most layers are left open, and its guide compares it with the TradingView-only `manual-trading-research`. It has never been built.
