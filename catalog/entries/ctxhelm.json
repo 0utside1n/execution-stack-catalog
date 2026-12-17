@@ -1,0 +1,78 @@
+{
+  "format_version": "0.1",
+  "id": "ctxhelm",
+  "name": "ctxhelm",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "skills-mcp"
+  ],
+  "does": "Local, read-only tool and MCP server that turns a coding task into a ranked plan of files, tests, dependency links, history hints and constraints for an agent to read first. It does not edit code.",
+  "pieces": [
+    {
+      "piece": "CLI and MCP server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Release builds cover Linux x86-64 and macOS; no Windows build is documented."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Own hardware; no hosted service."
+  },
+  "links": {
+    "official": "https://github.com/thromel/ctxhelm"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Default branch commit and release v2.4.7 in June 2026, about six months before this check."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/thromel/ctxhelm/blob/9c10b24c6eae/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "a local-first, read-only context compiler for coding agents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/thromel/ctxhelm/blob/9c10b24c6eae/docs/release.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "x86_64-unknown-linux-gnu",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/thromel/ctxhelm/blob/9c10b24c6eae/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "hol-cigar",
+      "theaios-context-router"
+    ]
+  },
+  "notes": "For code repositories only. Accuracy figures in the README are the author's own. Search words: context broker, context compiler. Nothing run.",
+  "version": {
+    "latest": "v2.4.7"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Local state on the same computer."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format_version": "0.1",
+  "id": "willder-core",
+  "name": "Willder Core",
+  "kind": "product",
+  "layers": [
+    "context-delivery",
+    "knowledge-rag"
+  ],
+  "does": "Shared context layer for several agents: a short brief at task start with the scope's rules, decisions and recent writes; versioned facts with who wrote them; scoped, expiring agent tokens and an audit log. Connects over MCP.",
+  "pieces": [
+    {
+      "piece": "Engine (Postgres with pgvector, Neo4j, memory service, MCP server)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker with Compose v2 and a few GB of disk."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed server; inferred, not a packaged offer."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Hosted service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Engine code is MIT. Hosted service price not checked.",
+    "self_host_cost_note": "Own hardware; an optional model endpoint for fact extraction may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/willderai/willder-core",
+    "docs": "https://github.com/willderai/willder-core/blob/main/docs/self-host.md"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "First release v0.1.0; default branch commit 2026-11-24. New project; activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/willderai/willder-core/blob/6f5e1ed1b4e7/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "At the start of a task an agent gets a short brief",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/willderai/willder-core/blob/6f5e1ed1b4e7/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "No cost saving is claimed.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/willderai/willder-core/blob/6f5e1ed1b4e7/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "powercontext",
+      "contextlattice",
+      "mem0",
+      "graphiti"
+    ]
+  },
+  "notes": "Documented limits: access is decided in the application, not by the database; a connected source takes the access of the scope it lands in; conflicting writes are detected and announced, not settled. Search words: context broker, task brief. Nothing run.",
+  "version": {
+    "latest": "v0.1.0"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Own machine when self-hosted."
+  }
+}

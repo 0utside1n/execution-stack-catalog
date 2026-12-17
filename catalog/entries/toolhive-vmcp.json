@@ -4,7 +4,8 @@
   "name": "ToolHive Virtual MCP Server",
   "kind": "product",
   "layers": [
-    "skills-mcp"
+    "skills-mcp",
+    "workflow-automation"
   ],
   "does": "vMCP combines local or remote MCP backends behind one endpoint, with tool routing, authentication and optional composite workflows. Local CLI evaluation and shared Kubernetes deployments are separate modes.",
   "pieces": [
@@ -147,6 +148,20 @@
         "type": "official-docs",
         "marker": "Session storage",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/composite-tools",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-docs",
+        "marker": "Composite tools let you define multi-step workflows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.stacklok.com/toolhive/guides-vmcp/optimizer",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-docs",
+        "marker": "Optimize tool discovery",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -160,7 +175,7 @@
     "A documented supported backend type cannot be aggregated in the stated release.",
     "A workflow approval gate fails to prevent a scoped dummy action in a later approved test."
   ],
-  "notes": "Local CLI mode requires CLI v0.24.0+, a container runtime and a running ToolHive group. Quick mode uses anonymous authentication confined to loopback by the documented implementation; non-loopback requires configured client authentication. Local audit logging defaults off; local sessions have a documented 30-minute inactivity default. Optional embeddings can use local or external services. Shared Kubernetes operation is distinct. Opened operator chart reference shows chart 0.66.0 and vMCP image v0.66.0; search excerpt showed 0.67.1 instead. These are documentation snapshots, not latest chart or installed versions.\n\n2026-12-10 targeted documentary clarification: Embedded authorization server is available only on Kubernetes Operator deployments, not local quick mode. vMCP inline authServerConfig supports CIMD or DCR, upstream sign-in and signed ToolHive JWTs; CIMD identity stays inside the AS, which uses separately configured upstream credentials. Each backend needs explicit upstreamInject or tokenExchange mapping. Available act/roles may feed audit and policy; delegation minting is separately configured. Refresh uncertainty can result in new ToolHive tokens even if upstream checks fail transiently; active ID claims may remain stale when providers never return new ID tokens. Default in-memory session storage loses upstream tokens on pod restart; persistent Redis Sentinel is configurable. This is not evidence of task-bound effect authorization or guaranteed fail-closed renewal. Exact edition and enforcement unverified.",
+  "notes": "Local CLI mode requires CLI v0.24.0+, a container runtime and a running ToolHive group. Quick mode uses anonymous authentication confined to loopback by the documented implementation; non-loopback requires configured client authentication. Local audit logging defaults off; local sessions have a documented 30-minute inactivity default. Optional embeddings can use local or external services. Shared Kubernetes operation is distinct. Opened operator chart reference shows chart 0.66.0 and vMCP image v0.66.0; search excerpt showed 0.67.1 instead. These are documentation snapshots, not latest chart or installed versions.\n\n2026-12-10 targeted documentary clarification: Embedded authorization server is available only on Kubernetes Operator deployments, not local quick mode. vMCP inline authServerConfig supports CIMD or DCR, upstream sign-in and signed ToolHive JWTs; CIMD identity stays inside the AS, which uses separately configured upstream credentials. Each backend needs explicit upstreamInject or tokenExchange mapping. Available act/roles may feed audit and policy; delegation minting is separately configured. Refresh uncertainty can result in new ToolHive tokens even if upstream checks fail transiently; active ID claims may remain stale when providers never return new ID tokens. Default in-memory session storage loses upstream tokens on pod restart; persistent Redis Sentinel is configurable. This is not evidence of task-bound effect authorization or guaranteed fail-closed renewal. Exact edition and enforcement unverified.\n\n2026-12-17 layer check: also tagged workflow-automation (composite tools run multi-step workflows across servers). It can pick which tools an agent sees, so it is sometimes called a tool or context broker; it does not supply rules, files or facts, so it is not tagged context-delivery.",
   "privacy": {
     "data_location": "vMCP routes requests to selected local or remote backends; optional embeddings can use external services; usage metrics sent externally by default.",
     "self_hostable": true,
@@ -170,5 +185,11 @@
     "latest": "v0.68.0",
     "released": "2026-11-23",
     "source": "https://api.github.com/repos/stacklok/toolhive/releases/latest"
+  },
+  "relations": {
+    "overlaps": [
+      "agentgateway",
+      "docker-mcp-gateway"
+    ]
   }
 }

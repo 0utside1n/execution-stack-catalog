@@ -4,7 +4,8 @@
   "name": "claude-mem",
   "kind": "product",
   "layers": [
-    "knowledge-rag"
+    "knowledge-rag",
+    "context-delivery"
   ],
   "does": "Agent memory system with local worker, observer and optional cloud synchronization.",
   "pieces": [
@@ -120,6 +121,13 @@
         "type": "official-docs",
         "marker": "Error tracking opt-out (independent)",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/thedotmack/claude-mem/blob/58b0d9c6e4a3/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "The next session starts with a short index of what matters",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -140,5 +148,6 @@
   "falsifiers": [
     "Proposed check (not executed): unexpected outbound data transfer when sync, image inference and telemetry settings are disabled would falsify configured-local assumption.",
     "Proposed check (not executed): confirm observer trial, payment requirement and fallback against vendor terms."
-  ]
+  ],
+  "notes": "2026-12-17 layer check: also tagged context-delivery: a new session starts with a short index of earlier work."
 }

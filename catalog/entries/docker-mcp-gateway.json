@@ -4,7 +4,9 @@
   "name": "Docker MCP Gateway",
   "kind": "product",
   "layers": [
-    "skills-mcp"
+    "skills-mcp",
+    "sandbox",
+    "credentials"
   ],
   "does": "Docker MCP Gateway is a CLI plugin and proxy for MCP server lifecycle, routing, credentials and profiles. Runs with Docker Desktop Toolkit or separately with Docker Engine.",
   "pieces": [
@@ -128,6 +130,20 @@
         "type": "official-release",
         "marker": "v0.44.3",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/docker/mcp-gateway",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Each local MCP sever in the catalog runs in an isolated Docker container",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/docker/mcp-gateway",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Secure handling of API keys and credentials via Docker Desktop",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -136,9 +152,13 @@
     "connects_to": [
       "docker-mcp-toolkit",
       "docker-engine"
+    ],
+    "overlaps": [
+      "agentgateway",
+      "toolhive-vmcp"
     ]
   },
-  "notes": "Gateway MIT applies to its code only; the Desktop-dependent route has separate Docker Subscription Service Agreement eligibility, and Docker Engine/Moby and server images have separate terms. Standalone deployment costs remain unknown.\nManual standalone Engine installation documented. MIT code license distinct from Desktop, image and hosted terms. v0.44.3 visible as pre-release 2026-10-26; stable version not established.\nv0.44.3 tag was published 2026-10-26 as a prerelease; Docker Desktop 4.99.0 release notes dated 2026-11-09 list MCP CLI v0.44.3 as bundled. The latest-release API gave 404 in this correction. This does not prove absence of a stable release. Exact latest standalone version remains unverified.\nDocumented standalone route needs a functioning Docker Engine; Desktop route uses its bundled Gateway. Do not interpret `connects_to` as requiring both Toolkit and a separately selected Engine. VPS is a deferred conditional mapping; exact supported rented host not established. Log/configuration/credential recovery remains unknown.",
+  "notes": "Gateway MIT applies to its code only; the Desktop-dependent route has separate Docker Subscription Service Agreement eligibility, and Docker Engine/Moby and server images have separate terms. Standalone deployment costs remain unknown.\nManual standalone Engine installation documented. MIT code license distinct from Desktop, image and hosted terms. v0.44.3 visible as pre-release 2026-10-26; stable version not established.\nv0.44.3 tag was published 2026-10-26 as a prerelease; Docker Desktop 4.99.0 release notes dated 2026-11-09 list MCP CLI v0.44.3 as bundled. The latest-release API gave 404 in this correction. This does not prove absence of a stable release. Exact latest standalone version remains unverified.\nDocumented standalone route needs a functioning Docker Engine; Desktop route uses its bundled Gateway. Do not interpret `connects_to` as requiring both Toolkit and a separately selected Engine. VPS is a deferred conditional mapping; exact supported rented host not established. Log/configuration/credential recovery remains unknown.\n\n2026-12-17 layer check: also tagged sandbox (local catalog servers run in isolated containers) and credentials (handles keys and OAuth through Docker Desktop).",
   "custom_work_left": {
     "level": "config",
     "what": "Choose Desktop-integrated or standalone Engine route; configure profiles, server credentials and client connection. Verify upstream availability, logging/credential storage and policy boundaries."

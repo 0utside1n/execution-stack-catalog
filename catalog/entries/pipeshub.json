@@ -1,0 +1,93 @@
+{
+  "format_version": "0.1",
+  "id": "pipeshub",
+  "name": "PipesHub",
+  "kind": "product",
+  "layers": [
+    "knowledge-rag",
+    "context-delivery"
+  ],
+  "does": "Self-hosted or cloud search and context layer over 50+ work apps. Checks the asking person's permissions on each tool call, answers with citations, and serves the same context to agents over MCP and SDKs.",
+  "pieces": [
+    {
+      "piece": "Platform (web app, API, indexing, graph, vector and document stores)",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Docker with Compose v2; several databases."
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed server; inferred, not a packaged offer."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "PipesHub Cloud",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0, with PipesHub Enterprise License for ee folders",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Cloud and enterprise prices not checked.",
+    "self_host_cost_note": "Own hardware and model costs."
+  },
+  "links": {
+    "official": "https://github.com/pipeshub-ai/pipeshub-ai"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release tag v1.3.0; default branch commit 2026-12-17."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/pipeshub-ai/pipeshub-ai/blob/e0a763f1769c/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Permission check on every call",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/pipeshub-ai/pipeshub-ai/blob/e0a763f1769c/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "EnterpriseRAG-Bench",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/pipeshub-ai/pipeshub-ai/blob/e0a763f1769c/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "every \"ee\" folder",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "anythingllm",
+      "powercontext"
+    ]
+  },
+  "notes": "The README reports first of 39 systems on EnterpriseRAG-Bench, run by Onyx; other results are its own. Search words: context layer. Nothing run.",
+  "version": {
+    "latest": "v1.3.0"
+  },
+  "privacy": {
+    "self_hostable": true,
+    "data_location": "Own machine when self-hosted."
+  }
+}

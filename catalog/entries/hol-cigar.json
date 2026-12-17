@@ -1,0 +1,77 @@
+{
+  "format_version": "0.1",
+  "id": "hol-cigar",
+  "name": "CIGAR",
+  "kind": "product",
+  "layers": [
+    "context-delivery"
+  ],
+  "does": "Library and runtime that compiles a small, cited context for each request from sources you supply, inside an exact token budget, with a record of where each line came from. Also records handoffs and outside actions.",
+  "pieces": [
+    {
+      "piece": "Library, local broker and optional server",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Rust, Python and Node packages; local graphs need no account, keys or database."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Own hardware."
+  },
+  "links": {
+    "official": "https://github.com/hashgraph-online/hol-cigar",
+    "docs": "https://github.com/hashgraph-online/hol-cigar/blob/main/docs/README.md"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Release tag v0.14.2; default branch commit 2026-12-15. Version is below 1.0."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/hashgraph-online/hol-cigar/blob/2e1191f7f956/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Give AI agents the right context, with citations, inside an exact token budget.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/hashgraph-online/hol-cigar/blob/2e1191f7f956/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Keep the graph open across requests",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/hashgraph-online/hol-cigar/blob/2e1191f7f956/LICENSE",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "theaios-context-router",
+      "ctxhelm"
+    ]
+  },
+  "notes": "You supply the document text; it is a building block, not a ready-made service. Search words: context broker, context compiler. Nothing run.",
+  "version": {
+    "latest": "v0.14.2"
+  },
+  "privacy": {
+    "self_hostable": true
+  }
+}

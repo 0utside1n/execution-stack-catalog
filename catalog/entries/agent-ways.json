@@ -4,7 +4,8 @@
   "name": "Agent Ways",
   "kind": "product",
   "layers": [
-    "skills-mcp"
+    "skills-mcp",
+    "context-delivery"
   ],
   "does": "Agent Ways is a local Claude Code-oriented workflow and context-injection suite with hook-based guidance and optional model-based relevance judging.",
   "pieces": [
@@ -170,11 +171,18 @@
         "type": "official-docs",
         "marker": "Standard Retention Timeframe",
         "read": "full"
+      },
+      {
+        "url": "https://github.com/aaronsb/agent-ways/blob/cae750e9805e/README.md",
+        "accessed": "2026-12-17 15:00 Pacific",
+        "type": "official-repo",
+        "marker": "they fire before tools execute",
+        "read": "excerpt-only"
       }
     ]
   },
   "checked": "2026-11-24",
-  "notes": "README describes Claude Code support; other agent support in development (excerpt). ADR-712 accepted Nov 20 amends prior prompt-only judging: all eligible candidate types/lanes/threads after refire screening, with exceptions and fallback; tagged gate switch is Every and internal Claude Code judge module registers prompt and selected tool calls. Earlier diagram reflects superseded design, not reliable current behavior. Judge controls guidance injection, not host action authorization. Other hooks not audited. Governance mapping is not compliance attestation. Static source inspection only; no runtime proof.",
+  "notes": "README describes Claude Code support; other agent support in development (excerpt). ADR-712 accepted Nov 20 amends prior prompt-only judging: all eligible candidate types/lanes/threads after refire screening, with exceptions and fallback; tagged gate switch is Every and internal Claude Code judge module registers prompt and selected tool calls. Earlier diagram reflects superseded design, not reliable current behavior. Judge controls guidance injection, not host action authorization. Other hooks not audited. Governance mapping is not compliance attestation. Static source inspection only; no runtime proof.\n\n2026-12-17 layer check: also tagged context-delivery: it adds written guidance to a session just before tools run.",
   "falsifiers": [
     "Pinned release licence/REUSE annotations differ from main default or exceptions.",
     "A no-key or off-mode runtime trace sends judge requests, or a judged request includes more data than the documented fields.",
