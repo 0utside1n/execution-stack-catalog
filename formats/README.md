@@ -20,6 +20,8 @@ Machine files are the record. This page explains them.
 2. Every fact that can change (price, free tier, version, licence) has an official source with an access time and a short marker. A summarising fetch is marked `excerpt-only`.
 3. `pieces` lists each part that can be hosted differently, with every mode it supports.
 4. `relations` are facts about fit (connects to, replaces, overlaps), using entry ids.
+   - `layers` lists every layer whose job the product's own documentation says it does, not only the main one. When you add or recheck an entry, read through the whole of `layers.json`. Each extra layer has a source in the entry, and the reason goes in `notes`.
+   - Do not tag a layer the product only connects to or resembles. The builder counts a chosen entry as filling its layer, so a wrong tag on a required layer makes a stack look complete when it is not. Say in `notes` why a likely-looking layer was left out.
 5. Custom builds use `kind: custom-build` and a `custom_level`; third-party projects use `project_status`.
 6. No personal material. Write "the owner" or "a user", never a name.
 7. Entries are added, never silently removed. A wrong fact is corrected with a new `checked` date and a source.
