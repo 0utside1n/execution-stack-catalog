@@ -27,7 +27,7 @@ jobs:
       - name: Scan metadata and added lines
         env:
           SCRUB_WORDS: ${{ secrets.SCRUB_WORDS }}
-          SCRUB_PRIVATE_REPOS: ${{ secrets.SCRUB_WORDS }}
+          SCRUB_PRIVATE_REPOS: ${{ secrets.SCRUB_PRIVATE_REPOS }}
         run: python3 -I "$RUNNER_TEMP/pr_scrub_check.py" "$GITHUB_WORKSPACE"
   scrub-unit-tests:
     runs-on: ubuntu-latest
