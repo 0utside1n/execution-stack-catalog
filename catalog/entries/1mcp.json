@@ -83,7 +83,7 @@
     "self_hostable": true,
     "notes": "Product usage telemetry is on by default; `1mcp telemetry disable` or DO_NOT_TRACK=1 turns it off, as documented."
   },
-  "notes": "Presets choose which tools a client sees; they do not supply rules, files or facts, so it is not tagged context-delivery. Search words: MCP gateway, tool broker. Nothing run.",
+  "notes": "Presets choose which tools a client sees; they do not supply rules, files or facts, so it is not tagged context-delivery. Search words: MCP gateway, tool broker, context broker. Nothing run.",
   "version": {
     "latest": "0.41.0"
   }
