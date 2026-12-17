@@ -90,7 +90,7 @@
       "mcpjungle"
     ]
   },
-  "notes": "Sign-in is off until configured: set it before use. An independent October 2026 test measured about 0.4 ms added per tool call. It decides which tools an agent may reach; it does not supply rules, files or facts, so it is not tagged context-delivery. Search words: MCP gateway, tool broker. Nothing run.",
+  "notes": "Sign-in is off until configured: set it before use. An independent October 2026 test measured about 0.4 ms added per tool call. It decides which tools an agent may reach; it does not supply rules, files or facts, so it is not tagged context-delivery. Search words: MCP gateway, tool broker, context broker. Nothing run.",
   "version": {
     "latest": "v1.8.1"
   },
