@@ -1,0 +1,90 @@
+{
+  "format_version": "0.1",
+  "id": "1mcp",
+  "name": "1MCP",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Joins many MCP tool servers behind one program and one address, with presets and filters that choose which tools a client sees. A command-line mode lets an agent look up and call tools step by step.",
+  "pieces": [
+    {
+      "piece": "Runtime and command line",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps",
+          "notes": "Self-managed server; inferred, not a packaged offer."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "self_host_cost_note": "Own hardware; the connected tool services are separate."
+  },
+  "links": {
+    "official": "https://github.com/1mcp-app/agent",
+    "docs": "https://docs.1mcp.app/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Package version 0.41.0; default branch commit 2026-12-16."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/1mcp-app/agent/blob/34440c802872/README.md",
+        "accessed": "2026-12-17 15:07 Pacific",
+        "type": "official-repo",
+        "marker": "aggregates your MCP servers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/1mcp-app/agent/blob/34440c802872/README.md",
+        "accessed": "2026-12-17 15:07 Pacific",
+        "type": "official-repo",
+        "marker": "Lazy loading is an opt-in",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/1mcp-app/agent/blob/34440c802872/README.md",
+        "accessed": "2026-12-17 15:07 Pacific",
+        "type": "official-repo",
+        "marker": "enabled by default",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/1mcp-app/agent/blob/34440c802872/LICENSE",
+        "accessed": "2026-12-17 15:07 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "agentgateway",
+      "mcpjungle",
+      "docker-mcp-gateway",
+      "toolhive-vmcp"
+    ]
+  },
+  "privacy": {
+    "self_hostable": true,
+    "notes": "Product usage telemetry is on by default; `1mcp telemetry disable` or DO_NOT_TRACK=1 turns it off, as documented."
+  },
+  "notes": "Presets choose which tools a client sees; they do not supply rules, files or facts, so it is not tagged context-delivery. Search words: MCP gateway, tool broker. Nothing run.",
+  "version": {
+    "latest": "0.41.0"
+  }
+}
