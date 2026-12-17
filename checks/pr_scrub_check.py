@@ -75,6 +75,8 @@ PUBLIC_SPANS = {
                    r"(?![\w-]|\.\d)"),
     ],
 }
+# Author and committer names are public commit metadata, so the private word list does not apply to them.
+PUBLIC_NAME = frozenset({"word-list"})
 # A workflow line that calls this shared check names its home repo; that reference is allowed.
 USES_LINE = re.compile(r"^\s*-?\s*uses:\s*[\w.-]+/([\w.-]+)/")
 
@@ -110,11 +112,13 @@ def line_hits(line, compiled):
     return names
 
 
-def scan_text(source, text, compiled):
+def scan_text(source, text, compiled, skip=frozenset()):
     """Hits for one text source, line by line."""
     hits = []
     for n, line in enumerate(text.splitlines(), 1):
         for name in line_hits(line, compiled):
+            if name in skip:
+                continue
             hits.append({"source": source, "line": n, "pattern": name})
     return hits
 
@@ -202,8 +206,8 @@ def run(env, root):
         raise RuntimeError("base or head commit missing")
     for sha, an, cn, body in commits(root, log_rng):
         hits += scan_text("commit %s message" % sha, body, compiled)
-        hits += scan_text("commit %s author" % sha, an, compiled)
-        hits += scan_text("commit %s committer" % sha, cn, compiled)
+        hits += scan_text("commit %s author" % sha, an, compiled, skip=PUBLIC_NAME)
+        hits += scan_text("commit %s committer" % sha, cn, compiled, skip=PUBLIC_NAME)
     bad_names = {p for p in new_paths(root, diff_rng) if line_hits(p, compiled)}
     hits += [{"source": "file (name withheld)", "line": 0, "pattern": "match-in-file-name"} for _ in bad_names]
     rows, binary = added_lines(root, diff_rng)

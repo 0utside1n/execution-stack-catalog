@@ -40,6 +40,8 @@ GOOD = [
     ("log as a verb", "Log in to the app and Log 12 lines"),
     ("issue number", "Closes #12"),
     ("human co-author without email", "Co-authored-by: Pat Lee"),
+    ("ai credit, claude", j("Assisted", "-by: Claude")),
+    ("ai credit, chatgpt", j("Assisted", "-by: ChatGPT")),
     ("own repo name allowed", "home-repo docs"),
     ("shared check reference", j("      - uses: acme-owner/alpha", "-notes/tools/pr-scrub@abc123")),
     ("public doc link", "https://docs.github.com/en/actions"),
@@ -124,6 +126,13 @@ class GitRuns(unittest.TestCase):
         head = self.commit("Add notes", "notes.txt", "plain words\n")
         verdict, rep = pc.run(self.env(head), self.d)
         self.assertEqual((verdict, rep["hits"]), ("PASS", []))
+
+    def test_author_name_may_be_a_listed_word_but_text_may_not(self):
+        sh(self.d, "git", "config", "user.name", WORDS[0])
+        head = self.commit("Add notes", "notes.txt", "plain\n")
+        self.assertEqual(pc.run(self.env(head), self.d)[0], "PASS")
+        head = self.commit("Thanks " + WORDS[0], "more.txt", "plain\n")
+        self.assertEqual(pc.run(self.env(head), self.d)[0], "STOP")
 
     def test_seeded_bad_pr_stops_on_every_source(self):
         msg = j("Add notes\n\nClau", "de-Session: x\n")
