@@ -4,7 +4,8 @@
   "name": "Linear Agent, issues and Loops",
   "kind": "product",
   "layers": [
-    "task-graph"
+    "task-graph",
+    "workflow-automation"
   ],
   "does": "Hosted issue, project and cycle tracking with API access; AI coding sessions and recurring agent Loops use workspace-level usage credits.",
   "pieces": [
@@ -69,10 +70,17 @@
         "type": "official-docs",
         "marker": "Data regions",
         "read": "full"
+      },
+      {
+        "url": "https://linear.app/docs/loops",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "Loops run on a schedule or in response to supported events",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Core plan and AI credit terms are distinct; verify current subscription currency, exact license/terms, release scope, sandbox/model data handling and export fidelity before relying on the entry.",
+  "notes": "Core plan and AI credit terms are distinct; verify current subscription currency, exact license/terms, release scope, sandbox/model data handling and export fidelity before relying on the entry.\n\n2026-12-17 layer check: also tagged workflow-automation: its Loops run on a schedule or on events.",
   "checked": "2026-11-24",
   "provider": {
     "regions": "New workspace: United States or European Union; some account, API-key, analytics and other operational data always in US.",

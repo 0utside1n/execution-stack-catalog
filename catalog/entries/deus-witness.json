@@ -1,0 +1,78 @@
+{
+  "format_version": "0.1",
+  "id": "deus-witness",
+  "name": "Deus Witness",
+  "kind": "product",
+  "layers": [
+    "approvals",
+    "skills-mcp"
+  ],
+  "does": "Checks an agent's tool calls from outside the agent: allowed calls run, forbidden ones are refused, and the rest wait for the person's passkey, with a signed receipt.",
+  "pieces": [
+    {
+      "piece": "Client, plug-in and proxy",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": false
+    },
+    {
+      "piece": "Witness server",
+      "modes": [
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted preview run by the maker."
+        },
+        {
+          "mode": "vps",
+          "notes": "Server code is published separately."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0 (clients); AGPL-3.0 (server)",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not checked."
+  },
+  "links": {
+    "official": "https://github.com/sipkigroup/witness"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/sipkigroup/witness",
+        "accessed": "2026-12-17 18:00 Pacific",
+        "type": "official-repo",
+        "marker": "asks you, in your browser or on your phone. One passkey touch answers",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://witness.sipkigroup.com",
+        "accessed": "2026-12-17 18:00 Pacific",
+        "type": "official-docs",
+        "marker": "the server code is AGPL-3.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "claude-code-hooks",
+      "mcp-guardian"
+    ]
+  },
+  "notes": "Early 0.x. Not related to in-toto Witness. Nothing run. Search words: phone approval, passkey approval, signed receipt."
+}

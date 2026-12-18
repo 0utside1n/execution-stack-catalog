@@ -6,7 +6,8 @@
   "layers": [
     "agent-workspace",
     "chat-client",
-    "skills-mcp"
+    "skills-mcp",
+    "workflow-automation"
   ],
   "does": "Open-source personal AI agent you run yourself; you talk to it through messaging apps, and it keeps state, memory and credentials on your own hardware, with swappable models and skills.",
   "pieces": [
@@ -130,6 +131,13 @@
         "type": "official-docs",
         "marker": "Secrets on disk",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.openclaw.ai/automation/cron-jobs",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "Automations are OpenClaw's built-in scheduler",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -138,7 +146,7 @@
     "self_hostable": true,
     "notes": "Docs identify secrets on disk, shared and per-agent SQLite state, transcript/log sensitive content, and disk access as a trust boundary. Separate OS users or hosts are stronger isolation; log redaction is not transcript redaction. External provider retention and channel behavior not established. Shared runtime SQLite contains channel pairing and OAuth state; per-agent SQLite contains session transcripts. Back up sensitive state under a separately designed restore policy; no backup test."
   },
-  "notes": "A self-hosted assistant stack may need separate storage, backup, networking and automation components. Verify each component and the actual runtime configuration against its documentation.",
+  "notes": "A self-hosted assistant stack may need separate storage, backup, networking and automation components. Verify each component and the actual runtime configuration against its documentation.\n\n2026-12-17 layer check: also tagged workflow-automation: it has a built-in scheduler.",
   "falsifiers": [
     "LICENSE file changes from MIT.",
     "Releases page shows a newer stable tag.",

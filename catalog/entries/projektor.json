@@ -1,0 +1,69 @@
+{
+  "format_version": "0.1",
+  "id": "projektor",
+  "name": "Projektor",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "notes",
+    "skills-mcp"
+  ],
+  "does": "Issue tracker and wiki for AI agents and people in one Cloudflare Worker: issue leases, file claims, boards and a wiki, with everything available over MCP.",
+  "pieces": [
+    {
+      "piece": "Worker with D1, KV and R2",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/TAJD/projektor"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v0.14.0 on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/TAJD/projektor",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "It runs as one Cloudflare Worker (Hono, D1, KV, R2) in your own account",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/TAJD/projektor",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "issue tracker and wiki with everything exposed over MCP",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "beads",
+      "plane"
+    ]
+  },
+  "notes": "A holder counts as gone after a short silence (120 seconds in the source read). The deploy guide describes removing old activity records after a set time. Nothing run. Search words: task board, claims, leases, wiki.",
+  "version": {
+    "latest": "v0.14.0"
+  }
+}

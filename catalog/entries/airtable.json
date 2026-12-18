@@ -4,7 +4,8 @@
   "name": "Airtable and Omni",
   "kind": "product",
   "layers": [
-    "task-graph"
+    "task-graph",
+    "workflow-automation"
   ],
   "does": "Hosted table and interface workspace with a built-in AI assistant that builds and edits records, fields and automations; user permissions constrain Omni.",
   "pieces": [
@@ -86,10 +87,17 @@
         "type": "official-docs",
         "marker": "1000 records per base",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://support.airtable.com/articles/3669392397-getting-started-with-airtable-automations",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "Automations include a trigger and one or more actions",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Verify edition, use restrictions and automation behavior separately. Omni documentation says deletion of records/tables/pages is confirmed; new automations are left off and interface publishing is left to the user. This is not evidence of a universal per-effect approval gate.",
+  "notes": "Verify edition, use restrictions and automation behavior separately. Omni documentation says deletion of records/tables/pages is confirmed; new automations are left off and interface publishing is left to the user. This is not evidence of a universal per-effect approval gate.\n\n2026-12-17 layer check: also tagged workflow-automation: it has automations with a trigger and actions.",
   "checked": "2026-11-24",
   "falsifiers": [
     "Proposed check: an interface-only collaborator can still create, edit or delete through Omni after the corresponding control is disabled.",

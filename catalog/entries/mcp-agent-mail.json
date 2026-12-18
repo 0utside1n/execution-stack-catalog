@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "mcp-agent-mail",
+  "name": "MCP Agent Mail (Rust)",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Mail-like coordination layer for coding agents, served as an MCP server: inboxes, threads, and file reservations, with a Git-backed archive.",
+  "pieces": [
+    {
+      "piece": "Server and terminal screen",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT with rider",
+    "class": "source-available"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v0.3.41 on 2026-11-21. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "A mail-like coordination layer for AI coding agents, exposed as an MCP server with 47 tools and 25 resources",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Works on Linux and macOS",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "beads",
+      "a2a-protocol"
+    ]
+  },
+  "notes": "The licence adds a rider to MIT; read it before reuse. Not filed under task-graph: it carries messages and file holds, not work items. Nothing run. Search words: agent messages, inbox, file reservations.",
+  "version": {
+    "latest": "v0.3.41"
+  }
+}

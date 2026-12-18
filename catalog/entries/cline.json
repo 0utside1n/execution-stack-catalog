@@ -4,7 +4,9 @@
   "name": "Cline",
   "kind": "product",
   "layers": [
-    "coding-agent"
+    "coding-agent",
+    "task-graph",
+    "workflow-automation"
   ],
   "does": "Coding agent with desktop app, CLI (interactive or headless), VS Code and JetBrains extensions, SDK, and Kanban task board. Supports cloud model providers and local runtimes.",
   "pieces": [
@@ -111,6 +113,20 @@
         "type": "official-docs",
         "marker": "Auto Approve is evaluated per tool call.",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.cline.bot/usage/kanban",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "dependency chains can auto-start next tasks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/cline/cline/blob/main/README.md",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Run agents on cron schedules for recurring automations",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -120,7 +136,7 @@
     "UNRUN: A configured local-runtime provider cannot be selected and used with the supported client and prerequisites; check edition/version before rejecting the compatibility claim.",
     "UNRUN: On a disposable, separately approved configuration with automatic approvals disabled, a synthetic action requiring permission executes without the expected prompt; check effective mode first."
   ],
-  "notes": "Detailed Auto Approve documentation qualifies the general overview: per-category automatic approvals exist; model classification of commands is not a fixed allowlist; a mode can auto-approve all actions. Human approval for each consequential action is therefore not guaranteed. Headless CLI and edition-specific effective controls remain to be checked.",
+  "notes": "Detailed Auto Approve documentation qualifies the general overview: per-category automatic approvals exist; model classification of commands is not a fixed allowlist; a mode can auto-approve all actions. Human approval for each consequential action is therefore not guaranteed. Headless CLI and edition-specific effective controls remain to be checked.\n\n2026-12-17 layer check: also tagged task-graph: its board starts linked tasks in order. Also tagged workflow-automation: it runs agents on a schedule.",
   "privacy": {
     "data_location": "Local client; prompts go to the chosen model provider (including local runtimes when configured).",
     "notes": "Vendor telemetry docs state default-on usage/error events, device identifier and account/organization association when signed in. Cline/ClinePass requests may include prompts and responses in telemetry; other providers receive prompts directly and Cline telemetry does not record them. Opt-out is documented; some events may continue until hub restart. Retention, credential persistence and isolation are not verified."

@@ -1,0 +1,63 @@
+{
+  "format_version": "0.1",
+  "id": "raid-approval-engine",
+  "name": "Raid (policy and approval engine)",
+  "kind": "product",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Local engine that checks proposed agent actions against fixed rules and answers allow, deny or ask; a person approves in a terminal and gets a signed, single-use receipt.",
+  "pieces": [
+    {
+      "piece": "Daemon and command line",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/offense-research/raid"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/offense-research/raid",
+        "accessed": "2026-12-17 18:00 Pacific",
+        "type": "official-repo",
+        "marker": "a human approves from a keyboard-first terminal UI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/offense-research/raid",
+        "accessed": "2026-12-17 18:00 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License 2.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "cedar",
+      "claude-code-hooks"
+    ]
+  },
+  "notes": "Not related to disk RAID or to RA.Aid. Approval is in a terminal, not on a phone. Nothing run. Search words: policy engine, CEL, signed approval, one use."
+}

@@ -4,7 +4,8 @@
   "name": "Cloudflare Agents SDK",
   "kind": "library",
   "layers": [
-    "skills-mcp"
+    "skills-mcp",
+    "workflow-automation"
   ],
   "does": "TypeScript SDK for Cloudflare agents and MCP servers, with durable agent lifecycle, state, scheduling, channels, harnesses and MCP client/server APIs. Stateless remote MCP handlers can run without persistent agent sessions.",
   "pieces": [
@@ -161,10 +162,17 @@
         "type": "official-docs",
         "marker": "Check the caller in your Worker",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/agents/agent-class/schedule-tasks/",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "await this.schedule(\"0 8 * * *\", \"dailyDigest\")",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Workers deployment mode shown. Application policy and storage are separate. npm latest 0.34.0 indicated and main manifest agrees; release date unverified. Agent runtime uses Durable Object lifecycle; stateless remote MCP handler is a different variant. Documented capabilities include state, scheduling, channels, MCP client and harnesses, with optional dependencies. Client auto-exposes tools on connection and persists connection state in agent SQL; enforce least privilege separately. Workers Free component eligibility is documented but full deployment and portability untested. Routing authentication documentation places caller checks in Worker before Durable Object routing; named-agent ownership must be checked. Trusted forwarded headers depend on no other unchecked route. Scheduler stores jobs in Lifecycle queue; in-flight work can stop at eviction. Security reporting available; advisory applicability not assessed.",
+  "notes": "Workers deployment mode shown. Application policy and storage are separate. npm latest 0.34.0 indicated and main manifest agrees; release date unverified. Agent runtime uses Durable Object lifecycle; stateless remote MCP handler is a different variant. Documented capabilities include state, scheduling, channels, MCP client and harnesses, with optional dependencies. Client auto-exposes tools on connection and persists connection state in agent SQL; enforce least privilege separately. Workers Free component eligibility is documented but full deployment and portability untested. Routing authentication documentation places caller checks in Worker before Durable Object routing; named-agent ownership must be checked. Trusted forwarded headers depend on no other unchecked route. Scheduler stores jobs in Lifecycle queue; in-flight work can stop at eviction. Security reporting available; advisory applicability not assessed.\n\n2026-12-17 layer check: also tagged workflow-automation: it has built-in schedules.",
   "checked": "2026-11-26",
   "custom_work_left": {
     "level": "significant",

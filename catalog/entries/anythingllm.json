@@ -7,7 +7,8 @@
     "chat-client",
     "knowledge-rag",
     "skills-mcp",
-    "agent-workspace"
+    "agent-workspace",
+    "workflow-automation"
   ],
   "does": "AI chat and document retrieval with agents and vector storage. Desktop/self-host support agent flows; scheduled jobs are single-user only. Managed cloud lacks built-in LLM, custom-coded agents and MCP.",
   "pieces": [
@@ -210,11 +211,18 @@
         "type": "official-docs",
         "marker": "Scaling",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.anythingllm.com/scheduled-jobs/overview",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "Scheduled Jobs let you run an AI agent on a recurring schedule",
+        "read": "excerpt-only"
       }
     ]
   },
   "checked": "2026-11-24",
-  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test. Scheduled jobs v1.13.0+ single-user only; outputs and files persisted. Desktop/Docker no-code agent flows; do not infer parity with managed multi-user edition.",
+  "notes": "Proposed catalog facts from selected source text. Hosting assumptions labeled; not an installation or readiness test. Scheduled jobs v1.13.0+ single-user only; outputs and files persisted. Desktop/Docker no-code agent flows; do not infer parity with managed multi-user edition.\n\n2026-12-17 layer check: also tagged workflow-automation: it has scheduled jobs.",
   "relations": {
     "overlaps": [
       "open-webui"

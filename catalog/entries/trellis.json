@@ -5,7 +5,8 @@
   "kind": "product",
   "layers": [
     "context-delivery",
-    "coding-agent"
+    "coding-agent",
+    "task-graph"
   ],
   "does": "Local repository framework stores scoped specs, task records and session journals. CLI sets up coding-agent context and a plan/implement/check/finish workflow; support and behavior vary by platform.",
   "pieces": [
@@ -111,6 +112,13 @@
         "type": "official-repo",
         "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/mindfold-ai/Trellis/blob/main/README.md",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Keep PRDs, implementation context, review context, and task status in",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -126,7 +134,7 @@
     "Ablation recovery does not preserve stated user-authored files or persists after verified restore contrary to docs.",
     "A workflow gate enforces host tool permission denial independent of model compliance (would change classification)."
   ],
-  "notes": "Tagged v0.6.17 README confirms scoped specs, task PRDs, personal journals, four-phase plan/implement/verify/finish and recovery transaction with restore refusal on conflicts. Published CLI and tagged manifest require Node >=18.17.0; README Python >=3.9. README claims 22 platforms, individual support untested. Separate host permissions still required; beta quick-start must not be attributed to stable. GitHub latest-release endpoint returned 404; npm latest and matching tag are supported, publish date unknown.",
+  "notes": "Tagged v0.6.17 README confirms scoped specs, task PRDs, personal journals, four-phase plan/implement/verify/finish and recovery transaction with restore refusal on conflicts. Published CLI and tagged manifest require Node >=18.17.0; README Python >=3.9. README claims 22 platforms, individual support untested. Separate host permissions still required; beta quick-start must not be attributed to stable. GitHub latest-release endpoint returned 404; npm latest and matching tag are supported, publish date unknown.\n\n2026-12-17 layer check: also tagged task-graph: it keeps task records with their status.",
   "privacy": {
     "data_location": "Project specs/tasks/journals in repository; ablation recovery transaction outside project contains exact user-authored files until verified restore.",
     "self_hostable": true,

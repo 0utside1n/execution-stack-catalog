@@ -1,0 +1,73 @@
+{
+  "format_version": "0.1",
+  "id": "kaneo",
+  "name": "Kaneo",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Project management with boards, lists, calendar and Gantt views, subtasks, dependencies, and an MCP integration.",
+  "pieces": [
+    {
+      "piece": "Server and web app",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted cloud version."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/usekaneo/kaneo"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v2.53.0 on 2026-12-13. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/usekaneo/kaneo",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "descriptions, attachments, subtasks, dependencies, labels, comments, and time tracking",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/usekaneo/kaneo/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "plane",
+      "vikunja"
+    ]
+  },
+  "notes": "No agent claims seen. Hosted price not checked. Nothing run. Search words: project board, dependencies.",
+  "version": {
+    "latest": "v2.53.0"
+  }
+}

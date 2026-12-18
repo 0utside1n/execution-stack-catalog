@@ -1,0 +1,75 @@
+{
+  "format_version": "0.1",
+  "id": "tasklease",
+  "name": "tasklease",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Leased task board for agents and workers on several machines. Cloudflare Workers and Durable Objects hold the tasks, R2 holds large files; a new task ID at each claim makes the former holder harmless.",
+  "pieces": [
+    {
+      "piece": "Worker service",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Python client and worker",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/provos/tasklease"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release 0.7.1 on 2026-11-23. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/provos/tasklease",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Own rotates a task's ID, fencing previous owners.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/provos/tasklease/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "cloudflare-queues"
+    ]
+  },
+  "notes": "A queue for handing jobs to workers, with replies; links between long-lived tasks were not seen. Nothing run. Search words: job queue, leases, fencing.",
+  "version": {
+    "latest": "0.7.1"
+  }
+}

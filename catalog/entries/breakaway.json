@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "breakaway",
+  "name": "breakaway",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Task board for you and your coding agents on your own Cloudflare account: agents claim the work and you merge it.",
+  "pieces": [
+    {
+      "piece": "Worker and web app",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "PolyForm-Noncommercial-1.0.0",
+    "class": "source-available"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/TheAnarchoX/breakaway"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v2.0.1 on 2026-10-08. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/TheAnarchoX/breakaway",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "They claim the work. You merge it. Free for personal and noncommercial use, and it runs on your own Cloudflare account.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/TheAnarchoX/breakaway/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "PolyForm Noncommercial License 1.0.0",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "backlog-md"
+    ]
+  },
+  "notes": "Noncommercial licence. Built around pull requests. Nothing run. Search words: task board, claims, coding agents.",
+  "version": {
+    "latest": "v2.0.1"
+  }
+}

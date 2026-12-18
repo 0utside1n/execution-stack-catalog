@@ -1,0 +1,69 @@
+{
+  "format_version": "0.1",
+  "id": "wood-fired-tasks",
+  "name": "Wood Fired Tasks",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "skills-mcp"
+  ],
+  "does": "Shared SQLite-backed task tracker for several coding agents over MCP, REST and a command line, with atomic claiming.",
+  "pieces": [
+    {
+      "piece": "Server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/Wood-Fired-Games/wood-fired-tasks"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v2.10.1 on 2026-11-28. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/Wood-Fired-Games/wood-fired-tasks",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "atomic claiming so agents never collide",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Wood-Fired-Games/wood-fired-tasks/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "beads"
+    ]
+  },
+  "notes": "Needs a machine that stays on. Nothing run. Search words: task tracker, claims.",
+  "version": {
+    "latest": "v2.10.1"
+  }
+}

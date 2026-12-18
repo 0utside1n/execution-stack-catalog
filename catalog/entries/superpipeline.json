@@ -1,0 +1,78 @@
+{
+  "format_version": "0.1",
+  "id": "superpipeline",
+  "name": "SuperPipeline",
+  "kind": "product",
+  "layers": [
+    "task-graph"
+  ],
+  "does": "Kanban board that coordinates outside AI agents through stages and human review gates: claims with a lease number on every write, blocking links, agent questions and an inbox, over REST and MCP.",
+  "pieces": [
+    {
+      "piece": "Worker, Durable Objects and web app",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        },
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted web app."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/SuperJackfruitLabs/superpipeline"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v0.0.42 on 2026-12-10. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/SuperJackfruitLabs/superpipeline",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Claim work, maintain a fenced lease",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/SuperJackfruitLabs/superpipeline/blob/main/docs/04-agent-contract.md",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "hardcoded (`HEARTBEAT_TIMEOUT_MS`)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/SuperJackfruitLabs/superpipeline/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "paperclip",
+      "beads"
+    ]
+  },
+  "notes": "Documented limits: a claim ends after 15 minutes without a heartbeat, fixed in code; blocking is enforced only inside one board. Not filed under approvals: its gates hold a card at a stage, they do not stop an agent's outside action. Nothing run. Search words: task board, claims, leases, fencing, agent inbox.",
+  "version": {
+    "latest": "v0.0.42"
+  }
+}

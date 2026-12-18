@@ -4,7 +4,8 @@
   "name": "Cloudflare SQLite Durable Objects",
   "kind": "service",
   "layers": [
-    "hosting-provider"
+    "hosting-provider",
+    "storage-db"
   ],
   "does": "Cloudflare SQLite Durable Objects provide object-scoped persistent storage and a synchronous transaction API.",
   "pieces": [
@@ -128,10 +129,17 @@
         "type": "official-pricing",
         "marker": "SQLite storage backend",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "access transactional and strongly consistent storage",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Storage transaction scope is the object. Cross-service effects require separate handling. SQLite Free eligibility now documented; account eligibility not checked. The Free account-wide storage quota is not the same as the per-object capacity. Full storage blocks writes; reads/deletes remain possible (excerpt-only).\n\n2026-12-09 factual update: One alarm per Durable Object at a time. At-least-once alarm execution; uncaught error retries with exponential backoff starting at two seconds, up to six retries. No proof of external-effect completion.",
+  "notes": "Storage transaction scope is the object. Cross-service effects require separate handling. SQLite Free eligibility now documented; account eligibility not checked. The Free account-wide storage quota is not the same as the per-object capacity. Full storage blocks writes; reads/deletes remain possible (excerpt-only).\n\n2026-12-09 factual update: One alarm per Durable Object at a time. At-least-once alarm execution; uncaught error retries with exponential backoff starting at two seconds, up to six retries. No proof of external-effect completion.\n\n2026-12-17 layer check: also tagged storage-db: each object has its own SQLite storage.",
   "checked": "2026-12-10",
   "plan_required": "free",
   "quota": [

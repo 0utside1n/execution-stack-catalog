@@ -1,0 +1,69 @@
+{
+  "format_version": "0.1",
+  "id": "impri",
+  "name": "Impri",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Approval inbox for AI agents: the agent sends a proposed action, a person approves, edits or rejects it, and the agent then carries it out.",
+  "pieces": [
+    {
+      "piece": "Server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        },
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted version."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/sekera-radim/impri"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/sekera-radim/impri",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Human-in-the-loop approval inbox for AI agents.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/sekera-radim/impri",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "agent executes, reports result",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "mcp-guardian"
+    ]
+  },
+  "notes": "Not filed under approvals: the agent asks and then acts by itself, so nothing stops it from not asking. Nothing run. Search words: approval inbox, human approval, edit before approving."
+}

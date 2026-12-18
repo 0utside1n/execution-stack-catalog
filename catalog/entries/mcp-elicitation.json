@@ -1,0 +1,67 @@
+{
+  "format_version": "0.1",
+  "id": "mcp-elicitation",
+  "name": "MCP elicitation",
+  "kind": "library",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Part of the Model Context Protocol that lets a server ask the person a question through the chat app, as a form or as a link to a page.",
+  "pieces": [
+    {
+      "piece": "Protocol feature in the client and server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not checked."
+  },
+  "links": {
+    "official": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-docs",
+        "marker": "Servers can direct users to external URLs for sensitive interactions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://claude.com/docs/connectors/building/elicitation",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-docs",
+        "marker": "Plan for 90 seconds",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "mcp-typescript-sdk",
+      "claude-remote-mcp"
+    ]
+  },
+  "notes": "Anthropic documents it for Claude's web, desktop and phone chats. Accepting a link only means the page was opened. Not filed under approvals: it carries a question and does not tie the answer to an action. Nothing run. Search words: owner questions, forms in chat, approval link."
+}

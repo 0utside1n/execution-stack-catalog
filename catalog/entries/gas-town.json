@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "gas-town",
+  "name": "Gas Town",
+  "kind": "product",
+  "layers": [
+    "agent-workspace",
+    "task-graph"
+  ],
+  "does": "Workspace manager that coordinates many coding agents at once, with mailboxes, identities, handoffs and work state kept in a Beads ledger.",
+  "pieces": [
+    {
+      "piece": "Command-line app",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/gastownhall/gastown"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v1.2.1 on 2026-06-06. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/gastownhall/gastown",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Work state stored in Beads ledger",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/gastownhall/gastown",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Gas Town is a workspace manager that lets you coordinate multiple AI coding agents",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "beads"
+    ]
+  },
+  "notes": "Last release is from June 2026; commits continue. For coding agents on a machine, not for chat apps. Nothing run. Search words: multi-agent, swarm, mailboxes.",
+  "version": {
+    "latest": "v1.2.1"
+  }
+}

@@ -4,7 +4,8 @@
   "name": "Nimbalyst (ex-Crystal)",
   "kind": "product",
   "layers": [
-    "agent-workspace"
+    "agent-workspace",
+    "task-graph"
   ],
   "does": "Local-first visual workspace for parallel coding-agent sessions, project editors, searchable session history and task tracking. Optional team collaboration and mobile session/file management.",
   "pieces": [
@@ -107,10 +108,17 @@
         "type": "official-release",
         "marker": "\"tag_name\": \"v0.83.0\"",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://nimbalyst.com/product/",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "Your agents read and update the same tracker you do",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Vendor docs describe workspace trust and four permission modes; default Agent-verified uses native provider automatic review, not universal owner approval. Worktree separation does not establish OS sandboxing. Product page describes diff review after writes to disk, before commit (lead, untested); do not mistake this for pre-write approval. License/provider costs scoped separately.",
+  "notes": "Vendor docs describe workspace trust and four permission modes; default Agent-verified uses native provider automatic review, not universal owner approval. Worktree separation does not establish OS sandboxing. Product page describes diff review after writes to disk, before commit (lead, untested); do not mistake this for pre-write approval. License/provider costs scoped separately.\n\n2026-12-17 layer check: also tagged task-graph: it has a task tracker that people and agents share.",
   "checked": "2026-11-24",
   "falsifiers": [
     "UNRUN: with synthetic local project and online features off, check data remains local except selected model calls and disclosed telemetry; unexpected transmission falsifies local-first claim.",

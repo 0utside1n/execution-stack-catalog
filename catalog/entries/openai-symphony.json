@@ -1,0 +1,69 @@
+{
+  "format_version": "0.1",
+  "id": "openai-symphony",
+  "name": "OpenAI Symphony",
+  "kind": "product",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Watches a project board and starts isolated coding-agent runs for the work it finds; published as a written specification with a reference build.",
+  "pieces": [
+    {
+      "piece": "Service on your machine or server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/openai/symphony"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v0.0.3 on 2026-09-15. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/openai/symphony",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Symphony turns project work into isolated, autonomous implementation runs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/openai/symphony",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Symphony is a low-key engineering preview for testing in trusted environments.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "linear",
+      "codex-cli"
+    ]
+  },
+  "notes": "Not filed under task-graph: the tasks stay in the outside board it reads. Nothing run. Search words: task dispatch, claims, retries.",
+  "version": {
+    "latest": "v0.0.3"
+  }
+}

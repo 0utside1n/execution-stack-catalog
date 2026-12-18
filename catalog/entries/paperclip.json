@@ -7,7 +7,8 @@
     "agent-workspace",
     "workflow-automation",
     "task-graph",
-    "monitoring"
+    "monitoring",
+    "approvals"
   ],
   "does": "Self-hosted agent orchestration application with work assignments, run monitoring, governance interfaces and adapters for external agents.",
   "pieces": [
@@ -85,6 +86,13 @@
         "type": "official-repo",
         "marker": "Dot's own tools and task scope",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/paperclipai/paperclip",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-repo",
+        "marker": "Approval gates are enforced, config changes are revisioned",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -92,7 +100,7 @@
     "level": "glue",
     "what": "Decide who may assign and approve work outside Paperclip; verify HTTPS exposure, renewal, actual costs, permission boundaries and actual components replaced."
   },
-  "notes": "The repository documents a database-backed wake queue, atomic checkout, dependencies, dashboard and approvals. Dot, Grok Bot and Muse external-agent routes are experimental and require authenticated sign-in and stable public HTTPS; a local-only or tailnet-only address is insufficient. Dot's event subscription expires within 24 hours according to the operator guide; pairing is separate. Vendor-reported synthetic Dot assignment success and manual fallback do not prove unattended execution on another account. Native tools retain their permissions; checkout is not independent authority, revocation is not proof remote work stopped, and external-assistant cost/usage is not visible to Paperclip. No deployment or account access verified.",
+  "notes": "The repository documents a database-backed wake queue, atomic checkout, dependencies, dashboard and approvals. Dot, Grok Bot and Muse external-agent routes are experimental and require authenticated sign-in and stable public HTTPS; a local-only or tailnet-only address is insufficient. Dot's event subscription expires within 24 hours according to the operator guide; pairing is separate. Vendor-reported synthetic Dot assignment success and manual fallback do not prove unattended execution on another account. Native tools retain their permissions; checkout is not independent authority, revocation is not proof remote work stopped, and external-assistant cost/usage is not visible to Paperclip. No deployment or account access verified.\n\n2026-12-17 layer check: also tagged approvals: its approval gates hold work until a person decides.",
   "checked": "2026-12-15",
   "relations": {
     "overlaps": [

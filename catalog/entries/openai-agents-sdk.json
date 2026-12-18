@@ -1,0 +1,59 @@
+{
+  "format_version": "0.1",
+  "id": "openai-agents-sdk",
+  "name": "OpenAI Agents SDK",
+  "kind": "library",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Library for building agents, with tools, handoffs, and a pause that waits until a person approves or rejects a tool call.",
+  "pieces": [
+    {
+      "piece": "Library in your own program",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": false
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not checked."
+  },
+  "links": {
+    "official": "https://openai.github.io/openai-agents-python/"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-docs",
+        "marker": "pause agent execution until a person approves or rejects sensitive tool calls",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "langgraph",
+      "cloudflare-agents-sdk"
+    ]
+  },
+  "notes": "Licence not checked for this entry. Not filed under approvals: it gives a pause to build on, and your program must ask the person. Nothing run. Search words: human in the loop, interrupts."
+}
