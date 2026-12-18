@@ -1,0 +1,63 @@
+{
+  "format_version": "0.1",
+  "id": "permit-mcp-gateway",
+  "name": "Permit MCP Gateway",
+  "kind": "service",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Hosted gateway that gives each agent its own identity and checks every MCP tool call against policy before it reaches the tool.",
+  "pieces": [
+    {
+      "piece": "Hosted service",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Price not checked."
+  },
+  "links": {
+    "official": "https://www.permit.io/mcp-gateway"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://www.permit.io/mcp-gateway",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-docs",
+        "marker": "check every MCP tool call against policy, outside the model, before it reaches your tools",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.permit.io/mcp-gateway",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-docs",
+        "marker": "On the free plan: agent identity, trust levels, consent, the audit log, agent interrogation and the Guardian.",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "cloudflare-mcp-portals",
+      "agentgateway"
+    ]
+  },
+  "notes": "Not filed under approvals: the free plan list on the page read does not include a person approving each call. Nothing run. Search words: agent identity, policy, tool gateway."
+}

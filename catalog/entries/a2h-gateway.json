@@ -1,0 +1,58 @@
+{
+  "format_version": "0.1",
+  "id": "a2h-gateway",
+  "name": "a2h-gateway",
+  "kind": "product",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Self-hosted gateway for the Agent-to-Human protocol: agents ask for approval or information, a person answers by email, Telegram or push, and the agent gets a signed answer.",
+  "pieces": [
+    {
+      "piece": "Single program with SQLite",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/AndreaAcanfora/a2h-gateway"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/AndreaAcanfora/a2h-gateway",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "the agent gets a signed answer with proof of who decided",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "ntfy"
+    ]
+  },
+  "notes": "The asking agent must wait for the answer; the gateway does not run the action. Nothing run. Search words: A2H, human approval, owner questions, passkey."
+}

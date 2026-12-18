@@ -4,7 +4,8 @@
   "name": "Cloudflare R2",
   "kind": "service",
   "layers": [
-    "hosting-provider"
+    "hosting-provider",
+    "storage-db"
   ],
   "does": "Cloudflare S3-compatible storage for objects and backup staging.",
   "pieces": [
@@ -95,10 +96,17 @@
         "type": "official-pricing",
         "marker": "Storage usage",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://developers.cloudflare.com/r2/",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "Object storage for all your data",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "R2 setup requires subscription checkout. Independent backup and account-specific requirements remain separate.",
+  "notes": "R2 setup requires subscription checkout. Independent backup and account-specific requirements remain separate.\n\n2026-12-17 layer check: also tagged storage-db: it is object storage.",
   "checked": "2026-11-24",
   "falsifiers": [
     "Free allowance changes or extends to IA.",

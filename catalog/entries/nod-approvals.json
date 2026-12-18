@@ -1,0 +1,65 @@
+{
+  "format_version": "0.1",
+  "id": "nod-approvals",
+  "name": "Nod",
+  "kind": "product",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Self-hosted approval layer for personal agents and services: sends a decision request to your devices, waits, and returns a lasting record of the answer.",
+  "pieces": [
+    {
+      "piece": "Server and device apps",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vps"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/batteryshark/nod"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/batteryshark/nod",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Nod is a self-hosted approval layer for personal agents, automations, and services.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/batteryshark/nod",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "every decision it submits is signed over the digest of the request the user reviewed",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "ntfy"
+    ]
+  },
+  "notes": "The calling software must wait for the answer. A request can also go to an automatic evaluator instead of a person. Nothing run. Search words: phone approval, signed decision."
+}

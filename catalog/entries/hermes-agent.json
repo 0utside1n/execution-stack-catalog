@@ -6,7 +6,9 @@
   "layers": [
     "agent-workspace",
     "chat-client",
-    "skills-mcp"
+    "skills-mcp",
+    "task-graph",
+    "workflow-automation"
   ],
   "does": "Open-source agent that builds its own skills, keeps persistent memory and searchable past conversations, works with many model providers and can reach you through messaging apps.",
   "pieces": [
@@ -134,6 +136,20 @@
         "type": "official-docs",
         "marker": "Hermes Cloud runs hosted Hermes Agent instances for you.",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermesagent.com/docs/user-guide/features/kanban",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "The dispatcher promotes `todo → ready` when all parents are `done`",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/cron",
+        "accessed": "2026-12-17 16:20 Pacific",
+        "type": "official-docs",
+        "marker": "Schedule tasks to run automatically with natural language or cron expressions",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -147,5 +163,6 @@
     "UNRUN: With separate approval, inspect disposable profile paths for separate SQLite state; shared state would falsify named-profile separation.",
     "UNRUN: Inspect approval settings with harmless dummy command; compare documented mode semantics without bypassing safety."
   ],
-  "checked": "2026-11-24"
+  "checked": "2026-11-24",
+  "notes": "2026-12-17 layer check: also tagged task-graph: its board promotes a task when the tasks before it are done. Also tagged workflow-automation: it runs tasks on a schedule."
 }

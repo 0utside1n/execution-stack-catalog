@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "codex-grok-task-bridge",
+  "name": "Codex x Grok Bot MCP Task Bridge",
+  "kind": "product",
+  "layers": [
+    "skills-mcp"
+  ],
+  "does": "Task bridge on Cloudflare Workers, D1 and R2 that lets Codex, Claude Code and Cursor hand jobs to one Grok Bot, with fenced leases, safe repeats and scoped sign-in.",
+  "pieces": [
+    {
+      "piece": "Worker with D1 and R2",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/aipmer/codex-grok-task-bridge"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v0.4.0 on 2026-09-20. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/aipmer/codex-grok-task-bridge",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "The bridge handles queueing, leases, retries, idempotency, attachment limits, and permission checks.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aipmer/codex-grok-task-bridge/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "tasklease"
+    ]
+  },
+  "notes": "One fixed executor. Not filed under task-graph: it passes jobs on and has no links between work items. Nothing run. Search words: job queue, leases, idempotency, OAuth.",
+  "version": {
+    "latest": "v0.4.0"
+  }
+}

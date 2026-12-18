@@ -1,0 +1,67 @@
+{
+  "format_version": "0.1",
+  "id": "claude-task-master",
+  "name": "Taskmaster (claude-task-master)",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "skills-mcp"
+  ],
+  "does": "Task management system for AI-driven development that works inside an AI chat or editor.",
+  "pieces": [
+    {
+      "piece": "Command line and MCP server",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT with Commons Clause",
+    "class": "source-available"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/eyaltoledano/claude-task-master"
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "Latest release 0.43.1 on 2026-03-31. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/eyaltoledano/claude-task-master",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "A task management system for AI-driven development with Claude",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/eyaltoledano/claude-task-master/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Commons Clause",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "task-master",
+      "backlog-md"
+    ]
+  },
+  "notes": "The main project; the task-master entry describes a fork. Last release 2026-03-31. No claims between agents seen. Nothing run. Search words: task list, requirements to tasks.",
+  "version": {
+    "latest": "0.43.1"
+  }
+}

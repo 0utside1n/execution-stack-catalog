@@ -1,0 +1,67 @@
+{
+  "format_version": "0.1",
+  "id": "taskivities",
+  "name": "Taskivities",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "skills-mcp"
+  ],
+  "does": "Shows a team's week at a glance: daily tasks per project, an append-only history of every change, and a remote MCP server on the same Cloudflare Worker.",
+  "pieces": [
+    {
+      "piece": "Worker with D1",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/taskivities/taskivities-app"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v0.17.1 on 2026-11-29. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/taskivities/taskivities-app",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "every change is kept in an append-only history",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/taskivities/taskivities-app/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "vikunja"
+    ]
+  },
+  "notes": "The README says sign-in goes through the maker's own platform only. No agent claims seen. Nothing run. Search words: team tasks, append-only history.",
+  "version": {
+    "latest": "v0.17.1"
+  }
+}

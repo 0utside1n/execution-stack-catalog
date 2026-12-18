@@ -1,0 +1,66 @@
+{
+  "format_version": "0.1",
+  "id": "vibe-kanban",
+  "name": "Vibe Kanban",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "agent-workspace"
+  ],
+  "does": "Kanban board where each issue gets a workspace in which a coding agent runs, with review of the changes in the browser.",
+  "pieces": [
+    {
+      "piece": "Local app",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/BloopAI/vibe-kanban"
+  },
+  "maturity": {
+    "project_status": "quiet",
+    "basis": "Latest release v0.1.48 on 2026-12-05. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/BloopAI/vibe-kanban",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Vibe Kanban is sunsetting.",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BloopAI/vibe-kanban/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "backlog-md"
+    ]
+  },
+  "notes": "The project page says it is sunsetting; a build was still published on 2026-12-05. Nothing run. Search words: kanban, coding agents, worktrees.",
+  "version": {
+    "latest": "v0.1.48"
+  }
+}

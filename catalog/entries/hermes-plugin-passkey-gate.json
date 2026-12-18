@@ -1,0 +1,62 @@
+{
+  "format_version": "0.1",
+  "id": "hermes-plugin-passkey-gate",
+  "name": "Hermes passkey gate",
+  "kind": "product",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Plug-in that asks for approval of a risky agent action and has the person sign the exact action with a phone's passkey.",
+  "pieces": [
+    {
+      "piece": "Plug-in and approval page",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "unknown",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Not checked."
+  },
+  "links": {
+    "official": "https://github.com/codepilots/hermes-plugin-passkey-gate"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/codepilots/hermes-plugin-passkey-gate",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "The WebAuthn challenge is built from `sha256(action text)`",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/codepilots/hermes-plugin-passkey-gate/blob/main/docs/security-review.md",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "ecurity",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "hermes-agent"
+    ]
+  },
+  "notes": "The project publishes a review of its own weaknesses; read it before use. Licence not checked. Nothing run. Search words: passkey approval, phone approval."
+}

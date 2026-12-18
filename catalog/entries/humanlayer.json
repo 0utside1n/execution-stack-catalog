@@ -1,0 +1,59 @@
+{
+  "format_version": "0.1",
+  "id": "humanlayer",
+  "name": "HumanLayer",
+  "kind": "product",
+  "layers": [
+    "agent-workspace"
+  ],
+  "does": "Runs coding agents on your machines and lets a team steer them from one place: tasks, sessions, plans and reviews.",
+  "pieces": [
+    {
+      "piece": "Desktop app, web app and daemon",
+      "modes": [
+        {
+          "mode": "own-computer"
+        },
+        {
+          "mode": "vendor-app",
+          "notes": "Hosted service."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/humanlayer/humanlayer"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/humanlayer/humanlayer",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "lets your team steer them from one place: tasks, sessions, plans, and reviews",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "nimbalyst"
+    ]
+  },
+  "notes": "Not filed under approvals: the page read describes a workspace for coding agents, not a gate for single actions. Nothing run. Search words: human in the loop, approvals."
+}

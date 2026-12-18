@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "valise",
+  "name": "Valise",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "skills-mcp"
+  ],
+  "does": "One MCP address on your own Cloudflare account that carries to-dos, skills, memories and conversations between models and agents. To-dos have atomic claims with a lease and a fencing token, and links that decide what is ready.",
+  "pieces": [
+    {
+      "piece": "Worker with D1 and Durable Objects",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "AGPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/getvalise/valise"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Repository or page read on 2026-12-17. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/getvalise/valise",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "Tickets any agent can claim atomically, with a lease and a fencing token",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/getvalise/valise/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "beads"
+    ]
+  },
+  "notes": "The server is AGPL-3.0; its README licenses the client packages separately. No releases or tags. Not filed under knowledge-rag: memory is part of it, but search by meaning was not checked. Nothing run. Search words: task board, claims, leases, shared memory, skills."
+}

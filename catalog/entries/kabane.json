@@ -1,0 +1,77 @@
+{
+  "format_version": "0.1",
+  "id": "kabane",
+  "name": "Kabane",
+  "kind": "product",
+  "layers": [
+    "task-graph",
+    "skills-mcp"
+  ],
+  "does": "Local-first issue tracker and kanban for people and agents. Each device keeps its own SQLite; an optional hub on Cloudflare joins them and serves MCP to browser chats and command-line agents.",
+  "pieces": [
+    {
+      "piece": "Device app (SQLite)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ],
+      "holds_data": true
+    },
+    {
+      "piece": "Hub Worker (Durable Objects)",
+      "modes": [
+        {
+          "mode": "free-serverless",
+          "notes": "Your own Cloudflare account; fit within the free limits not measured."
+        }
+      ],
+      "holds_data": true
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free",
+    "limits": "The code is free to use under its licence; hosting may cost extra."
+  },
+  "links": {
+    "official": "https://github.com/davidpp/kabane"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Latest release v1.2.0 on 2026-11-23. Activity is not quality or adoption."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/davidpp/kabane",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "so browser-only tools (ChatGPT, Claude.ai) and CLI-capable runtimes (Claude Code, Hermes, Codex) share one tool surface",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/davidpp/kabane/main/LICENSE",
+        "accessed": "2026-12-17 16:05 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "checked": "2026-12-17",
+  "relations": {
+    "overlaps": [
+      "beads",
+      "backlog-md"
+    ]
+  },
+  "notes": "Includes a module for decisions that agents ask a person. Not filed under approvals: it records the question, it does not stop an action. Whether claims expire was not confirmed. Nothing run. Search words: kanban, offline, owner questions.",
+  "version": {
+    "latest": "v1.2.0"
+  }
+}
