@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "browser-use",
+  "name": "Browser Use",
+  "kind": "product",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Open-source browser agent in which a model writes Python to drive a real or hosted browser.",
+  "pieces": [
+    {
+      "piece": "Browser Use",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "mixed"
+  },
+  "links": {
+    "official": "https://github.com/browser-use/browser-use",
+    "repo": "https://github.com/browser-use/browser-use"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-16. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/browser-use/browser-use",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "The open-source browser agent",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/browser-use/browser-use/blob/68dd14f0b5203a086dac0f50acee6b3322e4bd7f/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

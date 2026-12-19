@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "deskuse",
+  "name": "DeskUse",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "Windows MCP server that gives web, phone and local AI apps control of a PC, locally or through a public tunnel.",
+  "pieces": [
+    {
+      "piece": "DeskUse",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://huuufu.github.io/deskuse/",
+    "repo": "https://github.com/huuufu/deskuse"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-15. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v2.1.1",
+    "source": "https://github.com/huuufu/deskuse/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://huuufu.github.io/deskuse/",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "connect web & mobile AI apps",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://huuufu.github.io/deskuse/",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "Windows MCP server for computer use",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/huuufu/deskuse/blob/1d7476a1868a1c9574e38127eee54aaec013130c/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Approvals layer left out: approvals are opt-in and cover a short list only.",
+  "checked": "2026-12-18"
+}

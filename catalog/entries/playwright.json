@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "playwright",
+  "name": "Playwright",
+  "kind": "library",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Framework that drives Chromium, Firefox and WebKit from scripts, tests, a command line or an MCP server.",
+  "pieces": [
+    {
+      "piece": "Playwright",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/microsoft/playwright",
+    "repo": "https://github.com/microsoft/playwright"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-18. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/playwright",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Playwright is a framework for web automation and testing",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/playwright/blob/e9e9edc4517c0c26113861c59b1a0708f7998671/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

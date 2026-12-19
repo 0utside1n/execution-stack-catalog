@@ -179,6 +179,13 @@
       "optional": true
     },
     {
+      "id": "computer-control",
+      "name": "Desktop and browser control",
+      "does": "Tools that let an assistant see and operate apps on a computer or pages in a web browser.",
+      "optional": true,
+      "added": "2026-12-18 (PROPOSED, not approved)"
+    },
+    {
       "id": "trading",
       "name": "Trading research and decision support",
       "does": "Parts of a personal trading desk: charts, rules, signal records, journals, options analytics, backtests. Facts only; no part here is trading advice.",

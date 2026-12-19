@@ -1,0 +1,49 @@
+{
+  "format_version": "0.1",
+  "id": "parakeet-tdt",
+  "name": "Parakeet TDT 0.6B v3",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Speech recognition model for 25 European languages that can run on the user's own computer.",
+  "pieces": [
+    {
+      "piece": "Parakeet TDT 0.6B v3",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "CC-BY-4.0",
+    "class": "osi-open-source",
+    "notes": "Creative Commons licence on the model; read on the model card."
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "multilingual automatic speech recognition (ASR) model",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. CC BY 4.0 is an open content licence rather than a software licence; keep the attribution.",
+  "checked": "2026-12-18"
+}

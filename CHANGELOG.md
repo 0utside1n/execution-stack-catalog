@@ -1,5 +1,11 @@
 # Changelog
 
+## Catalog: desktop and browser control
+
+- New optional layer `computer-control` for tools that let an assistant see and operate apps on a computer or pages in a browser, with its guide step.
+- 44 new fact-only entries: desktop control tools, browser tools, desktop assistants, local speech recognition, containers for agents and one sign-in service. Sources were read as excerpts on 2026-12-18. None is installed, tested or recommended.
+- `openclaw`, `hermes-agent`, `goose` and `e2b` also get the new layer, each with an official page. No other fact in them was changed.
+
 ## New home and project page
 
 - The project now lives at `esc-builder/execution-stack-catalog`. Old repository links redirect; the old site address does not.

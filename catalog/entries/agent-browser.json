@@ -1,0 +1,84 @@
+{
+  "format_version": "0.1",
+  "id": "agent-browser",
+  "name": "agent-browser",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp",
+    "credentials",
+    "approvals"
+  ],
+  "does": "Browser command line for agents with separate sessions, a sign-in store, site lists and rules about which actions need a yes.",
+  "pieces": [
+    {
+      "piece": "agent-browser",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/vercel-labs/agent-browser",
+    "repo": "https://github.com/vercel-labs/agent-browser"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-18. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v0.45.1",
+    "source": "https://github.com/vercel-labs/agent-browser/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/vercel-labs/agent-browser",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Browser automation for AI agents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/vercel-labs/agent-browser",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "starts an MCP server over stdio",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/vercel-labs/agent-browser",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "the auth vault",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/vercel-labs/agent-browser",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "action policies",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/vercel-labs/agent-browser/blob/725eacb50a95c5fc43163c8e23b4bfd9c554e70a/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

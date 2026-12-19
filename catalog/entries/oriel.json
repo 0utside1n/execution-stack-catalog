@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "oriel",
+  "name": "oriel",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "MCP server that reads one Windows app window at a time as text and acts on it.",
+  "pieces": [
+    {
+      "piece": "oriel",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/yordilorenzo/oriel",
+    "repo": "https://github.com/yordilorenzo/oriel"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-11-17. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "vnc-v0.1.0",
+    "source": "https://github.com/yordilorenzo/oriel/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/yordilorenzo/oriel",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "lets Claude Code use your Windows apps",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/yordilorenzo/oriel",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "oriel is an MCP server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/yordilorenzo/oriel/blob/e846eddec6ce2df5c270c7574bf5d7f9ae7ddcbf/LICENSE",
+        "accessed": "2026-12-18 21:38 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

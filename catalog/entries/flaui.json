@@ -1,0 +1,60 @@
+{
+  "format_version": "0.1",
+  "id": "flaui",
+  "name": "FlaUI",
+  "kind": "library",
+  "layers": [
+    "computer-control"
+  ],
+  "does": ".NET library for automated testing and control of Windows apps through UI Automation.",
+  "pieces": [
+    {
+      "piece": "FlaUI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/FlaUI/FlaUI",
+    "repo": "https://github.com/FlaUI/FlaUI"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-08-13. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v5.0.0",
+    "source": "https://github.com/FlaUI/FlaUI/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/FlaUI/FlaUI",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "automated UI testing of Windows applications",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/FlaUI/FlaUI/blob/fd7cc64ab01908a0ae4cc7d05e704caa34f98d16/LICENSE.txt",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

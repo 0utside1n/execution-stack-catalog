@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "libredive",
+  "name": "LibreDive",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "Windows app that gives a coding agent a spoken task and desktop control through a local remote-screen server.",
+  "pieces": [
+    {
+      "piece": "LibreDive",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GPL-3.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/IMSVAI/libredive",
+    "repo": "https://github.com/IMSVAI/libredive"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-16. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/IMSVAI/libredive",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "use your mouse and keyboard to carry out your request",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/IMSVAI/libredive",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "exposes desktop actions to the agent through the Model Context Protocol (MCP)",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/IMSVAI/libredive/blob/a7bf50f47f6460f7f00781eb78d3a3afd4eab1ae/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "GNU GENERAL PUBLIC LICENSE",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

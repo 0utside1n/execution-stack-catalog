@@ -54,7 +54,7 @@ If a field's name or shape in the format differs from this table, the format win
 4. **Order.** Apply in this order:
    1. The spec's own order (`build_after`) where it is given.
    2. Dependencies: a step comes after every step it needs (entry `requires` and `relations`, and the step's own `requires`).
-   3. As a tie-breaker only, the default layer order: hosting (provider, serverless, free services, sandbox) and container runtime → credentials → storage and database → backup → knowledge and search → model access → model routing → agent workspace and chat client → approvals → tasks and notes → context delivery → skills and tool connections → web search → workflow automation → private network → VPN service → VPN gateway → file checks → torrent search, client and seedbox → monitoring → domains → voice.
+   3. As a tie-breaker only, the default layer order: hosting (provider, serverless, free services, sandbox) and container runtime → credentials → storage and database → backup → knowledge and search → model access → model routing → agent workspace and chat client → approvals → tasks and notes → context delivery → skills and tool connections → web search → desktop and browser control → workflow automation → private network → VPN service → VPN gateway → file checks → torrent search, client and seedbox → monitoring → domains → voice.
    The tie-breaker builds foundations first. A spec can still put a working agent first by giving `build_after`.
 
 5. **Safety steps.**

@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "microsoft-mxc",
+  "name": "Microsoft Execution Containers (MXC)",
+  "kind": "product",
+  "layers": [
+    "sandbox"
+  ],
+  "does": "Runs untrusted code on Windows, Linux and macOS in one of several kinds of container, with a written policy.",
+  "pieces": [
+    {
+      "piece": "Microsoft Execution Containers (MXC)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/microsoft/mxc",
+    "repo": "https://github.com/microsoft/mxc"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-18. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/mxc",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "sandboxed code execution system",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/mxc/blob/6ed7dd96129b1acce9abcf612a353e5ef93cf20c/LICENSE.md",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Computer-control layer left out: a tester found input blocked and almost no readable controls in its session container.",
+  "checked": "2026-12-18"
+}

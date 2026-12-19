@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "chrome-devtools-mcp",
+  "name": "Chrome DevTools MCP",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "MCP server that lets a coding agent control and inspect a live Chrome browser.",
+  "pieces": [
+    {
+      "piece": "Chrome DevTools MCP",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-18. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "control and inspect a live Chrome browser",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Chrome DevTools for coding agents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/a14ac44b81cbfbdd98be13913bcfa86859a15a2c/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "Redistribution and use in source and binary forms",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "cua-driver",
+  "name": "Cua Driver",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "Lets an agent inspect and operate desktop apps and browsers through a command line, MCP or libraries, in the background where the app allows it.",
+  "pieces": [
+    {
+      "piece": "Cua Driver",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (driver); other parts of the repository vary",
+    "class": "mixed"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/trycua/cua",
+    "repo": "https://github.com/trycua/cua"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-19. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/trycua/cua",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "inspect and operate native desktop apps and browsers on macOS, Windows, and Linux",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/trycua/cua",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Connect through the CLI, MCP, or typed SDKs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/trycua/cua/blob/826076ae23cd958b9e7f123776389b00fdd3869e/LICENSE.md",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Spaces, benchmark and optional perception parts carry their own terms. Sandbox layer left out: the driver acts on the desktop and is not an isolation tool.",
+  "checked": "2026-12-18"
+}

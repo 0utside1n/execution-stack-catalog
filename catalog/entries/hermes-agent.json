@@ -8,7 +8,8 @@
     "chat-client",
     "skills-mcp",
     "task-graph",
-    "workflow-automation"
+    "workflow-automation",
+    "computer-control"
   ],
   "does": "Open-source agent that builds its own skills, keeps persistent memory and searchable past conversations, works with many model providers and can reach you through messaging apps.",
   "pieces": [
@@ -150,6 +151,13 @@
         "type": "official-docs",
         "marker": "Schedule tasks to run automatically with natural language or cron expressions",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/browser",
+        "accessed": "2026-12-18 21:38 Pacific",
+        "type": "official-docs",
+        "marker": "gives the agent a real web browser",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -164,5 +172,5 @@
     "UNRUN: Inspect approval settings with harmless dummy command; compare documented mode semantics without bypassing safety."
   ],
   "checked": "2026-11-24",
-  "notes": "2026-12-17 layer check: also tagged task-graph: its board promotes a task when the tasks before it are done. Also tagged workflow-automation: it runs tasks on a schedule."
+  "notes": "2026-12-17 layer check: also tagged task-graph: its board promotes a task when the tasks before it are done. Also tagged workflow-automation: it runs tasks on a schedule. Desktop and browser control layer added 2026-12-18 from its own documentation; other facts were not rechecked then."
 }

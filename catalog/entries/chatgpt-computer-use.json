@@ -1,0 +1,49 @@
+{
+  "format_version": "0.1",
+  "id": "chatgpt-computer-use",
+  "name": "ChatGPT and Codex computer use",
+  "kind": "service",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Lets ChatGPT and Codex in the desktop app operate apps on macOS and Windows.",
+  "pieces": [
+    {
+      "piece": "ChatGPT and Codex computer use",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Proprietary service",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Uses the plan's allowance. Amount not recorded."
+  },
+  "links": {
+    "official": "https://learn.chatgpt.com/docs/computer-use"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/computer-use",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "On Windows, Computer Use runs on the active desktop",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

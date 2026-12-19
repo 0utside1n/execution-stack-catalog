@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "power-automate-desktop",
+  "name": "Power Automate for desktop",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "workflow-automation"
+  ],
+  "does": "Microsoft tool for building and recording desktop automations without a model.",
+  "pieces": [
+    {
+      "piece": "Power Automate for desktop",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Proprietary",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "enable you to automate all repetitive desktop processes",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "robotic process automation",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Licence terms and price per edition were not read.",
+  "checked": "2026-12-18"
+}

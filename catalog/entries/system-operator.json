@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "system-operator",
+  "name": "System Operator",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "Plugin and MCP server for Windows that tries files, commands and browser tools first and the desktop last.",
+  "pieces": [
+    {
+      "piece": "System Operator",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/lowdevco/system-operator",
+    "repo": "https://github.com/lowdevco/system-operator"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-16. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/lowdevco/system-operator",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "background-first desktop control",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lowdevco/system-operator",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "A universal plugin & MCP server to control your local system cleanly",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/lowdevco/system-operator/blob/752f31d9e1dac8452fde6a134556afa0bdf79155/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

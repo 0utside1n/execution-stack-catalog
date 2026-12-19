@@ -1,0 +1,48 @@
+{
+  "format_version": "0.1",
+  "id": "claude-computer-use",
+  "name": "Claude computer use (desktop app)",
+  "kind": "service",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Lets Claude in the desktop app operate apps on macOS and Windows by looking at the screen.",
+  "pieces": [
+    {
+      "piece": "Claude computer use (desktop app)",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Proprietary service",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "subscription"
+  },
+  "links": {
+    "official": "https://code.claude.com/docs/en/desktop"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/desktop",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "Computer use in the Code tab is available on macOS and Windows",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

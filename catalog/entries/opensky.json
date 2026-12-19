@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "opensky",
+  "name": "Opensky",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "approvals"
+  ],
+  "does": "Desktop assistant for Windows, macOS and Linux used by voice or text, with a fully local option and a question before consequential actions.",
+  "pieces": [
+    {
+      "piece": "Opensky",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/saadkamal/opensky",
+    "repo": "https://github.com/saadkamal/opensky"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-19. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v0.9.2",
+    "source": "https://github.com/saadkamal/opensky/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/saadkamal/opensky",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "It can open apps, point to buttons, click, scroll and type across windows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/saadkamal/opensky",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Before it sends, buys, deletes, moves or records something",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/saadkamal/opensky/blob/4c1b65e199a25457c8016cfb10d27100ceb5aba6/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

@@ -5,7 +5,8 @@
   "kind": "service",
   "layers": [
     "agent-workspace",
-    "sandbox"
+    "sandbox",
+    "computer-control"
   ],
   "does": "Execution sandboxes for AI-generated code, controlled through JavaScript and Python SDKs; managed cloud, documented self-host deployment and enterprise BYOC options.",
   "pieces": [
@@ -145,10 +146,17 @@
         "type": "official-docs",
         "marker": "Billing & limits",
         "read": "full"
+      },
+      {
+        "url": "https://docs.e2b.dev/use-cases/computer-use",
+        "accessed": "2026-12-18 21:38 Pacific",
+        "type": "official-docs",
+        "marker": "a full Linux desktop with mouse, keyboard, and screen capture APIs",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Usage credits, plan limits and pause documented; owner eligibility and exact inactivity settings remain unverified. No security test against E2B authorized. SDK and hosted-runtime versions distinct. Earlier research reports a free Hobby plan with one-time credit, not recurring free compute. Eligibility, expiry and charges past credit remain unverified.",
+  "notes": "Usage credits, plan limits and pause documented; owner eligibility and exact inactivity settings remain unverified. No security test against E2B authorized. SDK and hosted-runtime versions distinct. Earlier research reports a free Hobby plan with one-time credit, not recurring free compute. Eligibility, expiry and charges past credit remain unverified. Desktop and browser control layer added 2026-12-18 from its own documentation; other facts were not rechecked then.",
   "checked": "2026-11-24",
   "plan_required": "trial",
   "quota": [

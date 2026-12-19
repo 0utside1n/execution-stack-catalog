@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "microsoft-ufo",
+  "name": "Microsoft UFO",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "agent-workspace"
+  ],
+  "does": "Windows agent system that combines screen and app-interface actions, can draw on documents and past runs, and can coordinate several devices.",
+  "pieces": [
+    {
+      "piece": "Microsoft UFO",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/microsoft/UFO",
+    "repo": "https://github.com/microsoft/UFO"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-10-14. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v3.0.10",
+    "source": "https://github.com/microsoft/UFO/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/UFO",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Hybrid GUI + API actions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/UFO",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Desktop AgentOS",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/UFO/blob/eae3c0a8d168c47cb10df0652e293e092eda1078/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

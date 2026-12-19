@@ -1,0 +1,60 @@
+{
+  "format_version": "0.1",
+  "id": "moonshine-voice",
+  "name": "Moonshine",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "On-device speech to text, intent recognition and text to speech for voice agents.",
+  "pieces": [
+    {
+      "piece": "Moonshine",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/moonshine-ai/moonshine",
+    "repo": "https://github.com/moonshine-ai/moonshine"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-11-05. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v0.1.6",
+    "source": "https://github.com/moonshine-ai/moonshine/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/moonshine-ai/moonshine",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Very low latency speech to text, intent recognition, and text to speech",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/moonshine-ai/moonshine/blob/d8d8fa29d05ca67441a7719e70099f9f48917a93/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Older non-streaming models for languages other than English have separate terms.",
+  "checked": "2026-12-18"
+}

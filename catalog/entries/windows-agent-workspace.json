@@ -1,0 +1,48 @@
+{
+  "format_version": "0.1",
+  "id": "windows-agent-workspace",
+  "name": "Windows agent workspace",
+  "kind": "product",
+  "layers": [
+    "sandbox"
+  ],
+  "does": "Windows preview feature that gives agents their own account and desktop session, off by default.",
+  "pieces": [
+    {
+      "piece": "Windows agent workspace",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Part of Windows",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "An **agent workspace** is a separate, contained space in Windows",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Licensed with Windows; no separate price was read.",
+  "checked": "2026-12-18"
+}

@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "tinyfish",
+  "name": "TinyFish",
+  "kind": "service",
+  "layers": [
+    "computer-control",
+    "web-search",
+    "skills-mcp"
+  ],
+  "does": "Hosted web agents, remote browsers, search, page reading and monitoring, also over MCP.",
+  "pieces": [
+    {
+      "piece": "TinyFish",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://docs.tinyfish.ai"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.tinyfish.ai",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "Create a remote browser session for direct Playwright/CDP control",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.tinyfish.ai",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "Get structured ranked web results for a query",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://docs.tinyfish.ai",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "Connect TinyFish to Claude and other assistants",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}
