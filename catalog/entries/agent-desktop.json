@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "agent-desktop",
+  "name": "agent-desktop",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "Reads a desktop app as structured text with a name for each control, and acts on those names from a command line or over MCP.",
+  "pieces": [
+    {
+      "piece": "agent-desktop",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/vercel-labs/agent-desktop",
+    "repo": "https://github.com/vercel-labs/agent-desktop"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-16. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v1.4.1",
+    "source": "https://github.com/vercel-labs/agent-desktop/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/vercel-labs/agent-desktop",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "see and operate desktop apps on macOS, Windows, and Linux",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/vercel-labs/agent-desktop",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "serves every command as an MCP tool over stdio",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/vercel-labs/agent-desktop/blob/5cea3a7d4a06193191602e34b11f61e2d70ddbd6/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "nexus-windows",
+  "name": "NexusWindows",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "approvals"
+  ],
+  "does": "Windows desktop control for Claude, Codex and Antigravity that acts in the background, reads each action back and holds outward actions for a confirmation.",
+  "pieces": [
+    {
+      "piece": "NexusWindows",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/pironjulien/NexusWindows",
+    "repo": "https://github.com/pironjulien/NexusWindows"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-19. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/pironjulien/NexusWindows",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Real mouse only if you allow it",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/pironjulien/NexusWindows",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Send, pay, publish, delete are held until you explicitly confirm",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/pironjulien/NexusWindows/blob/70160d46da2fe0276c5631a8f010601ab9369c0f/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "stagehand",
+  "name": "Stagehand",
+  "kind": "library",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Library for browser agents that mixes code with model-chosen actions, on a local or hosted browser.",
+  "pieces": [
+    {
+      "piece": "Stagehand",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "mixed"
+  },
+  "links": {
+    "official": "https://github.com/browserbase/stagehand",
+    "repo": "https://github.com/browserbase/stagehand"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-18. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/browserbase/stagehand",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Stagehand is the SDK for browser agents",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/browserbase/stagehand/blob/ac32c0fec8a0cd1484cb4a1e66cc012c47da709d/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Some features, such as cached calls, need the paid Browserbase service.",
+  "checked": "2026-12-18"
+}

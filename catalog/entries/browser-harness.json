@@ -1,0 +1,60 @@
+{
+  "format_version": "0.1",
+  "id": "browser-harness",
+  "name": "Browser Harness",
+  "kind": "product",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Lets a coding agent use the person's real, signed-in Chrome through the DevTools connection.",
+  "pieces": [
+    {
+      "piece": "Browser Harness",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/browser-use/browser-harness",
+    "repo": "https://github.com/browser-use/browser-harness"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-08. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v0.1.16",
+    "source": "https://github.com/browser-use/browser-harness/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/browser-use/browser-harness",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "use your real Chrome browser",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/browser-use/browser-harness/blob/7e378be413d4d16eefd72b7592453b8d5cafea17/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

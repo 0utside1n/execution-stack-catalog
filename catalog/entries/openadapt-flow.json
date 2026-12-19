@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "openadapt-flow",
+  "name": "openadapt-flow",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "workflow-automation"
+  ],
+  "does": "Records a task in a web or desktop app, compiles it into a program that repeats the steps, and reports success only when the record matches.",
+  "pieces": [
+    {
+      "piece": "openadapt-flow",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/OpenAdaptAI/openadapt-flow",
+    "repo": "https://github.com/OpenAdaptAI/openadapt-flow"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-11-06. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v2.1.0",
+    "source": "https://github.com/OpenAdaptAI/openadapt-flow/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/OpenAdaptAI/openadapt-flow",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "It drives web apps through Playwright",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/OpenAdaptAI/openadapt-flow",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "It compiles the task into a program that runs on your own machine",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/OpenAdaptAI/openadapt-flow/blob/a8ef4744c47af5f17eaf946e6f5b945b97aa2457/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

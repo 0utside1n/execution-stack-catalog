@@ -1,0 +1,57 @@
+{
+  "format_version": "0.1",
+  "id": "skydive",
+  "name": "Skydive",
+  "kind": "service",
+  "layers": [
+    "computer-control",
+    "voice"
+  ],
+  "does": "OpenAI voice and text assistant in the ChatGPT desktop app that can see the screen, point at things and act.",
+  "pieces": [
+    {
+      "piece": "Skydive",
+      "modes": [
+        {
+          "mode": "vendor-app"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Proprietary service",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "mixed",
+    "limits": "Shares ChatGPT usage with Work and Codex on eligible plans. Exact allowance not recorded."
+  },
+  "links": {
+    "official": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "Skydive can use its own cursor to make the change",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "Skydive begins listening",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

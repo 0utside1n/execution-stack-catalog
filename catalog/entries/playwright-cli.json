@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "playwright-cli",
+  "name": "Playwright CLI",
+  "kind": "product",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Command line for browser control by coding agents, built on Playwright, with named sessions and a live view.",
+  "pieces": [
+    {
+      "piece": "Playwright CLI",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/microsoft/playwright-cli",
+    "repo": "https://github.com/microsoft/playwright-cli"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-17. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/playwright-cli",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "keeps the browser profile in memory by default",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "0.1",
+  "id": "browserbase",
+  "name": "Browserbase",
+  "kind": "service",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Hosted browsers and tools for agents that browse websites.",
+  "pieces": [
+    {
+      "piece": "Browserbase",
+      "modes": [
+        {
+          "mode": "paid-hosted"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Service terms",
+    "class": "service-terms"
+  },
+  "cost": {
+    "model": "unknown"
+  },
+  "links": {
+    "official": "https://docs.browserbase.com/welcome/what-is-browserbase"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Current official page read on the checked date. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://docs.browserbase.com/welcome/what-is-browserbase",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-docs",
+        "marker": "deploy agents that browse and interact with",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "sherpa-onnx",
+  "name": "sherpa-onnx",
+  "kind": "library",
+  "layers": [
+    "voice"
+  ],
+  "does": "Runs speech recognition, speech output and voice detection models on many systems without a server.",
+  "pieces": [
+    {
+      "piece": "sherpa-onnx",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/k2-fsa/sherpa-onnx",
+    "repo": "https://github.com/k2-fsa/sherpa-onnx"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-19. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/k2-fsa/sherpa-onnx",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Speech-to-text, text-to-speech, speaker diarization",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/k2-fsa/sherpa-onnx/blob/5f636c4dc887e87d7b805c32de752c34afa07c8f/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "Apache License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

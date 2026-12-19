@@ -5,7 +5,8 @@
   "kind": "product",
   "layers": [
     "agent-workspace",
-    "coding-agent"
+    "coding-agent",
+    "computer-control"
   ],
   "does": "Agent desktop and CLI built with oi-kit; local in-process models, multiple providers, MCP tools and ACP agent backend documented.",
   "pieces": [
@@ -116,6 +117,13 @@
         "type": "official-docs",
         "marker": "Your settings and sessions are kept.",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://block.github.io/goose/docs/mcp/computer-controller-mcp/",
+        "accessed": "2026-12-18 21:38 Pacific",
+        "type": "official-docs",
+        "marker": "helps automate everyday computer tasks and web interactions",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -134,5 +142,6 @@
     "latest": "v1.60.2",
     "source": "https://github.com/aaif-goose/goose/releases/tag/v1.60.2",
     "released": "2026-11-20"
-  }
+  },
+  "notes": "Desktop and browser control layer added 2026-12-18 from its own documentation; other facts were not rechecked then."
 }

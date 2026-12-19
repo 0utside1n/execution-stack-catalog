@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "windows-mcp",
+  "name": "Windows-MCP",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "MCP server that lets an assistant use Windows apps, files and PowerShell.",
+  "pieces": [
+    {
+      "piece": "Windows-MCP",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/CursorTouch/Windows-MCP",
+    "repo": "https://github.com/CursorTouch/Windows-MCP"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-14. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v0.9.1",
+    "source": "https://github.com/CursorTouch/Windows-MCP/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/CursorTouch/Windows-MCP",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "MCP Server for Computer Use in Windows",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/CursorTouch/Windows-MCP",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Acting as an MCP server bridges the gap between LLMs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/CursorTouch/Windows-MCP/blob/b4733e65edf49b401cb3dd507e6a8ef1daa4284d/LICENSE.md",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

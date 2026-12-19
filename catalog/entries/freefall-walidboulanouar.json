@@ -1,0 +1,60 @@
+{
+  "format_version": "0.1",
+  "id": "freefall-walidboulanouar",
+  "name": "Freefall (walidboulanouar)",
+  "kind": "product",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Voice and screen agent for macOS, with Windows and Linux previews, that works with many models.",
+  "pieces": [
+    {
+      "piece": "Freefall (walidboulanouar)",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/walidboulanouar/freefall",
+    "repo": "https://github.com/walidboulanouar/freefall"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-18. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v0.3.0",
+    "source": "https://github.com/walidboulanouar/freefall/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/walidboulanouar/freefall",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Freefall is a voice and screen agent for Mac, Windows and Linux",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. A different Mac project has the same name.",
+  "checked": "2026-12-18"
+}

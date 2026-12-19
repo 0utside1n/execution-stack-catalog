@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "hybrid-computer-use",
+  "name": "Hybrid Computer Use",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "MCP server that lets coding agents operate Linux, macOS and Windows desktops through the accessibility tree, pictures and input, and rejects plans made on a changed desktop.",
+  "pieces": [
+    {
+      "piece": "Hybrid Computer Use",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/microsoft/Hybrid-Computer-Use",
+    "repo": "https://github.com/microsoft/Hybrid-Computer-Use"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-11-26. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v1.0.1",
+    "source": "https://github.com/microsoft/Hybrid-Computer-Use/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/Hybrid-Computer-Use",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "screenshots, and pointer and keyboard input",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/Hybrid-Computer-Use",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "is an open-source Model Context Protocol (MCP) server",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/Hybrid-Computer-Use/blob/3dce91a97018837ea4bf5522924e6851ec2cb4a0/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

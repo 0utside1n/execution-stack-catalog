@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "opendive",
+  "name": "OpenDive",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "approvals"
+  ],
+  "does": "Desktop assistant for Windows, macOS and Linux controlled by voice or text, with local commands and a choice of models.",
+  "pieces": [
+    {
+      "piece": "OpenDive",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/elreco/opendive",
+    "repo": "https://github.com/elreco/opendive"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-18. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v1.9.4",
+    "source": "https://github.com/elreco/opendive/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/elreco/opendive",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Control apps by voice or text with ChatGPT, Gemini Live",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/elreco/opendive",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Each screen image and desktop action requires a separate approval",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/elreco/opendive/blob/22e134bb5c907ba0a5f3f8fba33dac69f2f391ae/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

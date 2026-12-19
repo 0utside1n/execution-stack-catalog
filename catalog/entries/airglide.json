@@ -1,0 +1,64 @@
+{
+  "format_version": "0.1",
+  "id": "airglide",
+  "name": "Airglide",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "approvals"
+  ],
+  "does": "Windows and macOS desktop assistant with offline English speech, local commands and approval of each model action.",
+  "pieces": [
+    {
+      "piece": "Airglide",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/castor639/airglide",
+    "repo": "https://github.com/castor639/airglide"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-17. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/castor639/airglide/blob/main/Windows/README.md",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "let the model click, type, scroll and press keys",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/castor639/airglide/blob/main/Windows/README.md",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Allow desktop actions with individual approval",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/castor639/airglide/blob/6f4d35b336a0e71707e3e335dca7c6b1edd54aac/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}

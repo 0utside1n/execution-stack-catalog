@@ -1,0 +1,68 @@
+{
+  "format_version": "0.1",
+  "id": "anode",
+  "name": "Anode",
+  "kind": "product",
+  "layers": [
+    "computer-control",
+    "skills-mcp"
+  ],
+  "does": "Gives an agent a second Windows session with its own pointer and keyboard focus, over MCP or a command line.",
+  "pieces": [
+    {
+      "piece": "Anode",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/skulitom/Anode",
+    "repo": "https://github.com/skulitom/Anode"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-12-15. This is not a reliability or security test."
+  },
+  "version": {
+    "latest": "v0.11.5",
+    "source": "https://github.com/skulitom/Anode/tags"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/skulitom/Anode",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "isolated GUI testing and UI automation",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/skulitom/Anode",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "Anode is a Windows MCP server and CLI for background computer use",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/skulitom/Anode/blob/5559db3111f96e8866ceec41a534f1116c91074f/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested. Sandbox layer left out: its own page says the second session is not a security boundary.",
+  "checked": "2026-12-18"
+}

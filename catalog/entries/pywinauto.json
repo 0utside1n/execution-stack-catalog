@@ -1,0 +1,56 @@
+{
+  "format_version": "0.1",
+  "id": "pywinauto",
+  "name": "pywinauto",
+  "kind": "library",
+  "layers": [
+    "computer-control"
+  ],
+  "does": "Python modules that automate Windows apps through Win32 or UI Automation.",
+  "pieces": [
+    {
+      "piece": "pywinauto",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "BSD-3-Clause",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "free"
+  },
+  "links": {
+    "official": "https://github.com/pywinauto/pywinauto",
+    "repo": "https://github.com/pywinauto/pywinauto"
+  },
+  "maturity": {
+    "project_status": "active",
+    "basis": "Last change on the default branch 2026-11-08. This is not a reliability or security test."
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://github.com/pywinauto/pywinauto",
+        "accessed": "2026-12-18 21:30 Pacific",
+        "type": "official-repo",
+        "marker": "a set of python modules to automate the Microsoft Windows GUI",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/pywinauto/pywinauto/blob/46b1b0ae8b6cc1a5cb066ada7f88e44677231a47/LICENSE",
+        "accessed": "2026-12-18 21:29 Pacific",
+        "type": "official-repo",
+        "marker": "Redistribution and use in source and binary forms",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Facts from the project's own pages. Not installed or tested.",
+  "checked": "2026-12-18"
+}
