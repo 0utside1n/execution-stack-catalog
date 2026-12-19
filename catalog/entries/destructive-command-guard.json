@@ -1,0 +1,61 @@
+{
+  "format_version": "0.1",
+  "id": "destructive-command-guard",
+  "name": "Destructive Command Guard",
+  "kind": "product",
+  "layers": [
+    "approvals"
+  ],
+  "does": "Checks proposed commands for destructive operations before execution on supported hooks.",
+  "pieces": [
+    {
+      "piece": "Destructive Command Guard",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Requires a supported host."
+        },
+        {
+          "mode": "vps",
+          "notes": "Requires a supported host."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT License with OpenAI/Anthropic Rider",
+    "class": "source-available"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting, licensing and support costs have not been assessed."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release cadence not checked."
+  },
+  "links": {
+    "official": "https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/main/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/main/README.md",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "blocks destructive commands before they execute",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/main/LICENSE",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License (with OpenAI/Anthropic Rider)",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "A command check only covers the configured path. It supplies neither a separate sandbox nor an agent. The upstream license adds restrictions. Review the rider before any use.",
+  "checked": "2026-12-18"
+}

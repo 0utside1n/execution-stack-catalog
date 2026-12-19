@@ -1,0 +1,62 @@
+{
+  "format_version": "0.1",
+  "id": "windows-service-control-manager",
+  "name": "Windows Service Control Manager",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Tracks service status and starts services on boot or demand.",
+  "pieces": [
+    {
+      "piece": "Windows Service Control Manager",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Requires Windows."
+        },
+        {
+          "mode": "vps",
+          "notes": "Requires Windows."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Host Windows terms",
+    "class": "unknown",
+    "notes": "Bundled operating system component. Edition and redistribution terms have not been verified."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Existing Windows entitlement assumed. No standalone price verified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release cadence not checked."
+  },
+  "links": {
+    "official": "https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "Maintaining status information for running services",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "Starting services and driver services",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Monitors service state. A running process can still be unresponsive. Service control alone does not drive a desktop or schedule general workflows.",
+  "checked": "2026-12-18"
+}

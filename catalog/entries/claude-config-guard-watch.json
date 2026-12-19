@@ -1,0 +1,69 @@
+{
+  "format_version": "0.1",
+  "id": "claude-config-guard-watch",
+  "name": "Config Guard and Config Watch",
+  "kind": "product",
+  "layers": [
+    "approvals",
+    "monitoring"
+  ],
+  "does": "Hooks for blocking changes to guard configuration and detecting settings changes during agent sessions.",
+  "pieces": [
+    {
+      "piece": "Config Guard and Config Watch",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Requires a supported host."
+        },
+        {
+          "mode": "vps",
+          "notes": "Requires a supported host."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT",
+    "class": "osi-open-source"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting, licensing and support costs have not been assessed."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release cadence not checked."
+  },
+  "links": {
+    "official": "https://raw.githubusercontent.com/karanb192/claude-code-hooks/main/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/karanb192/claude-code-hooks/main/README.md",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "blocks the agent from tampering",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/karanb192/claude-code-hooks/main/README.md",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "CONFIG_WATCH_BLOCK",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/karanb192/claude-code-hooks/main/LICENSE",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "MIT License",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Config Guard can block covered edits. Config Watch observes configuration changes. These plugins depend on host hooks and can be configured by the user. They provide neither a separate operating system boundary nor a coding agent.",
+  "checked": "2026-12-18"
+}

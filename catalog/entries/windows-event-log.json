@@ -1,0 +1,55 @@
+{
+  "format_version": "0.1",
+  "id": "windows-event-log",
+  "name": "Windows Event Log",
+  "kind": "product",
+  "layers": [
+    "monitoring"
+  ],
+  "does": "Records events from providers and lets consumers read and render them.",
+  "pieces": [
+    {
+      "piece": "Windows Event Log",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Requires Windows."
+        },
+        {
+          "mode": "vps",
+          "notes": "Requires Windows."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Host Windows terms",
+    "class": "unknown",
+    "notes": "Bundled operating system component. Edition and redistribution terms have not been verified."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Existing Windows entitlement assumed. No standalone price verified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release cadence not checked."
+  },
+  "links": {
+    "official": "https://learn.microsoft.com/en-us/windows/win32/wes/windows-event-log"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/wes/windows-event-log",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "read and render the events",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Provides evidence from configured providers. It does not authorize actions or independently confirm that an operation succeeded.",
+  "checked": "2026-12-18"
+}

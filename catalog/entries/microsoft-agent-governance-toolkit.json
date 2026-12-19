@@ -4,7 +4,8 @@
   "name": "Agent Governance Toolkit",
   "kind": "library",
   "layers": [
-    "approvals"
+    "approvals",
+    "monitoring"
   ],
   "does": "Open-source toolkit from Microsoft for policy checks, identity and audit around agent actions; a written decision defines approvals that are bound to one exact action.",
   "pieces": [
@@ -52,15 +53,29 @@
         "type": "official-repo",
         "marker": "pproval",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/agent-governance-toolkit",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "SLO monitoring",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://github.com/microsoft/agent-governance-toolkit",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "share the same process boundary",
+        "read": "excerpt-only"
       }
     ]
   },
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "relations": {
     "overlaps": [
       "cedar",
       "opa"
     ]
   },
-  "notes": "Policy checks alone ask nobody; the approval part is what fits this layer. How much of the approval protocol each language package holds was not checked. Nothing run. Search words: action-bound approval, digest, policy."
+  "notes": "Policy checks alone ask nobody; the approval part is what fits this layer. How much of the approval protocol each language package holds was not checked. Nothing run. Search words: action-bound approval, digest, policy. Monitoring: Agent SRE includes SLO monitoring. The project describes in-process governance. Privilege rings alone do not establish a separate sandbox for untrusted code."
 }

@@ -1,0 +1,70 @@
+{
+  "format_version": "0.1",
+  "id": "bubblewrap",
+  "name": "Bubblewrap",
+  "kind": "product",
+  "layers": [
+    "sandbox",
+    "container-runtime"
+  ],
+  "does": "Creates a Linux container with a new mount namespace and caller-selected isolation settings.",
+  "pieces": [
+    {
+      "piece": "Bubblewrap",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Requires Linux with namespace support."
+        },
+        {
+          "mode": "vps",
+          "notes": "Requires Linux with namespace support."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "GNU Lesser General Public License v2.1",
+    "class": "osi-open-source",
+    "notes": "Based on COPYING. Check individual files before reuse."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Hosting, licensing and support costs have not been assessed."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release cadence not checked."
+  },
+  "links": {
+    "official": "https://raw.githubusercontent.com/containers/bubblewrap/main/README.md"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/containers/bubblewrap/main/README.md",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "new mount namespace",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containers/bubblewrap/main/README.md",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "creating a container",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/containers/bubblewrap/main/COPYING",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-repo",
+        "marker": "Version 2.1, February 1999",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "Sandbox and container runtime: runs commands inside a container with the view of the filesystem set by the caller. The caller defines the security policy. No image management or host-wide approval service is implied.",
+  "checked": "2026-12-18"
+}

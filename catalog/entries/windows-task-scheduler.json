@@ -1,0 +1,69 @@
+{
+  "format_version": "0.1",
+  "id": "windows-task-scheduler",
+  "name": "Windows Task Scheduler",
+  "kind": "product",
+  "layers": [
+    "workflow-automation"
+  ],
+  "does": "Starts tasks when triggers match, including system events and repeating schedules.",
+  "pieces": [
+    {
+      "piece": "Windows Task Scheduler",
+      "modes": [
+        {
+          "mode": "own-computer",
+          "notes": "Requires Windows."
+        },
+        {
+          "mode": "vps",
+          "notes": "Requires Windows."
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Host Windows terms",
+    "class": "unknown",
+    "notes": "Bundled operating system component. Edition and redistribution terms have not been verified."
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Existing Windows entitlement assumed. No standalone price verified."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release cadence not checked."
+  },
+  "links": {
+    "official": "https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page"
+  },
+  "evidence": {
+    "grade": "official-excerpt",
+    "sources": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "automatically perform routine tasks",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/taskschd/eventtrigger",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "when a system event occurs",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/taskschd/repetitionpattern",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "repetition interval",
+        "read": "excerpt-only"
+      }
+    ]
+  },
+  "notes": "A scheduled check requires a separate probe. Scheduling alone does not establish monitoring or approval.",
+  "checked": "2026-12-18"
+}
