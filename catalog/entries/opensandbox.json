@@ -5,7 +5,8 @@
   "kind": "product",
   "layers": [
     "agent-workspace",
-    "hosting"
+    "hosting",
+    "sandbox"
   ],
   "does": "Self-hosted sandbox platform with lifecycle API, Docker or Kubernetes backends, SDKs, execution daemon and configurable network/security controls.",
   "pieces": [
@@ -64,6 +65,13 @@
         "type": "official-repo",
         "marker": "Version 2.0, January 2004",
         "read": "full"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/main/README.md",
+        "accessed": "2026-12-18 22:45 Pacific",
+        "type": "official-repo",
+        "marker": "isolated environments to execute code",
+        "read": "excerpt-only"
       }
     ]
   },
@@ -76,6 +84,6 @@
     "UNRUN: A disposable Docker sandbox cannot restore a file through the documented supported snapshot/restore path.",
     "UNRUN: A configured supported network policy fails to deny a harmless test endpoint."
   ],
-  "notes": "Candidate PROPOSED only. Architecture and license fully read; exact latest release, backend-specific requirements, hosted offerings and alias reconciliation remain. No runtime tests.",
-  "checked": "2026-11-24"
+  "notes": "Candidate PROPOSED only. Architecture and license fully read; exact latest release, backend-specific requirements, hosted offerings and alias reconciliation remain. No runtime tests. Sandbox layer: creates isolated execution environments and manages their lifecycle. Hosting a browser or a desktop does not supply the control engine. Docker and Kubernetes are backends.",
+  "checked": "2026-12-18"
 }
