@@ -1,0 +1,50 @@
+{
+  "format_version": "0.2",
+  "id": "codex-native-skills",
+  "name": "Codex native skills",
+  "kind": "product",
+  "layers": [
+    "skills-mcp",
+    "context-delivery"
+  ],
+  "does": "In the documented Codex CLI and IDE extension, reusable skill packages expose a description for discovery and are loaded when invoked explicitly or selected by the model. The host can disable a skill through its configuration.",
+  "pieces": [
+    {
+      "piece": "Codex local skill loading",
+      "modes": [
+        {
+          "mode": "own-computer"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "Host and skill-package terms vary",
+    "class": "unknown"
+  },
+  "cost": {
+    "model": "unknown",
+    "limits": "Host, account, model and per-skill costs are separate; no general cash or quota claim."
+  },
+  "maturity": {
+    "project_status": "unknown",
+    "basis": "Release/commit activity window not established; feature status, if documented, is in the description."
+  },
+  "evidence": {
+    "grade": "official-checked",
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/build-skills",
+        "accessed": "2026-12-18 22:20 Pacific",
+        "type": "official-docs",
+        "marker": "Implicit invocation:",
+        "read": "full"
+      }
+    ]
+  },
+  "checked": "2026-12-18",
+  "links": {
+    "official": "https://learn.chatgpt.com/docs/build-skills"
+  },
+  "notes": "Skills-MCP covers the reusable skill pack; context-delivery covers host selection and loading of skill instructions on demand. No new coding-agent layer: Codex CLI is the host, not this capability. ChatGPT workspace Skills have a separate catalog entry. Loading a skill does not authorize effects; actual client and account support are not tested."
+}
