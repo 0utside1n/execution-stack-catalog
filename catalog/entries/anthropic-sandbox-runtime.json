@@ -4,7 +4,8 @@
   "name": "Anthropic sandbox-runtime (srt)",
   "kind": "library",
   "layers": [
-    "agent-workspace"
+    "agent-workspace",
+    "sandbox"
   ],
   "does": "Research-preview CLI and library that limit filesystem and network access of processes using operating-system controls, including agents and local MCP servers. Read restrictions require configuration.",
   "pieces": [
@@ -85,11 +86,18 @@
         "type": "official-release",
         "marker": "v0.0.78",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/sandbox-runtime/main/README.md",
+        "accessed": "2026-12-18 22:45 Pacific",
+        "type": "official-repo",
+        "marker": "enforcing filesystem and network restrictions",
+        "read": "excerpt-only"
       }
     ]
   },
-  "checked": "2026-11-24",
-  "notes": "Execution confinement, permission limits and governance are not evidence of a human approving a specific consequential action. Approval layer omitted pending direct evidence of such a gate. Published package metadata declares Node >=22.12.0. README describes macOS, Linux and Windows mechanisms; Windows and platform-specific requirements/limits remain to be verified. Runtime is a process-confinement component, not a persistent agent session manager.",
+  "checked": "2026-12-18",
+  "notes": "Execution confinement, permission limits and governance are not evidence of a human approving a specific consequential action. Approval layer omitted pending direct evidence of such a gate. Published package metadata declares Node >=22.12.0. README describes macOS, Linux and Windows mechanisms; Windows and platform-specific requirements/limits remain to be verified. Runtime is a process-confinement component, not a persistent agent session manager. Sandbox layer: applies operating system restrictions to processes on demand. It can run without a container, so no container runtime tag.",
   "falsifiers": [
     "UNRUN: With a disposable test fixture, an explicitly read-denied file remains readable through a wrapped ordinary process.",
     "UNRUN: A wrapped ordinary process writes outside an explicit permitted test directory or reaches a denied controlled test endpoint."
