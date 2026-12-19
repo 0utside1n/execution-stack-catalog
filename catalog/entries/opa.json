@@ -4,7 +4,8 @@
   "name": "Open Policy Agent",
   "kind": "product",
   "layers": [
-    "trading-rules"
+    "trading-rules",
+    "approvals"
   ],
   "does": "Policy-as-code engine (Rego) for allow/deny decisions.",
   "pieces": [
@@ -45,9 +46,23 @@
         "accessed": "2026-10-26 00:00 Pacific",
         "type": "prior-report",
         "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.openpolicyagent.org/docs/integration",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "Interpret and enforce the policy decisions",
+        "read": "excerpt-only"
+      },
+      {
+        "url": "https://www.openpolicyagent.org/docs/management-decision-logs",
+        "accessed": "2026-12-18 22:40 Pacific",
+        "type": "official-docs",
+        "marker": "auditing and offline debugging",
+        "read": "excerpt-only"
       }
     ]
   },
-  "notes": "Mature for permission rules. Trade-off: Rego is not designed for numeric trading logic. Version: 1.21.4 Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC.",
-  "checked": "2026-12-05"
+  "notes": "Mature for permission rules. Trade-off: Rego is not designed for numeric trading logic. Version: 1.21.4 Source time of day not recorded; date from the Trading Stack registry. Trading facts (acts_on_accounts, deterministic, llm_role) are from the Trading Stack registry (checked 26 Oct 2026); not re-verified in ESC. Approvals: evaluates policy and emits decision logs for audit. The caller enforces the result and obtains any human consent. An undefined decision may return HTTP 200 without a result. Logging decisions alone does not supply an uptime monitor.",
+  "checked": "2026-12-18"
 }
